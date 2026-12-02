@@ -1,0 +1,1759 @@
+{
+  "generated_at": "2026-12-03 09:49:15",
+  "pipeline_stages": [
+    "StringIndexer",
+    "RegexTokenizer",
+    "StopWordsRemover",
+    "CountVectorizer",
+    "IDF",
+    "StringIndexer",
+    "OneHotEncoder",
+    "VectorAssembler",
+    "StandardScaler",
+    "VectorAssembler",
+    "LogisticRegression"
+  ],
+  "feature_engineering": {
+    "text": "RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF",
+    "categorical": "StringIndexer -> OneHotEncoder (publication)",
+    "numeric": "VectorAssembler -> StandardScaler (word_count, content_length, year, month)",
+    "assembly": "VectorAssembler(tfidf_features + publication_vector + scaled_numeric)"
+  },
+  "model": {
+    "type": "LogisticRegression",
+    "max_iter": 30,
+    "reg_param": 0.01,
+    "elastic_net_param": 0.0
+  },
+  "corpora": {
+    "synthetic_6000": {
+      "dataset_label": "synthetic_6000",
+      "dataset_provenance": "Synthetic 6,000-article benchmark (12-column canonical schema)",
+      "input_csv": "data/raw_news_articles.csv",
+      "total_articles_evaluated": 6000,
+      "train_set_size": 4847,
+      "test_set_size": 1153,
+      "min_category_support": 80,
+      "num_classes": 6,
+      "classes": [
+        "Technology",
+        "Business",
+        "Politics",
+        "Healthcare",
+        "Climate",
+        "Science"
+      ],
+      "pipeline_stages": [
+        "StringIndexer",
+        "RegexTokenizer",
+        "StopWordsRemover",
+        "CountVectorizer",
+        "IDF",
+        "StringIndexer",
+        "OneHotEncoder",
+        "VectorAssembler",
+        "StandardScaler",
+        "VectorAssembler",
+        "LogisticRegression"
+      ],
+      "feature_engineering": {
+        "text": "RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF",
+        "categorical": "StringIndexer -> OneHotEncoder (publication)",
+        "numeric": "VectorAssembler -> StandardScaler (word_count, content_length, year, month)",
+        "assembly": "VectorAssembler(tfidf_features + publication_vector + scaled_numeric)"
+      },
+      "model": {
+        "type": "LogisticRegression",
+        "max_iter": 30,
+        "reg_param": 0.01,
+        "elastic_net_param": 0.0
+      },
+      "cross_validation": {
+        "enabled": true,
+        "num_folds": 3,
+        "selection_metric": "weighted F1 (Spark MLlib 'f1')",
+        "param_grid": [
+          {
+            "regParam": 0.01
+          },
+          {
+            "regParam": 0.05
+          },
+          {
+            "regParam": 0.1
+          },
+          {
+            "regParam": 0.5
+          }
+        ],
+        "avg_validation_f1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "best_reg_param": 0.01,
+        "best_validation_f1": 1.0,
+        "selected_model": "CrossValidator best model",
+        "note": "The best cross-validated pipeline is refitted on the full training split and evaluated once on the held-out test split."
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "weighted_precision": 1.0,
+        "weighted_recall": 1.0
+      },
+      "per_class": {
+        "Technology": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 267
+        },
+        "Business": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 276
+        },
+        "Politics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 209
+        },
+        "Healthcare": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 182
+        },
+        "Climate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 140
+        },
+        "Science": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 79
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Technology",
+          "Business",
+          "Politics",
+          "Healthcare",
+          "Climate",
+          "Science"
+        ],
+        "matrix": [
+          [
+            267,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            276,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            209,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            182,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            140,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            79
+          ]
+        ]
+      },
+      "top_terms_per_class": {
+        "Technology": [
+          {
+            "term": "data",
+            "weight": 0.1093
+          },
+          {
+            "term": "cluster",
+            "weight": 0.0847
+          },
+          {
+            "term": "union",
+            "weight": 0.0838
+          },
+          {
+            "term": "transparency",
+            "weight": 0.0838
+          },
+          {
+            "term": "model",
+            "weight": 0.0838
+          },
+          {
+            "term": "large",
+            "weight": 0.0838
+          },
+          {
+            "term": "algorithmic",
+            "weight": 0.0838
+          },
+          {
+            "term": "bodies",
+            "weight": 0.0838
+          },
+          {
+            "term": "america",
+            "weight": 0.0838
+          },
+          {
+            "term": "european",
+            "weight": 0.0838
+          }
+        ],
+        "Business": [
+          {
+            "term": "capital",
+            "weight": 0.2125
+          },
+          {
+            "term": "influence",
+            "weight": 0.0949
+          },
+          {
+            "term": "chain",
+            "weight": 0.0949
+          },
+          {
+            "term": "corridors",
+            "weight": 0.0949
+          },
+          {
+            "term": "realignments",
+            "weight": 0.0949
+          },
+          {
+            "term": "supply",
+            "weight": 0.0949
+          },
+          {
+            "term": "margins",
+            "weight": 0.0949
+          },
+          {
+            "term": "pacific",
+            "weight": 0.0949
+          },
+          {
+            "term": "inventory",
+            "weight": 0.0949
+          },
+          {
+            "term": "working",
+            "weight": 0.0949
+          }
+        ],
+        "Politics": [
+          {
+            "term": "bipartisan",
+            "weight": 0.1236
+          },
+          {
+            "term": "bilateral",
+            "weight": 0.1093
+          },
+          {
+            "term": "legislation",
+            "weight": 0.101
+          },
+          {
+            "term": "requirements",
+            "weight": 0.101
+          },
+          {
+            "term": "commercial",
+            "weight": 0.101
+          },
+          {
+            "term": "introducing",
+            "weight": 0.101
+          },
+          {
+            "term": "audit",
+            "weight": 0.101
+          },
+          {
+            "term": "advanced",
+            "weight": 0.101
+          },
+          {
+            "term": "strict",
+            "weight": 0.101
+          },
+          {
+            "term": "subcommittees",
+            "weight": 0.101
+          }
+        ],
+        "Healthcare": [
+          {
+            "term": "breakthrough",
+            "weight": 0.1435
+          },
+          {
+            "term": "healthcare",
+            "weight": 0.1392
+          },
+          {
+            "term": "sequencing",
+            "weight": 0.0929
+          },
+          {
+            "term": "genomic",
+            "weight": 0.0929
+          },
+          {
+            "term": "oncology",
+            "weight": 0.0907
+          },
+          {
+            "term": "regulators",
+            "weight": 0.0894
+          },
+          {
+            "term": "expedited",
+            "weight": 0.0894
+          },
+          {
+            "term": "therapies",
+            "weight": 0.0894
+          },
+          {
+            "term": "metabolic",
+            "weight": 0.0894
+          },
+          {
+            "term": "disorders",
+            "weight": 0.0894
+          }
+        ],
+        "Climate": [
+          {
+            "term": "climate",
+            "weight": 0.1238
+          },
+          {
+            "term": "grid",
+            "weight": 0.092
+          },
+          {
+            "term": "capacity",
+            "weight": 0.0909
+          },
+          {
+            "term": "capture",
+            "weight": 0.0894
+          },
+          {
+            "term": "battery",
+            "weight": 0.0872
+          },
+          {
+            "term": "renewable",
+            "weight": 0.0869
+          },
+          {
+            "term": "adopted",
+            "weight": 0.0866
+          },
+          {
+            "term": "building",
+            "weight": 0.0866
+          },
+          {
+            "term": "electrified",
+            "weight": 0.0866
+          },
+          {
+            "term": "heating",
+            "weight": 0.0866
+          }
+        ],
+        "Science": [
+          {
+            "term": "spectroscopic",
+            "weight": 0.085
+          },
+          {
+            "term": "qubit",
+            "weight": 0.0788
+          },
+          {
+            "term": "coherence",
+            "weight": 0.0761
+          },
+          {
+            "term": "quantum",
+            "weight": 0.0761
+          },
+          {
+            "term": "conductors",
+            "weight": 0.073
+          },
+          {
+            "term": "computational",
+            "weight": 0.073
+          },
+          {
+            "term": "next",
+            "weight": 0.073
+          },
+          {
+            "term": "predict",
+            "weight": 0.073
+          },
+          {
+            "term": "phases",
+            "weight": 0.073
+          },
+          {
+            "term": "generation",
+            "weight": 0.073
+          }
+        ]
+      },
+      "runtime_seconds": 140.53,
+      "spark_version": "4.2.0",
+      "seed": 42
+    },
+    "reuters_10712": {
+      "dataset_label": "reuters_10712",
+      "dataset_provenance": "NLTK Reuters-21578 real newswire archive (robust categories, min support >= 80)",
+      "input_csv": "data/real_news/raw_news_articles_real.csv",
+      "total_articles_evaluated": 9549,
+      "train_set_size": 7706,
+      "test_set_size": 1843,
+      "min_category_support": 80,
+      "num_classes": 17,
+      "classes": [
+        "Earn",
+        "Acq",
+        "Crude",
+        "Interest",
+        "Money-Fx",
+        "Trade",
+        "Grain",
+        "Corn",
+        "Dlr",
+        "Ship",
+        "Money-Supply",
+        "Coffee",
+        "Sugar",
+        "Gold",
+        "Bop",
+        "Gnp",
+        "Cpi"
+      ],
+      "pipeline_stages": [
+        "StringIndexer",
+        "RegexTokenizer",
+        "StopWordsRemover",
+        "CountVectorizer",
+        "IDF",
+        "StringIndexer",
+        "OneHotEncoder",
+        "VectorAssembler",
+        "StandardScaler",
+        "VectorAssembler",
+        "LogisticRegression"
+      ],
+      "feature_engineering": {
+        "text": "RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF",
+        "categorical": "StringIndexer -> OneHotEncoder (publication)",
+        "numeric": "VectorAssembler -> StandardScaler (word_count, content_length, year, month)",
+        "assembly": "VectorAssembler(tfidf_features + publication_vector + scaled_numeric)"
+      },
+      "model": {
+        "type": "LogisticRegression",
+        "max_iter": 30,
+        "reg_param": 0.01,
+        "elastic_net_param": 0.0
+      },
+      "cross_validation": {
+        "enabled": true,
+        "num_folds": 3,
+        "selection_metric": "weighted F1 (Spark MLlib 'f1')",
+        "param_grid": [
+          {
+            "regParam": 0.01
+          },
+          {
+            "regParam": 0.05
+          },
+          {
+            "regParam": 0.1
+          },
+          {
+            "regParam": 0.5
+          }
+        ],
+        "avg_validation_f1": [
+          0.9265,
+          0.9215,
+          0.9117,
+          0.8318
+        ],
+        "best_reg_param": 0.01,
+        "best_validation_f1": 0.9265,
+        "selected_model": "CrossValidator best model",
+        "note": "The best cross-validated pipeline is refitted on the full training split and evaluated once on the held-out test split."
+      },
+      "metrics": {
+        "accuracy": 0.9257,
+        "macro_f1": 0.8411,
+        "weighted_f1": 0.925,
+        "weighted_precision": 0.9259,
+        "weighted_recall": 0.9257
+      },
+      "per_class": {
+        "Earn": {
+          "precision": 0.9892,
+          "recall": 0.9852,
+          "f1": 0.9872,
+          "support": 743
+        },
+        "Acq": {
+          "precision": 0.959,
+          "recall": 0.9689,
+          "f1": 0.964,
+          "support": 483
+        },
+        "Crude": {
+          "precision": 0.8889,
+          "recall": 0.8807,
+          "f1": 0.8848,
+          "support": 109
+        },
+        "Interest": {
+          "precision": 0.7609,
+          "recall": 0.8235,
+          "f1": 0.791,
+          "support": 85
+        },
+        "Money-Fx": {
+          "precision": 0.6111,
+          "recall": 0.541,
+          "f1": 0.5739,
+          "support": 61
+        },
+        "Trade": {
+          "precision": 0.8028,
+          "recall": 0.9344,
+          "f1": 0.8636,
+          "support": 61
+        },
+        "Grain": {
+          "precision": 0.9167,
+          "recall": 0.8462,
+          "f1": 0.88,
+          "support": 65
+        },
+        "Corn": {
+          "precision": 0.8947,
+          "recall": 0.8947,
+          "f1": 0.8947,
+          "support": 38
+        },
+        "Dlr": {
+          "precision": 0.68,
+          "recall": 0.6071,
+          "f1": 0.6415,
+          "support": 28
+        },
+        "Ship": {
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "f1": 0.7143,
+          "support": 21
+        },
+        "Money-Supply": {
+          "precision": 0.8,
+          "recall": 0.9091,
+          "f1": 0.8511,
+          "support": 22
+        },
+        "Coffee": {
+          "precision": 1.0,
+          "recall": 0.9474,
+          "f1": 0.973,
+          "support": 19
+        },
+        "Sugar": {
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "support": 27
+        },
+        "Gold": {
+          "precision": 0.8947,
+          "recall": 0.9444,
+          "f1": 0.9189,
+          "support": 18
+        },
+        "Bop": {
+          "precision": 0.8824,
+          "recall": 0.7143,
+          "f1": 0.7895,
+          "support": 21
+        },
+        "Gnp": {
+          "precision": 0.7273,
+          "recall": 0.8889,
+          "f1": 0.8,
+          "support": 18
+        },
+        "Cpi": {
+          "precision": 0.8947,
+          "recall": 0.7083,
+          "f1": 0.7907,
+          "support": 24
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Earn",
+          "Acq",
+          "Crude",
+          "Interest",
+          "Money-Fx",
+          "Trade",
+          "Grain",
+          "Corn",
+          "Dlr",
+          "Ship",
+          "Money-Supply",
+          "Coffee",
+          "Sugar",
+          "Gold",
+          "Bop",
+          "Gnp",
+          "Cpi"
+        ],
+        "matrix": [
+          [
+            732,
+            9,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            468,
+            5,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            96,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            70,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            15,
+            33,
+            2,
+            0,
+            0,
+            7,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            57,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            55,
+            4,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            5,
+            1,
+            0,
+            0,
+            17,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            15,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            17
+          ]
+        ]
+      },
+      "top_terms_per_class": {
+        "Earn": [
+          {
+            "term": "net",
+            "weight": 0.4469
+          },
+          {
+            "term": "cts",
+            "weight": 0.3855
+          },
+          {
+            "term": "shr",
+            "weight": 0.328
+          },
+          {
+            "term": "dividend",
+            "weight": 0.2978
+          },
+          {
+            "term": "earnings",
+            "weight": 0.2483
+          },
+          {
+            "term": "div",
+            "weight": 0.2052
+          },
+          {
+            "term": "split",
+            "weight": 0.2049
+          },
+          {
+            "term": "qtr",
+            "weight": 0.2048
+          },
+          {
+            "term": "revs",
+            "weight": 0.1948
+          },
+          {
+            "term": "profit",
+            "weight": 0.1888
+          }
+        ],
+        "Acq": [
+          {
+            "term": "acquisition",
+            "weight": 0.2751
+          },
+          {
+            "term": "stake",
+            "weight": 0.2446
+          },
+          {
+            "term": "acquire",
+            "weight": 0.2347
+          },
+          {
+            "term": "merger",
+            "weight": 0.2251
+          },
+          {
+            "term": "acquired",
+            "weight": 0.1996
+          },
+          {
+            "term": "sell",
+            "weight": 0.1993
+          },
+          {
+            "term": "buy",
+            "weight": 0.1772
+          },
+          {
+            "term": "inc",
+            "weight": 0.176
+          },
+          {
+            "term": "bid",
+            "weight": 0.1594
+          },
+          {
+            "term": "shares",
+            "weight": 0.1513
+          }
+        ],
+        "Crude": [
+          {
+            "term": "crude",
+            "weight": 0.3076
+          },
+          {
+            "term": "oil",
+            "weight": 0.2906
+          },
+          {
+            "term": "refinery",
+            "weight": 0.1586
+          },
+          {
+            "term": "barrels",
+            "weight": 0.1582
+          },
+          {
+            "term": "exploration",
+            "weight": 0.143
+          },
+          {
+            "term": "barrel",
+            "weight": 0.1264
+          },
+          {
+            "term": "gasoline",
+            "weight": 0.1193
+          },
+          {
+            "term": "iranian",
+            "weight": 0.1185
+          },
+          {
+            "term": "energy",
+            "weight": 0.1167
+          },
+          {
+            "term": "wti",
+            "weight": 0.0999
+          }
+        ],
+        "Interest": [
+          {
+            "term": "rate",
+            "weight": 0.3257
+          },
+          {
+            "term": "interest",
+            "weight": 0.2348
+          },
+          {
+            "term": "prime",
+            "weight": 0.2317
+          },
+          {
+            "term": "rates",
+            "weight": 0.1682
+          },
+          {
+            "term": "today",
+            "weight": 0.1572
+          },
+          {
+            "term": "repurchase",
+            "weight": 0.1531
+          },
+          {
+            "term": "pct",
+            "weight": 0.1521
+          },
+          {
+            "term": "bank",
+            "weight": 0.1197
+          },
+          {
+            "term": "sumita",
+            "weight": 0.1053
+          },
+          {
+            "term": "federal",
+            "weight": 0.1029
+          }
+        ],
+        "Money-Fx": [
+          {
+            "term": "exchange",
+            "weight": 0.1847
+          },
+          {
+            "term": "currencies",
+            "weight": 0.1665
+          },
+          {
+            "term": "currency",
+            "weight": 0.1633
+          },
+          {
+            "term": "monetary",
+            "weight": 0.1561
+          },
+          {
+            "term": "louvre",
+            "weight": 0.1426
+          },
+          {
+            "term": "money",
+            "weight": 0.1414
+          },
+          {
+            "term": "treasury",
+            "weight": 0.1343
+          },
+          {
+            "term": "repurchase",
+            "weight": 0.1318
+          },
+          {
+            "term": "says",
+            "weight": 0.1307
+          },
+          {
+            "term": "customer",
+            "weight": 0.1266
+          }
+        ],
+        "Trade": [
+          {
+            "term": "trade",
+            "weight": 0.2651
+          },
+          {
+            "term": "deficit",
+            "weight": 0.1427
+          },
+          {
+            "term": "surplus",
+            "weight": 0.1384
+          },
+          {
+            "term": "exports",
+            "weight": 0.1264
+          },
+          {
+            "term": "house",
+            "weight": 0.1132
+          },
+          {
+            "term": "sanctions",
+            "weight": 0.1126
+          },
+          {
+            "term": "export",
+            "weight": 0.103
+          },
+          {
+            "term": "goods",
+            "weight": 0.0914
+          },
+          {
+            "term": "says",
+            "weight": 0.0807
+          },
+          {
+            "term": "baldrige",
+            "weight": 0.0802
+          }
+        ],
+        "Grain": [
+          {
+            "term": "wheat",
+            "weight": 0.3644
+          },
+          {
+            "term": "grain",
+            "weight": 0.2409
+          },
+          {
+            "term": "rice",
+            "weight": 0.1694
+          },
+          {
+            "term": "agriculture",
+            "weight": 0.1104
+          },
+          {
+            "term": "farm",
+            "weight": 0.0987
+          },
+          {
+            "term": "tonnes",
+            "weight": 0.0959
+          },
+          {
+            "term": "usda",
+            "weight": 0.0898
+          },
+          {
+            "term": "crop",
+            "weight": 0.0872
+          },
+          {
+            "term": "week",
+            "weight": 0.0849
+          },
+          {
+            "term": "minus",
+            "weight": 0.081
+          }
+        ],
+        "Corn": [
+          {
+            "term": "corn",
+            "weight": 0.423
+          },
+          {
+            "term": "maize",
+            "weight": 0.2905
+          },
+          {
+            "term": "grain",
+            "weight": 0.1308
+          },
+          {
+            "term": "tonnes",
+            "weight": 0.1149
+          },
+          {
+            "term": "usda",
+            "weight": 0.1035
+          },
+          {
+            "term": "bushels",
+            "weight": 0.0929
+          },
+          {
+            "term": "soybeans",
+            "weight": 0.0887
+          },
+          {
+            "term": "export",
+            "weight": 0.0875
+          },
+          {
+            "term": "exporters",
+            "weight": 0.0863
+          },
+          {
+            "term": "farmers",
+            "weight": 0.0854
+          }
+        ],
+        "Dlr": [
+          {
+            "term": "dollar",
+            "weight": 0.2625
+          },
+          {
+            "term": "dealers",
+            "weight": 0.1812
+          },
+          {
+            "term": "yen",
+            "weight": 0.1776
+          },
+          {
+            "term": "dollars",
+            "weight": 0.175
+          },
+          {
+            "term": "dlr",
+            "weight": 0.1513
+          },
+          {
+            "term": "miyazawa",
+            "weight": 0.1168
+          },
+          {
+            "term": "says",
+            "weight": 0.1132
+          },
+          {
+            "term": "nations",
+            "weight": 0.0927
+          },
+          {
+            "term": "intervened",
+            "weight": 0.0854
+          },
+          {
+            "term": "speculative",
+            "weight": 0.0847
+          }
+        ],
+        "Ship": [
+          {
+            "term": "shipping",
+            "weight": 0.1807
+          },
+          {
+            "term": "port",
+            "weight": 0.151
+          },
+          {
+            "term": "cargo",
+            "weight": 0.1288
+          },
+          {
+            "term": "canal",
+            "weight": 0.1276
+          },
+          {
+            "term": "ships",
+            "weight": 0.1222
+          },
+          {
+            "term": "vessel",
+            "weight": 0.1219
+          },
+          {
+            "term": "india",
+            "weight": 0.118
+          },
+          {
+            "term": "tanker",
+            "weight": 0.1091
+          },
+          {
+            "term": "freight",
+            "weight": 0.1053
+          },
+          {
+            "term": "container",
+            "weight": 0.1044
+          }
+        ],
+        "Money-Supply": [
+          {
+            "term": "supply",
+            "weight": 0.2133
+          },
+          {
+            "term": "week",
+            "weight": 0.2119
+          },
+          {
+            "term": "money",
+            "weight": 0.1964
+          },
+          {
+            "term": "rises",
+            "weight": 0.1329
+          },
+          {
+            "term": "loans",
+            "weight": 0.1295
+          },
+          {
+            "term": "borrowings",
+            "weight": 0.127
+          },
+          {
+            "term": "business",
+            "weight": 0.1171
+          },
+          {
+            "term": "adjusted",
+            "weight": 0.1143
+          },
+          {
+            "term": "free",
+            "weight": 0.1143
+          },
+          {
+            "term": "fed",
+            "weight": 0.1141
+          }
+        ],
+        "Coffee": [
+          {
+            "term": "coffee",
+            "weight": 0.3095
+          },
+          {
+            "term": "ico",
+            "weight": 0.1368
+          },
+          {
+            "term": "bags",
+            "weight": 0.1135
+          },
+          {
+            "term": "colombia",
+            "weight": 0.1096
+          },
+          {
+            "term": "exports",
+            "weight": 0.0773
+          },
+          {
+            "term": "state",
+            "weight": 0.0772
+          },
+          {
+            "term": "quotas",
+            "weight": 0.0715
+          },
+          {
+            "term": "rainfall",
+            "weight": 0.0706
+          },
+          {
+            "term": "export",
+            "weight": 0.0646
+          },
+          {
+            "term": "thai",
+            "weight": 0.064
+          }
+        ],
+        "Sugar": [
+          {
+            "term": "sugar",
+            "weight": 0.2189
+          },
+          {
+            "term": "white",
+            "weight": 0.1954
+          },
+          {
+            "term": "traders",
+            "weight": 0.1355
+          },
+          {
+            "term": "tonnes",
+            "weight": 0.1052
+          },
+          {
+            "term": "acreage",
+            "weight": 0.1044
+          },
+          {
+            "term": "acres",
+            "weight": 0.101
+          },
+          {
+            "term": "hectares",
+            "weight": 0.0909
+          },
+          {
+            "term": "tender",
+            "weight": 0.0892
+          },
+          {
+            "term": "johnson",
+            "weight": 0.0842
+          },
+          {
+            "term": "estimated",
+            "weight": 0.0739
+          }
+        ],
+        "Gold": [
+          {
+            "term": "gold",
+            "weight": 0.2892
+          },
+          {
+            "term": "silver",
+            "weight": 0.1428
+          },
+          {
+            "term": "mine",
+            "weight": 0.1175
+          },
+          {
+            "term": "mining",
+            "weight": 0.0838
+          },
+          {
+            "term": "coins",
+            "weight": 0.0829
+          },
+          {
+            "term": "ounce",
+            "weight": 0.0806
+          },
+          {
+            "term": "drilling",
+            "weight": 0.0762
+          },
+          {
+            "term": "warrants",
+            "weight": 0.0692
+          },
+          {
+            "term": "workers",
+            "weight": 0.0645
+          },
+          {
+            "term": "chicago",
+            "weight": 0.0643
+          }
+        ],
+        "Bop": [
+          {
+            "term": "account",
+            "weight": 0.233
+          },
+          {
+            "term": "deficit",
+            "weight": 0.2126
+          },
+          {
+            "term": "surplus",
+            "weight": 0.1954
+          },
+          {
+            "term": "current",
+            "weight": 0.17
+          },
+          {
+            "term": "payments",
+            "weight": 0.1179
+          },
+          {
+            "term": "billion",
+            "weight": 0.1116
+          },
+          {
+            "term": "australia",
+            "weight": 0.0787
+          },
+          {
+            "term": "january",
+            "weight": 0.0653
+          },
+          {
+            "term": "simply",
+            "weight": 0.0642
+          },
+          {
+            "term": "trade",
+            "weight": 0.0617
+          }
+        ],
+        "Gnp": [
+          {
+            "term": "gnp",
+            "weight": 0.2495
+          },
+          {
+            "term": "gdp",
+            "weight": 0.2057
+          },
+          {
+            "term": "growth",
+            "weight": 0.149
+          },
+          {
+            "term": "gross",
+            "weight": 0.1278
+          },
+          {
+            "term": "official",
+            "weight": 0.1225
+          },
+          {
+            "term": "pct",
+            "weight": 0.1188
+          },
+          {
+            "term": "product",
+            "weight": 0.104
+          },
+          {
+            "term": "economy",
+            "weight": 0.0965
+          },
+          {
+            "term": "real",
+            "weight": 0.0816
+          },
+          {
+            "term": "german",
+            "weight": 0.0722
+          }
+        ],
+        "Cpi": [
+          {
+            "term": "inflation",
+            "weight": 0.2627
+          },
+          {
+            "term": "consumer",
+            "weight": 0.2132
+          },
+          {
+            "term": "february",
+            "weight": 0.1267
+          },
+          {
+            "term": "living",
+            "weight": 0.114
+          },
+          {
+            "term": "statistics",
+            "weight": 0.1133
+          },
+          {
+            "term": "official",
+            "weight": 0.111
+          },
+          {
+            "term": "pct",
+            "weight": 0.1003
+          },
+          {
+            "term": "index",
+            "weight": 0.0973
+          },
+          {
+            "term": "rise",
+            "weight": 0.0815
+          },
+          {
+            "term": "inflationary",
+            "weight": 0.08
+          }
+        ]
+      },
+      "runtime_seconds": 155.92,
+      "spark_version": "4.2.0",
+      "seed": 42
+    }
+  },
+  "lda_cross_validation": {
+    "synthetic_6000": {
+      "enabled": true,
+      "k": 6,
+      "folds": 3,
+      "metric": "heldout_log_perplexity (lower = better)",
+      "fold_scores": [
+        4.9287,
+        4.9296,
+        4.9414
+      ],
+      "mean": 4.9332,
+      "std": 0.0058,
+      "seed": 42,
+      "source_artifact": "data/pipeline_analytics_summary.json",
+      "pipeline_stage": "src/spark_pipeline.py Stage 4b",
+      "model": "Latent Dirichlet Allocation (k=6)"
+    },
+    "reuters_10712": {
+      "enabled": true,
+      "k": 6,
+      "folds": 3,
+      "metric": "heldout_log_perplexity (lower = better)",
+      "fold_scores": [
+        7.2213,
+        7.206,
+        7.2773
+      ],
+      "mean": 7.2349,
+      "std": 0.0306,
+      "seed": 42,
+      "source_artifact": "data/real_news/pipeline_analytics_summary.json",
+      "pipeline_stage": "src/spark_pipeline.py Stage 4b",
+      "model": "Latent Dirichlet Allocation (k=6)"
+    }
+  }
+}

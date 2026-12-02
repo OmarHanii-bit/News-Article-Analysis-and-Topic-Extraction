@@ -1,0 +1,401 @@
+corpus,article_id,title,actual_category,predicted_category,confidence,correct
+synthetic_6000,ART_100002,Breakthrough Developments in Open Source Stir Industry Debate,Technology,Technology,0.9950260124473844,True
+synthetic_6000,ART_100006,Bloomberg Analysis: Clinical Drug Trials and Placebo Cohort in Focus,Healthcare,Healthcare,0.9996646966196019,True
+synthetic_6000,ART_100008,Special Report: Emerging Trends in Quantum Computing and Market Dynamics,Science,Science,0.9916374152721987,True
+synthetic_6000,ART_100013,Global Perspective: How Transformer Architecture is Transforming Technology,Technology,Technology,0.9945120962810503,True
+synthetic_6000,ART_100019,Breakthrough Developments in Antitrust Lawsuit Stir Industry Debate,Politics,Politics,0.9995689036561517,True
+synthetic_6000,ART_100023,Inside the Numbers: Central Bank Rates Reaches New Milestone,Business,Business,0.9997244844569255,True
+synthetic_6000,ART_100029,Breakthrough Developments in Bipartisan Coalition Stir Industry Debate,Politics,Politics,0.9995518713393828,True
+synthetic_6000,ART_100035,Inside the Numbers: AI Infrastructure Reaches New Milestone,Technology,Technology,0.9949372040205984,True
+synthetic_6000,ART_100045,The New York Times Analysis: Battery Storage and Gigawatt Capacity in Focus,Climate,Climate,0.9911470054741239,True
+synthetic_6000,ART_100046,Special Report: Emerging Trends in Autonomous Systems and Market Dynamics,Technology,Technology,0.9997940300311741,True
+synthetic_6000,ART_100047,Inside the Numbers: Carbon Sequestration Reaches New Milestone,Climate,Climate,0.9995999868677138,True
+synthetic_6000,ART_100049,Breakthrough Developments in Sanctions Regime Stir Industry Debate,Politics,Politics,0.9896132001667086,True
+synthetic_6000,ART_100051,TechCrunch Analysis: Corporate Earnings and Liquidity Ratio in Focus,Business,Business,0.9972934962436373,True
+synthetic_6000,ART_100055,Financial Times Analysis: Election Dynamics and Regulatory Compliance in Focus,Politics,Politics,0.9860695615910638,True
+synthetic_6000,ART_100062,Special Report: Emerging Trends in Epidemiological Surveillance and Market Dynamics,Healthcare,Healthcare,0.9995628846343368,True
+synthetic_6000,ART_100069,Breakthrough Developments in Phase Iii Trial Stir Industry Debate,Healthcare,Healthcare,0.9996234816089783,True
+synthetic_6000,ART_100077,Breakthrough Developments in Parameter Scaling Stir Industry Debate,Technology,Technology,0.9966194193330686,True
+synthetic_6000,ART_100100,Financial Times Analysis: Cloud Compute and Anthropic Claude in Focus,Technology,Technology,0.9939905006857263,True
+synthetic_6000,ART_100112,Global Perspective: How Immunotherapy is Transforming Healthcare,Healthcare,Healthcare,0.9996899664454394,True
+synthetic_6000,ART_100116,Special Report: Emerging Trends in Offshore Wind and Market Dynamics,Climate,Climate,0.9900431717606779,True
+synthetic_6000,ART_100117,Special Report: Emerging Trends in Epidemiological Surveillance and Market Dynamics,Healthcare,Healthcare,0.99532222880621,True
+synthetic_6000,ART_100118,The New York Times Analysis: Cloud Compute and Inference Latency in Focus,Technology,Technology,0.9935886822588427,True
+synthetic_6000,ART_100129,Special Report: Emerging Trends in Supply Chain Capital and Market Dynamics,Business,Business,0.9925624787179145,True
+synthetic_6000,ART_100131,Inside the Numbers: Genomic Medicine Reaches New Milestone,Healthcare,Healthcare,0.9996057981036827,True
+synthetic_6000,ART_100152,Global Perspective: How Interest Rate Hike is Transforming Business,Business,Business,0.9996990245635758,True
+synthetic_6000,ART_100160,Breakthrough Developments in Statutory Authority Stir Industry Debate,Politics,Politics,0.9994836879727278,True
+synthetic_6000,ART_100164,Breakthrough Developments in Parameter Scaling Stir Industry Debate,Technology,Technology,0.99977186853035,True
+synthetic_6000,ART_100168,Breakthrough Developments in Phase Iii Trial Stir Industry Debate,Healthcare,Healthcare,0.9917749301847956,True
+synthetic_6000,ART_100171,Special Report: Emerging Trends in AI Infrastructure and Market Dynamics,Technology,Technology,0.9931204778156597,True
+synthetic_6000,ART_100183,Global Perspective: How Immunotherapy is Transforming Healthcare,Healthcare,Healthcare,0.9919786200914427,True
+synthetic_6000,ART_100189,Special Report: Emerging Trends in Supply Chain Capital and Market Dynamics,Business,Business,0.9968932850791721,True
+synthetic_6000,ART_100204,Inside the Numbers: Biotech Venture Reaches New Milestone,Healthcare,Healthcare,0.9932268775634482,True
+synthetic_6000,ART_100211,Inside the Numbers: Cloud Compute Reaches New Milestone,Technology,Technology,0.9997606532596687,True
+synthetic_6000,ART_100219,Special Report: Emerging Trends in Sovereign Debt and Market Dynamics,Business,Business,0.9974078146546812,True
+synthetic_6000,ART_100224,BBC News Analysis: Corporate Earnings and Liquidity Ratio in Focus,Business,Business,0.9975494195434016,True
+synthetic_6000,ART_100240,Inside the Numbers: Corporate Earnings Reaches New Milestone,Business,Business,0.9997284620989809,True
+synthetic_6000,ART_100254,Inside the Numbers: Legislative Reform Reaches New Milestone,Politics,Politics,0.9855371439918439,True
+synthetic_6000,ART_100258,Inside the Numbers: Central Bank Rates Reaches New Milestone,Business,Business,0.9919780109746685,True
+synthetic_6000,ART_100261,Inside the Numbers: Battery Storage Reaches New Milestone,Climate,Climate,0.9902262022771475,True
+synthetic_6000,ART_100263,Financial Times Analysis: Offshore Wind and Gigawatt Capacity in Focus,Climate,Climate,0.991007332178887,True
+synthetic_6000,ART_100266,Bloomberg Analysis: Grid Decarbonization and Gigawatt Capacity in Focus,Climate,Climate,0.9894064560993424,True
+synthetic_6000,ART_100268,Breakthrough Developments in Mergers And Acquisitions Stir Industry Debate,Business,Business,0.9996643544595266,True
+synthetic_6000,ART_100288,TechCrunch Analysis: Legislative Reform and Congressional Hearing in Focus,Politics,Politics,0.9949851418865889,True
+synthetic_6000,ART_100291,Inside the Numbers: Trade Agreements Reaches New Milestone,Politics,Politics,0.9919868302676755,True
+synthetic_6000,ART_100292,Global Perspective: How Neural Networks is Transforming Technology,Technology,Technology,0.9997666094664608,True
+synthetic_6000,ART_100296,Inside the Numbers: Supply Chain Capital Reaches New Milestone,Business,Business,0.9968606148687029,True
+synthetic_6000,ART_100298,Global Perspective: How Congressional Hearing is Transforming Politics,Politics,Politics,0.9995520906423121,True
+synthetic_6000,ART_100310,Special Report: Emerging Trends in Superconductivity and Market Dynamics,Science,Science,0.9996026514261215,True
+synthetic_6000,ART_100312,Breakthrough Developments in Balance Sheet Stir Industry Debate,Business,Business,0.9973404931111592,True
+synthetic_6000,ART_100323,Special Report: Emerging Trends in Genomic Medicine and Market Dynamics,Healthcare,Healthcare,0.9997013286729102,True
+synthetic_6000,ART_100335,Breakthrough Developments in Antitrust Lawsuit Stir Industry Debate,Politics,Politics,0.9940631370631416,True
+synthetic_6000,ART_100337,Inside the Numbers: Cloud Compute Reaches New Milestone,Technology,Technology,0.9998090055180286,True
+synthetic_6000,ART_100341,Inside the Numbers: Legislative Reform Reaches New Milestone,Politics,Politics,0.9996411213705462,True
+synthetic_6000,ART_100348,Inside the Numbers: Autonomous Systems Reaches New Milestone,Technology,Technology,0.9998131216288222,True
+synthetic_6000,ART_100368,Global Perspective: How Liquidity Ratio is Transforming Business,Business,Business,0.9937932893007447,True
+synthetic_6000,ART_100376,Inside the Numbers: Central Bank Rates Reaches New Milestone,Business,Business,0.999713505134518,True
+synthetic_6000,ART_100382,Global Perspective: How Data Pipeline is Transforming Technology,Technology,Technology,0.9938433125944445,True
+synthetic_6000,ART_100396,Global Perspective: How Congressional Hearing is Transforming Politics,Politics,Politics,0.9869035576345224,True
+synthetic_6000,ART_100409,Inside the Numbers: Election Dynamics Reaches New Milestone,Politics,Politics,0.9955486103266917,True
+synthetic_6000,ART_100416,Global Perspective: How Equity Markets is Transforming Business,Business,Business,0.9996670641000341,True
+synthetic_6000,ART_100426,Global Perspective: How Anthropic Claude is Transforming Technology,Technology,Technology,0.9965987197771282,True
+synthetic_6000,ART_100427,Special Report: Emerging Trends in Battery Storage and Market Dynamics,Climate,Climate,0.9996251439694522,True
+synthetic_6000,ART_100435,Breakthrough Developments in Inflation Index Stir Industry Debate,Business,Business,0.9997440210985438,True
+synthetic_6000,ART_100443,Associated Press Analysis: Epidemiological Surveillance and Phase Iii Trial in Focus,Healthcare,Healthcare,0.9917831797568286,True
+synthetic_6000,ART_100447,Special Report: Emerging Trends in Supply Chain Capital and Market Dynamics,Business,Business,0.9996556075691669,True
+synthetic_6000,ART_100450,Inside the Numbers: Sovereign Debt Reaches New Milestone,Business,Business,0.9918251683822794,True
+synthetic_6000,ART_100463,Breakthrough Developments in Parameter Scaling Stir Industry Debate,Technology,Technology,0.9967347783912928,True
+synthetic_6000,ART_100471,Global Perspective: How Equity Markets is Transforming Business,Business,Business,0.997266835696581,True
+synthetic_6000,ART_100473,Special Report: Emerging Trends in Sovereign Debt and Market Dynamics,Business,Business,0.9997007247089543,True
+synthetic_6000,ART_100476,Global Perspective: How Placebo Cohort is Transforming Healthcare,Healthcare,Healthcare,0.9914591682175596,True
+synthetic_6000,ART_100479,Special Report: Emerging Trends in Battery Storage and Market Dynamics,Climate,Climate,0.9899357499480822,True
+synthetic_6000,ART_100484,Global Perspective: How Foreign Policy is Transforming Politics,Politics,Politics,0.9915338445024751,True
+synthetic_6000,ART_100489,Global Perspective: How Anthropic Claude is Transforming Technology,Technology,Technology,0.9971758254948749,True
+synthetic_6000,ART_100496,Special Report: Emerging Trends in Trade Agreements and Market Dynamics,Politics,Politics,0.9957208346243942,True
+synthetic_6000,ART_100503,Bloomberg Analysis: Central Bank Rates and Mergers And Acquisitions in Focus,Business,Business,0.9928278537262806,True
+synthetic_6000,ART_100504,Global Perspective: How Liquidity Ratio is Transforming Business,Business,Business,0.9996610229789301,True
+synthetic_6000,ART_100506,Global Perspective: How Photovoltaic Efficiency is Transforming Climate,Climate,Climate,0.9995867896466365,True
+synthetic_6000,ART_100511,TechCrunch Analysis: Central Bank Rates and Inflation Index in Focus,Business,Business,0.9915893497930643,True
+synthetic_6000,ART_100512,Financial Times Analysis: Legislative Reform and Bilateral Treaty in Focus,Politics,Politics,0.9995757222149839,True
+synthetic_6000,ART_100514,Breakthrough Developments in Clinical Efficacy Stir Industry Debate,Healthcare,Healthcare,0.9954259343598224,True
+synthetic_6000,ART_100517,Breakthrough Developments in Net-Zero Targets Stir Industry Debate,Climate,Climate,0.9939419126292268,True
+synthetic_6000,ART_100518,Inside the Numbers: AI Infrastructure Reaches New Milestone,Technology,Technology,0.9954704479503602,True
+synthetic_6000,ART_100536,Bloomberg Analysis: Cloud Compute and Neural Networks in Focus,Technology,Technology,0.9931506331575405,True
+synthetic_6000,ART_100548,Inside the Numbers: Generative Models Reaches New Milestone,Technology,Technology,0.9998297653538589,True
+synthetic_6000,ART_100554,Special Report: Emerging Trends in Corporate Earnings and Market Dynamics,Business,Business,0.9939000025282764,True
+synthetic_6000,ART_100557,Special Report: Emerging Trends in Materials Informatics and Market Dynamics,Science,Science,0.9925980857802559,True
+synthetic_6000,ART_100571,Breakthrough Developments in Monoclonal Antibodies Stir Industry Debate,Healthcare,Healthcare,0.9995578201313973,True
+synthetic_6000,ART_100576,Global Perspective: How Transformer Architecture is Transforming Technology,Technology,Technology,0.9972027132113687,True
+synthetic_6000,ART_100580,Associated Press Analysis: Battery Storage and Photovoltaic Efficiency in Focus,Climate,Climate,0.9995731988482989,True
+synthetic_6000,ART_100581,Inside the Numbers: Cloud Compute Reaches New Milestone,Technology,Technology,0.9998157937283031,True
+synthetic_6000,ART_100583,Breakthrough Developments in Parameter Scaling Stir Industry Debate,Technology,Technology,0.9997971907671829,True
+synthetic_6000,ART_100588,Inside the Numbers: Generative Models Reaches New Milestone,Technology,Technology,0.9997857049944501,True
+synthetic_6000,ART_100590,Special Report: Emerging Trends in Battery Storage and Market Dynamics,Climate,Climate,0.999623096285527,True
+synthetic_6000,ART_100592,The Wall Street Journal Analysis: Biotech Venture and Clinical Efficacy in Focus,Healthcare,Healthcare,0.999634465282261,True
+synthetic_6000,ART_100596,Special Report: Emerging Trends in Materials Informatics and Market Dynamics,Science,Science,0.9996328932135901,True
+synthetic_6000,ART_100602,Inside the Numbers: Materials Informatics Reaches New Milestone,Science,Science,0.9931224829481337,True
+synthetic_6000,ART_100612,Global Perspective: How Congressional Hearing is Transforming Politics,Politics,Politics,0.9995104262335314,True
+synthetic_6000,ART_100616,Special Report: Emerging Trends in Biotech Venture and Market Dynamics,Healthcare,Healthcare,0.9946913879893851,True
+synthetic_6000,ART_100627,Inside the Numbers: Offshore Wind Reaches New Milestone,Climate,Climate,0.9909975791001919,True
+synthetic_6000,ART_100629,Breakthrough Developments in Antitrust Lawsuit Stir Industry Debate,Politics,Politics,0.9940384879746524,True
+synthetic_6000,ART_100632,The New York Times Analysis: Epidemiological Surveillance and Genomic Sequencing in Focus,Healthcare,Healthcare,0.9956609640884766,True
+synthetic_6000,ART_100634,The Wall Street Journal Analysis: Election Dynamics and Congressional Hearing in Focus,Politics,Politics,0.9994724759646527,True
+synthetic_6000,ART_100641,Inside the Numbers: Biotech Venture Reaches New Milestone,Healthcare,Healthcare,0.9997035152824103,True
+synthetic_6000,ART_100645,Global Perspective: How Clinical Efficacy is Transforming Healthcare,Healthcare,Healthcare,0.9924032519337562,True
+synthetic_6000,ART_100648,BBC News Analysis: Genomic Medicine and Genomic Sequencing in Focus,Healthcare,Healthcare,0.9996874230811136,True
+synthetic_6000,ART_100652,Associated Press Analysis: Election Dynamics and Regulatory Compliance in Focus,Politics,Politics,0.9860326913223768,True
+synthetic_6000,ART_100659,BBC News Analysis: Antitrust Litigation and Congressional Hearing in Focus,Politics,Politics,0.9994915523465993,True
+synthetic_6000,ART_100670,Breakthrough Developments in Interest Rate Hike Stir Industry Debate,Business,Business,0.9972895225673812,True
+synthetic_6000,ART_100671,Global Perspective: How Equity Markets is Transforming Business,Business,Business,0.9930338273384152,True
+synthetic_6000,ART_100673,Breakthrough Developments in Synthetic Data Stir Industry Debate,Technology,Technology,0.9998051827062396,True
+synthetic_6000,ART_100695,Inside the Numbers: Election Dynamics Reaches New Milestone,Politics,Politics,0.9993022591901964,True
+synthetic_6000,ART_100696,Breakthrough Developments in Quantum Coherence Stir Industry Debate,Science,Science,0.9996560124916041,True
+synthetic_6000,ART_100706,The Wall Street Journal Analysis: Biotech Venture and Oncology Biomarkers in Focus,Healthcare,Healthcare,0.9909945381701327,True
+synthetic_6000,ART_100710,Special Report: Emerging Trends in Central Bank Rates and Market Dynamics,Business,Business,0.9930180475047529,True
+synthetic_6000,ART_100714,Inside the Numbers: Autonomous Systems Reaches New Milestone,Technology,Technology,0.9998262784420302,True
+synthetic_6000,ART_100716,Special Report: Emerging Trends in Election Dynamics and Market Dynamics,Politics,Politics,0.9995323501309739,True
+synthetic_6000,ART_100721,Global Perspective: How Balance Sheet is Transforming Business,Business,Business,0.9997125094339371,True
+synthetic_6000,ART_100728,TechCrunch Analysis: Autonomous Systems and Parameter Scaling in Focus,Technology,Technology,0.9948215780529764,True
+synthetic_6000,ART_100740,Breakthrough Developments in Mergers And Acquisitions Stir Industry Debate,Business,Business,0.9915900788107566,True
+synthetic_6000,ART_100744,Breakthrough Developments in Genomic Sequencing Stir Industry Debate,Healthcare,Healthcare,0.9914752007333323,True
+synthetic_6000,ART_100746,Inside the Numbers: Sovereign Debt Reaches New Milestone,Business,Business,0.9997009129967921,True
+synthetic_6000,ART_100751,Breakthrough Developments in Bilateral Treaty Stir Industry Debate,Politics,Politics,0.9961170355836643,True
+synthetic_6000,ART_100760,Special Report: Emerging Trends in Quantum Computing and Market Dynamics,Science,Science,0.9996814510142336,True
+synthetic_6000,ART_100773,Global Perspective: How Lithium-Ion Battery is Transforming Climate,Climate,Climate,0.9902620095777288,True
+synthetic_6000,ART_100780,Inside the Numbers: Cloud Compute Reaches New Milestone,Technology,Technology,0.9919961262643063,True
+synthetic_6000,ART_100789,Breakthrough Developments in Antitrust Lawsuit Stir Industry Debate,Politics,Politics,0.9995353409024584,True
+synthetic_6000,ART_100791,Special Report: Emerging Trends in Sovereign Debt and Market Dynamics,Business,Business,0.9996646613615143,True
+synthetic_6000,ART_100794,Inside the Numbers: Central Bank Rates Reaches New Milestone,Business,Business,0.9969337977520001,True
+synthetic_6000,ART_100798,TechCrunch Analysis: Generative Models and Open Source in Focus,Technology,Technology,0.999815121825872,True
+synthetic_6000,ART_100802,Bloomberg Analysis: Genomic Medicine and Immunotherapy in Focus,Healthcare,Healthcare,0.9995709860666628,True
+synthetic_6000,ART_100811,Associated Press Analysis: Generative Models and Inference Latency in Focus,Technology,Technology,0.9964459899117206,True
+synthetic_6000,ART_100824,Special Report: Emerging Trends in Genomic Medicine and Market Dynamics,Healthcare,Healthcare,0.9996568735202491,True
+synthetic_6000,ART_100833,Associated Press Analysis: Cloud Compute and Inference Latency in Focus,Technology,Technology,0.9943649524691476,True
+synthetic_6000,ART_100835,Special Report: Emerging Trends in Election Dynamics and Market Dynamics,Politics,Politics,0.995577023480977,True
+synthetic_6000,ART_100839,Global Perspective: How Foreign Policy is Transforming Politics,Politics,Politics,0.9905795889844399,True
+synthetic_6000,ART_100842,Financial Times Analysis: Election Dynamics and Statutory Authority in Focus,Politics,Politics,0.9995742208955611,True
+synthetic_6000,ART_100843,Special Report: Emerging Trends in Central Bank Rates and Market Dynamics,Business,Business,0.9996928226923727,True
+synthetic_6000,ART_100849,Special Report: Emerging Trends in Corporate Earnings and Market Dynamics,Business,Business,0.9940972303860317,True
+synthetic_6000,ART_100865,Breakthrough Developments in James Webb Telescope Stir Industry Debate,Science,Science,0.9996706466649906,True
+synthetic_6000,ART_100866,Breakthrough Developments in Renewable Subsidies Stir Industry Debate,Climate,Climate,0.9908441555790748,True
+synthetic_6000,ART_100877,Breakthrough Developments in Treasury Yields Stir Industry Debate,Business,Business,0.9917253986779098,True
+synthetic_6000,ART_100880,Special Report: Emerging Trends in Legislative Reform and Market Dynamics,Politics,Politics,0.9996021952203888,True
+synthetic_6000,ART_100882,Breakthrough Developments in Sanctions Regime Stir Industry Debate,Politics,Politics,0.9993165018240358,True
+synthetic_6000,ART_100887,Breakthrough Developments in Quantum Coherence Stir Industry Debate,Science,Science,0.9884833191596234,True
+synthetic_6000,ART_100888,Special Report: Emerging Trends in Quantum Computing and Market Dynamics,Science,Science,0.9919797347302675,True
+synthetic_6000,ART_100895,Bloomberg Analysis: Corporate Earnings and Capital Expenditure in Focus,Business,Business,0.9997414033258328,True
+synthetic_6000,ART_100900,Breakthrough Developments in Neural Networks Stir Industry Debate,Technology,Technology,0.999788983128735,True
+synthetic_6000,ART_100903,Global Perspective: How Phase Iii Trial is Transforming Healthcare,Healthcare,Healthcare,0.9997034996371713,True
+synthetic_6000,ART_100917,Breakthrough Developments in Genomic Sequencing Stir Industry Debate,Healthcare,Healthcare,0.9996390502530216,True
+synthetic_6000,ART_100925,Inside the Numbers: Offshore Wind Reaches New Milestone,Climate,Climate,0.9944756119539171,True
+synthetic_6000,ART_100927,Inside the Numbers: Carbon Sequestration Reaches New Milestone,Climate,Climate,0.9901522439160644,True
+synthetic_6000,ART_100933,Breakthrough Developments in Genomic Sequencing Stir Industry Debate,Healthcare,Healthcare,0.9913781296809085,True
+synthetic_6000,ART_100936,Associated Press Analysis: Battery Storage and Smart Grid Resilience in Focus,Climate,Climate,0.9897763956884528,True
+synthetic_6000,ART_100946,Inside the Numbers: Antitrust Litigation Reaches New Milestone,Politics,Politics,0.988196880805489,True
+synthetic_6000,ART_100957,Inside the Numbers: Clinical Drug Trials Reaches New Milestone,Healthcare,Healthcare,0.9920665072804506,True
+synthetic_6000,ART_100967,Breakthrough Developments in Neural Networks Stir Industry Debate,Technology,Technology,0.9935061815661227,True
+synthetic_6000,ART_100972,Reuters Analysis: Central Bank Rates and Capital Expenditure in Focus,Business,Business,0.9973971648764163,True
+synthetic_6000,ART_100973,Special Report: Emerging Trends in Central Bank Rates and Market Dynamics,Business,Business,0.9996423674191922,True
+synthetic_6000,ART_100978,Associated Press Analysis: Clinical Drug Trials and Placebo Cohort in Focus,Healthcare,Healthcare,0.99197575337011,True
+synthetic_6000,ART_100993,Global Perspective: How Equity Markets is Transforming Business,Business,Business,0.9972280111836559,True
+synthetic_6000,ART_100994,Special Report: Emerging Trends in Quantum Computing and Market Dynamics,Science,Science,0.9882066269862791,True
+synthetic_6000,ART_100999,Global Perspective: How Renewable Subsidies is Transforming Climate,Climate,Climate,0.9943561017136539,True
+synthetic_6000,ART_101000,Inside the Numbers: Supply Chain Capital Reaches New Milestone,Business,Business,0.9947692007635879,True
+synthetic_6000,ART_101003,Inside the Numbers: Corporate Earnings Reaches New Milestone,Business,Business,0.9938416620754709,True
+synthetic_6000,ART_101005,Inside the Numbers: Autonomous Systems Reaches New Milestone,Technology,Technology,0.9998167223815567,True
+synthetic_6000,ART_101007,Inside the Numbers: Clinical Drug Trials Reaches New Milestone,Healthcare,Healthcare,0.990342766915312,True
+synthetic_6000,ART_101008,Inside the Numbers: Legislative Reform Reaches New Milestone,Politics,Politics,0.9957877325944775,True
+synthetic_6000,ART_101011,Breakthrough Developments in Antitrust Lawsuit Stir Industry Debate,Politics,Politics,0.9940852429531039,True
+synthetic_6000,ART_101020,Special Report: Emerging Trends in Quantum Computing and Market Dynamics,Science,Science,0.9915734301511755,True
+synthetic_6000,ART_101025,Global Perspective: How Data Pipeline is Transforming Technology,Technology,Technology,0.994405814801188,True
+synthetic_6000,ART_101027,BBC News Analysis: Legislative Reform and Statutory Authority in Focus,Politics,Politics,0.9995454777572665,True
+synthetic_6000,ART_101030,The Wall Street Journal Analysis: Supply Chain Capital and Balance Sheet in Focus,Business,Business,0.999660959162144,True
+synthetic_6000,ART_101039,Associated Press Analysis: Sovereign Debt and Treasury Yields in Focus,Business,Business,0.9997371480060666,True
+synthetic_6000,ART_101042,Reuters Analysis: Carbon Sequestration and Gigawatt Capacity in Focus,Climate,Climate,0.9996488670457414,True
+synthetic_6000,ART_101044,Inside the Numbers: Epidemiological Surveillance Reaches New Milestone,Healthcare,Healthcare,0.9996192299277239,True
+synthetic_6000,ART_101053,Inside the Numbers: Corporate Earnings Reaches New Milestone,Business,Business,0.9997285089710138,True
+synthetic_6000,ART_101060,BBC News Analysis: Corporate Earnings and Liquidity Ratio in Focus,Business,Business,0.9996598319867631,True
+synthetic_6000,ART_101061,Breakthrough Developments in Capital Expenditure Stir Industry Debate,Business,Business,0.9997099804804738,True
+synthetic_6000,ART_101066,Special Report: Emerging Trends in Clinical Drug Trials and Market Dynamics,Healthcare,Healthcare,0.9923809636412476,True
+synthetic_6000,ART_101074,Special Report: Emerging Trends in Corporate Earnings and Market Dynamics,Business,Business,0.9996536756385559,True
+synthetic_6000,ART_101075,Breakthrough Developments in Bipartisan Coalition Stir Industry Debate,Politics,Politics,0.999420819715085,True
+synthetic_6000,ART_101078,Breakthrough Developments in Congressional Hearing Stir Industry Debate,Politics,Politics,0.9994895897940292,True
+synthetic_6000,ART_101079,Special Report: Emerging Trends in Central Bank Rates and Market Dynamics,Business,Business,0.9920685847998728,True
+synthetic_6000,ART_101083,Inside the Numbers: Autonomous Systems Reaches New Milestone,Technology,Technology,0.996338865040795,True
+synthetic_6000,ART_101099,Breakthrough Developments in Statutory Authority Stir Industry Debate,Politics,Politics,0.9927719351212266,True
+synthetic_6000,ART_101107,Breakthrough Developments in Balance Sheet Stir Industry Debate,Business,Business,0.9969544875229454,True
+synthetic_6000,ART_101109,Global Perspective: How Placebo Cohort is Transforming Healthcare,Healthcare,Healthcare,0.9996257949717938,True
+synthetic_6000,ART_101113,Special Report: Emerging Trends in Election Dynamics and Market Dynamics,Politics,Politics,0.9994879607931996,True
+synthetic_6000,ART_101114,Global Perspective: How Equity Markets is Transforming Business,Business,Business,0.9915423402313572,True
+synthetic_6000,ART_101125,Breakthrough Developments in Lattice Structure Stir Industry Debate,Science,Science,0.9996098558996778,True
+synthetic_6000,ART_101126,Special Report: Emerging Trends in Battery Storage and Market Dynamics,Climate,Climate,0.9996139197257631,True
+synthetic_6000,ART_101128,BBC News Analysis: Grid Decarbonization and Net-Zero Targets in Focus,Climate,Climate,0.999620574044182,True
+synthetic_6000,ART_101131,Global Perspective: How Genomic Sequencing is Transforming Healthcare,Healthcare,Healthcare,0.9996184748039614,True
+synthetic_6000,ART_101139,Breakthrough Developments in Smart Grid Resilience Stir Industry Debate,Climate,Climate,0.9900523352693762,True
+synthetic_6000,ART_101140,Global Perspective: How Cryogenic Qubit is Transforming Science,Science,Science,0.9996957199177748,True
+synthetic_6000,ART_101141,Inside the Numbers: Offshore Wind Reaches New Milestone,Climate,Climate,0.9911039612025235,True
+synthetic_6000,ART_101142,Special Report: Emerging Trends in Cloud Compute and Market Dynamics,Technology,Technology,0.9997664090031498,True
+synthetic_6000,ART_101144,Special Report: Emerging Trends in Sovereign Debt and Market Dynamics,Business,Business,0.9997307133052401,True
+synthetic_6000,ART_101146,Special Report: Emerging Trends in Deep Space Missions and Market Dynamics,Science,Science,0.9996657239060733,True
+synthetic_6000,ART_101149,Breakthrough Developments in Oncology Biomarkers Stir Industry Debate,Healthcare,Healthcare,0.9996564214106496,True
+reuters_10712,RTR_000003,JAPAN TO REVISE LONG-TERM ENERGY DEMAND DOWNWARDS,Crude,Crude,0.8208843178989133,True
+reuters_10712,RTR_000008,SRI LANKA GETS USDA APPROVAL FOR WHEAT PRICE,Grain,Grain,0.9629396007155793,True
+reuters_10712,RTR_000010,SUMITOMO BANK AIMS AT QUICK RECOVERY FROM MERGER,Acq,Money-Fx,0.6477150765662713,False
+reuters_10712,RTR_000018,U.K. MONEY MARKET DEFICIT FORECAST AT 250 MLN STG,Interest,Money-Fx,0.5226240306905561,False
+reuters_10712,RTR_000026,"VIEILLE MONTAGNE REPORTS LOSS, DIVIDEND NIL",Earn,Earn,0.9996617895280541,True
+reuters_10712,RTR_000032,ANHEUSER-BUSCH JOINS BID FOR SAN MIGUEL,Acq,Acq,0.9999957902453872,True
+reuters_10712,RTR_000039,JAPANESE OFFICIAL TAKES DATA TO MICROCHIP TALKS,Trade,Trade,0.974956954860721,True
+reuters_10712,RTR_000045,INDONESIAN INFLATION RATE 8.8 PCT IN 1986/87,Cpi,Acq,0.1884824525529264,False
+reuters_10712,RTR_000056,PALL CORP &lt;PLL> SETS QUARTERLY DIVIDEND,Earn,Earn,0.994454143533872,True
+reuters_10712,RTR_000057,UNILEVER SEEKS BUYER FOR STAUFFER CHEMICAL,Acq,Acq,0.9885736046472502,True
+reuters_10712,RTR_000058,CONRAC CORP SAID IT HAS ENTERED TALKS ON ITS ACQUISITION WITH SEVERAL PARTIES,Acq,Acq,0.9793303040516288,True
+reuters_10712,RTR_000061,COMPUTER RESEARCH INC &lt;CORE> 2ND QTR FEB 28 NET,Earn,Earn,0.9976490973167462,True
+reuters_10712,RTR_000063,RUBBERMAID INC 1ST QTR SHR 28 CTS VS 22 CTS,Earn,Earn,0.9759246467226033,True
+reuters_10712,RTR_000067,WTC INTERNATIONAL INC &lt;WAF> 4TH QTR FEB 28 NET,Earn,Earn,0.9998603716551955,True
+reuters_10712,RTR_000074,GEODYNAMICS CORP &lt;GDYN> 3RD QTR FEB 27 NET,Earn,Earn,0.9982843419883441,True
+reuters_10712,RTR_000082,&lt;FIRST MERCANTILE CURRENCY FUND INC> 1ST QTR NET,Earn,Earn,0.9789692584026046,True
+reuters_10712,RTR_000090,PAXAR CORP &lt;PAKS> MAKES ACQUISITION,Acq,Acq,0.9573814277130555,True
+reuters_10712,RTR_000116,FED EXPECTED TO SET CUSTOMER REPURCHASES,Interest,Interest,0.979652191910458,True
+reuters_10712,RTR_000128,RAYTHEON CO 1ST QTR SHR 1.37 DLRS VS 1.19 DLRS,Earn,Earn,0.8339387407473366,True
+reuters_10712,RTR_000132,RAYTHEON CO &lt;RTN> 1ST QTR NET,Earn,Earn,0.9542565233670713,True
+reuters_10712,RTR_000133,WALTHAM SAVINGS BANK &lt;WLBK> INITIAL DIVIDEND,Earn,Earn,0.9708152207741677,True
+reuters_10712,RTR_000134,FLEET FINANCIAL GROUP &lt;FLT> 1ST QTR NET,Earn,Earn,0.9997326375541199,True
+reuters_10712,RTR_000147,REUTERS CHAIRMAN URGES FREER INFORMATION FLOWS,Earn,Earn,0.48338633510539725,True
+reuters_10712,RTR_000150,RHODES INC &lt;RHD> DECLARES DIVIDEND,Earn,Earn,0.9856701879368468,True
+reuters_10712,RTR_000172,MELLON PARTICIPATING MORTGAGE TRUST &lt;MPMTS> DIV,Earn,Earn,0.9889377604684927,True
+reuters_10712,RTR_000181,JUDY'S INC &lt;JUDY> 4TH QTR JAN 31 LOSS,Earn,Earn,0.9999088884363354,True
+reuters_10712,RTR_000185,"HEINEKEN SEES HIGHER PROFITS, WIDER PENETRATION",Earn,Earn,0.8937585945118627,True
+reuters_10712,RTR_000189,FRONTIER INSURANCE &lt;FRTR> IN ACQUISITION TALKS,Acq,Acq,0.96808742707175,True
+reuters_10712,RTR_000193,CATERPILLAR INC &lt;CAT> VOTES QUARTERLY DIVIDEND,Earn,Earn,0.9959034022298819,True
+reuters_10712,RTR_000207,GOLDEN ENTERPRISES INC &lt;GLDC> 3RD QTR FEB 28 NET,Earn,Earn,0.9999926044133167,True
+reuters_10712,RTR_000214,GENERAL ELECTRIC CO 1ST QTR SHR 1.37 DLRS VS 1.18 DLRS,Earn,Earn,0.8320381168397005,True
+reuters_10712,RTR_000232,BROKER BOOSTS ZONDERVAN &lt;ZOND> STAKE TO 7.1 PCT,Acq,Acq,0.9905137529056114,True
+reuters_10712,RTR_000240,UAL &lt;UAL> HAS NO COMMENT ON STOCK RISE,Acq,Acq,0.8838899285880398,True
+reuters_10712,RTR_000248,ARMEL INC &lt;AML> 4TH QTR LOSS,Earn,Earn,0.9999811290970259,True
+reuters_10712,RTR_000253,INTERCARE &lt;CARE> TO POST 4TH QTR LOSS,Earn,Earn,0.8824623622789157,True
+reuters_10712,RTR_000270,HAWKEYE &lt;HWKB> 1986 ANNUAL REPORT QUALIFIED,Earn,Earn,0.998278807508971,True
+reuters_10712,RTR_000286,G-7 ISSUES STATEMENT AFTER MEETING,Money-Fx,Money-Fx,0.9977384507447548,True
+reuters_10712,RTR_000290,Burmah Oil 1986 pre-tax profit 105.9 mln stg vs 79.6 mln.,Earn,Earn,0.8634406691795623,True
+reuters_10712,RTR_000293,BURMAH OIL PROFIT CLIMBS TO 105.9 MLN STG,Earn,Earn,0.9962070930824994,True
+reuters_10712,RTR_000295,RTZ SEES RISING U.S. OUTPUT AIDING 1987 RESULTS,Earn,Earn,0.9990615666483497,True
+reuters_10712,RTR_000298,BURMAH OIL PROSPECTS REMAIN FAVOURABLE,Earn,Earn,0.8381948048827192,True
+reuters_10712,RTR_000301,PERGAMON HOLDINGS REDUCES BPCC AND HOLLIS STAKES,Acq,Acq,0.9659534670280571,True
+reuters_10712,RTR_000327,SWISS TO LAUNCH NEW SERIES OF MONEY MARKET PAPER,Money-Fx,Interest,0.833887131226267,False
+reuters_10712,RTR_000330,AEGON EXPECTS MODERATE RISE IN 1987 PROFITS,Earn,Earn,0.9999944939722113,True
+reuters_10712,RTR_000331,G-7 ISSUES STATEMENT AFTER MEETING,Money-Fx,Money-Fx,0.997550913328269,True
+reuters_10712,RTR_000337,EUROPEAN MARKETS REACT QUIETLY TO G-7 COMMUNIQUE,Dlr,Dlr,0.9994804980194821,True
+reuters_10712,RTR_000339,STEP-SAVER &lt;CODA> SAYS WARRANT EXERCISED,Acq,Acq,0.8737630871127497,True
+reuters_10712,RTR_000353,CLEVITE INDUSTRIES SAYS J.P. INDUSTRIES OFFERED 13.50,Acq,Acq,0.931617866611311,True
+reuters_10712,RTR_000355,INTERNATIONAL THOMSON TO REPORT IN U.S. FUNDS,Earn,Earn,0.8093103368635295,True
+reuters_10712,RTR_000368,U.K. MONEY MARKET DEFICIT REMOVED,Money-Fx,Interest,0.6767315793457849,False
+reuters_10712,RTR_000382,WHIRLPOOL CORP &lt;WHR> 1ST QTR NET,Earn,Earn,0.9687589566907534,True
+reuters_10712,RTR_000384,BANK OF FRANCE LEAVES INTERVENTION RATE UNCHANGED,Interest,Interest,0.9895264332318564,True
+reuters_10712,RTR_000389,REXHAM CORP &lt;RXH> 1ST QTR NET,Earn,Earn,0.9943571403255083,True
+reuters_10712,RTR_000397,INDIA FOODGRAIN TARGET 160 MLN TONNES IN 1987/88,Grain,Grain,0.9827766937044723,True
+reuters_10712,RTR_000419,PHOENIX FINANCIAL &lt;PHFC> BUYS DATA ACCESS STAKE,Acq,Acq,0.9269856798629763,True
+reuters_10712,RTR_000428,FHLBB CHANGES SHORT-TERM DISCOUNT NOTE RATES,Interest,Interest,0.9873241837658966,True
+reuters_10712,RTR_000438,DOLLAR ENDS LOWER IN LACKLUSTRE FRANKFURT,Dlr,Interest,0.9865045108325483,False
+reuters_10712,RTR_000457,TIME &lt;TL> TO SELL PART OF UNIT,Acq,Acq,0.9842493638166245,True
+reuters_10712,RTR_000472,FED SEEN BUYING DOLLARS FOR YEN IN OPEN MARKET,Dlr,Dlr,0.8364074462706333,True
+reuters_10712,RTR_000479,MEDITRUST &lt;MTRUS> RAISES QUARTERLY,Earn,Earn,0.9791727298885763,True
+reuters_10712,RTR_000489,FAB INDUSTRIES INC &lt;FIT> 1ST QTR FEB 28 NET,Earn,Earn,0.9741488774928035,True
+reuters_10712,RTR_000490,EC COMMISSION AUTHORISED TO BUY MAIZE IN JUNE,Corn,Corn,0.9994116821304578,True
+reuters_10712,RTR_000500,SOUTHMARK &lt;SM> TO OFFER SPECIAL DIVIDEND,Earn,Earn,0.9211161978462356,True
+reuters_10712,RTR_000512,&lt;SULPETRO LTD> 1ST QTR JAN 31 LOSS,Earn,Earn,0.9855402646443912,True
+reuters_10712,RTR_000516,A.O. SMITH CORP &lt;SMC> SETS QUARTERLIES,Earn,Earn,0.9284351900346195,True
+reuters_10712,RTR_000519,VLSI TECHNOLOGY INC &lt;VLSI> 1ST QTR NET,Earn,Earn,0.973333834073135,True
+reuters_10712,RTR_000534,SLATER ELECTRIC INC &lt;SLAT> 1ST QTR FEB 28 NET,Earn,Earn,0.9642091380128679,True
+reuters_10712,RTR_000545,CANADA TRADE RISE SEEN AS START OF RECOVERY,Trade,Trade,0.7692513864656165,True
+reuters_10712,RTR_000547,"USDA ESTIMATES 1986/87 USSR GRAIN IMPORTS  28.0 MLN TONNES VS 26.0 IN MARCH, 29.9 YEAR AGO",Grain,Grain,0.7126165821909165,True
+reuters_10712,RTR_000552,VORNADO INC &lt;VNO> 4TH QTR JAN 31 NET,Earn,Earn,0.9998696463027316,True
+reuters_10712,RTR_000560,USDA DETAILS FREE GRAIN STOCKS UNDER LOAN,Corn,Corn,0.946245586204895,True
+reuters_10712,RTR_000566,"STOP AND SHOP COS IN 2-FOR-1 SPLIT, HIKES DIVIDEND",Earn,Earn,0.9691846990813536,True
+reuters_10712,RTR_000575,"USDA ESTIMATES SOUTH AFRICA CORN CROP, EXPORTS",Corn,Corn,0.9900316246708362,True
+reuters_10712,RTR_000582,FIRST COLONIAL BANKSHARES CORP &lt;FCOLA> 1ST QTR,Earn,Earn,0.9073483961573571,True
+reuters_10712,RTR_000589,FROST AND SULLIVAN INC &lt;FRSL> INCREASES PAYOUT,Earn,Earn,0.9705075095579936,True
+reuters_10712,RTR_000590,C.O.M.B. &lt;CMCO> MAKES ACQUISITION,Acq,Acq,0.9703780477811799,True
+reuters_10712,RTR_000592,CENTEL &lt;CNT> COMPLETES ACQUISITION,Acq,Acq,0.9894239968652851,True
+reuters_10712,RTR_000598,ADAMS EXPRESS CO &lt;ADX> MARCH 31 ASSETS,Earn,Earn,0.8260987309452934,True
+reuters_10712,RTR_000599,PETROLEUM AND RESOURCES CORP &lt;PEO> MARCH 31,Earn,Earn,0.8144899467040871,True
+reuters_10712,RTR_000601,USDA REPORTS EXPORT SALES ACTIVITY,Corn,Corn,0.9938401668103309,True
+reuters_10712,RTR_000604,COARSE GRAIN SUPPLY/DEMAND BY COUNTRY -- USDA,Grain,Grain,0.9538816838639151,True
+reuters_10712,RTR_000605,EXPORT BONUS WHEAT FOR JORDAN --USDA,Grain,Grain,0.9993602254209369,True
+reuters_10712,RTR_000634,OHIO MATTRESS &lt;OMT> BUYS SEALY OF MICHIGAN,Acq,Acq,0.9934181516264065,True
+reuters_10712,RTR_000647,GATEWAY COMMUNICATIONS INC &lt;GWAY> 1ST QTR NET,Earn,Earn,0.9676671516070017,True
+reuters_10712,RTR_000654,JACOR &lt;JCOR> TO BUY TWO DENVER RADIO STATIONS,Acq,Acq,0.9566288343245004,True
+reuters_10712,RTR_000657,GRAIN SHIPMENTS TO THE USSR -- USDA,Corn,Corn,0.9937161698092218,True
+reuters_10712,RTR_000673,FIRM HAS 14.8 PCT OF DECISION/CAPITAL FUND&lt;DCF>,Acq,Acq,0.9908580517354927,True
+reuters_10712,RTR_000679,WINTERHALTER &lt;WNTLC> HOLDERS OKAY TAKEOVER,Acq,Acq,0.8697305409054672,True
+reuters_10712,RTR_000683,VALEX PETROLEUM INC &lt;VALP> YEAR DEC 31,Earn,Earn,0.9961179666788793,True
+reuters_10712,RTR_000684,N.Z. TRADING BANK DEPOSIT GROWTH EASES SLIGHTLY,Money-Supply,Money-Supply,0.8204249537684177,True
+reuters_10712,RTR_000686,DOLLAR OPENS AT RECORD TOKYO LOW 143.75 YEN (PREVIOUS RECORD 144.70) - DEALERS,Dlr,Dlr,0.7921323298427819,True
+reuters_10712,RTR_000691,AVERAGE YEN CD RATES FALL IN LATEST WEEK,Interest,Interest,0.9960869593859596,True
+reuters_10712,RTR_000693,AUSTRALIAN UNIONS AND NSW GOVERNMENT REACH DEAL,Ship,Ship,0.926593390486139,True
+reuters_10712,RTR_000695,THAI RICE EXPORTS FALL IN WEEK TO APRIL 7,Grain,Grain,0.9646502746709295,True
+reuters_10712,RTR_000700,KUWAIT INCREASES STAKE IN SIME DARBY,Acq,Acq,0.9741441352082216,True
+reuters_10712,RTR_000707,DRY SPELL IN PHILIPPINES DAMAGES AGRICULTURE CROPS,Corn,Corn,0.9954127376638747,True
+reuters_10712,RTR_000720,UAE CENTRAL BANK CD YIELDS RISE,Interest,Interest,0.7183726697417668,True
+reuters_10712,RTR_000726,U.K. MONEY MARKET DEFICIT FORECAST AT 400 MLN STG,Money-Fx,Money-Fx,0.7037063802367615,True
+reuters_10712,RTR_000740,COMMONWEALTH BANK CUTS AUSTRALIA PRIME TO 17.5 PCT,Interest,Interest,0.9992536288860948,True
+reuters_10712,RTR_000742,BOND CORP TO ACQUIRE 80 PCT OF MERLIN PETE,Acq,Acq,0.9779593724051732,True
+reuters_10712,RTR_000745,SAUDI RIYAL DEPOSITS SURGE ON U.S. RATE RISE,Interest,Money-Fx,0.9759426094535516,False
+reuters_10712,RTR_000747,BORG-WARNER AGREES TO BUYOUT BY MERRILL LYNCH FIRM,Acq,Acq,1.0,True
+reuters_10712,RTR_000756,BANK OF JAPAN TO SELL 800 BILLION YEN IN BILLS,Money-Fx,Interest,0.937376946244108,False
+reuters_10712,RTR_000761,JAPAN CENTRAL BANK ACTIVELY BUYS DOLLARS IN TOKYO,Dlr,Dlr,0.9911100488365127,True
+reuters_10712,RTR_000767,ITALIAN GDP ROSE 2.4 PCT IN 1986 FOURTH QUARTER,Gnp,Gnp,0.9302665746974643,True
+reuters_10712,RTR_000771,COMPUTER ASSOCIATES &lt;CA> STARTS BPI &lt;BPII> BID,Acq,Acq,0.9999082124179072,True
+reuters_10712,RTR_000778,U.S. SENATE LEADER CALLS FOR INTEREST RATE CUTS,Interest,Interest,0.48801232409722733,True
+reuters_10712,RTR_000790,HOME FEDERAL UPPER EAST TENNESSEE &lt;HFET> 1ST QTR,Earn,Earn,0.9242402797345726,True
+reuters_10712,RTR_000793,HUNGARY RAISES PRICES IN EFFORT TO CURB DEFICIT,Cpi,Cpi,0.9325516715382041,True
+reuters_10712,RTR_000795,FAMILY HEALTH SYSTEMS INC &lt;FHSY> 2ND QTR FEB 28,Earn,Earn,0.9980876746770734,True
+reuters_10712,RTR_000819,COOPERVISION &lt;EYE> FORMS RECAPITALIZATION PLAN,Earn,Earn,0.9538322274944427,True
+reuters_10712,RTR_000820,COLOMBIA JUNE COFFEE REGISTRATIONS OPENED,Coffee,Coffee,0.9773558363945452,True
+reuters_10712,RTR_000832,O'SULLIVAN CORP &lt;OSL> 1ST QTR NET,Earn,Earn,0.9944023460827509,True
+reuters_10712,RTR_000837,DILLARD DEPARTMENT STORES AGREES TO BUY TWO ALLIED STORES UNITS FOR 255 MLN DLRS CASH,Acq,Acq,0.9534714595942192,True
+reuters_10712,RTR_000842,&lt;NATIONAL WESTMINSTER BANK PLC> 1ST QTR NET,Earn,Earn,0.9057109588816831,True
+reuters_10712,RTR_000845,CHEMICAL NEW YORK CORP &lt;CHL> 1ST QTR NET,Earn,Earn,0.9907778092564455,True
+reuters_10712,RTR_000852,PAKISTAN REPORTEDLY BOUGHT WHITE SUGAR AT TENDER,Sugar,Sugar,0.8797508197381058,True
+reuters_10712,RTR_000859,MERRILL LYNCH &lt;MER> INVESTMENT REVENUES UP,Earn,Earn,0.9807026304492417,True
+reuters_10712,RTR_000872,"CHEMICAL &lt;CHL> NET HURT BY BRAZIL, EXPENSES",Earn,Earn,0.9999995451938236,True
+reuters_10712,RTR_000876,U.S. TRUST CORP FIRST QTR SHR 88 CTS VS 83 CTS,Earn,Earn,0.9885077977143066,True
+reuters_10712,RTR_000878,STUART HALL CO INC &lt;STUH.O> 1ST QTR FEB 28 NET,Earn,Earn,0.9754017311929793,True
+reuters_10712,RTR_000883,DESPTP OMC &lt;DSO> 1ST QTR NET,Earn,Earn,0.9668894058136538,True
+reuters_10712,RTR_000892,GAF &lt;GAF> STUDYING BORG-WARNER &lt;BOR> PLAN,Acq,Acq,0.9999806142906956,True
+reuters_10712,RTR_000905,MYERS INDUSTRIES INC &lt;MYE> 1ST QTR NET,Earn,Earn,0.9859034026663334,True
+reuters_10712,RTR_000912,GTE POSTS PRE-TAX LOSS OF 121 MLN DLRS IN 1ST QTR FOR 50 PCT SHARE OF US SPRINT,Earn,Earn,0.9545563092059074,True
+reuters_10712,RTR_000922,UNITED TELECOMMUNICATIONS INC 1ST QTR SHR 13 CTS VS 47 CTS,Earn,Earn,0.9665330382853616,True
+reuters_10712,RTR_000924,U.S. FEBRUARY TRADE TO BE REPORTED ON NEW BASIS,Trade,Trade,0.9439586608602276,True
+reuters_10712,RTR_000927,FIRST COMMERCE CORP &lt;FCOM> 1ST QTR NET,Earn,Earn,0.9485410085796707,True
+reuters_10712,RTR_000931,ELECTROHOME &lt;EL.X.TO> TO SELL UNIT,Acq,Acq,0.9872409571864869,True
+reuters_10712,RTR_000935,VOPLEX CORP &lt;VOT> 1ST QTR MAR 31,Earn,Earn,0.9577358229432852,True
+reuters_10712,RTR_000944,CANADA STOCKS/DOME PETROLEUM LTD &lt;DMP>,Acq,Acq,0.999322592368339,True
+reuters_10712,RTR_000957,ARISTECH &lt;ARS> SAYS 1ST QTR SHR ESTIMATE RIGHT,Earn,Earn,0.9996991853400898,True
+reuters_10712,RTR_000967,&lt;GEN TERM CORP> ACQUIRES PRIVATE FIRM,Acq,Acq,0.8233125669386395,True
+reuters_10712,RTR_000969,CCX NETWORK &lt;CCXN> TO MAKE ACQUISITION,Acq,Acq,0.9919274048110386,True
+reuters_10712,RTR_000973,GANDER &lt;GNDR.O> BUYS WESTERN WEAR RETAILER,Acq,Acq,0.9821136031851726,True
+reuters_10712,RTR_000976,WELLS FARGO AND CO 1ST QTR SHR 1.36 DLRS VS 1.13 DLRS,Earn,Earn,0.882470009522382,True
+reuters_10712,RTR_000977,WELLS FARGO AND CO &lt;WFC> 1ST QTR NET,Earn,Earn,0.9469519751102803,True
+reuters_10712,RTR_000983,SOFTWARE SERVICES OF AMERICA INC &lt;SSOA.O> NET,Earn,Earn,0.9999159492458534,True
+reuters_10712,RTR_001001,INTERNATIONAL RESEARCH &lt;IRDV> 1ST QTR NET,Earn,Earn,0.9891854220625327,True
+reuters_10712,RTR_001002,BROOKLYN UNION'S &lt;BU> UNIT TO EXPAND DRILLING,Crude,Crude,0.9441128788353558,True
+reuters_10712,RTR_001013,MARINE MIDLAND BANKS INC 1ST QTR 1.74 DLRS VS 1.89 DLRS,Earn,Earn,0.6114401972594367,True
+reuters_10712,RTR_001016,MARINE MIDLAND BANKS INC &lt;MM> 1ST QTR NET,Earn,Earn,0.9998644517035311,True
+reuters_10712,RTR_001018,DEL WEBB &lt;WBB> UNIT SELLS JOINT VENTURE STAKE,Acq,Acq,0.9882706285532769,True
+reuters_10712,RTR_001026,NATIONAL CITY BANCORP &lt;NCBM.O> 1ST QTR NET,Earn,Earn,0.9449918016042346,True
+reuters_10712,RTR_001027,ONEOK INC &lt;OKE> 2ND QTR FEB 28 NET,Earn,Earn,0.9987738456873406,True
+reuters_10712,RTR_001034,CANADA'S WILSON HAS NO COMMENT ON DOME (DMP),Acq,Acq,0.8805405954858311,True
+reuters_10712,RTR_001039,CELLULAR COMMUNICATIONS &lt;COMM.O> CLOSES BUYOUT,Acq,Acq,0.9091136452693805,True
+reuters_10712,RTR_001042,PLANTRONICS INC &lt;PLX> 3RD QTR MARCH 28 NET,Earn,Earn,0.999870064372893,True
+reuters_10712,RTR_001056,EVEREST AND JENNINGS &lt;EJ.A> QTLY DIVIDEND,Earn,Earn,0.9921594961881329,True
+reuters_10712,RTR_001064,TEXAS AIR &lt;TEX> UNIT COMPLETES SYSTEM SALE,Acq,Acq,0.9968675699284647,True
+reuters_10712,RTR_001066,INVESTMENT FIRM HAS 5.3 PCT OF BLASIUS &lt;BLAS.O>,Acq,Acq,0.9999282307836317,True
+reuters_10712,RTR_001073,INTERCO &lt;ISS> SHAREHOLDERS APPROVE MERGER,Acq,Acq,0.9770924573204729,True
+reuters_10712,RTR_001076,DOTRONIX INC &lt;DOTX.O> TO BUY &lt;VIDEO MONITORS>,Acq,Acq,0.9604720824665529,True
+reuters_10712,RTR_001086,NEW ZEALAND CPI RISES 2.3 PCT IN MARCH QUARTER,Cpi,Earn,0.4427088571352695,False
+reuters_10712,RTR_001100,BANK OF CHINA BUYS SHARE IN LUXEMBOURG COMPANY,Acq,Acq,0.8425082861280151,True
+reuters_10712,RTR_001115,JAPAN DETAILS PLAN TO STAVE OFF TRADE PROBLEMS,Trade,Trade,0.9688259044453541,True
+reuters_10712,RTR_001120,UNION PLANTERS CORP &lt;UPCM.O> 1ST QTR NET,Earn,Earn,0.9992235819764054,True
+reuters_10712,RTR_001121,UNION PLANTERS &lt;UPCM.O> ACQUISITIONS APPROVED,Acq,Acq,0.9338934307579211,True
+reuters_10712,RTR_001126,BHA GROUP INC &lt;BHAG.O> 2ND QTR MARCH 31 NET,Earn,Earn,0.9966063008939982,True
+reuters_10712,RTR_001141,&lt;BIRDSBORO CORP> 4TH QTR LOSS,Earn,Earn,0.9999857963705527,True
+reuters_10712,RTR_001142,DYNAMICS RESEARCH CORP &lt;DRCO.O> 1ST QTR MARCH 21,Earn,Earn,0.9855434621344277,True
+reuters_10712,RTR_001147,"AMOCO &lt;AN> MAY BUY DOME &lt;DMP>, REPORT SAYS",Acq,Acq,0.9742859160324875,True
+reuters_10712,RTR_001148,GORMAN-RUPP CO &lt;GRC> SETS QUARTERLY,Earn,Earn,0.9816904507792421,True
+reuters_10712,RTR_001151,AMBRIT INC &lt;ABI> IN PAYOUT,Earn,Earn,0.9817984804427239,True
+reuters_10712,RTR_001153,DIAMOND SHAMROCK OFFSHORE PARTNERS &lt;DSP> PAYOUT,Earn,Earn,0.9670662996850923,True
+reuters_10712,RTR_001156,FRESH JUICE CO INC &lt;FRSH.O> 1ST QTR FEB 28 NET,Earn,Earn,0.9830907482365638,True
+reuters_10712,RTR_001157,FRENCH GOVERNMENT SETS TERMS OF BIMP SALE,Acq,Acq,0.9945518354107047,True
+reuters_10712,RTR_001162,CHURCH'S FRIED CHICKEN INC &lt;CHU> 1ST QTR NET,Earn,Earn,0.9996326961504811,True
+reuters_10712,RTR_001172,ROWAN COS INC &lt;RDC> 1ST QTR LOSS,Earn,Earn,0.9977690609892109,True
+reuters_10712,RTR_001178,U.S. BUSINESS LOANS FALL 1.08 BILLION DLRS,Money-Supply,Money-Supply,0.8538955814135916,True
+reuters_10712,RTR_001180,AMERICAN MANAGEMENT SYSTEMS &lt;AMSY.O> 1ST QTR NET,Earn,Earn,0.9954090333006779,True
+reuters_10712,RTR_001183,RIGGS NATIONAL CORP &lt;RIGS.O> 1ST QTR NET,Earn,Earn,0.9902779893901602,True
+reuters_10712,RTR_001192,YEUTTER ALMOST SURE JAPAN WILL NOT RETALIATE,Trade,Trade,0.9834204646750164,True
+reuters_10712,RTR_001195,LOCTITE CORP &lt;LOC> 3RD QTR MARCH 31 NET,Earn,Earn,0.9971580220113837,True
+reuters_10712,RTR_001197,HORIZON INDUSTRIES INC &lt;HRZN> 2ND QTR NET,Earn,Earn,0.9999617524753381,True
+reuters_10712,RTR_001206,STANDARD OIL SAYS BRITISH PETROLEUM SHARE TENDER EXTENDED UNTIL MAY 4,Acq,Acq,0.7986298641028275,True
+reuters_10712,RTR_001213,IRAN SAYS IT WILL COMBAT GULF INTERVENTION,Ship,Crude,0.9125355406323016,False
+reuters_10712,RTR_001214,TOSHIBA CORP &lt;TSBA.T> YEAR ENDED MARCH 31,Earn,Earn,0.9347429002590499,True
+reuters_10712,RTR_001221,SEOUL ANNOUNCES MORE TARIFF CUTS FOR U.S.,Trade,Trade,0.9690057059219233,True
+reuters_10712,RTR_001237,BOEING CO TO ACQUIRE ARGOSYSTEMS FOR 37 DLRS A SHARE,Acq,Acq,0.8538909848081923,True
+reuters_10712,RTR_001238,"FIRST CITY &lt;FCY> SELLS YALE, NUTONE UNITS",Acq,Acq,0.9999503076013291,True
+reuters_10712,RTR_001242,COMPUTER ASSOCIATES TO ACQUIRE UCCEL CORP FOR ABOUT 800 MLN DLRS,Acq,Acq,0.9603130582682878,True
+reuters_10712,RTR_001245,ENTERTAINMENT MARKETING SEEKS TO BUY CRAZY EDDIE FOR EIGHT DLRS A SHARE,Acq,Acq,0.9599368484419919,True
+reuters_10712,RTR_001249,"COMPUTER ASSOCIATES &lt;CA>, UCCEL SET MERGER",Acq,Acq,0.9999945250490067,True
+reuters_10712,RTR_001266,VIDEO &lt;JUKE.O> TO BUY PRESIDENT'S SHARES,Acq,Acq,0.9999864765763975,True
+reuters_10712,RTR_001276,PAY N' PAK &lt;PNP> GETS TWO OFFERS FOR COMPANY,Acq,Acq,0.9999287020144587,True
+reuters_10712,RTR_001278,STEINBERG GROUP HAS FIVE PCT OF PIZZA INN &lt;PZA>,Acq,Acq,0.9975364262939406,True
+reuters_10712,RTR_001283,BORDEN &lt;BN> TO ACQUIRE MAJOR PASTA MAKER,Acq,Acq,0.9983359766566029,True
+reuters_10712,RTR_001284,"(SUBURBAN BANCORP), (WOODSTOCK BANCORP) TO MERGE",Acq,Acq,0.9990163356791046,True
+reuters_10712,RTR_001295,FIAT UNIT FIDIS REPORTS SHARPLY HIGHER 1986 PROFIT,Earn,Earn,0.9826871174413797,True
+reuters_10712,RTR_001297,NORTHGATE QUEBEC GOLD WORKERS END STRIKE,Gold,Gold,0.9577659874755557,True
+reuters_10712,RTR_001299,HAWKINS CHEMICAL INC&lt;HWKN.O> 2ND QTR MAR 31 NET,Earn,Earn,0.9995796646654346,True
+reuters_10712,RTR_001303,HUMANA &lt;HUM> TO BUY INT'L MEDICAL ASSETS,Acq,Acq,0.7592271430497649,True
+reuters_10712,RTR_001311,DATAFLEX CORP &lt;DFLX.O> 4TH QTR MARCH 31 NET,Earn,Earn,0.9995355831623137,True
+reuters_10712,RTR_001312,POLYDEX PHARMACEUTICALS LTD &lt;POLXF.O> 1ST QTR,Earn,Earn,0.9752198330138337,True
+reuters_10712,RTR_001313,ONIC TENDERS WEDNESDAY FOR WHEAT FOR PAKISTAN,Grain,Grain,0.9974683358947187,True
+reuters_10712,RTR_001315,(CLARK COPY) BUYS NORWEGIAN FIRM,Acq,Acq,0.9569147268079686,True
+reuters_10712,RTR_001318,SOCIETY/SAVINGS &lt;SOCS.O> FORMS HOLDING COMPANY,Acq,Acq,0.9598301820760217,True
+reuters_10712,RTR_001320,LADD FURNITURE &lt;LADF.O> COMPLETES ACQUISITION,Acq,Acq,0.9856247407809116,True
+reuters_10712,RTR_001324,HICKS AND HAAS GROUP GETS FINANCING FOR SPECTRADYNE ACQUISITION,Acq,Acq,0.9272006995880385,True

@@ -1,0 +1,1796 @@
+{
+  "corpus": "synthetic",
+  "corpus_label": "Synthetic Benchmark (6,000 articles)",
+  "generated_at": "2026-12-01 14:12:27 UTC",
+  "source": {
+    "parquet": "data/processed_parquet",
+    "summary": "data/pipeline_analytics_summary.json",
+    "articles": 6000,
+    "publishers": 8,
+    "topics": 5,
+    "date_min": "2024-01-01",
+    "date_max": "2025-12-31"
+  },
+  "topic_specificity": [
+    {
+      "topic_id": 3,
+      "topic": "Markets, Politics & Regulation",
+      "articles": 2386,
+      "share_pct": 39.77,
+      "mean_sentiment": 0.337,
+      "mean_confidence": 0.9912,
+      "dominant_category": "Business",
+      "category_purity": 0.563,
+      "category_hhi": 0.508,
+      "publisher_hhi": 0.125,
+      "term_concentration_top5": 0.564,
+      "specificity_index": 0.29,
+      "top_terms": [
+        "capital",
+        "across",
+        "trade",
+        "benchmark",
+        "empirical",
+        "market",
+        "inflation",
+        "yields"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 339,
+          "share_within_topic": 0.142,
+          "corpus_share": 0.136,
+          "lift": 1.047
+        },
+        {
+          "source": "BBC News",
+          "articles": 306,
+          "share_within_topic": 0.128,
+          "corpus_share": 0.125,
+          "lift": 1.029
+        },
+        {
+          "source": "Associated Press",
+          "articles": 298,
+          "share_within_topic": 0.125,
+          "corpus_share": 0.125,
+          "lift": 0.997
+        },
+        {
+          "source": "Financial Times",
+          "articles": 297,
+          "share_within_topic": 0.124,
+          "corpus_share": 0.128,
+          "lift": 0.976
+        },
+        {
+          "source": "TechCrunch",
+          "articles": 291,
+          "share_within_topic": 0.122,
+          "corpus_share": 0.125,
+          "lift": 0.978
+        },
+        {
+          "source": "The Wall Street Journal",
+          "articles": 291,
+          "share_within_topic": 0.122,
+          "corpus_share": 0.12,
+          "lift": 1.012
+        },
+        {
+          "source": "Bloomberg",
+          "articles": 284,
+          "share_within_topic": 0.119,
+          "corpus_share": 0.123,
+          "lift": 0.964
+        },
+        {
+          "source": "The New York Times",
+          "articles": 280,
+          "share_within_topic": 0.117,
+          "corpus_share": 0.118,
+          "lift": 0.993
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "topic": "AI Infrastructure & Compute",
+      "articles": 1470,
+      "share_pct": 24.5,
+      "mean_sentiment": 0.5682,
+      "mean_confidence": 0.9929,
+      "dominant_category": "Technology",
+      "category_purity": 1.0,
+      "category_hhi": 1.0,
+      "publisher_hhi": 0.126,
+      "term_concentration_top5": 0.513,
+      "specificity_index": 0.756,
+      "top_terms": [
+        "data",
+        "throughput",
+        "cluster",
+        "latency",
+        "inference",
+        "report",
+        "algorithmic",
+        "north"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 208,
+          "share_within_topic": 0.141,
+          "corpus_share": 0.136,
+          "lift": 1.043
+        },
+        {
+          "source": "TechCrunch",
+          "articles": 199,
+          "share_within_topic": 0.135,
+          "corpus_share": 0.125,
+          "lift": 1.086
+        },
+        {
+          "source": "The Wall Street Journal",
+          "articles": 194,
+          "share_within_topic": 0.132,
+          "corpus_share": 0.12,
+          "lift": 1.095
+        },
+        {
+          "source": "Financial Times",
+          "articles": 183,
+          "share_within_topic": 0.124,
+          "corpus_share": 0.128,
+          "lift": 0.976
+        },
+        {
+          "source": "Bloomberg",
+          "articles": 182,
+          "share_within_topic": 0.124,
+          "corpus_share": 0.123,
+          "lift": 1.003
+        },
+        {
+          "source": "The New York Times",
+          "articles": 177,
+          "share_within_topic": 0.12,
+          "corpus_share": 0.118,
+          "lift": 1.019
+        },
+        {
+          "source": "Associated Press",
+          "articles": 170,
+          "share_within_topic": 0.116,
+          "corpus_share": 0.125,
+          "lift": 0.923
+        },
+        {
+          "source": "BBC News",
+          "articles": 157,
+          "share_within_topic": 0.107,
+          "corpus_share": 0.125,
+          "lift": 0.857
+        }
+      ]
+    },
+    {
+      "topic_id": 0,
+      "topic": "Clinical Medicine & Genomics",
+      "articles": 951,
+      "share_pct": 15.85,
+      "mean_sentiment": 0.5581,
+      "mean_confidence": 0.9907,
+      "dominant_category": "Healthcare",
+      "category_purity": 1.0,
+      "category_hhi": 1.0,
+      "publisher_hhi": 0.126,
+      "term_concentration_top5": 0.484,
+      "specificity_index": 0.742,
+      "top_terms": [
+        "breakthrough",
+        "across",
+        "healthcare",
+        "clinical",
+        "iii",
+        "trial",
+        "phase",
+        "sequencing"
+      ],
+      "source_lift": [
+        {
+          "source": "BBC News",
+          "articles": 128,
+          "share_within_topic": 0.135,
+          "corpus_share": 0.125,
+          "lift": 1.08
+        },
+        {
+          "source": "Bloomberg",
+          "articles": 127,
+          "share_within_topic": 0.134,
+          "corpus_share": 0.123,
+          "lift": 1.081
+        },
+        {
+          "source": "Associated Press",
+          "articles": 127,
+          "share_within_topic": 0.134,
+          "corpus_share": 0.125,
+          "lift": 1.066
+        },
+        {
+          "source": "Financial Times",
+          "articles": 120,
+          "share_within_topic": 0.126,
+          "corpus_share": 0.128,
+          "lift": 0.99
+        },
+        {
+          "source": "Reuters",
+          "articles": 118,
+          "share_within_topic": 0.124,
+          "corpus_share": 0.136,
+          "lift": 0.915
+        },
+        {
+          "source": "TechCrunch",
+          "articles": 113,
+          "share_within_topic": 0.119,
+          "corpus_share": 0.125,
+          "lift": 0.953
+        },
+        {
+          "source": "The Wall Street Journal",
+          "articles": 112,
+          "share_within_topic": 0.118,
+          "corpus_share": 0.12,
+          "lift": 0.977
+        },
+        {
+          "source": "The New York Times",
+          "articles": 106,
+          "share_within_topic": 0.111,
+          "corpus_share": 0.118,
+          "lift": 0.943
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "topic": "Grid Decarbonization & Clean Energy",
+      "articles": 723,
+      "share_pct": 12.05,
+      "mean_sentiment": 0.7868,
+      "mean_confidence": 0.991,
+      "dominant_category": "Climate",
+      "category_purity": 1.0,
+      "category_hhi": 1.0,
+      "publisher_hhi": 0.127,
+      "term_concentration_top5": 0.483,
+      "specificity_index": 0.742,
+      "top_terms": [
+        "trade",
+        "offs",
+        "climate",
+        "battery",
+        "grid",
+        "capacity",
+        "renewable",
+        "capture"
+      ],
+      "source_lift": [
+        {
+          "source": "Financial Times",
+          "articles": 106,
+          "share_within_topic": 0.147,
+          "corpus_share": 0.128,
+          "lift": 1.15
+        },
+        {
+          "source": "Associated Press",
+          "articles": 103,
+          "share_within_topic": 0.142,
+          "corpus_share": 0.125,
+          "lift": 1.137
+        },
+        {
+          "source": "BBC News",
+          "articles": 94,
+          "share_within_topic": 0.13,
+          "corpus_share": 0.125,
+          "lift": 1.043
+        },
+        {
+          "source": "Reuters",
+          "articles": 93,
+          "share_within_topic": 0.129,
+          "corpus_share": 0.136,
+          "lift": 0.948
+        },
+        {
+          "source": "Bloomberg",
+          "articles": 88,
+          "share_within_topic": 0.122,
+          "corpus_share": 0.123,
+          "lift": 0.986
+        },
+        {
+          "source": "TechCrunch",
+          "articles": 83,
+          "share_within_topic": 0.115,
+          "corpus_share": 0.125,
+          "lift": 0.921
+        },
+        {
+          "source": "The New York Times",
+          "articles": 79,
+          "share_within_topic": 0.109,
+          "corpus_share": 0.118,
+          "lift": 0.925
+        },
+        {
+          "source": "The Wall Street Journal",
+          "articles": 77,
+          "share_within_topic": 0.107,
+          "corpus_share": 0.12,
+          "lift": 0.884
+        }
+      ]
+    },
+    {
+      "topic_id": 2,
+      "topic": "Quantum Physics & Advanced Materials",
+      "articles": 470,
+      "share_pct": 7.83,
+      "mean_sentiment": -0.0282,
+      "mean_confidence": 0.9906,
+      "dominant_category": "Science",
+      "category_purity": 1.0,
+      "category_hhi": 1.0,
+      "publisher_hhi": 0.126,
+      "term_concentration_top5": 0.465,
+      "specificity_index": 0.732,
+      "top_terms": [
+        "quantum",
+        "coherence",
+        "qubit",
+        "high",
+        "spectroscopic",
+        "models",
+        "record",
+        "circuit"
+      ],
+      "source_lift": [
+        {
+          "source": "The New York Times",
+          "articles": 67,
+          "share_within_topic": 0.143,
+          "corpus_share": 0.118,
+          "lift": 1.206
+        },
+        {
+          "source": "BBC News",
+          "articles": 63,
+          "share_within_topic": 0.134,
+          "corpus_share": 0.125,
+          "lift": 1.075
+        },
+        {
+          "source": "TechCrunch",
+          "articles": 62,
+          "share_within_topic": 0.132,
+          "corpus_share": 0.125,
+          "lift": 1.058
+        },
+        {
+          "source": "Bloomberg",
+          "articles": 60,
+          "share_within_topic": 0.128,
+          "corpus_share": 0.123,
+          "lift": 1.034
+        },
+        {
+          "source": "Financial Times",
+          "articles": 59,
+          "share_within_topic": 0.126,
+          "corpus_share": 0.128,
+          "lift": 0.985
+        },
+        {
+          "source": "Reuters",
+          "articles": 56,
+          "share_within_topic": 0.119,
+          "corpus_share": 0.136,
+          "lift": 0.878
+        },
+        {
+          "source": "Associated Press",
+          "articles": 54,
+          "share_within_topic": 0.115,
+          "corpus_share": 0.125,
+          "lift": 0.917
+        },
+        {
+          "source": "The Wall Street Journal",
+          "articles": 49,
+          "share_within_topic": 0.104,
+          "corpus_share": 0.12,
+          "lift": 0.865
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "topic": "Unused topic (no dominant assignments)",
+      "articles": 0,
+      "share_pct": 0.0,
+      "mean_sentiment": null,
+      "mean_confidence": null,
+      "dominant_category": null,
+      "category_purity": null,
+      "category_hhi": null,
+      "publisher_hhi": null,
+      "term_concentration_top5": 0.44,
+      "specificity_index": null,
+      "top_terms": [
+        "throughput",
+        "benchmark",
+        "indicate",
+        "fiscal",
+        "data",
+        "past",
+        "metrics",
+        "surged"
+      ],
+      "source_lift": []
+    }
+  ],
+  "publisher_profiles": [
+    {
+      "source": "Reuters",
+      "articles": 814,
+      "share_of_corpus_pct": 13.57,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 41.65,
+      "most_overrepresented_topic": "Markets, Politics & Regulation",
+      "max_lift": 1.047,
+      "topic_entropy": 1.425,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 41.65,
+          "lift": 1.047
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 25.55,
+          "lift": 1.043
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 14.5,
+          "lift": 0.915
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 11.43,
+          "lift": 0.948
+        }
+      ]
+    },
+    {
+      "source": "Financial Times",
+      "articles": 765,
+      "share_of_corpus_pct": 12.75,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 38.82,
+      "most_overrepresented_topic": "Grid Decarbonization & Clean Energy",
+      "max_lift": 1.15,
+      "topic_entropy": 1.472,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 38.82,
+          "lift": 0.976
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 23.92,
+          "lift": 0.976
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 15.69,
+          "lift": 0.99
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 13.86,
+          "lift": 1.15
+        }
+      ]
+    },
+    {
+      "source": "Associated Press",
+      "articles": 752,
+      "share_of_corpus_pct": 12.53,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 39.63,
+      "most_overrepresented_topic": "Grid Decarbonization & Clean Energy",
+      "max_lift": 1.137,
+      "topic_entropy": 1.465,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 39.63,
+          "lift": 0.997
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 22.61,
+          "lift": 0.923
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 16.89,
+          "lift": 1.066
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 13.7,
+          "lift": 1.137
+        }
+      ]
+    },
+    {
+      "source": "BBC News",
+      "articles": 748,
+      "share_of_corpus_pct": 12.47,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 40.91,
+      "most_overrepresented_topic": "Clinical Medicine & Genomics",
+      "max_lift": 1.08,
+      "topic_entropy": 1.464,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 40.91,
+          "lift": 1.029
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 20.99,
+          "lift": 0.857
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 17.11,
+          "lift": 1.08
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 12.57,
+          "lift": 1.043
+        }
+      ]
+    },
+    {
+      "source": "TechCrunch",
+      "articles": 748,
+      "share_of_corpus_pct": 12.47,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 38.9,
+      "most_overrepresented_topic": "AI Infrastructure & Compute",
+      "max_lift": 1.086,
+      "topic_entropy": 1.455,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 38.9,
+          "lift": 0.978
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 26.6,
+          "lift": 1.086
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 15.11,
+          "lift": 0.953
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 11.1,
+          "lift": 0.921
+        }
+      ]
+    },
+    {
+      "source": "Bloomberg",
+      "articles": 741,
+      "share_of_corpus_pct": 12.35,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 38.33,
+      "most_overrepresented_topic": "Clinical Medicine & Genomics",
+      "max_lift": 1.081,
+      "topic_entropy": 1.471,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 38.33,
+          "lift": 0.964
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 24.56,
+          "lift": 1.003
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 17.14,
+          "lift": 1.081
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 11.88,
+          "lift": 0.986
+        }
+      ]
+    },
+    {
+      "source": "The Wall Street Journal",
+      "articles": 723,
+      "share_of_corpus_pct": 12.05,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 40.25,
+      "most_overrepresented_topic": "AI Infrastructure & Compute",
+      "max_lift": 1.095,
+      "topic_entropy": 1.429,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 40.25,
+          "lift": 1.012
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 26.83,
+          "lift": 1.095
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 15.49,
+          "lift": 0.977
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 10.65,
+          "lift": 0.884
+        }
+      ]
+    },
+    {
+      "source": "The New York Times",
+      "articles": 709,
+      "share_of_corpus_pct": 11.82,
+      "top_topic": "Markets, Politics & Regulation",
+      "top_topic_share_pct": 39.49,
+      "most_overrepresented_topic": "Quantum Physics & Advanced Materials",
+      "max_lift": 1.206,
+      "topic_entropy": 1.465,
+      "topic_mix": [
+        {
+          "topic": "Markets, Politics & Regulation",
+          "share_pct": 39.49,
+          "lift": 0.993
+        },
+        {
+          "topic": "AI Infrastructure & Compute",
+          "share_pct": 24.96,
+          "lift": 1.019
+        },
+        {
+          "topic": "Clinical Medicine & Genomics",
+          "share_pct": 14.95,
+          "lift": 0.943
+        },
+        {
+          "topic": "Grid Decarbonization & Clean Energy",
+          "share_pct": 11.14,
+          "lift": 0.925
+        }
+      ]
+    }
+  ],
+  "trending": {
+    "method": "Last 3 months vs the preceding up-to-9-month baseline; z = difference / baseline standard deviation.",
+    "window_months": 24,
+    "recent_months": [
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "topics": [
+      {
+        "topic": "Grid Decarbonization & Clean Energy",
+        "articles": 723,
+        "recent_3m_avg": 35.33,
+        "baseline_avg": 30.11,
+        "pct_change": 17.34,
+        "momentum_z": 0.87,
+        "slope_per_month": 0.205,
+        "status": "Stable"
+      },
+      {
+        "topic": "Clinical Medicine & Genomics",
+        "articles": 951,
+        "recent_3m_avg": 45.0,
+        "baseline_avg": 40.44,
+        "pct_change": 11.26,
+        "momentum_z": 0.72,
+        "slope_per_month": 0.281,
+        "status": "Stable"
+      },
+      {
+        "topic": "AI Infrastructure & Compute",
+        "articles": 1470,
+        "recent_3m_avg": 63.67,
+        "baseline_avg": 65.0,
+        "pct_change": -2.05,
+        "momentum_z": -0.15,
+        "slope_per_month": 0.583,
+        "status": "Stable"
+      },
+      {
+        "topic": "Markets, Politics & Regulation",
+        "articles": 2386,
+        "recent_3m_avg": 96.67,
+        "baseline_avg": 103.44,
+        "pct_change": -6.55,
+        "momentum_z": -0.65,
+        "slope_per_month": 0.085,
+        "status": "Stable"
+      },
+      {
+        "topic": "Quantum Physics & Advanced Materials",
+        "articles": 470,
+        "recent_3m_avg": 17.67,
+        "baseline_avg": 20.33,
+        "pct_change": -13.11,
+        "momentum_z": -0.7,
+        "slope_per_month": -0.011,
+        "status": "Stable"
+      }
+    ],
+    "rising": [],
+    "falling": [],
+    "monthly_totals": [
+      {
+        "period": "2024-01",
+        "articles": 240
+      },
+      {
+        "period": "2024-02",
+        "articles": 219
+      },
+      {
+        "period": "2024-03",
+        "articles": 272
+      },
+      {
+        "period": "2024-04",
+        "articles": 251
+      },
+      {
+        "period": "2024-05",
+        "articles": 233
+      },
+      {
+        "period": "2024-06",
+        "articles": 229
+      },
+      {
+        "period": "2024-07",
+        "articles": 248
+      },
+      {
+        "period": "2024-08",
+        "articles": 248
+      },
+      {
+        "period": "2024-09",
+        "articles": 220
+      },
+      {
+        "period": "2024-10",
+        "articles": 242
+      },
+      {
+        "period": "2024-11",
+        "articles": 256
+      },
+      {
+        "period": "2024-12",
+        "articles": 233
+      },
+      {
+        "period": "2025-01",
+        "articles": 255
+      },
+      {
+        "period": "2025-02",
+        "articles": 220
+      },
+      {
+        "period": "2025-03",
+        "articles": 293
+      },
+      {
+        "period": "2025-04",
+        "articles": 268
+      },
+      {
+        "period": "2025-05",
+        "articles": 276
+      },
+      {
+        "period": "2025-06",
+        "articles": 260
+      },
+      {
+        "period": "2025-07",
+        "articles": 238
+      },
+      {
+        "period": "2025-08",
+        "articles": 268
+      },
+      {
+        "period": "2025-09",
+        "articles": 256
+      },
+      {
+        "period": "2025-10",
+        "articles": 254
+      },
+      {
+        "period": "2025-11",
+        "articles": 254
+      },
+      {
+        "period": "2025-12",
+        "articles": 267
+      }
+    ],
+    "monthly_by_topic": {
+      "AI Infrastructure & Compute": [
+        {
+          "period": "2024-01",
+          "articles": 42
+        },
+        {
+          "period": "2024-02",
+          "articles": 55
+        },
+        {
+          "period": "2024-03",
+          "articles": 58
+        },
+        {
+          "period": "2024-04",
+          "articles": 62
+        },
+        {
+          "period": "2024-05",
+          "articles": 52
+        },
+        {
+          "period": "2024-06",
+          "articles": 46
+        },
+        {
+          "period": "2024-07",
+          "articles": 68
+        },
+        {
+          "period": "2024-08",
+          "articles": 64
+        },
+        {
+          "period": "2024-09",
+          "articles": 53
+        },
+        {
+          "period": "2024-10",
+          "articles": 67
+        },
+        {
+          "period": "2024-11",
+          "articles": 65
+        },
+        {
+          "period": "2024-12",
+          "articles": 62
+        },
+        {
+          "period": "2025-01",
+          "articles": 65
+        },
+        {
+          "period": "2025-02",
+          "articles": 48
+        },
+        {
+          "period": "2025-03",
+          "articles": 66
+        },
+        {
+          "period": "2025-04",
+          "articles": 78
+        },
+        {
+          "period": "2025-05",
+          "articles": 79
+        },
+        {
+          "period": "2025-06",
+          "articles": 60
+        },
+        {
+          "period": "2025-07",
+          "articles": 64
+        },
+        {
+          "period": "2025-08",
+          "articles": 58
+        },
+        {
+          "period": "2025-09",
+          "articles": 67
+        },
+        {
+          "period": "2025-10",
+          "articles": 69
+        },
+        {
+          "period": "2025-11",
+          "articles": 65
+        },
+        {
+          "period": "2025-12",
+          "articles": 57
+        }
+      ],
+      "Clinical Medicine & Genomics": [
+        {
+          "period": "2024-01",
+          "articles": 49
+        },
+        {
+          "period": "2024-02",
+          "articles": 31
+        },
+        {
+          "period": "2024-03",
+          "articles": 44
+        },
+        {
+          "period": "2024-04",
+          "articles": 35
+        },
+        {
+          "period": "2024-05",
+          "articles": 40
+        },
+        {
+          "period": "2024-06",
+          "articles": 43
+        },
+        {
+          "period": "2024-07",
+          "articles": 26
+        },
+        {
+          "period": "2024-08",
+          "articles": 37
+        },
+        {
+          "period": "2024-09",
+          "articles": 41
+        },
+        {
+          "period": "2024-10",
+          "articles": 30
+        },
+        {
+          "period": "2024-11",
+          "articles": 41
+        },
+        {
+          "period": "2024-12",
+          "articles": 35
+        },
+        {
+          "period": "2025-01",
+          "articles": 29
+        },
+        {
+          "period": "2025-02",
+          "articles": 39
+        },
+        {
+          "period": "2025-03",
+          "articles": 46
+        },
+        {
+          "period": "2025-04",
+          "articles": 42
+        },
+        {
+          "period": "2025-05",
+          "articles": 46
+        },
+        {
+          "period": "2025-06",
+          "articles": 40
+        },
+        {
+          "period": "2025-07",
+          "articles": 32
+        },
+        {
+          "period": "2025-08",
+          "articles": 50
+        },
+        {
+          "period": "2025-09",
+          "articles": 40
+        },
+        {
+          "period": "2025-10",
+          "articles": 38
+        },
+        {
+          "period": "2025-11",
+          "articles": 47
+        },
+        {
+          "period": "2025-12",
+          "articles": 50
+        }
+      ],
+      "Grid Decarbonization & Clean Energy": [
+        {
+          "period": "2024-01",
+          "articles": 37
+        },
+        {
+          "period": "2024-02",
+          "articles": 20
+        },
+        {
+          "period": "2024-03",
+          "articles": 32
+        },
+        {
+          "period": "2024-04",
+          "articles": 37
+        },
+        {
+          "period": "2024-05",
+          "articles": 28
+        },
+        {
+          "period": "2024-06",
+          "articles": 22
+        },
+        {
+          "period": "2024-07",
+          "articles": 36
+        },
+        {
+          "period": "2024-08",
+          "articles": 27
+        },
+        {
+          "period": "2024-09",
+          "articles": 30
+        },
+        {
+          "period": "2024-10",
+          "articles": 26
+        },
+        {
+          "period": "2024-11",
+          "articles": 22
+        },
+        {
+          "period": "2024-12",
+          "articles": 29
+        },
+        {
+          "period": "2025-01",
+          "articles": 24
+        },
+        {
+          "period": "2025-02",
+          "articles": 21
+        },
+        {
+          "period": "2025-03",
+          "articles": 40
+        },
+        {
+          "period": "2025-04",
+          "articles": 27
+        },
+        {
+          "period": "2025-05",
+          "articles": 27
+        },
+        {
+          "period": "2025-06",
+          "articles": 38
+        },
+        {
+          "period": "2025-07",
+          "articles": 32
+        },
+        {
+          "period": "2025-08",
+          "articles": 34
+        },
+        {
+          "period": "2025-09",
+          "articles": 28
+        },
+        {
+          "period": "2025-10",
+          "articles": 37
+        },
+        {
+          "period": "2025-11",
+          "articles": 35
+        },
+        {
+          "period": "2025-12",
+          "articles": 34
+        }
+      ],
+      "Markets, Politics & Regulation": [
+        {
+          "period": "2024-01",
+          "articles": 93
+        },
+        {
+          "period": "2024-02",
+          "articles": 99
+        },
+        {
+          "period": "2024-03",
+          "articles": 110
+        },
+        {
+          "period": "2024-04",
+          "articles": 101
+        },
+        {
+          "period": "2024-05",
+          "articles": 93
+        },
+        {
+          "period": "2024-06",
+          "articles": 95
+        },
+        {
+          "period": "2024-07",
+          "articles": 104
+        },
+        {
+          "period": "2024-08",
+          "articles": 107
+        },
+        {
+          "period": "2024-09",
+          "articles": 83
+        },
+        {
+          "period": "2024-10",
+          "articles": 94
+        },
+        {
+          "period": "2024-11",
+          "articles": 98
+        },
+        {
+          "period": "2024-12",
+          "articles": 88
+        },
+        {
+          "period": "2025-01",
+          "articles": 112
+        },
+        {
+          "period": "2025-02",
+          "articles": 87
+        },
+        {
+          "period": "2025-03",
+          "articles": 121
+        },
+        {
+          "period": "2025-04",
+          "articles": 99
+        },
+        {
+          "period": "2025-05",
+          "articles": 112
+        },
+        {
+          "period": "2025-06",
+          "articles": 105
+        },
+        {
+          "period": "2025-07",
+          "articles": 88
+        },
+        {
+          "period": "2025-08",
+          "articles": 105
+        },
+        {
+          "period": "2025-09",
+          "articles": 102
+        },
+        {
+          "period": "2025-10",
+          "articles": 95
+        },
+        {
+          "period": "2025-11",
+          "articles": 93
+        },
+        {
+          "period": "2025-12",
+          "articles": 102
+        }
+      ],
+      "Quantum Physics & Advanced Materials": [
+        {
+          "period": "2024-01",
+          "articles": 19
+        },
+        {
+          "period": "2024-02",
+          "articles": 14
+        },
+        {
+          "period": "2024-03",
+          "articles": 28
+        },
+        {
+          "period": "2024-04",
+          "articles": 16
+        },
+        {
+          "period": "2024-05",
+          "articles": 20
+        },
+        {
+          "period": "2024-06",
+          "articles": 23
+        },
+        {
+          "period": "2024-07",
+          "articles": 14
+        },
+        {
+          "period": "2024-08",
+          "articles": 13
+        },
+        {
+          "period": "2024-09",
+          "articles": 13
+        },
+        {
+          "period": "2024-10",
+          "articles": 25
+        },
+        {
+          "period": "2024-11",
+          "articles": 30
+        },
+        {
+          "period": "2024-12",
+          "articles": 19
+        },
+        {
+          "period": "2025-01",
+          "articles": 25
+        },
+        {
+          "period": "2025-02",
+          "articles": 25
+        },
+        {
+          "period": "2025-03",
+          "articles": 20
+        },
+        {
+          "period": "2025-04",
+          "articles": 22
+        },
+        {
+          "period": "2025-05",
+          "articles": 12
+        },
+        {
+          "period": "2025-06",
+          "articles": 17
+        },
+        {
+          "period": "2025-07",
+          "articles": 22
+        },
+        {
+          "period": "2025-08",
+          "articles": 21
+        },
+        {
+          "period": "2025-09",
+          "articles": 19
+        },
+        {
+          "period": "2025-10",
+          "articles": 15
+        },
+        {
+          "period": "2025-11",
+          "articles": 14
+        },
+        {
+          "period": "2025-12",
+          "articles": 24
+        }
+      ]
+    },
+    "note": "Dates in the Reuters bundle are deterministic/derived; treat its trend as pipeline evidence, not historical fact."
+  },
+  "patterns": {
+    "topic_correlations": [
+      {
+        "left": "AI Infrastructure & Compute",
+        "right": "Markets, Politics & Regulation",
+        "correlation": 0.412
+      },
+      {
+        "left": "Grid Decarbonization & Clean Energy",
+        "right": "Quantum Physics & Advanced Materials",
+        "correlation": -0.312
+      },
+      {
+        "left": "Clinical Medicine & Genomics",
+        "right": "Grid Decarbonization & Clean Energy",
+        "correlation": 0.283
+      },
+      {
+        "left": "Grid Decarbonization & Clean Energy",
+        "right": "Markets, Politics & Regulation",
+        "correlation": 0.233
+      },
+      {
+        "left": "AI Infrastructure & Compute",
+        "right": "Clinical Medicine & Genomics",
+        "correlation": -0.21
+      },
+      {
+        "left": "AI Infrastructure & Compute",
+        "right": "Quantum Physics & Advanced Materials",
+        "correlation": -0.18
+      },
+      {
+        "left": "Clinical Medicine & Genomics",
+        "right": "Markets, Politics & Regulation",
+        "correlation": 0.132
+      },
+      {
+        "left": "AI Infrastructure & Compute",
+        "right": "Grid Decarbonization & Clean Energy",
+        "correlation": 0.092
+      }
+    ],
+    "source_lift": [
+      {
+        "source": "The New York Times",
+        "topic": "Quantum Physics & Advanced Materials",
+        "articles": 67,
+        "share_pct": 9.45,
+        "corpus_share_pct": 7.83,
+        "lift": 1.206
+      },
+      {
+        "source": "Financial Times",
+        "topic": "Grid Decarbonization & Clean Energy",
+        "articles": 106,
+        "share_pct": 13.86,
+        "corpus_share_pct": 12.05,
+        "lift": 1.15
+      },
+      {
+        "source": "BBC News",
+        "topic": "AI Infrastructure & Compute",
+        "articles": 157,
+        "share_pct": 20.99,
+        "corpus_share_pct": 24.5,
+        "lift": 0.857
+      },
+      {
+        "source": "Associated Press",
+        "topic": "Grid Decarbonization & Clean Energy",
+        "articles": 103,
+        "share_pct": 13.7,
+        "corpus_share_pct": 12.05,
+        "lift": 1.137
+      },
+      {
+        "source": "The Wall Street Journal",
+        "topic": "Quantum Physics & Advanced Materials",
+        "articles": 49,
+        "share_pct": 6.78,
+        "corpus_share_pct": 7.83,
+        "lift": 0.865
+      },
+      {
+        "source": "Reuters",
+        "topic": "Quantum Physics & Advanced Materials",
+        "articles": 56,
+        "share_pct": 6.88,
+        "corpus_share_pct": 7.83,
+        "lift": 0.878
+      },
+      {
+        "source": "The Wall Street Journal",
+        "topic": "Grid Decarbonization & Clean Energy",
+        "articles": 77,
+        "share_pct": 10.65,
+        "corpus_share_pct": 12.05,
+        "lift": 0.884
+      },
+      {
+        "source": "The Wall Street Journal",
+        "topic": "AI Infrastructure & Compute",
+        "articles": 194,
+        "share_pct": 26.83,
+        "corpus_share_pct": 24.5,
+        "lift": 1.095
+      },
+      {
+        "source": "TechCrunch",
+        "topic": "AI Infrastructure & Compute",
+        "articles": 199,
+        "share_pct": 26.6,
+        "corpus_share_pct": 24.5,
+        "lift": 1.086
+      },
+      {
+        "source": "Reuters",
+        "topic": "Clinical Medicine & Genomics",
+        "articles": 118,
+        "share_pct": 14.5,
+        "corpus_share_pct": 15.85,
+        "lift": 0.915
+      }
+    ],
+    "term_overlap": [
+      {
+        "left": "AI Infrastructure & Compute",
+        "right": "Unused topic (no dominant assignments)",
+        "jaccard": 0.143,
+        "shared_terms": [
+          "data",
+          "throughput"
+        ]
+      },
+      {
+        "left": "Markets, Politics & Regulation",
+        "right": "Clinical Medicine & Genomics",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "across"
+        ]
+      },
+      {
+        "left": "Markets, Politics & Regulation",
+        "right": "Grid Decarbonization & Clean Energy",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "trade"
+        ]
+      },
+      {
+        "left": "Markets, Politics & Regulation",
+        "right": "Unused topic (no dominant assignments)",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "benchmark"
+        ]
+      },
+      {
+        "left": "Markets, Politics & Regulation",
+        "right": "AI Infrastructure & Compute",
+        "jaccard": 0.0,
+        "shared_terms": []
+      }
+    ],
+    "method": "Pearson correlation on monthly topic counts; source lift = observed source-topic share / corpus share; term overlap = Jaccard of top-8 LDA terms.",
+    "caveat": "Monthly totals are roughly fixed in the synthetic corpus, so negative correlations partly reflect compositional trade-offs, not causality."
+  },
+  "statistics": {
+    "by_topic": [
+      {
+        "topic": "Markets, Politics & Regulation",
+        "articles": 2386,
+        "sentiment_mean": 0.337,
+        "sentiment_median": 0.4019,
+        "sentiment_std": 0.3929,
+        "sentiment_ci95_low": 0.3212,
+        "sentiment_ci95_high": 0.3528,
+        "word_count_mean": 80.49,
+        "word_count_median": 78.0
+      },
+      {
+        "topic": "AI Infrastructure & Compute",
+        "articles": 1470,
+        "sentiment_mean": 0.5682,
+        "sentiment_median": 0.5423,
+        "sentiment_std": 0.166,
+        "sentiment_ci95_low": 0.5597,
+        "sentiment_ci95_high": 0.5767,
+        "word_count_mean": 105.26,
+        "word_count_median": 116.0
+      },
+      {
+        "topic": "Clinical Medicine & Genomics",
+        "articles": 951,
+        "sentiment_mean": 0.5581,
+        "sentiment_median": 0.6808,
+        "sentiment_std": 0.2899,
+        "sentiment_ci95_low": 0.5396,
+        "sentiment_ci95_high": 0.5765,
+        "word_count_mean": 77.1,
+        "word_count_median": 82.0
+      },
+      {
+        "topic": "Grid Decarbonization & Clean Energy",
+        "articles": 723,
+        "sentiment_mean": 0.7868,
+        "sentiment_median": 0.8402,
+        "sentiment_std": 0.1039,
+        "sentiment_ci95_low": 0.7792,
+        "sentiment_ci95_high": 0.7944,
+        "word_count_mean": 82.83,
+        "word_count_median": 88.0
+      },
+      {
+        "topic": "Quantum Physics & Advanced Materials",
+        "articles": 470,
+        "sentiment_mean": -0.0282,
+        "sentiment_median": 0.0772,
+        "sentiment_std": 0.3021,
+        "sentiment_ci95_low": -0.0556,
+        "sentiment_ci95_high": -0.0009,
+        "word_count_mean": 78.84,
+        "word_count_median": 83.0
+      }
+    ],
+    "sentiment_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (sentiment across topics)",
+      "h": 1834.587,
+      "p_value": 0.0,
+      "epsilon_squared": 0.3054,
+      "interpretation": "significant"
+    },
+    "word_count_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (word count across topics)",
+      "h": 1932.046,
+      "p_value": 0.0,
+      "epsilon_squared": 0.3216,
+      "interpretation": "significant"
+    },
+    "source_topic_association": {
+      "available": true,
+      "test": "Chi-square independence (source x topic)",
+      "chi2": 25.554,
+      "p_value": 0.5975608083461913,
+      "dof": 28,
+      "cramers_v": 0.0326,
+      "interpretation": "no detectable association"
+    },
+    "correlations": [
+      {
+        "left": "clean_word_count",
+        "right": "sentiment_polarity",
+        "spearman_rho": -0.0136,
+        "p_value": 0.29273108814887694,
+        "n": 6000
+      },
+      {
+        "left": "topic_confidence",
+        "right": "sentiment_polarity",
+        "spearman_rho": -0.0157,
+        "p_value": 0.22306290726494007,
+        "n": 6000
+      }
+    ],
+    "overall_sentiment": {
+      "mean": 0.4543,
+      "median": 0.5423,
+      "std": 0.363,
+      "ci95_low": 0.4452,
+      "ci95_high": 0.4637,
+      "bootstrap_resamples": 1000,
+      "n": 6000
+    },
+    "method": "Non-parametric tests (Kruskal-Wallis, chi-square, Spearman) with bootstrap confidence intervals; no normality assumption."
+  },
+  "resource_optimization": {
+    "capacity_hours_per_week": 40.0,
+    "constraints": {
+      "min_hours_per_topic": 2.0,
+      "max_hours_per_topic": 16.0
+    },
+    "method": "Priority = volume share x (1 + positive momentum) x (1 + negative-sentiment risk); proportional allocation with min/max clipping. A transparent heuristic, not a solved optimization model.",
+    "allocation": [
+      {
+        "topic": "Markets, Politics & Regulation",
+        "share_pct": 39.77,
+        "momentum_pct": -6.55,
+        "priority_weight": 0.3977,
+        "baseline_hours": 15.91,
+        "recommended_hours": 15.28,
+        "delta_hours": -0.63
+      },
+      {
+        "topic": "AI Infrastructure & Compute",
+        "share_pct": 24.5,
+        "momentum_pct": -2.05,
+        "priority_weight": 0.245,
+        "baseline_hours": 9.8,
+        "recommended_hours": 9.41,
+        "delta_hours": -0.39
+      },
+      {
+        "topic": "Clinical Medicine & Genomics",
+        "share_pct": 15.85,
+        "momentum_pct": 11.26,
+        "priority_weight": 0.1763,
+        "baseline_hours": 6.34,
+        "recommended_hours": 6.78,
+        "delta_hours": 0.44
+      },
+      {
+        "topic": "Grid Decarbonization & Clean Energy",
+        "share_pct": 12.05,
+        "momentum_pct": 17.34,
+        "priority_weight": 0.1414,
+        "baseline_hours": 4.82,
+        "recommended_hours": 5.43,
+        "delta_hours": 0.61
+      },
+      {
+        "topic": "Quantum Physics & Advanced Materials",
+        "share_pct": 7.83,
+        "momentum_pct": -13.11,
+        "priority_weight": 0.0805,
+        "baseline_hours": 3.13,
+        "recommended_hours": 3.09,
+        "delta_hours": -0.04
+      }
+    ]
+  },
+  "analytics_framework": {
+    "descriptive": {
+      "question": "What happened?",
+      "items": [
+        {
+          "statement": "6,000 articles resolve into 5 populated topics.",
+          "evidence": "topic_specificity[].articles"
+        },
+        {
+          "statement": "The largest topic is Markets, Politics & Regulation at 39.77% of the corpus.",
+          "evidence": "topic_specificity[0]"
+        },
+        {
+          "statement": "Overall mean sentiment is +0.4543 (95% bootstrap CI +0.4452 to +0.4637).",
+          "evidence": "statistics.overall_sentiment"
+        }
+      ]
+    },
+    "diagnostic": {
+      "question": "Why did it happen?",
+      "items": [
+        {
+          "statement": "Sentiment differs across topics: Kruskal-Wallis p=0.00e+00, epsilon-squared=0.3054.",
+          "evidence": "statistics.sentiment_kruskal"
+        },
+        {
+          "statement": "Source x topic association: Cramer's V=0.0326, p=5.98e-01.",
+          "evidence": "statistics.source_topic_association"
+        },
+        {
+          "statement": "The strongest monthly co-movement is AI Infrastructure & Compute vs Markets, Politics & Regulation (r=+0.412).",
+          "evidence": "patterns.topic_correlations[0]"
+        }
+      ]
+    },
+    "predictive": {
+      "question": "What is likely next?",
+      "items": [
+        {
+          "statement": "Lowest-sentiment topic: Quantum Physics & Advanced Materials (-0.0282); route it to a human review queue.",
+          "evidence": "95% CI -0.0556 to -0.0009"
+        }
+      ]
+    },
+    "prescriptive": {
+      "question": "What should we do?",
+      "items": [
+        {
+          "statement": "Allocate 15.3 of 40 weekly analyst hours to Markets, Politics & Regulation (baseline 15.9).",
+          "evidence": "resource_optimization.allocation[0]"
+        },
+        {
+          "statement": "Use the rising/falling list as a monitoring trigger, not as a trading or editorial instruction until it is validated on a multi-publisher corpus.",
+          "evidence": "trending.note"
+        },
+        {
+          "statement": "Re-run this analysis whenever the corpus changes; every statement is regenerated from the committed Parquet and summary files.",
+          "evidence": "generated_at"
+        }
+      ]
+    }
+  },
+  "insights": [
+    {
+      "title": "Topic concentration",
+      "finding": "Markets, Politics & Regulation carries 39.77% of the corpus.",
+      "evidence": "2,386 articles; category purity 0.563.",
+      "action": "Keep a baseline desk allocation, but protect capacity for rising topics below.",
+      "confidence": "high"
+    },
+    {
+      "title": "Sentiment outlier",
+      "finding": "Quantum Physics & Advanced Materials has the lowest mean sentiment (-0.0282).",
+      "evidence": "95% CI -0.0556 to -0.0009; per-topic CIs are in statistics.by_topic.",
+      "action": "Route negative-sentiment coverage to a human reviewer before any automated escalation.",
+      "confidence": "medium"
+    },
+    {
+      "title": "Source specificity",
+      "finding": "Synthetic publication 'Reuters' is the largest source (13.57% of articles); its top topic is Markets, Politics & Regulation.",
+      "evidence": "Max lift 1.05 on Markets, Politics & Regulation; publisher HHI 0.125 (~8.0 effective sources).",
+      "action": "Use lift only as a routing prior; confirm it against a significant source x topic association before making editorial claims.",
+      "confidence": "low"
+    },
+    {
+      "title": "Association test",
+      "finding": "Source and topic are not detectably associated (Cramer's V=0.0326).",
+      "evidence": "p=5.98e-01",
+      "action": "Treat the synthetic source mix as a null validation check, not as evidence of editorial specialization.",
+      "confidence": "high"
+    },
+    {
+      "title": "Capacity recommendation",
+      "finding": "Recommended weekly review allocation: 15.3 hours to Markets, Politics & Regulation.",
+      "evidence": "Baseline 15.9 hours; delta -0.6.",
+      "action": "Recompute after each corpus refresh; the heuristic is transparent and capped at 16 hours per topic.",
+      "confidence": "medium"
+    }
+  ]
+}
