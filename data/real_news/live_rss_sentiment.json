@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-02T09:28:51Z",
+  "source": "data/real_news/live_rss_articles.csv",
+  "method": "NLTK VADER compound polarity on title + RSS description; positive >= 0.05, negative <= -0.05, else neutral",
+  "n": 289,
+  "overall": {
+    "mean": -0.0909,
+    "median": 0.0,
+    "std": 0.5083,
+    "ci95_low": -0.1463,
+    "ci95_high": -0.0321,
+    "bootstrap_resamples": 1000,
+    "positive": 112,
+    "neutral": 37,
+    "negative": 140
+  },
+  "by_publisher": [
+    {
+      "publication": "NPR News",
+      "articles": 28,
+      "mean_sentiment": 0.0008,
+      "positive": 14,
+      "neutral": 4,
+      "negative": 10
+    },
+    {
+      "publication": "The New York Times",
+      "articles": 141,
+      "mean_sentiment": -0.0895,
+      "positive": 54,
+      "neutral": 12,
+      "negative": 75
+    },
+    {
+      "publication": "BBC News",
+      "articles": 90,
+      "mean_sentiment": -0.1122,
+      "positive": 32,
+      "neutral": 16,
+      "negative": 42
+    },
+    {
+      "publication": "CBS News",
+      "articles": 30,
+      "mean_sentiment": -0.1192,
+      "positive": 12,
+      "neutral": 5,
+      "negative": 13
+    }
+  ],
+  "top_positive": [
+    {
+      "title": "DealBook Summit 2026: Help Wanted to Succeed in an A.I. World",
+      "publication": "The New York Times",
+      "sentiment_polarity": 0.9186,
+      "url": "https://www.nytimes.com/2026/11/24/business/dealbook/work-jobs-task-force.html"
+    },
+    {
+      "title": "World Cup drove profits surge, says Marston's",
+      "publication": "BBC News",
+      "sentiment_polarity": 0.9153,
+      "url": "https://www.bbc.co.uk/news/articles/cm7523pyk75lo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "A U.N. Leader Focuses on the Deadly Problem of Road Safety",
+      "publication": "The New York Times",
+      "sentiment_polarity": 0.875,
+      "url": "https://www.nytimes.com/2026/11/24/world/women-leadership-road-safety-nneka-henry.html"
+    },
+    {
+      "title": "Colombia Marks 10 Years Since FARC Peace Deal: In Photos",
+      "publication": "The New York Times",
+      "sentiment_polarity": 0.8674,
+      "url": "https://www.nytimes.com/2026/11/23/world/americas/colombia-farc-peace-deal.html"
+    },
+    {
+      "title": "U.N. Fails to Regulate Lethal Autonomous Weapons, but Plans to Try Again",
+      "publication": "The New York Times",
+      "sentiment_polarity": 0.8608,
+      "url": "https://www.nytimes.com/2026/11/21/world/europe/un-lethal-autonomous-weapons.html"
+    }
+  ],
+  "top_negative": [
+    {
+      "title": "Lies, a disguise and surfboard bags: how a jealous Sydney policeman tried to cover up double murder",
+      "publication": "BBC News",
+      "sentiment_polarity": -0.9618,
+      "url": "https://www.bbc.co.uk/news/articles/cmrrg749d02do?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Pope Francis' diary reveals he had visions of the devil, saw gates of Hell",
+      "publication": "CBS News",
+      "sentiment_polarity": -0.9531,
+      "url": "https://www.cbsnews.com/video/late-pope-francis-diary-reveals-he-had-visions-of-the-devil/"
+    },
+    {
+      "title": "Dad who discovered daughter's murder on Facebook feels ignored by South African police",
+      "publication": "BBC News",
+      "sentiment_polarity": -0.9325,
+      "url": "https://www.bbc.co.uk/news/articles/cqglr0d5jejxo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "My family died in Ukraine. My mum blamed Zelensky's troops - the truth is complicated",
+      "publication": "BBC News",
+      "sentiment_polarity": -0.93,
+      "url": "https://www.bbc.co.uk/news/articles/cw24e17v9e51o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Behind China’s A.I. Anxieties, Fear of a Nuclear Checkmate",
+      "publication": "The New York Times",
+      "sentiment_polarity": -0.9272,
+      "url": "https://www.nytimes.com/2026/11/23/world/asia/china-us-nuclear-ai.html"
+    }
+  ]
+}

@@ -1,0 +1,1452 @@
+{
+  "corpus": "reuters",
+  "corpus_label": "Real Reuters-21578 Wire (10,712 articles)",
+  "generated_at": "2026-12-01 14:12:27 UTC",
+  "source": {
+    "parquet": "data/real_news/processed_parquet",
+    "summary": "data/real_news/pipeline_analytics_summary.json",
+    "articles": 10712,
+    "publishers": 1,
+    "topics": 6,
+    "date_min": "2024-01-01",
+    "date_max": "2025-12-30"
+  },
+  "topic_specificity": [
+    {
+      "topic_id": 2,
+      "topic": "Mln / Dlrs / Net",
+      "articles": 3293,
+      "share_pct": 30.74,
+      "mean_sentiment": 0.2271,
+      "mean_confidence": 0.8916,
+      "dominant_category": "Earn",
+      "category_purity": 0.865,
+      "category_hhi": 0.764,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.694,
+      "specificity_index": 0.72,
+      "top_terms": [
+        "mln",
+        "dlrs",
+        "net",
+        "cts",
+        "loss",
+        "shr",
+        "profit",
+        "qtr"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 3293,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "topic": "Company / Shares / Stock",
+      "articles": 2809,
+      "share_pct": 26.22,
+      "mean_sentiment": 0.4236,
+      "mean_confidence": 0.8167,
+      "dominant_category": "Acq",
+      "category_purity": 0.574,
+      "category_hhi": 0.424,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.482,
+      "specificity_index": 0.443,
+      "top_terms": [
+        "company",
+        "shares",
+        "stock",
+        "oil",
+        "inc",
+        "pct",
+        "dlrs",
+        "corp"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 2809,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "topic": "Pct / Bank / Rate",
+      "articles": 1849,
+      "share_pct": 17.26,
+      "mean_sentiment": 0.2493,
+      "mean_confidence": 0.7875,
+      "dominant_category": "Interest",
+      "category_purity": 0.222,
+      "category_hhi": 0.099,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.672,
+      "specificity_index": 0.373,
+      "top_terms": [
+        "pct",
+        "bank",
+        "billion",
+        "rate",
+        "dlrs",
+        "february",
+        "rates",
+        "january"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 1849,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "topic": "Trade / Japan / Market",
+      "articles": 1389,
+      "share_pct": 12.97,
+      "mean_sentiment": 0.1288,
+      "mean_confidence": 0.7921,
+      "dominant_category": "Trade",
+      "category_purity": 0.18,
+      "category_hhi": 0.088,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.555,
+      "specificity_index": 0.313,
+      "top_terms": [
+        "trade",
+        "japan",
+        "market",
+        "oil",
+        "prices",
+        "dollar",
+        "agreement",
+        "dlrs"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 1389,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    },
+    {
+      "topic_id": 0,
+      "topic": "Mln / Tonnes / Pct",
+      "articles": 1242,
+      "share_pct": 11.59,
+      "mean_sentiment": 0.0797,
+      "mean_confidence": 0.7835,
+      "dominant_category": "Grain",
+      "category_purity": 0.141,
+      "category_hhi": 0.057,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.694,
+      "specificity_index": 0.367,
+      "top_terms": [
+        "mln",
+        "tonnes",
+        "pct",
+        "production",
+        "exports",
+        "wheat",
+        "oil",
+        "week"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 1242,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "topic": "Nil / Prev / Usda",
+      "articles": 130,
+      "share_pct": 1.21,
+      "mean_sentiment": 0.4529,
+      "mean_confidence": 0.684,
+      "dominant_category": "Corn",
+      "category_purity": 0.269,
+      "category_hhi": 0.163,
+      "publisher_hhi": 1.0,
+      "term_concentration_top5": 0.689,
+      "specificity_index": 0.403,
+      "top_terms": [
+        "nil",
+        "prev",
+        "usda",
+        "corn",
+        "wheat",
+        "soybean",
+        "acres",
+        "total"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 130,
+          "share_within_topic": 1.0,
+          "corpus_share": 1.0,
+          "lift": 1.0
+        }
+      ]
+    }
+  ],
+  "publisher_profiles": [
+    {
+      "source": "Reuters",
+      "articles": 10712,
+      "share_of_corpus_pct": 100.0,
+      "top_topic": "Mln / Dlrs / Net",
+      "top_topic_share_pct": 30.74,
+      "most_overrepresented_topic": "Mln / Dlrs / Net",
+      "max_lift": 1.0,
+      "topic_entropy": 1.585,
+      "topic_mix": [
+        {
+          "topic": "Mln / Dlrs / Net",
+          "share_pct": 30.74,
+          "lift": 1.0
+        },
+        {
+          "topic": "Company / Shares / Stock",
+          "share_pct": 26.22,
+          "lift": 1.0
+        },
+        {
+          "topic": "Pct / Bank / Rate",
+          "share_pct": 17.26,
+          "lift": 1.0
+        },
+        {
+          "topic": "Trade / Japan / Market",
+          "share_pct": 12.97,
+          "lift": 1.0
+        }
+      ]
+    }
+  ],
+  "trending": {
+    "method": "Last 3 months vs the preceding up-to-9-month baseline; z = difference / baseline standard deviation.",
+    "window_months": 24,
+    "recent_months": [
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "topics": [
+      {
+        "topic": "Nil / Prev / Usda",
+        "articles": 130,
+        "recent_3m_avg": 7.33,
+        "baseline_avg": 5.89,
+        "pct_change": 24.53,
+        "momentum_z": 0.52,
+        "slope_per_month": 0.133,
+        "status": "Stable"
+      },
+      {
+        "topic": "Pct / Bank / Rate",
+        "articles": 1849,
+        "recent_3m_avg": 82.0,
+        "baseline_avg": 71.33,
+        "pct_change": 14.95,
+        "momentum_z": 1.7,
+        "slope_per_month": -0.211,
+        "status": "Rising"
+      },
+      {
+        "topic": "Mln / Tonnes / Pct",
+        "articles": 1242,
+        "recent_3m_avg": 53.0,
+        "baseline_avg": 51.11,
+        "pct_change": 3.7,
+        "momentum_z": 0.24,
+        "slope_per_month": -0.06,
+        "status": "Stable"
+      },
+      {
+        "topic": "Mln / Dlrs / Net",
+        "articles": 3293,
+        "recent_3m_avg": 139.67,
+        "baseline_avg": 140.11,
+        "pct_change": -0.32,
+        "momentum_z": -0.04,
+        "slope_per_month": 0.498,
+        "status": "Stable"
+      },
+      {
+        "topic": "Company / Shares / Stock",
+        "articles": 2809,
+        "recent_3m_avg": 113.0,
+        "baseline_avg": 119.67,
+        "pct_change": -5.57,
+        "momentum_z": -0.61,
+        "slope_per_month": -0.341,
+        "status": "Stable"
+      },
+      {
+        "topic": "Trade / Japan / Market",
+        "articles": 1389,
+        "recent_3m_avg": 58.0,
+        "baseline_avg": 61.89,
+        "pct_change": -6.28,
+        "momentum_z": -0.42,
+        "slope_per_month": 0.314,
+        "status": "Stable"
+      }
+    ],
+    "rising": [
+      {
+        "topic": "Pct / Bank / Rate",
+        "articles": 1849,
+        "recent_3m_avg": 82.0,
+        "baseline_avg": 71.33,
+        "pct_change": 14.95,
+        "momentum_z": 1.7,
+        "slope_per_month": -0.211,
+        "status": "Rising"
+      }
+    ],
+    "falling": [],
+    "monthly_totals": [
+      {
+        "period": "2024-01",
+        "articles": 472
+      },
+      {
+        "period": "2024-02",
+        "articles": 436
+      },
+      {
+        "period": "2024-03",
+        "articles": 458
+      },
+      {
+        "period": "2024-04",
+        "articles": 399
+      },
+      {
+        "period": "2024-05",
+        "articles": 481
+      },
+      {
+        "period": "2024-06",
+        "articles": 432
+      },
+      {
+        "period": "2024-07",
+        "articles": 413
+      },
+      {
+        "period": "2024-08",
+        "articles": 419
+      },
+      {
+        "period": "2024-09",
+        "articles": 447
+      },
+      {
+        "period": "2024-10",
+        "articles": 439
+      },
+      {
+        "period": "2024-11",
+        "articles": 424
+      },
+      {
+        "period": "2024-12",
+        "articles": 483
+      },
+      {
+        "period": "2025-01",
+        "articles": 487
+      },
+      {
+        "period": "2025-02",
+        "articles": 395
+      },
+      {
+        "period": "2025-03",
+        "articles": 452
+      },
+      {
+        "period": "2025-04",
+        "articles": 491
+      },
+      {
+        "period": "2025-05",
+        "articles": 472
+      },
+      {
+        "period": "2025-06",
+        "articles": 459
+      },
+      {
+        "period": "2025-07",
+        "articles": 431
+      },
+      {
+        "period": "2025-08",
+        "articles": 417
+      },
+      {
+        "period": "2025-09",
+        "articles": 446
+      },
+      {
+        "period": "2025-10",
+        "articles": 510
+      },
+      {
+        "period": "2025-11",
+        "articles": 418
+      },
+      {
+        "period": "2025-12",
+        "articles": 431
+      }
+    ],
+    "monthly_by_topic": {
+      "Company / Shares / Stock": [
+        {
+          "period": "2024-01",
+          "articles": 130
+        },
+        {
+          "period": "2024-02",
+          "articles": 120
+        },
+        {
+          "period": "2024-03",
+          "articles": 132
+        },
+        {
+          "period": "2024-04",
+          "articles": 103
+        },
+        {
+          "period": "2024-05",
+          "articles": 125
+        },
+        {
+          "period": "2024-06",
+          "articles": 115
+        },
+        {
+          "period": "2024-07",
+          "articles": 115
+        },
+        {
+          "period": "2024-08",
+          "articles": 114
+        },
+        {
+          "period": "2024-09",
+          "articles": 121
+        },
+        {
+          "period": "2024-10",
+          "articles": 105
+        },
+        {
+          "period": "2024-11",
+          "articles": 107
+        },
+        {
+          "period": "2024-12",
+          "articles": 106
+        },
+        {
+          "period": "2025-01",
+          "articles": 133
+        },
+        {
+          "period": "2025-02",
+          "articles": 110
+        },
+        {
+          "period": "2025-03",
+          "articles": 125
+        },
+        {
+          "period": "2025-04",
+          "articles": 139
+        },
+        {
+          "period": "2025-05",
+          "articles": 121
+        },
+        {
+          "period": "2025-06",
+          "articles": 121
+        },
+        {
+          "period": "2025-07",
+          "articles": 116
+        },
+        {
+          "period": "2025-08",
+          "articles": 104
+        },
+        {
+          "period": "2025-09",
+          "articles": 108
+        },
+        {
+          "period": "2025-10",
+          "articles": 137
+        },
+        {
+          "period": "2025-11",
+          "articles": 95
+        },
+        {
+          "period": "2025-12",
+          "articles": 107
+        }
+      ],
+      "Mln / Dlrs / Net": [
+        {
+          "period": "2024-01",
+          "articles": 133
+        },
+        {
+          "period": "2024-02",
+          "articles": 132
+        },
+        {
+          "period": "2024-03",
+          "articles": 126
+        },
+        {
+          "period": "2024-04",
+          "articles": 126
+        },
+        {
+          "period": "2024-05",
+          "articles": 152
+        },
+        {
+          "period": "2024-06",
+          "articles": 133
+        },
+        {
+          "period": "2024-07",
+          "articles": 130
+        },
+        {
+          "period": "2024-08",
+          "articles": 119
+        },
+        {
+          "period": "2024-09",
+          "articles": 134
+        },
+        {
+          "period": "2024-10",
+          "articles": 138
+        },
+        {
+          "period": "2024-11",
+          "articles": 124
+        },
+        {
+          "period": "2024-12",
+          "articles": 166
+        },
+        {
+          "period": "2025-01",
+          "articles": 144
+        },
+        {
+          "period": "2025-02",
+          "articles": 118
+        },
+        {
+          "period": "2025-03",
+          "articles": 136
+        },
+        {
+          "period": "2025-04",
+          "articles": 151
+        },
+        {
+          "period": "2025-05",
+          "articles": 139
+        },
+        {
+          "period": "2025-06",
+          "articles": 161
+        },
+        {
+          "period": "2025-07",
+          "articles": 140
+        },
+        {
+          "period": "2025-08",
+          "articles": 129
+        },
+        {
+          "period": "2025-09",
+          "articles": 143
+        },
+        {
+          "period": "2025-10",
+          "articles": 169
+        },
+        {
+          "period": "2025-11",
+          "articles": 108
+        },
+        {
+          "period": "2025-12",
+          "articles": 142
+        }
+      ],
+      "Mln / Tonnes / Pct": [
+        {
+          "period": "2024-01",
+          "articles": 69
+        },
+        {
+          "period": "2024-02",
+          "articles": 50
+        },
+        {
+          "period": "2024-03",
+          "articles": 56
+        },
+        {
+          "period": "2024-04",
+          "articles": 42
+        },
+        {
+          "period": "2024-05",
+          "articles": 56
+        },
+        {
+          "period": "2024-06",
+          "articles": 49
+        },
+        {
+          "period": "2024-07",
+          "articles": 50
+        },
+        {
+          "period": "2024-08",
+          "articles": 41
+        },
+        {
+          "period": "2024-09",
+          "articles": 53
+        },
+        {
+          "period": "2024-10",
+          "articles": 56
+        },
+        {
+          "period": "2024-11",
+          "articles": 52
+        },
+        {
+          "period": "2024-12",
+          "articles": 49
+        },
+        {
+          "period": "2025-01",
+          "articles": 55
+        },
+        {
+          "period": "2025-02",
+          "articles": 45
+        },
+        {
+          "period": "2025-03",
+          "articles": 43
+        },
+        {
+          "period": "2025-04",
+          "articles": 58
+        },
+        {
+          "period": "2025-05",
+          "articles": 59
+        },
+        {
+          "period": "2025-06",
+          "articles": 42
+        },
+        {
+          "period": "2025-07",
+          "articles": 48
+        },
+        {
+          "period": "2025-08",
+          "articles": 45
+        },
+        {
+          "period": "2025-09",
+          "articles": 65
+        },
+        {
+          "period": "2025-10",
+          "articles": 57
+        },
+        {
+          "period": "2025-11",
+          "articles": 54
+        },
+        {
+          "period": "2025-12",
+          "articles": 48
+        }
+      ],
+      "Nil / Prev / Usda": [
+        {
+          "period": "2024-01",
+          "articles": 3
+        },
+        {
+          "period": "2024-02",
+          "articles": 6
+        },
+        {
+          "period": "2024-03",
+          "articles": 0
+        },
+        {
+          "period": "2024-04",
+          "articles": 3
+        },
+        {
+          "period": "2024-05",
+          "articles": 5
+        },
+        {
+          "period": "2024-06",
+          "articles": 4
+        },
+        {
+          "period": "2024-07",
+          "articles": 4
+        },
+        {
+          "period": "2024-08",
+          "articles": 8
+        },
+        {
+          "period": "2024-09",
+          "articles": 6
+        },
+        {
+          "period": "2024-10",
+          "articles": 3
+        },
+        {
+          "period": "2024-11",
+          "articles": 7
+        },
+        {
+          "period": "2024-12",
+          "articles": 6
+        },
+        {
+          "period": "2025-01",
+          "articles": 7
+        },
+        {
+          "period": "2025-02",
+          "articles": 7
+        },
+        {
+          "period": "2025-03",
+          "articles": 9
+        },
+        {
+          "period": "2025-04",
+          "articles": 11
+        },
+        {
+          "period": "2025-05",
+          "articles": 2
+        },
+        {
+          "period": "2025-06",
+          "articles": 4
+        },
+        {
+          "period": "2025-07",
+          "articles": 3
+        },
+        {
+          "period": "2025-08",
+          "articles": 4
+        },
+        {
+          "period": "2025-09",
+          "articles": 6
+        },
+        {
+          "period": "2025-10",
+          "articles": 4
+        },
+        {
+          "period": "2025-11",
+          "articles": 12
+        },
+        {
+          "period": "2025-12",
+          "articles": 6
+        }
+      ],
+      "Pct / Bank / Rate": [
+        {
+          "period": "2024-01",
+          "articles": 82
+        },
+        {
+          "period": "2024-02",
+          "articles": 71
+        },
+        {
+          "period": "2024-03",
+          "articles": 83
+        },
+        {
+          "period": "2024-04",
+          "articles": 84
+        },
+        {
+          "period": "2024-05",
+          "articles": 89
+        },
+        {
+          "period": "2024-06",
+          "articles": 74
+        },
+        {
+          "period": "2024-07",
+          "articles": 68
+        },
+        {
+          "period": "2024-08",
+          "articles": 83
+        },
+        {
+          "period": "2024-09",
+          "articles": 89
+        },
+        {
+          "period": "2024-10",
+          "articles": 67
+        },
+        {
+          "period": "2024-11",
+          "articles": 79
+        },
+        {
+          "period": "2024-12",
+          "articles": 92
+        },
+        {
+          "period": "2025-01",
+          "articles": 76
+        },
+        {
+          "period": "2025-02",
+          "articles": 59
+        },
+        {
+          "period": "2025-03",
+          "articles": 75
+        },
+        {
+          "period": "2025-04",
+          "articles": 71
+        },
+        {
+          "period": "2025-05",
+          "articles": 73
+        },
+        {
+          "period": "2025-06",
+          "articles": 63
+        },
+        {
+          "period": "2025-07",
+          "articles": 78
+        },
+        {
+          "period": "2025-08",
+          "articles": 78
+        },
+        {
+          "period": "2025-09",
+          "articles": 69
+        },
+        {
+          "period": "2025-10",
+          "articles": 85
+        },
+        {
+          "period": "2025-11",
+          "articles": 87
+        },
+        {
+          "period": "2025-12",
+          "articles": 74
+        }
+      ],
+      "Trade / Japan / Market": [
+        {
+          "period": "2024-01",
+          "articles": 55
+        },
+        {
+          "period": "2024-02",
+          "articles": 57
+        },
+        {
+          "period": "2024-03",
+          "articles": 61
+        },
+        {
+          "period": "2024-04",
+          "articles": 41
+        },
+        {
+          "period": "2024-05",
+          "articles": 54
+        },
+        {
+          "period": "2024-06",
+          "articles": 57
+        },
+        {
+          "period": "2024-07",
+          "articles": 46
+        },
+        {
+          "period": "2024-08",
+          "articles": 54
+        },
+        {
+          "period": "2024-09",
+          "articles": 44
+        },
+        {
+          "period": "2024-10",
+          "articles": 70
+        },
+        {
+          "period": "2024-11",
+          "articles": 55
+        },
+        {
+          "period": "2024-12",
+          "articles": 64
+        },
+        {
+          "period": "2025-01",
+          "articles": 72
+        },
+        {
+          "period": "2025-02",
+          "articles": 56
+        },
+        {
+          "period": "2025-03",
+          "articles": 64
+        },
+        {
+          "period": "2025-04",
+          "articles": 61
+        },
+        {
+          "period": "2025-05",
+          "articles": 78
+        },
+        {
+          "period": "2025-06",
+          "articles": 68
+        },
+        {
+          "period": "2025-07",
+          "articles": 46
+        },
+        {
+          "period": "2025-08",
+          "articles": 57
+        },
+        {
+          "period": "2025-09",
+          "articles": 55
+        },
+        {
+          "period": "2025-10",
+          "articles": 58
+        },
+        {
+          "period": "2025-11",
+          "articles": 62
+        },
+        {
+          "period": "2025-12",
+          "articles": 54
+        }
+      ]
+    },
+    "note": "Dates in the Reuters bundle are deterministic/derived; treat its trend as pipeline evidence, not historical fact."
+  },
+  "patterns": {
+    "topic_correlations": [
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Mln / Dlrs / Net",
+        "correlation": 0.454
+      },
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Mln / Tonnes / Pct",
+        "correlation": 0.359
+      },
+      {
+        "left": "Mln / Dlrs / Net",
+        "right": "Trade / Japan / Market",
+        "correlation": 0.267
+      },
+      {
+        "left": "Pct / Bank / Rate",
+        "right": "Trade / Japan / Market",
+        "correlation": -0.251
+      },
+      {
+        "left": "Mln / Tonnes / Pct",
+        "right": "Trade / Japan / Market",
+        "correlation": 0.207
+      },
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Trade / Japan / Market",
+        "correlation": 0.204
+      },
+      {
+        "left": "Mln / Dlrs / Net",
+        "right": "Mln / Tonnes / Pct",
+        "correlation": 0.176
+      },
+      {
+        "left": "Mln / Dlrs / Net",
+        "right": "Nil / Prev / Usda",
+        "correlation": -0.171
+      }
+    ],
+    "source_lift": [
+      {
+        "source": "Reuters",
+        "topic": "Company / Shares / Stock",
+        "articles": 2809,
+        "share_pct": 26.22,
+        "corpus_share_pct": 26.22,
+        "lift": 1.0
+      },
+      {
+        "source": "Reuters",
+        "topic": "Mln / Dlrs / Net",
+        "articles": 3293,
+        "share_pct": 30.74,
+        "corpus_share_pct": 30.74,
+        "lift": 1.0
+      },
+      {
+        "source": "Reuters",
+        "topic": "Mln / Tonnes / Pct",
+        "articles": 1242,
+        "share_pct": 11.59,
+        "corpus_share_pct": 11.59,
+        "lift": 1.0
+      },
+      {
+        "source": "Reuters",
+        "topic": "Nil / Prev / Usda",
+        "articles": 130,
+        "share_pct": 1.21,
+        "corpus_share_pct": 1.21,
+        "lift": 1.0
+      },
+      {
+        "source": "Reuters",
+        "topic": "Pct / Bank / Rate",
+        "articles": 1849,
+        "share_pct": 17.26,
+        "corpus_share_pct": 17.26,
+        "lift": 1.0
+      },
+      {
+        "source": "Reuters",
+        "topic": "Trade / Japan / Market",
+        "articles": 1389,
+        "share_pct": 12.97,
+        "corpus_share_pct": 12.97,
+        "lift": 1.0
+      }
+    ],
+    "term_overlap": [
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Pct / Bank / Rate",
+        "jaccard": 0.143,
+        "shared_terms": [
+          "dlrs",
+          "pct"
+        ]
+      },
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Trade / Japan / Market",
+        "jaccard": 0.143,
+        "shared_terms": [
+          "dlrs",
+          "oil"
+        ]
+      },
+      {
+        "left": "Company / Shares / Stock",
+        "right": "Mln / Tonnes / Pct",
+        "jaccard": 0.143,
+        "shared_terms": [
+          "oil",
+          "pct"
+        ]
+      },
+      {
+        "left": "Mln / Dlrs / Net",
+        "right": "Company / Shares / Stock",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "dlrs"
+        ]
+      },
+      {
+        "left": "Mln / Dlrs / Net",
+        "right": "Pct / Bank / Rate",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "dlrs"
+        ]
+      }
+    ],
+    "method": "Pearson correlation on monthly topic counts; source lift = observed source-topic share / corpus share; term overlap = Jaccard of top-8 LDA terms.",
+    "caveat": "Monthly totals are roughly fixed in the synthetic corpus, so negative correlations partly reflect compositional trade-offs, not causality."
+  },
+  "statistics": {
+    "by_topic": [
+      {
+        "topic": "Mln / Dlrs / Net",
+        "articles": 3293,
+        "sentiment_mean": 0.2271,
+        "sentiment_median": 0.2732,
+        "sentiment_std": 0.5379,
+        "sentiment_ci95_low": 0.2087,
+        "sentiment_ci95_high": 0.2454,
+        "word_count_mean": 61.65,
+        "word_count_median": 45.0
+      },
+      {
+        "topic": "Company / Shares / Stock",
+        "articles": 2809,
+        "sentiment_mean": 0.4236,
+        "sentiment_median": 0.5574,
+        "sentiment_std": 0.4908,
+        "sentiment_ci95_low": 0.4055,
+        "sentiment_ci95_high": 0.4418,
+        "word_count_mean": 98.8,
+        "word_count_median": 72.0
+      },
+      {
+        "topic": "Pct / Bank / Rate",
+        "articles": 1849,
+        "sentiment_mean": 0.2493,
+        "sentiment_median": 0.3612,
+        "sentiment_std": 0.5796,
+        "sentiment_ci95_low": 0.2228,
+        "sentiment_ci95_high": 0.2757,
+        "word_count_mean": 173.6,
+        "word_count_median": 99.0
+      },
+      {
+        "topic": "Trade / Japan / Market",
+        "articles": 1389,
+        "sentiment_mean": 0.1288,
+        "sentiment_median": 0.2732,
+        "sentiment_std": 0.6804,
+        "sentiment_ci95_low": 0.093,
+        "sentiment_ci95_high": 0.1646,
+        "word_count_mean": 234.17,
+        "word_count_median": 193.0
+      },
+      {
+        "topic": "Mln / Tonnes / Pct",
+        "articles": 1242,
+        "sentiment_mean": 0.0797,
+        "sentiment_median": 0.0,
+        "sentiment_std": 0.5915,
+        "sentiment_ci95_low": 0.0468,
+        "sentiment_ci95_high": 0.1126,
+        "word_count_mean": 145.29,
+        "word_count_median": 104.0
+      },
+      {
+        "topic": "Nil / Prev / Usda",
+        "articles": 130,
+        "sentiment_mean": 0.4529,
+        "sentiment_median": 0.5845,
+        "sentiment_std": 0.4925,
+        "sentiment_ci95_low": 0.3675,
+        "sentiment_ci95_high": 0.5384,
+        "word_count_mean": 107.59,
+        "word_count_median": 94.0
+      }
+    ],
+    "sentiment_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (sentiment across topics)",
+      "h": 378.269,
+      "p_value": 1.4286471488027273e-79,
+      "epsilon_squared": 0.0349,
+      "interpretation": "significant"
+    },
+    "word_count_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (word count across topics)",
+      "h": 2495.76,
+      "p_value": 0.0,
+      "epsilon_squared": 0.2327,
+      "interpretation": "significant"
+    },
+    "source_topic_association": {
+      "available": false,
+      "reason": "Only one publisher in this corpus; source x topic association is undefined."
+    },
+    "correlations": [
+      {
+        "left": "clean_word_count",
+        "right": "sentiment_polarity",
+        "spearman_rho": 0.2668,
+        "p_value": 4.945911308640079e-174,
+        "n": 10712
+      },
+      {
+        "left": "topic_confidence",
+        "right": "sentiment_polarity",
+        "spearman_rho": -0.0803,
+        "p_value": 8.862375298797045e-17,
+        "n": 10712
+      }
+    ],
+    "overall_sentiment": {
+      "mean": 0.2553,
+      "median": 0.3182,
+      "std": 0.5721,
+      "ci95_low": 0.2453,
+      "ci95_high": 0.2665,
+      "bootstrap_resamples": 1000,
+      "n": 10712
+    },
+    "method": "Non-parametric tests (Kruskal-Wallis, chi-square, Spearman) with bootstrap confidence intervals; no normality assumption."
+  },
+  "resource_optimization": {
+    "capacity_hours_per_week": 40.0,
+    "constraints": {
+      "min_hours_per_topic": 2.0,
+      "max_hours_per_topic": 16.0
+    },
+    "method": "Priority = volume share x (1 + positive momentum) x (1 + negative-sentiment risk); proportional allocation with min/max clipping. A transparent heuristic, not a solved optimization model.",
+    "allocation": [
+      {
+        "topic": "Mln / Dlrs / Net",
+        "share_pct": 30.74,
+        "momentum_pct": -0.32,
+        "priority_weight": 0.3074,
+        "baseline_hours": 12.3,
+        "recommended_hours": 11.62,
+        "delta_hours": -0.68
+      },
+      {
+        "topic": "Company / Shares / Stock",
+        "share_pct": 26.22,
+        "momentum_pct": -5.57,
+        "priority_weight": 0.2622,
+        "baseline_hours": 10.49,
+        "recommended_hours": 9.87,
+        "delta_hours": -0.62
+      },
+      {
+        "topic": "Pct / Bank / Rate",
+        "share_pct": 17.26,
+        "momentum_pct": 14.95,
+        "priority_weight": 0.1984,
+        "baseline_hours": 6.9,
+        "recommended_hours": 7.4,
+        "delta_hours": 0.5
+      },
+      {
+        "topic": "Trade / Japan / Market",
+        "share_pct": 12.97,
+        "momentum_pct": -6.28,
+        "priority_weight": 0.1297,
+        "baseline_hours": 5.19,
+        "recommended_hours": 4.74,
+        "delta_hours": -0.45
+      },
+      {
+        "topic": "Mln / Tonnes / Pct",
+        "share_pct": 11.59,
+        "momentum_pct": 3.7,
+        "priority_weight": 0.1202,
+        "baseline_hours": 4.64,
+        "recommended_hours": 4.37,
+        "delta_hours": -0.27
+      },
+      {
+        "topic": "Nil / Prev / Usda",
+        "share_pct": 1.21,
+        "momentum_pct": 24.53,
+        "priority_weight": 0.0151,
+        "baseline_hours": 0.49,
+        "recommended_hours": 2.0,
+        "delta_hours": 1.51
+      }
+    ]
+  },
+  "analytics_framework": {
+    "descriptive": {
+      "question": "What happened?",
+      "items": [
+        {
+          "statement": "10,712 articles resolve into 6 populated topics.",
+          "evidence": "topic_specificity[].articles"
+        },
+        {
+          "statement": "The largest topic is Mln / Dlrs / Net at 30.74% of the corpus.",
+          "evidence": "topic_specificity[0]"
+        },
+        {
+          "statement": "Overall mean sentiment is +0.2553 (95% bootstrap CI +0.2453 to +0.2665).",
+          "evidence": "statistics.overall_sentiment"
+        }
+      ]
+    },
+    "diagnostic": {
+      "question": "Why did it happen?",
+      "items": [
+        {
+          "statement": "Sentiment differs across topics: Kruskal-Wallis p=1.43e-79, epsilon-squared=0.0349.",
+          "evidence": "statistics.sentiment_kruskal"
+        },
+        {
+          "statement": "Only one publisher in this corpus; source x topic association is undefined.",
+          "evidence": "statistics.source_topic_association"
+        },
+        {
+          "statement": "The strongest monthly co-movement is Company / Shares / Stock vs Mln / Dlrs / Net (r=+0.454).",
+          "evidence": "patterns.topic_correlations[0]"
+        }
+      ]
+    },
+    "predictive": {
+      "question": "What is likely next?",
+      "items": [
+        {
+          "statement": "Fastest-rising topic: Pct / Bank / Rate (+14.95% recent vs baseline, z=+1.70).",
+          "evidence": "trending.rising[0]"
+        },
+        {
+          "statement": "Lowest-sentiment topic: Mln / Tonnes / Pct (+0.0797); route it to a human review queue.",
+          "evidence": "95% CI +0.0468 to +0.1126"
+        }
+      ]
+    },
+    "prescriptive": {
+      "question": "What should we do?",
+      "items": [
+        {
+          "statement": "Allocate 11.6 of 40 weekly analyst hours to Mln / Dlrs / Net (baseline 12.3).",
+          "evidence": "resource_optimization.allocation[0]"
+        },
+        {
+          "statement": "Use the rising/falling list as a monitoring trigger, not as a trading or editorial instruction until it is validated on a multi-publisher corpus.",
+          "evidence": "trending.note"
+        },
+        {
+          "statement": "Re-run this analysis whenever the corpus changes; every statement is regenerated from the committed Parquet and summary files.",
+          "evidence": "generated_at"
+        }
+      ]
+    }
+  },
+  "insights": [
+    {
+      "title": "Topic concentration",
+      "finding": "Mln / Dlrs / Net carries 30.74% of the corpus.",
+      "evidence": "3,293 articles; category purity 0.865.",
+      "action": "Keep a baseline desk allocation, but protect capacity for rising topics below.",
+      "confidence": "high"
+    },
+    {
+      "title": "Sentiment outlier",
+      "finding": "Mln / Tonnes / Pct has the lowest mean sentiment (+0.0797).",
+      "evidence": "95% CI +0.0468 to +0.1126; per-topic CIs are in statistics.by_topic.",
+      "action": "Route negative-sentiment coverage to a human reviewer before any automated escalation.",
+      "confidence": "medium"
+    },
+    {
+      "title": "Early-warning trend",
+      "finding": "Pct / Bank / Rate is the fastest-rising topic (+14.95% recent vs baseline).",
+      "evidence": "z=+1.70; window 2025-10 to 2025-12.",
+      "action": "Set a monthly review trigger and verify the signal on the live RSS corpus before acting.",
+      "confidence": "medium"
+    },
+    {
+      "title": "Source specificity",
+      "finding": "Single-publisher corpus: 'Reuters' supplies 100% of articles.",
+      "evidence": "Publisher HHI 1.00 (1 effective source); source x topic lift is undefined.",
+      "action": "Report topic and sentiment trends only; add a second wire before making source-lift or editorial-bias claims.",
+      "confidence": "high"
+    },
+    {
+      "title": "Association test",
+      "finding": "Source x topic association is not defined for a single-publisher corpus.",
+      "evidence": "Reuters has one publisher.",
+      "action": "Suppress source-lift and editorial-bias claims until a second publisher is added; report topic trends only.",
+      "confidence": "high"
+    },
+    {
+      "title": "Capacity recommendation",
+      "finding": "Recommended weekly review allocation: 11.6 hours to Mln / Dlrs / Net.",
+      "evidence": "Baseline 12.3 hours; delta -0.7.",
+      "action": "Recompute after each corpus refresh; the heuristic is transparent and capped at 16 hours per topic.",
+      "confidence": "medium"
+    }
+  ]
+}
