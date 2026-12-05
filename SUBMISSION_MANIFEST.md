@@ -45,6 +45,8 @@ Only the **Reuters-21578** corpus and the **521-article live RSS snapshot** cont
 | Reuters-21578 | 10,712 | `0c89e155713ae0a265f5101922a9b0e798bc51d5ba3e18552ed9fa0934f9f6d1` | NLTK `reuters` package; UCI KDD archive; research-use licence |
 | Live RSS | 521 | `31ef9f2bc068f780020196bdd4960cea042790237382d3937c3ebb2d24dffece` | BBC, NYT, NPR public feeds (plus 30 retained CBS seed rows), acquired 2026-12-05; publisher copyright |
 
+The synthetic and Reuters values above are the Windows CRLF working-tree hashes. The committed LF-normalized hashes are `6a7ca1206651f8feea363c89590d10835560d262ba8d6bbf66caea8badebe74a` (synthetic) and `14c516c4e1de73d43af428b7bf6f6763c343b96ced1983bab57625ebe56da7cb` (Reuters); the automated guard pins both variants.
+
 ---
 
 ## 3. Reproduce in four commands

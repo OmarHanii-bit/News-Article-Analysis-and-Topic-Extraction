@@ -65,6 +65,8 @@ Excel stops at **1,048,576 rows** and **16,384 columns**, cannot store multi-par
 | Live RSS (521) | **Genuine headlines/summaries** | BBC, NYT and NPR public feeds, refreshed 2026-12-05; 30 CBS rows retained from the original seed; publisher copyright | `data/real_news/live_rss_provenance.json`, `data/live/processed_parquet/` |
 | Kaggle *All the News* | **Schema reference only** | <https://www.kaggle.com/datasets/snapcrack/all-the-news>; mirror <https://github.com/hyunwookshin/all_news_dataset_kaggle> | 12-column schema; optional `src/ingest_kaggle_real.py` |
 
+SHA-256 values are the Windows CRLF working-tree hashes; the committed LF-normalized hashes are `14c516c4…34f9f6d1` (Reuters) and `6a7ca120…badebe74a` (synthetic). The automated guard pins both so Windows and Linux checkouts verify identical content.
+
 > **Authenticity.** Only Reuters-21578 and the 521-article live RSS snapshot contain genuine news text. The 6,000-article benchmark and the 50,000-article scale test are synthetic and labelled as such everywhere. No Kaggle file is redistributed.
 
 The canonical schema has twelve attributes: `article_id`, `title`, `url`, `author`, `date`, `year`, `month`, `publication`, `category`, `sub_topic`, `content`, `word_count`.
