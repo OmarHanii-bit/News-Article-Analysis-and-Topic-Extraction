@@ -1,15 +1,15 @@
 # Sharing the Project
 
-This project ships **three static dashboards** that need no server, database or API
-key at view time. That makes public sharing a one-time setup rather than a hosting
-project.
+This project ships **one consolidated static dashboard** that needs no server,
+database or API key at view time, plus two legacy redirect pages. That keeps the
+public site fast and the repository small.
 
 | Artifact | Size | Needs a server? | Best for |
 |---|---:|:---:|---|
 | `dashboard/command_center.html` | ~2 MB | No | The main public link: dark-mode topic/entity command center |
-| `dashboard/interactive_dashboard.html` | ~5 MB | No | Synthetic-corpus Plotly export (ten figures + intelligence/evidence panels) |
-| `dashboard/interactive_dashboard_real.html` | ~5 MB | No | Reuters-corpus Plotly export |
-| `src/dashboard.py` | — | Yes (Streamlit) | Live filtering, semantic treemaps, corpus switcher |
+| `dashboard/interactive_dashboard.html` | ~2 KB | No | Legacy URL kept alive; redirects to the Command Center |
+| `dashboard/interactive_dashboard_real.html` | ~2 KB | No | Legacy URL kept alive; redirects to the Command Center |
+| `src/dashboard.py` | — | Yes (Streamlit) | Historical / Live / Combined filtering, semantic treemaps, live monitoring |
 
 ---
 
@@ -28,8 +28,9 @@ directory to GitHub Pages on every push to `main`.
    https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/
    ```
 
-The landing page links to all three dashboards. Everything is relative-path, so
-the site also works from a project subpath, a USB stick, or an email attachment.
+The landing page links to the Command Center and the Streamlit handoff. Everything
+is relative-path, so the site also works from a project subpath, a USB stick, or
+an email attachment. The old two Plotly URLs remain valid as redirects.
 
 **Why this is enough for “share with everyone”:** the Command Center embeds its
 data in the HTML file. A reviewer opens the link, and the topic map, timeline,
@@ -70,8 +71,12 @@ Notes:
   fresh clone.
 - The **article search** tab reads the Parquet lakehouse
   (`data/processed_parquet`, `data/real_news/processed_parquet`), which is
-  git-ignored as regenerable. Run `python run_all.py --force` locally before
-  deploying if you need that tab, or commit the two small Parquet directories.
+  git-ignored as regenerable. The **live** evidence
+  (`data/live/processed_parquet/`, `data/live/live_status.json`,
+  `data/real_news/live_rss_articles.csv`) is committed, so Historical / Live /
+  Combined modes and Live Monitoring work from a fresh clone. Run
+  `python run_all.py --force` locally if you also need the historical search tab,
+  or commit the two small historical Parquet directories.
 - Free-tier apps sleep after inactivity; the first request wakes them in a few
   seconds.
 
@@ -104,8 +109,9 @@ streamlit run src/dashboard.py --server.address 0.0.0.0 --server.port 8501
 ```
 
 Then share `http://<your-LAN-IP>:8501` with devices on the same network. Allow
-port 8501 through the firewall if prompted. This is useful for a classroom or
-demo table, but it is not a public URL.
+port 8501 through the firewall if prompted. This is useful for a classroom, a
+demo table, or checking the responsive layout on an iPhone/iPad or Android
+phone/tablet; it is not a public URL.
 
 ---
 
@@ -122,11 +128,9 @@ To regenerate it after changing the data:
 python src/build_command_center.py
 ```
 
-To regenerate the Plotly exports:
-
-```bash
-python src/build_interactive_dashboard.py
-```
+The two old Plotly URLs are redirect pages, so there is nothing else to rebuild.
+The Command Center is responsive at 1180 px and 720 px and works in mobile
+Safari/Chrome.
 
 ---
 
@@ -138,7 +142,7 @@ python src/build_interactive_dashboard.py
 - The synthetic corpus is team-generated. The Reuters-21578 corpus is a public
   NLTK archive distributed **for research purposes only** (copyright Reuters
   Ltd.); see `data/real_news/provenance.json` for source, licence and SHA-256.
-  The 289-article RSS sample contains headline + summary only and retains the
+  The 521-article RSS snapshot contains headline + summary only and retains the
   publisher link; the Kaggle *All the News* dataset is a schema reference and
   no Kaggle file is redistributed.
 - The dashboards do not call external APIs or load remote JavaScript. The
@@ -146,7 +150,7 @@ python src/build_interactive_dashboard.py
 
 ## Verification checklist
 
-- [ ] `python tests/run_tests.py` passes locally (130 tests).
+- [ ] `python tests/run_tests.py` passes locally (152 tests).
 - [ ] `python src/build_command_center.py` rewrites the dashboard without error.
 - [ ] The Pages workflow is green under **Actions**.
 - [ ] All four public pages return HTTP 200: landing, `command_center.html`,

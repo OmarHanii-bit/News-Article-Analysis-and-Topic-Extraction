@@ -5,8 +5,8 @@ Project: News Article Analysis and Topic Extraction (Big Data Architecture)
 Author: 7-Member Big Data Engineering Team
 Purpose: Orchestrates the entire end-to-end Big Data pipeline from a single entry point:
          Environment Checks -> Data Generation -> MapReduce -> PySpark -> Hadoop Ecosystem ->
-         Real Corpus -> MongoDB -> Visualizations -> PowerPoint -> Offline HTML Dashboards ->
-         Word Report Export -> Unit Testing -> Streamlit Launch.
+         Real Corpus -> Live RSS -> Structured Streaming -> Supervised ML -> Visualizations ->
+         Offline Dashboard -> PowerPoint -> Word Report -> Unit Testing -> Streamlit Launch.
 """
 
 import os
@@ -262,14 +262,30 @@ def main():
         print("[*] Real corpus unavailable (offline). Skipping secondary dataset — canonical pipeline intact.")
 
     # Step 6: Live Multi-Publisher RSS Ingestion
-    print_step(6, "Live Multi-Publisher News RSS Ingestion Engine (NYT | BBC | CBS | NPR)")
-    success = run_command([sys.executable, "src/ingest_live_rss.py"], "Live RSS Harvester")
-    if not success:
-        print("[!] Live RSS harvest failed or was blocked; continuing with the committed live corpus.")
+    print_step(6, "Live Multi-Publisher News RSS Ingestion Engine (BBC | NYT | NPR)")
+    if "--live" in sys.argv:
+        success = run_command([sys.executable, "src/ingest_live_rss.py"],
+                              "Live RSS Harvester")
+        if not success:
+            print("[!] Live RSS harvest failed or was blocked; continuing with the "
+                  "committed live corpus.")
+    else:
+        print("[*] Offline default: using the committed live corpus and seed drop. "
+              "Pass --live to fetch fresh RSS.")
 
-    # Step 7: Real-Time Structured Streaming Pipeline Execution
-    print_step(7, "Real-Time PySpark Structured Streaming Pipeline & Volatility Alerting")
-    success = run_command([sys.executable, "src/streaming_news_pipeline.py", "--events", "25"], "Streaming Pipeline")
+    # Step 7: Genuine PySpark Structured Streaming Execution
+    print_step(7, "PySpark Structured Streaming — Cleaning, Dedup, Sentiment & Topic Inference")
+    success = run_command([
+        sys.executable, "src/streaming_news_pipeline.py",
+        "--available-now",
+        "--input", "data/live/seed/stream_input",
+        "--input", "data/live/stream_input",
+        "--sink", "data/live/processed_parquet",
+        "--checkpoint", "data/live/checkpoint",
+        "--alerts", "data/live/alerts.jsonl",
+        "--batch-log", "data/live/stream_batches.jsonl",
+        "--status-path", "data/live/live_status.json",
+    ], "Structured Streaming Pipeline")
     if not success: return
 
     # Step 8: Supervised benchmarks (Reuters scikit-learn + Spark MLlib Pipeline)
@@ -297,10 +313,8 @@ def main():
                           "Analytics Intelligence")
     if not success: return
 
-    # Step 12: Offline Interactive HTML Dashboards (one per corpus + command center)
-    print_step(12, "Offline Dashboards (Plotly Exports + Intelligence Command Center)")
-    success = run_command([sys.executable, "src/build_interactive_dashboard.py"], "HTML Dashboard Build")
-    if not success: return
+    # Step 12: Consolidated Offline Intelligence Command Center
+    print_step(12, "Offline Dashboard (Intelligence Command Center)")
     success = run_command([sys.executable, "src/build_command_center.py"], "Command Center Dashboard Build")
     if not success: return
 
@@ -318,7 +332,7 @@ def main():
     if not success: return
 
     # Step 15: Automated Tests (Final verification gate after all artifacts exist)
-    print_step(15, "Automated Test Suite Verification (130 Tests Across 14 Modules)")
+    print_step(15, "Automated Test Suite Verification (152 Tests Across 18 Modules)")
     if os.path.exists("tests/run_tests.py"):
         success = run_command([sys.executable, "tests/run_tests.py"], "Test Suite")
         if not success: return
@@ -344,19 +358,20 @@ def main():
     print("\nDeliverables Inventory:")
     print(f"  - Dataset (synthetic):  {data_csv} ({csv_count_label(data_csv)})")
     print(f"  - Dataset (real):       {real_csv} ({csv_count_label(real_csv, 'not generated')})")
-    print("  - Dataset (live RSS):   data/real_news/live_rss_articles.csv (270+ live NYT/BBC/CBS/NPR articles)")
+    print(f"  - Dataset (live RSS):   data/real_news/live_rss_articles.csv "
+          f"({csv_count_label('data/real_news/live_rss_articles.csv', 'not generated')})")
     print("  • MapReduce:            data/mapreduce_term_counts.tsv")
     print("  • PySpark Lake:         data/processed_parquet/ (Partitioned year/month)")
     print("  • PySpark Lake (real):  data/real_news/processed_parquet/ (Partitioned year/month)")
-    print("  • Streaming Sink:       data/streaming_parquet/ (PySpark structured streaming)")
+    print("  • Live Stream Sink:     data/live/processed_parquet/ (genuine RSS, checkpointed)")
+    print("  • Live Stream Status:   data/live/live_status.json")
     print("  • Supervised Metrics:   data/supervised_classification_metrics.json (92.57% Acc, 0.8423 Macro-F1)")
     print("  • MLOps Drift Monitor:  data/topic_drift_analysis.json (Quarterly JSD & PSI)")
     print("  • Multi-Node Cluster:   docker-compose-cluster.yml (10 distributed containers)")
     print("  • Hadoop Ecosystem:     data/hadoop_ecosystem/ (9 services, HDFS/Hive/HBase/Pig/Sqoop/Flume/Oozie/ZK)")
     print("  • MongoDB BSON:         data/mongodb_offline_collections/ (3 collections)")
     print("  • Visual Charts:        visualizations/ (300 DPI charts)")
-    print("  • HTML Dashboards:      dashboard/interactive_dashboard.html (synthetic)")
-    print("                          dashboard/interactive_dashboard_real.html (Reuters, self-contained)")
+    print("  • Offline Dashboard:    dashboard/command_center.html (synthetic + Reuters corpus filter)")
     print("  • PowerPoint:           presentation/News_Article_Analysis_Presentation.pptx")
     print("  • Word Report:          PROJECT_REPORT.docx (Markdown original untouched)")
     print("  • Notebook:             notebooks/News_Article_Analysis_Pipeline.ipynb (executed)")

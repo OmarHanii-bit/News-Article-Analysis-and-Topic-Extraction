@@ -10,9 +10,9 @@ import sys
 import os
 import time
 
-# The full verification suite comprises 130 automated tests across 14 modules.
+# The full verification suite comprises 152 automated tests across 18 modules.
 # Any significant drop in test discovery or mass-skipping must immediately fail CI.
-MIN_EXPECTED_TESTS = 130
+MIN_EXPECTED_TESTS = 152
 
 def run_all_tests():
     print("=" * 80)

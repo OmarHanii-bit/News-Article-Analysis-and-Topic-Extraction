@@ -7,10 +7,12 @@ This folder holds focused technical notes that would otherwise bloat the report.
 | Document | Purpose | Related report section |
 |---|---|---|
 | [`../PROJECT_REPORT.md`](../PROJECT_REPORT.md) | Concise submission report aligned to the ten assignment sections | §1-§10 |
-| [`../SUBMISSION_MANIFEST.md`](../SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist | §1-§10 |
-| [`DASHBOARD_VERIFICATION.md`](DASHBOARD_VERIFICATION.md) | 12 views × 2 corpora, 12 filter interactions, screenshots and the selector regression | §6 |
+| [`../SUBMISSION_MANIFEST.md`](../SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist | §1–§10 |
+| [`../TEAM_ROLES.md`](../TEAM_ROLES.md) | Read-only seven-member hybrid ownership map, revision briefs and sign-off sequence | §7 |
+| [`HYBRID_ARCHITECTURE.md`](HYBRID_ARCHITECTURE.md) | Historical + live design, dedup/checkpoint contract, model reuse, 12-scenario verification matrix and limitations | §3-§6 |
 | [`SCALABILITY_AND_KAGGLE.md`](SCALABILITY_AND_KAGGLE.md) | Measured 50k-article benchmark, projection method, and Kaggle ingestion commands | §5.5, §8 |
-| [`SHARING.md`](SHARING.md) | Publish the static dashboards on GitHub Pages; optional Streamlit Cloud and Docker deployment | §8 |
+| [`DASHBOARD_VERIFICATION.md`](DASHBOARD_VERIFICATION.md) | 6 sections × 3 modes + 12 legacy deep-dives, 12 filter interactions, live monitoring and the selector regression | §6 |
+| [`SHARING.md`](SHARING.md) | Publish the static Command Center on GitHub Pages; optional Streamlit Cloud and Docker deployment | §8 |
 | [`../README.md`](../README.md) | Quick start, repository map, execution methods, evidence summary | §8 |
 | [`../EXECUTION_GUIDE.md`](../EXECUTION_GUIDE.md) | All-in-one runbook for every component, Streamlit, static dashboards, Docker, tests and troubleshooting | §8 |
 | [`../presentation/slide_deck_outline.md`](../presentation/slide_deck_outline.md) | 17-slide speaker notes, demo runbook and Q&A defense answers | §7 |
@@ -29,7 +31,9 @@ without re-running the pipeline:
 - `data/scale_benchmark.json` — throughput measurements and labelled projections.
 - `data/supervised_classification_metrics.json` — Reuters ground-truth results.
 - `data/topic_drift_analysis.json` — quarterly JSD/PSI monitoring.
-- `data/real_news/live_rss_provenance.json` — live-feed provenance.
+- `data/real_news/live_rss_provenance.json` — live-feed provenance, collection runs and last successful collection.
+- `data/real_news/live_rss_articles.csv` / `data/live/processed_parquet/` — 521 genuine RSS rows and their VADER/topic inference.
+- `data/live/live_status.json` / `data/live/alerts.jsonl` — checkpoint, batch audit and 172 negative-sentiment alerts.
 - `data/visualization_manifest.json` — inventory of the 14 static charts.
 
 ## Regenerating documentation

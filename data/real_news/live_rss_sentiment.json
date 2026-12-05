@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-02T09:28:51Z",
+  "generated_at": "2026-12-05T09:14:38Z",
   "source": "data/real_news/live_rss_articles.csv",
   "method": "NLTK VADER compound polarity on title + RSS description; positive >= 0.05, negative <= -0.05, else neutral",
-  "n": 289,
+  "n": 521,
   "overall": {
-    "mean": -0.0909,
+    "mean": -0.1058,
     "median": 0.0,
-    "std": 0.5083,
-    "ci95_low": -0.1463,
-    "ci95_high": -0.0321,
+    "std": 0.5882,
+    "ci95_low": -0.1528,
+    "ci95_high": -0.0573,
     "bootstrap_resamples": 1000,
-    "positive": 112,
-    "neutral": 37,
-    "negative": 140
+    "positive": 196,
+    "neutral": 80,
+    "negative": 245
   },
   "by_publisher": [
     {
       "publication": "NPR News",
-      "articles": 28,
-      "mean_sentiment": 0.0008,
-      "positive": 14,
-      "neutral": 4,
-      "negative": 10
-    },
-    {
-      "publication": "The New York Times",
-      "articles": 141,
-      "mean_sentiment": -0.0895,
-      "positive": 54,
-      "neutral": 12,
-      "negative": 75
+      "articles": 54,
+      "mean_sentiment": 0.0578,
+      "positive": 27,
+      "neutral": 8,
+      "negative": 19
     },
     {
       "publication": "BBC News",
-      "articles": 90,
-      "mean_sentiment": -0.1122,
-      "positive": 32,
-      "neutral": 16,
-      "negative": 42
+      "articles": 165,
+      "mean_sentiment": -0.1131,
+      "positive": 60,
+      "neutral": 29,
+      "negative": 76
+    },
+    {
+      "publication": "The New York Times",
+      "articles": 272,
+      "mean_sentiment": -0.131,
+      "positive": 97,
+      "neutral": 38,
+      "negative": 137
     },
     {
       "publication": "CBS News",
       "articles": 30,
-      "mean_sentiment": -0.1192,
+      "mean_sentiment": -0.132,
       "positive": 12,
       "neutral": 5,
       "negative": 13
@@ -50,66 +50,66 @@
   ],
   "top_positive": [
     {
+      "title": "Head of Nobel Peace Prize committee won't get second term in rare move",
+      "publication": "NPR News",
+      "sentiment_polarity": 0.975,
+      "url": "https://www.npr.org/2026/12/04/nx-s1-6064747/head-nobel-peace-prize-ousted"
+    },
+    {
+      "title": "Silly, practical or thoughtful - what makes the best Secret Santa gift?",
+      "publication": "BBC News",
+      "sentiment_polarity": 0.9587,
+      "url": "https://www.bbc.co.uk/news/articles/c8e39xwq0q35o?at_medium=RSS&at_campaign=rss"
+    },
+    {
       "title": "DealBook Summit 2026: Help Wanted to Succeed in an A.I. World",
       "publication": "The New York Times",
-      "sentiment_polarity": 0.9186,
+      "sentiment_polarity": 0.9578,
       "url": "https://www.nytimes.com/2026/11/24/business/dealbook/work-jobs-task-force.html"
+    },
+    {
+      "title": "Norway’s Governing Party Ousts Chair of Nobel Peace Prize Committee",
+      "publication": "The New York Times",
+      "sentiment_polarity": 0.9468,
+      "url": "https://www.nytimes.com/2026/12/02/world/europe/norway-nobel-committee.html"
     },
     {
       "title": "World Cup drove profits surge, says Marston's",
       "publication": "BBC News",
-      "sentiment_polarity": 0.9153,
+      "sentiment_polarity": 0.9403,
       "url": "https://www.bbc.co.uk/news/articles/cm7523pyk75lo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "title": "A U.N. Leader Focuses on the Deadly Problem of Road Safety",
-      "publication": "The New York Times",
-      "sentiment_polarity": 0.875,
-      "url": "https://www.nytimes.com/2026/11/24/world/women-leadership-road-safety-nneka-henry.html"
-    },
-    {
-      "title": "Colombia Marks 10 Years Since FARC Peace Deal: In Photos",
-      "publication": "The New York Times",
-      "sentiment_polarity": 0.8674,
-      "url": "https://www.nytimes.com/2026/11/23/world/americas/colombia-farc-peace-deal.html"
-    },
-    {
-      "title": "U.N. Fails to Regulate Lethal Autonomous Weapons, but Plans to Try Again",
-      "publication": "The New York Times",
-      "sentiment_polarity": 0.8608,
-      "url": "https://www.nytimes.com/2026/11/21/world/europe/un-lethal-autonomous-weapons.html"
     }
   ],
   "top_negative": [
     {
+      "title": "She spent millions on her ex-husband and his family - then they brutally killed her",
+      "publication": "BBC News",
+      "sentiment_polarity": -0.9865,
+      "url": "https://www.bbc.co.uk/news/articles/cw987pe0mj3go?at_medium=RSS&at_campaign=rss"
+    },
+    {
       "title": "Lies, a disguise and surfboard bags: how a jealous Sydney policeman tried to cover up double murder",
       "publication": "BBC News",
-      "sentiment_polarity": -0.9618,
+      "sentiment_polarity": -0.985,
       "url": "https://www.bbc.co.uk/news/articles/cmrrg749d02do?at_medium=RSS&at_campaign=rss"
     },
     {
       "title": "Pope Francis' diary reveals he had visions of the devil, saw gates of Hell",
       "publication": "CBS News",
-      "sentiment_polarity": -0.9531,
+      "sentiment_polarity": -0.9783,
       "url": "https://www.cbsnews.com/video/late-pope-francis-diary-reveals-he-had-visions-of-the-devil/"
     },
     {
       "title": "Dad who discovered daughter's murder on Facebook feels ignored by South African police",
       "publication": "BBC News",
-      "sentiment_polarity": -0.9325,
+      "sentiment_polarity": -0.9682,
       "url": "https://www.bbc.co.uk/news/articles/cqglr0d5jejxo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "title": "My family died in Ukraine. My mum blamed Zelensky's troops - the truth is complicated",
+      "title": "Five killed in explosion at Russian nuclear centre, officials say",
       "publication": "BBC News",
-      "sentiment_polarity": -0.93,
-      "url": "https://www.bbc.co.uk/news/articles/cw24e17v9e51o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "title": "Behind China’s A.I. Anxieties, Fear of a Nuclear Checkmate",
-      "publication": "The New York Times",
-      "sentiment_polarity": -0.9272,
-      "url": "https://www.nytimes.com/2026/11/23/world/asia/china-us-nuclear-ai.html"
+      "sentiment_polarity": -0.9643,
+      "url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss"
     }
   ]
 }

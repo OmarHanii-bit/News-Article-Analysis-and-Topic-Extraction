@@ -17,7 +17,7 @@
 |---|---|---|
 | **Submission report (recommended for grading)** | [`PROJECT_REPORT.md`](PROJECT_REPORT.md) · [`PROJECT_REPORT.docx`](PROJECT_REPORT.docx) | Concise, assignment-aligned report (Sections 1–10, ~3,000 words) |
 | **Presentation** | [`presentation/News_Article_Analysis_Presentation.pptx`](presentation/News_Article_Analysis_Presentation.pptx) | 17-slide, 7-speaker defense deck |
-| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 12-view Streamlit app + 3 offline HTML dashboards |
+| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 6-section Historical / Live / Combined Streamlit workspace + one consolidated offline Command Center |
 | **Reproduction** | [`EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md) | Copy-paste runbook for every stage |
 | **Submission manifest** | [`SUBMISSION_MANIFEST.md`](SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist |
 
@@ -27,20 +27,20 @@
 
 ## 📋 Project Summary
 
-This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: **the 9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus design** (6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every dashboard, one-click orchestrators, an automated **130-test** suite, a 17-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), streaming Kaggle ingestion, and Docker multi-container deployment.
+This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: **the 9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus historical design** (6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every historical dashboard, one-click orchestrators, an automated **152-test** suite, a 17-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), and a **genuine RSS → PySpark Structured Streaming hybrid layer** that adds 521 deduplicated live BBC / NYT / NPR articles without retraining the fitted models or overwriting historical data.
 
 ---
 
 ## 🌐 Public Dashboards (no server required)
 
-The three static dashboards are published from `dashboard/` by the
+The static dashboard is published from `dashboard/` by the
 **Publish Dashboards** GitHub Actions workflow:
 
 | Dashboard | Public link | What it shows |
 |---|---|---|
-| **Intelligence Command Center** | [command_center.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/command_center.html) | Dark-mode topic clusters, brushable velocity timeline, entity sentiment, cross-filtered feed and slide-over article inspector |
-| **Synthetic benchmark** | [interactive_dashboard.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard.html) | Ten offline Plotly figures (seven core + three analytics-intelligence) for the 6,000-article synthetic benchmark corpus |
-| **Reuters wire** | [interactive_dashboard_real.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard_real.html) | The same ten figures for the 10,712-article real corpus |
+| **Intelligence Command Center** | [command_center.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/command_center.html) | Dark-mode topic clusters, brushable velocity timeline, entity sentiment, cross-filtered feed and slide-over article inspector; built-in Synthetic / Reuters corpus filter |
+| **Legacy synthetic URL** | [interactive_dashboard.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard.html) | Lightweight redirect kept alive for the old submission link; opens the consolidated Command Center |
+| **Legacy Reuters URL** | [interactive_dashboard_real.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard_real.html) | Lightweight redirect kept alive for the old submission link; opens the consolidated Command Center |
 
 Landing page: **https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/**
 
@@ -59,8 +59,10 @@ Docker and LAN sharing are in [`docs/SHARING.md`](docs/SHARING.md).
 | **3** | **Yasmine Mohamed** | **692400546** | **PySpark Distributed Engineer** | PySpark 7-stage pipeline + Stage 4b unsupervised LDA cross-validation, YARN cluster configuration, explicit `StructType` schema enforcement, Parquet lakehouse (`src/spark_pipeline.py`) |
 | **4** | **Shehab Osama** | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Distributed TF-IDF vectorization, PySpark MLlib LDA + k-sweep/3-fold unsupervised CV, VADER sentiment UDF, Spark MLlib logistic-regression pipeline with 3-fold supervised `CrossValidator` (`src/supervised_classifier.py`, `src/lda_topic_selection.py`) |
 | **5** | **Mohamed Ibrahim** | **692300381** | **NoSQL & MongoDB Specialist** | MongoDB polymorphic document modeling, BSON schema design, compound B-tree & text search indexes, aggregation pipelines (`src/mongo_loader.py`) |
-| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, 12-view Streamlit dashboard, LDA-posterior-joined Command Center + static HTML dashboards, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`, `src/build_interactive_dashboard.py`) |
-| **7** | **Mazen Salem** | **692400708** | **QA, Benchmarking & Presentation Lead** | Automated 130-test suite, scale benchmark, temporal forecast evaluation, topic-drift monitoring, 17-slide PowerPoint deck, CI/Pages verification (`tests/`, `presentation/`, `.github/workflows/`) |
+| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, six-section Historical/Live/Combined Streamlit workspace, live monitoring and auto-refresh, LDA-posterior-joined Command Center, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`) |
+| **7** | **Mazen Salem** | **692400708** | **QA, Benchmarking & Presentation Lead** | Automated 152-test suite, scale benchmark, temporal forecast evaluation, topic-drift monitoring, 17-slide PowerPoint deck, CI/Pages verification (`tests/`, `presentation/`, `.github/workflows/`) |
+
+The read-only hybrid ownership map — what each member owns, what changed in the live release, and the final verification each member signs off — is in [`TEAM_ROLES.md`](TEAM_ROLES.md).
 
 ---
 
@@ -82,7 +84,7 @@ c:\News Article Analysis and Topic Extraction\
 ├── .editorconfig                      # Cross-editor formatting rules
 ├── .gitattributes                     # LF/CRLF normalisation and binary asset rules
 ├── .gitignore                         # Excludes regenerable intermediates & secrets
-├── .github/workflows/ci.yml           # GitHub Actions: compile, regenerate, run 130 tests
+├── .github/workflows/ci.yml           # GitHub Actions: compile, regenerate, run 152 tests
 ├── .github/workflows/pages.yml        # GitHub Actions: publish dashboard/ to GitHub Pages
 ├── .streamlit/config.toml             # Obsidian-dark Streamlit theme + headless server
 ├── requirements.txt                   # Flexible runtime dependencies (lower bounds)
@@ -106,7 +108,16 @@ c:\News Article Analysis and Topic Extraction\
 │   │   ├── processed_parquet/         # Real-corpus lakehouse (/year=YYYY/month=MM/)
 │   │   ├── pipeline_analytics_summary.json # Real-corpus LDA results (auto-derived labels)
 │   │   ├── analytics_intelligence.json # Real-corpus specificity/trends/statistics/insights
+│   │   ├── live_rss_articles.csv      # 521 genuine RSS rows (16 columns, append-only)
+│   │   ├── live_rss_provenance.json   # Collection runs, feeds, last successful collection
+│   │   ├── live_rss_sentiment.json    # VADER summary for the 521-row live snapshot
 │   │   └── provenance.json            # Full provenance: source, licence, counts, sha256
+│   ├── live/                          # HYBRID LIVE LAYER (additive, never overwrites history)
+│   │   ├── processed_parquet/         # 521 deduplicated RSS rows + VADER/topic inference
+│   │   ├── live_status.json           # Checkpoint, batch audit, totals, model source
+│   │   ├── alerts.jsonl               # Negative-sentiment alerts (172 triggers)
+│   │   ├── collection_status.json     # Per-feed fetch status and malformed counts
+│   │   └── seed/stream_input/         # 289-row committed JSONL seed for offline replay
 │   ├── hadoop_ecosystem/              # FULL HADOOP ECOSYSTEM EVIDENCE (the 9-module Hadoop ecosystem stack)
 │   │   ├── hdfs/                      # Simulated HDFS: 3 DataNodes, blocks, NameNode fsimage
 │   │   ├── cluster/                   # core-site/hdfs-site/yarn-site/mapred-site XML + capacity plan
@@ -134,11 +145,11 @@ c:\News Article Analysis and Topic Extraction\
 │   ├── generate_sample_data.py        # Baseline dataset synthesizer (6,000 full-text articles)
 │   ├── ingest_kaggle_real.py          # Kaggle streaming chunked ingestion adapter
 │   ├── ingest_real_news.py            # Real-corpus ingestion (NLTK Reuters / 20 Newsgroups)
-│   ├── ingest_live_rss.py             # Live multi-publisher RSS ingestion (NYT, BBC, CBS, NPR)
+│   ├── ingest_live_rss.py             # Genuine append-only RSS ingestion (BBC, NYT, NPR) + provenance
+│   ├── streaming_news_pipeline.py     # PySpark Structured Streaming: clean, dedup, VADER, topic reuse
 │   ├── spark_pipeline.py              # 7-stage PySpark pipeline + Stage 4b unsupervised LDA CV (corpus-agnostic CLI)
-│   ├── streaming_news_pipeline.py     # PySpark Structured Streaming engine & breaking news alerting
 │   ├── supervised_classifier.py       # Reuters sklearn benchmark + Spark MLlib Pipeline (dual-corpus)
-  ├── analytics_intelligence.py      # Specificity, trends, patterns, tests, allocation, insights
+│   ├── analytics_intelligence.py      # Specificity, trends, patterns, tests, allocation, insights
 │   ├── topic_drift_monitor.py         # MLOps concept drift monitoring (Jensen-Shannon & PSI)
 │   ├── lda_topic_selection.py         # Reproducible k sweep (data/lda_k_sweep.json; knee selects k=3, production keeps k=6)
 │   ├── temporal_forecast_eval.py      # Held-out 2024->2025 topic-volume forecast (baseline vs trend)
@@ -149,8 +160,7 @@ c:\News Article Analysis and Topic Extraction\
 │   ├── visualize_analytics.py         # 6-chart publication visualization suite (300 DPI)
 │   ├── generate_presentation_pptx.py  # 17-slide PowerPoint deck generator (python-pptx)
 │   ├── dashboard.py                   # Interactive Streamlit executive web dashboard
-│   ├── build_interactive_dashboard.py # Self-contained offline Plotly HTML dashboard generator
-│   ├── build_command_center.py        # Dark-mode Command Center dashboard builder (JSON payload + HTML)
+│   ├── build_command_center.py        # Consolidated dark-mode Command Center builder (JSON payload + HTML)
 │   ├── export_report_docx.py          # Markdown -> Word (.docx) report exporter (python-docx)
 │   ├── hadoop/                        # FULL HADOOP ECOSYSTEM IMPLEMENTATION
 │   │   ├── run_hadoop_ecosystem.py    # Master orchestrator for all 9 ecosystem services
@@ -172,11 +182,11 @@ c:\News Article Analysis and Topic Extraction\
 │   └── News_Article_Analysis_Pipeline.ipynb # Executed Jupyter Notebook (38 cells: 16 code + 22 Markdown)
 │
 ├── dashboard/
-│   ├── index.html                     # Dark landing page linking all three dashboards
-│   ├── command_center.html            # Intelligence Command Center (self-contained, ~2 MB)
+│   ├── index.html                     # Dark landing page: Command Center + live Streamlit handoff
+│   ├── command_center.html            # Intelligence Command Center (self-contained, ~2 MB, 3,110 rows)
 │   ├── command_center.template.html   # Source template (CSS/JS) for the Command Center builder
-│   ├── interactive_dashboard.html     # Self-contained offline Plotly dashboard, synthetic corpus (5.0 MB)
-│   ├── interactive_dashboard_real.html # Same dashboard for the real Reuters corpus (5.1 MB)
+│   ├── interactive_dashboard.html     # Legacy URL kept alive as a ~2 KB redirect to command_center.html
+│   ├── interactive_dashboard_real.html # Legacy URL kept alive as a ~2 KB redirect to command_center.html
 │   └── .nojekyll                      # Serve dashboard/ as-is on GitHub Pages
 │
 ├── scripts/
@@ -185,24 +195,28 @@ c:\News Article Analysis and Topic Extraction\
 ├── docs/
 │   ├── README.md                      # Documentation index and evidence map
 │   ├── SHARING.md                     # GitHub Pages, Streamlit Cloud, Docker and LAN sharing
-│   ├── DASHBOARD_VERIFICATION.md      # 12 views x 2 corpora, 12 filters, screenshots and regression
+│   ├── DASHBOARD_VERIFICATION.md      # 6 sections x 3 modes + 12 legacy deep-dives, filters and regression
 │   ├── screenshots/                   # Live Streamlit evidence (Command Center, LDA view)
 │   └── SCALABILITY_AND_KAGGLE.md      # Proof-of-concept vs production scale; Kaggle ingest commands
 │
-├── tests/                             # Automated Test Suite (130/130 Passing)
+├── tests/                             # Automated Test Suite (152/152 Passing)
 │   ├── run_tests.py                   # Unified test runner
 │   ├── test_mapreduce.py              # MapReduce regex, stopwords & bigram unit tests
 │   ├── test_spark_schema.py           # StructType schema & VADER sentiment UDF tests
 │   ├── test_mongo_schema.py           # BSON document integrity & indexing tests
 │   ├── test_hadoop_ecosystem.py       # HDFS/YARN/Hive/HBase/Pig/Sqoop/Flume/Oozie/ZooKeeper tests
-│   ├── test_dashboard.py              # Streamlit app + offline Plotly HTML dashboard regression tests
+│   ├── test_dashboard.py              # Streamlit app + consolidated Command Center regression tests
+│   ├── test_live_collector.py         # RSS parsing, append-only dedup, retries, provenance
+│   ├── test_live_streaming.py         # Real Spark query, checkpoint restart, idempotent sink
+│   ├── test_hybrid_dashboard.py       # Six sections x three data modes, live status, empty states
 │   ├── test_data_integrity.py         # Dataset, Parquet, and asset integrity tests (data-driven)
 │   ├── test_ingest_kaggle.py          # Kaggle adapter: column mapping, chunked streaming, CLI contract
 │   ├── test_lda_topic_selection.py    # Held-out split determinism & k-selection/validation logic (Spark-free)
 │   ├── test_scale_benchmark.py        # Projection math, byte formatting & JSON schema (offline)
 │   ├── test_temporal_forecast_eval.py # Series construction, MAE/RMSE/MAPE & time-split tests (offline)
 │   ├── test_supervised_classifier.py  # Reuters ground-truth split, metric bounds & artifact contract
-│   ├── test_live_rss_and_streaming.py # RSS parsing, provenance and streaming alert/schema tests
+│   ├── test_live_rss_and_streaming.py # Committed 521-row RSS, live sink, status and alerts
+│   ├── test_portability.py            # Windows/macOS/Linux contracts + iOS/Android viewport checks
 │   ├── test_topic_drift_monitor.py    # JSD/PSI maths, quarterly windows & alert thresholds
 │   └── test_command_center.py         # Command Center payload contract, topic/entity counts & HTML build
 │
@@ -251,7 +265,7 @@ Three of the seventeen 300 DPI charts in the gallery (`src/visualize_analytics.p
 
 ![Publisher by topic heatmap](visualizations/publisher_topic_heatmap.png)
 
-> Run `streamlit run src/dashboard.py` for the fully interactive versions: drag-to-zoom sentiment box plots, semantic topic treemaps, the corpus switcher, analytics intelligence, and the Hadoop ecosystem evidence panel. The self-contained offline HTML files (`dashboard/interactive_dashboard.html`, `dashboard/interactive_dashboard_real.html`) reproduce ten Plotly figures, KPI cards, the decision and intelligence panels, but **do not** include the semantic treemaps or the corpus switcher — those exist only in Streamlit. The dark-mode [`dashboard/command_center.html`](dashboard/command_center.html) adds a cross-filtered topic map, entity bars and a slide-over article inspector; its Streamlit twin reads the payload island already embedded in `dashboard/command_center.html`, so the first paint is instant instead of rebuilding the 3,110-article feed. Start from the landing page `dashboard/index.html`, and see `presentation/architecture.png` for the rendered end-to-end architecture diagram (report §3.1).
+> Run `streamlit run src/dashboard.py` for the fully interactive hybrid workspace: Historical / Live / Combined modes, drag-to-zoom sentiment box plots, semantic topic treemaps, the corpus switcher, analytics intelligence, live collection status and the Hadoop ecosystem evidence panel. The single consolidated offline page [`dashboard/command_center.html`](dashboard/command_center.html) keeps the cross-filtered topic map, entity bars and slide-over article inspector; the old `interactive_dashboard*.html` URLs are now lightweight redirects to it. Start from the landing page `dashboard/index.html`, and see `presentation/architecture.png` for the rendered end-to-end architecture diagram (report §3.1).
 
 ---
 
@@ -262,7 +276,7 @@ Beyond descriptive dashboards, five reproducible experiments back the analytical
 - **Analytics intelligence (`src/analytics_intelligence.py`):** computes topic specificity and category purity, per-source profiles (including publisher HHI and effective-source count, with source-lift suppressed for the single-publisher Reuters corpus), three-month momentum against a nine-month baseline, pattern discovery (topic co-movement, source lift, term Jaccard), non-parametric statistics (Kruskal-Wallis, chi-square/Cramér's V, Spearman, bootstrap CIs), the descriptive → diagnostic → predictive → prescriptive framework, a transparent 40-hour review-capacity allocation, and generated decision insights for both corpora. Evidence: `data/analytics_intelligence.json`, `data/real_news/analytics_intelligence.json`; the Streamlit "Analytics Intelligence" view and both static HTML dashboards read these files directly.
 - **Topic-count selection & unsupervised CV (`src/lda_topic_selection.py`, Stage 4b of `src/spark_pipeline.py`):** a k sweep over 3–12 with UMass coherence, held-out perplexity and topic overlap on a 438-term feature space. The statistical knee selects k=3; production retains k=6 for interpretability and cross-corpus comparability. A 3-fold cross-validation at the production k=6 gives **4.9332 ± 0.0058** held-out log perplexity on the synthetic corpus (folds 4.9287 / 4.9296 / 4.9414) and **7.2349 ± 0.0306** on Reuters (folds 7.2213 / 7.2060 / 7.2773), so the deployed topic count is stable across folds. The CV-inclusive pipeline runtime is **174.25 s** synthetic / **228.39 s** Reuters; the fit-only pre-CV baseline was **52.08 s** / **68.4 s**. Since 2026-12-03 the same CV runs as **Stage 4b of every production pipeline execution** and is written to `model_selection.unsupervised_cross_validation` in both summaries; the standalone sweep remains available for per-k selection evidence. Full reconciliation in `data/lda_selection_note.md`; chart `visualizations/lda_k_sweep.png`.
 - **Held-out temporal forecast (`src/temporal_forecast_eval.py`):** strict 2024-train / 2025-test split comparing a naive persistence baseline against a fitted linear trend. Honest result: the naive baseline is stronger overall (macro MAE 10.03 vs 10.72), a defensible negative finding given only 24 monthly points and Reuters' derived dates. Metrics in `data/temporal_forecast_evaluation.json`; chart `visualizations/temporal_forecast_evaluation.png`.
-- **Live RSS sentiment (`data/real_news/live_rss_sentiment.json`):** the same VADER function applied to the 289-article multi-publisher RSS sample yields mean **−0.0909** (95% CI −0.1463 to −0.0321): **140 negative, 112 positive, 37 neutral**, with publisher means from −0.1192 (CBS News) to +0.0008 (NPR News). This is the expected hard-news negativity skew; it is descriptive only because the feeds are unbalanced.
+- **Live RSS sentiment (`data/real_news/live_rss_sentiment.json`):** the same VADER function applied to the 521-article multi-publisher RSS snapshot yields mean **−0.1058** (95% CI −0.1528 to −0.0573): **245 negative, 196 positive, 80 neutral**, with publisher means from −0.1320 (CBS News) to +0.0578 (NPR News). This is the expected hard-news negativity skew; it is descriptive only because the feeds are unbalanced.
 - **Scale benchmark (`src/scale_benchmark.py`):** a measured 50,000-article run at 10,108 rows/s (45 MiB CSV → 7.3 MiB Snappy Parquet), with a clearly labelled linear projection to 143k (~14 s) and 2.7M articles (~4.45 min). No Kaggle download was attempted (no credentials/client available). Details in `docs/SCALABILITY_AND_KAGGLE.md`; measurements in `data/scale_benchmark.json`.
 
 Regenerate all evidence: `python src/analytics_intelligence.py --corpus all`, `python src/lda_topic_selection.py`, `python src/temporal_forecast_eval.py`, `python src/scale_benchmark.py`.
@@ -275,12 +289,64 @@ Report §9.1 discloses the project's initial boundaries; §9.2 shows how five of
 
 - **Supervised ground truth (`src/supervised_classifier.py`):** 9,549 Reuters-21578 articles across 17 editorial categories → **92.57% test accuracy**, **0.8423 macro-F1**, **0.8515 5-fold CV macro-F1** (Linear SVM/SGD). Evidence: `data/supervised_classification_metrics.json`, `visualizations/supervised_model_comparison.png`, `visualizations/supervised_confusion_matrix.png`.
 - **Required Spark MLlib Pipeline (`src/supervised_classifier.py --spark-ml`):** one explicit 11-stage `Pipeline` — `StringIndexer → RegexTokenizer → StopWordsRemover → CountVectorizer → IDF → StringIndexer → OneHotEncoder → VectorAssembler → StandardScaler → VectorAssembler → LogisticRegression` — trained on **both** corpora. Synthetic benchmark: **1.0000 accuracy / 1.0000 macro-F1** (template-separable correctness check). Real Reuters: **0.9257 accuracy / 0.8411 macro-F1 / 0.9250 weighted-F1** across 17 classes. A Spark MLlib `CrossValidator` (3 folds, `regParam ∈ {0.01, 0.05, 0.1, 0.5}`) selected `regParam=0.01` for Reuters with a **0.9265 mean validation F1** (synthetic: 1.0000); the held-out test split stayed untouched. Evidence: `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`; five regression tests in `tests/test_supervised_classifier.py`.
-- **Live multi-publisher RSS (`src/ingest_live_rss.py`):** 289 genuine articles from NYT, BBC, CBS and NPR with real RFC-822 timestamps and URLs. Evidence: `data/real_news/live_rss_articles.csv`, `data/real_news/live_rss_provenance.json`.
-- **Structured Streaming (`src/streaming_news_pipeline.py`):** drop-folder micro-batches, schema validation, VADER scoring, breaking-news alerts at sentiment ≤ −0.35 and a checkpointed Parquet sink (`data/streaming_parquet/`).
+- **Live multi-publisher RSS (`src/ingest_live_rss.py`):** **521 genuine articles** from BBC, The New York Times and NPR, with real RFC-822 timestamps, canonical URLs, collection timestamps and provenance. The original seed also retains 30 CBS rows. Evidence: `data/real_news/live_rss_articles.csv`, `data/real_news/live_rss_provenance.json`.
+- **Spark Structured Streaming (`src/streaming_news_pipeline.py`):** a genuine local file-source query with `availableNow`, schema validation, 7-day watermark + `dropDuplicates(article_id)`, reused VADER and LDA term-overlap inference, breaking-news alerts at sentiment ≤ −0.35, checkpointing and an idempotent Parquet sink (`data/live/processed_parquet/`). Verified: **521 rows, 0 duplicates, 172 alerts**, restart stayed at 521.
 - **Topic-drift monitoring (`src/topic_drift_monitor.py`):** quarterly Jensen-Shannon divergence and PSI over eight windows (max baseline JSD 0.0375, max quarter-over-quarter JSD 0.0650, max PSI 0.0113). Evidence: `data/topic_drift_analysis.json`, `visualizations/topic_drift_monitoring.png`.
 - **Cluster IaC (`docker-compose-cluster.yml`):** 10 containers — NameNode, 3 DataNodes, YARN ResourceManager, 2 NodeManagers, Spark master, 2 workers and MongoDB.
 
 Reproduce them with `python src/supervised_classifier.py --all`, `python src/ingest_live_rss.py`, `python src/streaming_news_pipeline.py` and `python src/topic_drift_monitor.py`.
+
+---
+
+## 🔄 Hybrid Live Layer (Genuine RSS + Spark Structured Streaming)
+
+The hybrid layer is additive: the committed historical corpus and every batch
+result stay untouched, while genuine newly published articles flow through a
+separate, checkpointed live path. Full design and verification matrix:
+[`docs/HYBRID_ARCHITECTURE.md`](docs/HYBRID_ARCHITECTURE.md).
+
+```
+BBC / NYT / NPR RSS
+  -> src/ingest_live_rss.py        # append-only CSV + provenance + JSONL
+  -> data/live/seed/stream_input/  # or a fresh drop folder
+  -> src/streaming_news_pipeline.py# Spark availableNow, clean, watermark, dedup
+  -> data/live/processed_parquet/  # VADER + reused LDA term-overlap inference
+  -> Streamlit Historical / Live / Combined modes
+```
+
+**Run it:**
+
+```bash
+# Offline-safe replay of the committed 289-row seed (no network)
+python src/streaming_news_pipeline.py
+
+# Genuine refresh from the public feeds, then stream the new rows
+python src/ingest_live_rss.py
+python src/streaming_news_pipeline.py \
+  --input data/live/stream_input \
+  --sink data/live/processed_parquet \
+  --checkpoint data/live/checkpoint
+
+# Or let the orchestrator opt in explicitly
+python run_all.py --live
+```
+
+**Guarantees and evidence:**
+
+| Concern | Implementation | Evidence |
+|---|---|---|
+| Unique IDs | `RSS_<hash>`; historical IDs remain `ART_...` | 521/521 unique live IDs |
+| Duplicate prevention | ID + normalised URL in the collector; 7-day watermark + `dropDuplicates`; idempotent snapshot merge | 48 duplicates rejected in the last collection; 0 duplicate sink IDs |
+| History protection | Live writes only to `data/real_news/live_rss_articles.csv` and `data/live/` | Historical SHA-256 guards in `tests/test_live_collector.py` |
+| Restart recovery | Spark checkpoint in `data/live/checkpoint/` | Replay test stays at the same row count |
+| Outages / malformed rows | Bounded retries, 429 handling, per-feed status, malformed counter | Mocked outage and malformed tests |
+| Model reuse | VADER + fitted LDA term dictionary; no retraining | `topic_method = term-overlap`, `sentiment_compound` on every live row |
+| Live visibility | Collection status, last success, batch audit, alerts | `data/live/live_status.json`, `data/live/alerts.jsonl` |
+
+The dashboard labels every row as **Synthetic benchmark**, **Reuters wire** or
+**Live RSS**. Live topic assignment is explicitly term-overlap against the
+fitted LDA topics, not a new posterior; live sentiment is descriptive because
+the RSS feed mix is unbalanced and has no live ground truth.
 
 ---
 
@@ -292,10 +358,10 @@ Reproduce them with `python src/supervised_classifier.py --all`, `python src/ing
 |---|---|---|---|---|
 | **Synthetic benchmark — 6,000 articles** | **Synthetic. Not Reuters and not Kaggle data.** Generated by our own template synthesizer | `src/generate_sample_data.py` (seed 42); 12-column schema modeled on Kaggle's *All the News* | Project code is MIT; no third-party article text is included | `data/raw_news_articles.csv` (SHA-256 `5b404997…41ca6b2`), 6,000 rows |
 | **Reuters-21578 — 10,712 articles** | **Genuine Reuters newswire text** | NLTK `reuters` corpus: <https://www.nltk.org/nltk_data/> (original archive: <https://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html>); ingested by `src/ingest_real_news.py` | Copyright Reuters Ltd.; free distribution **for research purposes only**. Cite “Reuters-21578, Distribution 1.0” | `data/real_news/provenance.json` (SHA-256 `0c89e155…34f9f6d1`), 10,712 rows |
-| **Live RSS — 289 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of NYT, BBC, CBS and NPR, acquired 2026-11-25 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv` |
+| **Live RSS — 521 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of BBC, The New York Times and NPR; 30 CBS rows retained from the original seed; refreshed 2026-12-05 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv`, `data/live/processed_parquet/` |
 | **Kaggle “All the News”** | **Reference schema only — no Kaggle file is committed or used at grading time** | <https://www.kaggle.com/datasets/snapcrack/all-the-news> (canonical; sign-in/availability varies); public CSV mirror: <https://github.com/hyunwookshin/all_news_dataset_kaggle> | Kaggle dataset terms; verify the licence on the dataset page before reuse | 12-column schema in `PROJECT_REPORT.md` §2.2; adapter `src/ingest_kaggle_real.py` |
 
-**Authenticity statement.** Of the three corpora, only Reuters-21578 and the 289-article RSS sample contain genuine news text. The 6,000-article benchmark is synthetic and is labelled “Synthetic benchmark” in every report, dashboard and slide. No Kaggle data is redistributed; Kaggle is cited only as the schema reference.
+**Authenticity statement.** Of the three corpora, only Reuters-21578 and the 521-article live RSS snapshot contain genuine news text. The 6,000-article benchmark is synthetic and is labelled “Synthetic benchmark” in every report, dashboard and slide. No Kaggle data is redistributed; Kaggle is cited only as the schema reference.
 
 ### Definitions
 
@@ -340,16 +406,16 @@ Reproduce them with `python src/supervised_classifier.py --all`, `python src/ing
 | Problem | Symptom | Resolution | Verification |
 |---|---|---|---|
 | Compliance review: synthetic and genuine corpora were easy to conflate | A reader could mistake the 6,000-article benchmark for Reuters or Kaggle data | Added a source/attribution register with NLTK/UCI/Kaggle links, the Reuters research-only licence, the RSS publisher-copyright note, both SHA-256 hashes and an explicit “what is genuine vs synthetic” statement | `README.md` dataset section; `PROJECT_REPORT.md` §2; `data/real_news/provenance.json` |
-| Dashboard filters were only smoke-tested on the default view | A selector could crash on interaction without the test suite noticing | Ran 12 views × 2 corpora (24/24, 0 exceptions) and 12 filter interactions (0 exceptions); fixed the idempotency bug in the topic selector; strengthened the committed dashboard test | `docs/DASHBOARD_VERIFICATION.md`, `docs/screenshots/`, `tests/test_dashboard.py` |
-| LDA cluster IDs were being read as stable topic names | Charts/report could show a label attached to the wrong cluster after a re-run | Labels are assigned post-hoc from each cluster's majority `category`; `label_mode = majority-category`; cluster IDs remain model artifacts, labels are descriptive | `data/pipeline_analytics_summary.json` metadata; 14 unique charts and 3 dashboards regenerated; 130 tests |
+| Dashboard filters were only smoke-tested on the default view | A selector could crash on interaction without the test suite noticing | Ran 18 section × mode checks, 24 legacy view × corpus runs and 12 filter interactions (all 0 exceptions); fixed the idempotency bug in the topic selector; strengthened the committed dashboard test | `docs/DASHBOARD_VERIFICATION.md`, `docs/screenshots/`, `tests/test_dashboard.py`, `tests/test_hybrid_dashboard.py` |
+| LDA cluster IDs were being read as stable topic names | Charts/report could show a label attached to the wrong cluster after a re-run | Labels are assigned post-hoc from each cluster's majority `category`; `label_mode = majority-category`; cluster IDs remain model artifacts, labels are descriptive | `data/pipeline_analytics_summary.json` metadata; 14 unique charts and 1 consolidated dashboard regenerated; 152 tests |
 | Publisher shares were over-interpreted as editorial bias | A synthetic corpus with category assigned independently of publisher produced apparent "specialization" | Documented as a **null validation check**; deviations reported, no bias claim | `publisher_distribution` + `visualizations/publisher_topic_heatmap.png` |
 | Sentiment numbers drifted after the label fix | Old values no longer matched the regenerated topic assignment | Recomputed VADER means by topic and overall; all report/deck/dashboard values updated from the JSON | Markets +0.337, AI +0.568, Clinical +0.558, Grid +0.787, Quantum −0.028, overall +0.4543 |
-| Streamlit sidebar contrast bug (white sidebar + transparent blue-highlighted text) | Mixing `#F8FAFC` white sidebar CSS inside dark-mode Streamlit made sidebar controls invisible unless highlighted | Added `.streamlit/config.toml` (`base="dark"`), unified Obsidian Dark CSS across sidebar and all 12 views, styled tech-stack pill chips, and added shared `style_plotly()` helper | Headless `AppTest` executes all 12 views across both corpora with 0 exceptions |
+| Streamlit sidebar contrast bug (white sidebar + transparent blue-highlighted text) | Mixing `#F8FAFC` white sidebar CSS inside dark-mode Streamlit made sidebar controls invisible unless highlighted | Added `.streamlit/config.toml` (`base="dark"`), unified Obsidian Dark CSS across sidebar and all legacy views, styled tech-stack pill chips, and added shared `style_plotly()` helper | Headless `AppTest` executes all 12 legacy views across both corpora with 0 exceptions |
 | Duplicate charts & bloated notebook gallery blobs | 3 duplicate `notebook_*.png` files (3.41 MB) and 4.11 MB raw PNG blobs inside `.ipynb` | Removed redundant `notebook_*.png` saves (`17 -> 14` unique charts), compressed inline gallery previews, deleted temp lock/scratch files, and added missing `[Markdown -> Code]` headers for every section | Re-executed notebook size <1 MB; 14 unique 300-DPI PNGs in manifest |
 | Spark MLlib 2-point CV grid capped Reuters at 91.26% | Regularization grid `{0.0, 0.1}` missed lighter optimal penalty | Expanded 3-fold `CrossValidator` grid to `{0.01, 0.05, 0.1, 0.5}`, selecting `regParam=0.01` (`0.9265` val F1) and reaching **0.9257** held-out accuracy (**0.8411** macro-F1) | `data/spark_ml_pipeline_metrics.json`, 5 Spark MLlib tests passing |
 | Required Spark MLlib stages were missing | Rubric required `StringIndexer`, `OneHotEncoder`, `StandardScaler`, `VectorAssembler`, `Pipeline`, `LogisticRegression`, predictions | Added explicit `build_spark_ml_pipeline()` + `run_spark_ml_pipeline()` and `--spark-ml`/`--all` CLI; dual-corpus metrics, prediction CSV, and 3-fold `CrossValidator` | `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`, 5 tests |
 | Analytics stopped at description | No specificity, trend, pattern, statistical or prescriptive evidence | Added `src/analytics_intelligence.py` computing all layers from the committed Parquet/summaries; new Streamlit view and three static figures | `data/analytics_intelligence.json`, `data/real_news/analytics_intelligence.json`, 5 tests |
-| Windows Spark path/Java & streaming CI test timing issues | `ModuleNotFoundError: src` on direct runs; streaming test skipped before generator step in CI | Added project-root `sys.path` bootstrap, `SPARK_LOCAL_IP=127.0.0.1`, `PYSPARK_PYTHON=sys.executable`; reordered `run_all.py` so tests run last and made streaming test self-healing | CI green; `python tests/run_tests.py` passes 130/130 |
+| Windows Spark path/Java & streaming CI test timing issues | `ModuleNotFoundError: src` on direct runs; streaming test skipped before generator step in CI | Added project-root `sys.path` bootstrap, `SPARK_LOCAL_IP=127.0.0.1`, `PYSPARK_PYTHON=sys.executable`; bundled a Windows-only `winutils` shim gated by `os.name == "nt"`; reordered `run_all.py` so tests run last | CI green; `python tests/run_tests.py` passes 152/152 |
 
 ---
 
@@ -358,12 +424,12 @@ Reproduce them with `python src/supervised_classifier.py --all`, `python src/ing
 | Course requirement | Status | Where it is satisfied | Evidence |
 |---|---|---|---|
 | Team of 5–7 students | ✅ 7 members | Roster with roles and student IDs | `README.md` §Team, `PROJECT_REPORT.md` §1 |
-| 1. Data collection + documented source | ✅ | 6,000-article synthetic benchmark, 10,712-article Reuters-21578 wire corpus via NLTK, 289-article live RSS sample; source/attribution/licence register separates genuine from synthetic | `README.md` dataset table, `PROJECT_REPORT.md` §2, `data/real_news/provenance.json` (source, licence, SHA-256) |
+| 1. Data collection + documented source | ✅ | 6,000-article synthetic benchmark, 10,712-article Reuters-21578 wire corpus via NLTK, 521-article live RSS snapshot; source/attribution/licence register separates genuine from synthetic | `README.md` dataset table, `PROJECT_REPORT.md` §2, `data/real_news/provenance.json` (source, licence, SHA-256) |
 | 2. Data preprocessing + missing values | ✅ | Schema enforcement, regex/HTML/URL cleaning, author fallback, deterministic date imputation | `src/spark_pipeline.py`, `src/ingest_kaggle_real.py`, `data/date_imputation_report.json` |
 | 3. Apache Spark / PySpark used meaningfully | ✅ | 7-stage DataFrame pipeline + Stage-4b LDA CV with filters/aggregations, Spark SQL queries (notebook §9), MLlib LDA + logistic regression | `src/spark_pipeline.py`, `notebooks/News_Article_Analysis_Pipeline.ipynb` |
 | 4. EDA + meaningful patterns | ✅ | 14 publication charts, trending topics, pattern discovery, non-parametric tests | `visualizations/`, `data/analytics_intelligence.json` |
 | 5. Project-specific analysis / ML + evaluation | ✅ | LDA topic model + unsupervised 3-fold CV, VADER sentiment, logistic regression with supervised 3-fold CV, forecast evaluation, scale benchmark | `data/spark_ml_pipeline_metrics.json`, `data/temporal_forecast_evaluation.json` |
-| 6. Interactive dashboard | ✅ | 12-view Streamlit app + three self-contained HTML dashboards | `src/dashboard.py`, `dashboard/*.html` |
+| 6. Interactive dashboard | ✅ | Six-section Historical/Live/Combined Streamlit workspace + 12 retained batch deep-dives + one consolidated offline Command Center | `src/dashboard.py`, `dashboard/command_center.html` |
 | Dashboard: title/description, KPIs, filters, findings, model results | ✅ | Every view carries a title/description, KPI cards, sidebar/corpus filters, findings and model metrics | Streamlit app, Command Center, public Pages site |
 | Final deliverables: code/notebook, dataset, dashboard, report, deck, README | ✅ | All six present and linked | Table below |
 
@@ -391,7 +457,7 @@ Reproduce them with `python src/supervised_classifier.py --all`, `python src/ing
   ```
   For byte-for-byte reproducibility, install the pinned lock file instead: `pip install -r requirements.lock.txt`. Optional environment overrides (Mongo URI, Spark master/memory, Kaggle credentials) are documented in `.env.example`; every variable has a safe default.
 
-> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the Word report and all three offline HTML dashboards (including the Command Center) are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, and Hadoop staging/spool files - are intentionally git-ignored; materialize them with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 130-test floor actually *execute* (the suite currently contains 130 tests).
+> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the live RSS snapshot (`data/real_news/live_rss_articles.csv`), the live Parquet sink (`data/live/processed_parquet/`), the Word report and the consolidated offline Command Center are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the historical Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, Hadoop staging/spool files and Spark checkpoints - are intentionally git-ignored; materialize them with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 152-test floor actually *execute* (the suite currently contains 152 tests).
 
 ---
 
@@ -405,14 +471,14 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-# 1) Reproduce every artifact (synthetic + Reuters + dashboards + report/deck + 130 tests)
+# 1) Reproduce every artifact (synthetic + Reuters + live seed + dashboards + report/deck + 152 tests)
 python run_all.py
 
 # 2) Launch the interactive dashboard
 streamlit run src/dashboard.py
 ```
 
-Expected: `run_all.py` prints 16 step banners (0–15) and ends with a **130 passed** test summary; Streamlit opens at `http://localhost:8501`. A full run takes roughly 5–10 minutes on a laptop (the two Spark runs dominate). If PowerShell blocks the virtual-environment activation script, run `Set-ExecutionPolicy -Scope Process Bypass` once in that shell.
+Expected: `run_all.py` prints 16 step banners (0–15) and ends with a **152 passed** test summary; Streamlit opens at `http://localhost:8501`. A full run takes roughly 5–10 minutes on a laptop (the two Spark runs dominate). If PowerShell blocks the virtual-environment activation script, run `Set-ExecutionPolicy -Scope Process Bypass` once in that shell. The live collection step is offline by default; use `python run_all.py --live` to refresh genuine RSS feeds, or `python src/ingest_live_rss.py` followed by `python src/streaming_news_pipeline.py` for the explicit two-step path.
 
 **Dataset preparation.** Both raw corpora are committed, so no download is required to grade:
 
@@ -432,7 +498,7 @@ python run_all.py
 #### Via Windows File Explorer:
 Double-click `run_all.bat`.
 
-> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` now removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The committed project folder is now **about 41 MB** (lossless PNG optimization; the Git object store is stored separately under `.git`), instead of growing past 130 MB after a full run.
+> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The delivered project is **under 50 MB including the Git object store** after the consolidation of the two 5 MB Plotly exports; regenerable Parquet/HDFS/checkpoint state is ignored.
 
 #### What Happens Under the Hood:
 | Stage | Operation | Module | Key Output / Verification |
@@ -443,16 +509,16 @@ Double-click `run_all.bat`.
 | **3** | **PySpark Distributed Processing** | `src/spark_pipeline.py` | Cleaning, VADER sentiment, MLlib LDA + **Stage 4b 3-fold LDA CV**, Parquet lakehouse (`data/processed_parquet/`) |
 | **4** | **Hadoop Ecosystem Stack** | `src/hadoop/run_hadoop_ecosystem.py` | Runs the 9-module Hadoop ecosystem stack (HDFS/YARN/MapReduce/Hive/HBase/Pig/Sqoop/Flume/Oozie/ZooKeeper) → `data/hadoop_ecosystem/` |
 | **5** | **Real-World Corpus Re-Run** | `src/ingest_real_news.py` + `src/spark_pipeline.py` | Ingests 10,712 real Reuters articles → `data/real_news/` lakehouse + summary |
-| **6** | **Live Multi-Publisher RSS** | `src/ingest_live_rss.py` | 289 real articles from NYT, BBC, CBS and NPR |
-| **7** | **Structured Streaming** | `src/streaming_news_pipeline.py` | 25-event micro-batch run, VADER alerts, checkpointed Parquet sink |
+| **6** | **Live Multi-Publisher RSS** | `src/ingest_live_rss.py` | Appends new genuine BBC / NYT / NPR articles; 521-row snapshot with provenance (offline seed by default, `--live` to refresh) |
+| **7** | **Spark Structured Streaming** | `src/streaming_news_pipeline.py` | Genuine file-source `availableNow` query: clean, watermark dedup, VADER, topic inference, checkpoint and live Parquet sink |
 | **8** | **Supervised Benchmarks** | `src/supervised_classifier.py --all` | Reuters sklearn benchmark + dual-corpus Spark MLlib Pipeline metrics and predictions |
 | **9** | **Topic-Drift Monitoring** | `src/topic_drift_monitor.py` | Quarterly JSD/PSI stability evidence |
 | **10** | **MongoDB NoSQL Ingestion** | `src/mongo_loader.py` | Ingests 3 collections & builds B-tree/text indexes (with offline JSON fallback) |
 | **11** | **Visual Analytics & Intelligence Suite** | `src/visualize_analytics.py` + `src/analytics_intelligence.py` | Renders the six-chart publication suite/word clouds and computes specificity, trends, patterns, statistics, allocation and insights for both corpora |
-| **12** | **Offline HTML Dashboards** | `src/build_interactive_dashboard.py` + `src/build_command_center.py` | Self-contained corpus-specific Plotly dashboards (`dashboard/interactive_dashboard*.html`) and the dark-mode Intelligence Command Center (`dashboard/command_center.html`) |
+| **12** | **Offline Command Center** | `src/build_command_center.py` | One consolidated dark-mode Intelligence Command Center (`dashboard/command_center.html`); the two old Plotly URLs are lightweight redirects |
 | **13** | **PowerPoint Presentation Deck** | `src/generate_presentation_pptx.py` | Generates 16:9 widescreen 17-slide deck (`presentation/News_Article_Analysis_Presentation.pptx`) |
 | **14** | **Report Export to Word** | `src/export_report_docx.py` | `PROJECT_REPORT.docx` regenerated from the Markdown source |
-| **15** | **Automated Test Suite** | `tests/run_tests.py` | Executes 130 unit & integration tests with 0 failures |
+| **15** | **Automated Test Suite** | `tests/run_tests.py` | Executes 152 unit & integration tests with 0 failures |
 | **16** | **Optional LDA k Sweep** | `src/lda_topic_selection.py` | Enabled with `--run-lda-sweep`; writes `data/lda_k_sweep.json` and the k-sweep chart |
 
 > **Interactive Dashboard:** launch separately with `streamlit run src/dashboard.py` (see Method 2).
@@ -466,8 +532,13 @@ If pipeline data has already been processed and you want to open the executive d
 ```powershell
 streamlit run src/dashboard.py
 ```
-- **URL**: `http://localhost:8501`
-- **Features**:
+- **URL**: `http://localhost:8501` (also reachable from phones/tablets on the same LAN)
+- **Primary navigation (mode-aware)**:
+  - **Data Mode** in the sidebar: **Historical** (3,110 authoritative batch rows), **Live** (521 genuine RSS rows), or **Combined** (3,631 rows with disjoint IDs).
+  - **Overview**, **News Explorer**, **Topic Analysis**, **Sentiment Analysis**, **Model Performance** and **Live Monitoring** render consistently in all three modes.
+  - **Live Monitoring** shows per-feed collection status, last successful collection, checkpoint/batch audit, duplicate-integrity count and recent negative-sentiment alerts. Auto-refresh is configurable (15/30/60/120 s) and can be toggled off.
+- **Retained batch deep-dives** (same navigation radio): Intelligence Command Center, Executive Overview, Topic Modeling & Keywords, Publisher Editorial Analysis, Temporal Trajectory, Analytics Intelligence, Article Explorer, Hadoop Ecosystem Stack, Architecture & 7-Member Team, Supervised ML & Drift Monitoring, Cross-Corpus Benchmark, Insights & What Next.
+- **Shared analytics**:
   - Global KPI summary cards (Total Articles, Word Counts, Topics, Vocabulary).
   - **Corpus switcher**: synthetic benchmark (6,000 articles) ↔ real Reuters-21578 wire archive (10,712 articles), with the active `label_mode` shown live.
   - Dynamic topic volume filter and publisher distribution breakdown.
@@ -477,13 +548,22 @@ streamlit run src/dashboard.py
   - **Cross-Corpus Benchmark view**: definitions and purpose of both corpora, the identical 11-stage Spark MLlib Pipeline side by side, **both 3-fold model-selection tracks** (supervised `CrossValidator` and Stage-4b unsupervised LDA CV), per-class Reuters F1, prediction samples, and a reproducible "why the scores differ" explanation.
   - **Analytics Intelligence view**: six tabs — the four-layer framework, trending topics with monthly trajectories, topic/source specificity, pattern discovery and statistical tests, resource optimization, and generated decision insights — all read from the committed `analytics_intelligence.json` artifacts.
   - Interactive full-text article search engine with sentiment badges.
-  - Sidebar one-click download of the self-contained Plotly HTML dashboard **for whichever corpus is currently selected**.
+  - Sidebar download of the consolidated Command Center plus the live RSS CSV for audit.
 
-#### Streamlit verification (all 12 views · Obsidian Dark UI)
+#### Streamlit verification (6 hybrid sections + 12 batch deep-dives · Obsidian Dark UI)
 
-Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas `#090D16`, card slate `#111827`, cyan accent `#06B6D4`) and shared `style_plotly()` helpers so the sidebar, navigation controls, and all 12 views render with consistent dark-mode contrast across **Real Reuters-21578 Wire (10,712 articles)** and **Synthetic Benchmark (6,000 articles)**:
+Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas `#090D16`, card slate `#111827`, cyan accent `#06B6D4`) and shared `style_plotly()` helpers. The six primary sections render in all three data modes with zero exceptions; the twelve original views remain available as batch deep-dives.
 
-| View | What it shows & clarifies | Committed evidence | Verified |
+| Primary section | Historical | Live | Combined |
+|---|---|---|---|
+| **Overview** | 3,110 rows, batch KPIs | 521 RSS rows, collection status | 3,631 rows, source-labelled KPIs |
+| **News Explorer** | Full-text search + filters | Latest live feed | Unified search across both |
+| **Topic Analysis** | LDA posterior topics | Reused term-overlap labels | Side-by-side topic shares |
+| **Sentiment Analysis** | VADER distribution by topic | Live sentiment + alerts | Combined distribution |
+| **Model Performance** | Supervised/unsupervised metrics | Inference contract + drift | Both, clearly separated |
+| **Live Monitoring** | — | Feed status, checkpoint, alerts | Live slice of the merged view |
+
+| Batch deep-dive | What it shows & clarifies | Committed evidence | Verified |
 |---|---|---|---|
 | **Intelligence Command Center** | Dark command bar, 4 KPIs, bubble cluster map, 24m timeline, NER bars, article inspector | `build_command_center` payload, `hbase/news_articles.json` | ✅ |
 | **Executive Overview** | Corpus KPIs, Red/Amber/Green triggers, topic bar/table, sentiment boxplot & scatter | `pipeline_analytics_summary.json`, `processed_parquet/` | ✅ |
@@ -497,22 +577,26 @@ Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas 
 | **Supervised ML & Drift Monitoring** | Reuters sklearn (`92.57%`) + Spark MLlib CV (`92.57%` Reuters / `100%` synthetic), JSD/PSI drift, streaming sink | `supervised_classification_metrics.json`, `spark_ml_pipeline_metrics.json`, `topic_drift_analysis.json` | ✅ |
 | **Cross-Corpus Benchmark** | Definitions, purpose, why scores differ, 11-stage Spark MLlib chain, supervised + unsupervised 3-fold CV tables, per-class F1, predictions | `spark_ml_pipeline_metrics.json`, `spark_ml_predictions_sample.csv` | ✅ |
 | **Insights & What Next** | Numeric threshold triggers → accountable owners → concrete operational actions | `PROJECT_REPORT.md §6.3`, computed KPIs | ✅ |
-| Sidebar controls | Corpus switcher (`Real Reuters` ↔ `Synthetic`), live `label_mode`, 13 tech chips, offline HTML download | `CORPORA` registry, `dashboard/interactive_dashboard*.html` | ✅ |
+| Sidebar controls | Data Mode (`Historical` / `Live` / `Combined`), corpus switcher, live `label_mode`, 13 tech chips, Command Center download, live RSS CSV download | `CORPORA` registry, `dashboard/command_center.html`, `data/real_news/live_rss_articles.csv` | ✅ |
 
 The Streamlit app is a presentation layer over committed artifacts; it does not
-invent numbers. Every KPI and chart is traceable to a JSON/CSV file in this
-repository. The full 12-view × 2-corpus matrix, the 12 filter checks and live
-screenshots are recorded in [`docs/DASHBOARD_VERIFICATION.md`](docs/DASHBOARD_VERIFICATION.md).
+invent numbers. Every KPI and chart is traceable to a JSON/CSV/Parquet file in
+this repository. The six-section × three-mode matrix, the twelve retained
+deep-dives and live screenshots are recorded in
+[`docs/DASHBOARD_VERIFICATION.md`](docs/DASHBOARD_VERIFICATION.md). The hybrid
+design and reliability contract are in
+[`docs/HYBRID_ARCHITECTURE.md`](docs/HYBRID_ARCHITECTURE.md).
 
-#### Static / Offline HTML Dashboard (no server required)
-For a portable, fully self-contained deliverable that opens in any browser with **no Streamlit server and no internet connection**:
+#### Static / Offline Command Center (no server required)
+For a portable, self-contained deliverable that opens in any browser with **no Streamlit server and no internet connection**:
 
-```powershell
-python src/build_interactive_dashboard.py            # builds every available corpus
-python src/build_interactive_dashboard.py --corpus real
+```bash
+python src/build_command_center.py
 ```
-- **Output**: `dashboard/interactive_dashboard.html` (synthetic, ≈5.0 MB) and `dashboard/interactive_dashboard_real.html` (real Reuters, ≈5.2 MB), plotly.js inlined once per file.
-- **Contents**: 10 interactive Plotly figures (the seven core charts plus trending momentum, topic specificity vs. category purity, and resource allocation), executive KPI cards, a four-layer analytics-intelligence panel with generated insights, a "Most Confident Articles" table, and a **Hadoop ecosystem execution-evidence panel** (service KPIs + per-service metrics table) — all computed live from the Parquet lakehouse.
+- **Output**: `dashboard/command_center.html` (≈2 MB, 3,110 historical rows, 11 topics, 16 entities), published to GitHub Pages.
+- **Legacy URLs**: `dashboard/interactive_dashboard.html` and `dashboard/interactive_dashboard_real.html` are now ~2 KB redirect pages, so the two old public links stay alive without shipping duplicate 5 MB Plotly bundles.
+- **Contents**: cross-filtered topic map, brushable velocity timeline, entity sentiment, article feed and slide-over inspector; built-in Synthetic / Reuters corpus filter. All values are computed from committed PySpark artifacts.
+- **Mobile**: static HTML/CSS/JS with responsive breakpoints at 1180 px and 720 px; works on iOS Safari and Android Chrome without an app.
 
 #### Intelligence Command Center (dark mode, cross-filtered)
 A third static dashboard aimed at executive review and live demoing. It is built
@@ -565,9 +649,10 @@ Each component of the architecture can be run standalone from the project root:
 | **6** | **MongoDB NoSQL Load** | `python src/mongo_loader.py` | `data/mongodb_offline_collections/` |
 | **7** | **Generate Charts (300 DPI)** | `python src/visualize_analytics.py` | `visualizations/*.png` (6 core charts; 14 unique assets total) |
 | **8** | **Build Slide Deck** | `python src/generate_presentation_pptx.py` | `presentation/News_Article_Analysis_Presentation.pptx` (17 slides) |
-| **9** | **Run Test Suite** | `python tests/run_tests.py` | 130 unit & regression test reports |
-| **10** | **Build Offline HTML Dashboards** | `python src/build_interactive_dashboard.py` | `dashboard/interactive_dashboard.html` + `interactive_dashboard_real.html` (self-contained Plotly) |
+| **9** | **Run Test Suite** | `python tests/run_tests.py` | 152 unit & regression test reports |
+| **10** | **Build Offline Command Center** | `python src/build_command_center.py` | `dashboard/command_center.html` (consolidated, self-contained) |
 | **11** | **Export Report to Word** | `python src/export_report_docx.py` | `PROJECT_REPORT.docx` (Markdown source left intact) |
+| **12** | **Collect + Stream Live RSS** | `python src/ingest_live_rss.py` then `python src/streaming_news_pipeline.py` | `data/real_news/live_rss_articles.csv`, `data/live/processed_parquet/`, `data/live/live_status.json` |
 
 ---
 
@@ -581,19 +666,23 @@ python tests/run_tests.py
 
 > **Windows note:** if the test runner prints an encoding error, run with `PYTHONIOENCODING=utf-8` (already fixed in `run_all.bat`).
 
-The test runner validates 130 tests across 14 specialized test modules:
+The test runner validates 152 tests across 18 specialized test modules:
 - `test_mapreduce.py`: Verifies HTML tag stripping, URL removal, entity decoding (`&amp;`), stopword purging, and bigram generation.
 - `test_spark_schema.py`: Verifies PySpark `StructType` schema enforcement, null handling, VADER sentiment bounds $[-1.0, +1.0]$, and dominant topic indexing.
 - `test_mongo_schema.py`: Verifies BSON document schema validity, field completeness, and index specifications.
 - `test_data_integrity.py`: Data-driven verification of raw CSV row counts, Parquet partition structures (`year=*/month=*`), summary JSON invariants (`total_articles_processed` matches the lakehouse row count, `num_topics` matches the emitted topic list), slide-deck validity, and the real-corpus artifacts (`label_mode == "auto"`) when present.
 - `test_hadoop_ecosystem.py`: Verifies all 9 ecosystem services executed without failure, HDFS block integrity ($\text{logical} \times 3 = \text{physical}$, $3\times$ replication, 3 live DataNodes, 0 missing blocks), cluster config files, ZooKeeper coordination, the Sqoop transfer, Flume ingestion, the HBase column-family store ($\ge 3$ families), Hive queries + result CSVs, Pig Latin ETL, and the Oozie workflow terminating `SUCCEEDED`.
-- `test_dashboard.py`: Regression-tests the interactive layer — the dual-corpus registry, the seven-figure Plotly builder for both corpora, the HDFS-invariant ecosystem panel, the self-contained and corpus-specific HTML artifacts (the real dashboard must not fall back to synthetic data), and a headless `AppTest` smoke run of the Streamlit application.
+- `test_dashboard.py`: Regression-tests the interactive layer — the dual-corpus registry, the consolidated Command Center payload/HTML, the redirect pages, the HDFS-invariant ecosystem panel, and headless `AppTest` runs across the six sections and twelve deep-dives.
 - `test_ingest_kaggle.py`: Exercises the external-dataset adapter (`src/ingest_kaggle_real.py`) — polymorphic column mapping onto the canonical 12-attribute schema, temporal decomposition, id namespacing and fallback, the mandatory full-text column contract, the $\ge 15$-word hygiene filter, chunked streaming across multiple chunks (index re-basing), the `--max-rows` cap, and the documented CLI flags end to end.
 - `test_lda_topic_selection.py`: Held-out split determinism and k-selection/validation logic (Spark-free).
 - `test_scale_benchmark.py`: Projection math, byte formatting, and JSON schema (offline).
 - `test_temporal_forecast_eval.py`: Series construction, MAE/RMSE/MAPE, and time-split tests (offline).
 - `test_supervised_classifier.py`: Reuters ground-truth split, metric bounds, artifact contract, and the dual-corpus Spark MLlib Pipeline (required stages, metrics, prediction sample, fit/predict).
-- `test_live_rss_and_streaming.py`: RSS parsing, provenance, and streaming alert/schema tests.
+- `test_live_rss_and_streaming.py`: Committed 521-row RSS snapshot, live Parquet sink, status/batch audit and alert integrity.
+- `test_live_collector.py`: RSS parsing, append-only dedup by ID and normalised URL, retries/backoff, 429 handling, outage recovery, provenance and historical SHA-256 guards.
+- `test_live_streaming.py`: Real local Spark `availableNow` query, cleaning, VADER/topic inference, checkpoint restart, idempotent sink, empty-batch safety and alerts.
+- `test_hybrid_dashboard.py`: Six sections × three data modes, combined-count reconciliation, disjoint IDs, live status labels, auto-refresh controls and empty/error states.
+- `test_portability.py`: Windows/macOS/Linux execution contracts and iOS/Android viewport/responsive breakpoints.
 - `test_topic_drift_monitor.py`: JSD/PSI maths, quarterly windows, and alert thresholds.
 - `test_command_center.py`: Command Center payload contract, topic/entity counts, and HTML build.
 

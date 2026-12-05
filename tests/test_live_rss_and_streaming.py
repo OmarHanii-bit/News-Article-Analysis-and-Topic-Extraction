@@ -1,51 +1,87 @@
 """
-Unit & Regression Tests for Live RSS & Streaming Pipeline
-=========================================================
-Author: Yasmine Mohamed (PySpark Distributed Computing Engineer)
-Collaborators: Omar Hani, Mohammed Hossam
+Committed Hybrid Evidence Tests
+===============================
+Component: Genuine RSS corpus, Structured Streaming sink, status and alerts.
+
+These integration checks read the committed evidence only. They complement the
+unit-level collector and Spark query tests with a fast audit of what a marker
+or reviewer sees after a fresh clone.
 """
 
-import os
 import json
+import os
 import unittest
+
 import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class TestLiveRSSAndStreaming(unittest.TestCase):
-    """Validates live RSS feeds and streaming pipeline outputs."""
+    """Validates the committed genuine-RSS and streaming evidence."""
 
     def test_live_rss_dataset_exists(self):
-        """Live RSS CSV must exist, have valid rows and authentic publishers."""
-        csv_path = "data/real_news/live_rss_articles.csv"
-        prov_path = "data/real_news/live_rss_provenance.json"
+        """Live RSS CSV must exist, have unique genuine rows and provenance."""
+        csv_path = os.path.join(ROOT, "data", "real_news", "live_rss_articles.csv")
+        prov_path = os.path.join(ROOT, "data", "real_news", "live_rss_provenance.json")
 
         self.assertTrue(os.path.exists(csv_path), f"Missing {csv_path}")
         df = pd.read_csv(csv_path)
-        self.assertGreater(len(df), 50, "Should have ingested at least 50 live articles")
-        self.assertIn("The New York Times", df["publication"].values)
-        self.assertIn("BBC News", df["publication"].values)
+        self.assertGreaterEqual(len(df), 500, "Expected the 521-article live snapshot")
+        self.assertEqual(len(df), df["article_id"].nunique(), "duplicate live ids")
+        self.assertTrue(df["article_id"].str.startswith("RSS_").all())
+        self.assertTrue(df["url"].str.startswith("http").all())
+        self.assertTrue(df["collected_at"].notna().all())
+        self.assertIn("The New York Times", set(df["publication"]))
+        self.assertIn("BBC News", set(df["publication"]))
+        self.assertIn("NPR News", set(df["publication"]))
 
-        self.assertTrue(os.path.exists(prov_path), f"Missing {prov_path}")
-        with open(prov_path, "r", encoding="utf-8") as f:
-            prov = json.load(f)
+        with open(prov_path, "r", encoding="utf-8") as handle:
+            prov = json.load(handle)
         self.assertFalse(prov["date_derived"], "Live RSS dates must not be derived")
+        self.assertEqual(prov["schema_version"], "3.0")
+        self.assertTrue(prov["collection_runs"])
+        self.assertTrue(prov["last_successful_collection"])
 
-    def test_streaming_parquet_sink_exists(self):
-        """Streaming Parquet directory must contain committed micro-batches."""
-        sink_dir = "data/streaming_parquet"
-        parquet_files = [f for f in os.listdir(sink_dir) if f.endswith(".parquet")] if os.path.isdir(sink_dir) else []
-        if not parquet_files:
-            # Self-healing: if run directly in an environment without pre-built artifacts,
-            # materialize a fast 5-event microbatch so the test never skips or fails.
-            from src.streaming_news_pipeline import simulate_streaming_producer, process_streaming_microbatch
-            drop_dir = "data/streaming_input"
-            alert_log = "data/streaming_alerts.json"
-            raw_csv = "data/raw_news_articles.csv" if os.path.exists("data/raw_news_articles.csv") else "data/real_news/live_rss_articles.csv"
-            simulate_streaming_producer(raw_csv, drop_dir, num_events=5)
-            process_streaming_microbatch(drop_dir, sink_dir, alert_log)
-            parquet_files = [f for f in os.listdir(sink_dir) if f.endswith(".parquet")] if os.path.isdir(sink_dir) else []
-        self.assertGreater(len(parquet_files), 0, "No Parquet files found in streaming sink")
+    def test_genuine_live_parquet_sink_exists(self):
+        """The live sink must be real RSS data with model outputs attached."""
+        sink_dir = os.path.join(ROOT, "data", "live", "processed_parquet")
+        self.assertTrue(os.path.isdir(sink_dir), f"Missing {sink_dir}")
+        frame = pd.read_parquet(sink_dir)
+        self.assertGreaterEqual(len(frame), 500)
+        self.assertEqual(len(frame), frame["article_id"].nunique(),
+                         "restart/replay double-counted live rows")
+        self.assertTrue(frame["article_id"].str.startswith("RSS_").all())
+        required = {"sentiment_compound", "sentiment_polarity", "topic_id",
+                    "topic_label", "topic_confidence", "topic_method",
+                    "processed_at", "stream_batch_id"}
+        self.assertTrue(required <= set(frame.columns),
+                        f"missing columns: {required - set(frame.columns)}")
+        self.assertTrue((frame["topic_method"] == "term-overlap").all())
+        self.assertTrue(frame["sentiment_compound"].between(-1, 1).all())
+
+    def test_live_status_matches_sink_and_alerts(self):
+        """Status, batch audit and alerts must agree with the persisted sink."""
+        status_path = os.path.join(ROOT, "data", "live", "live_status.json")
+        alerts_path = os.path.join(ROOT, "data", "live", "alerts.jsonl")
+        with open(status_path, "r", encoding="utf-8") as handle:
+            status = json.load(handle)
+        frame = pd.read_parquet(os.path.join(ROOT, "data", "live", "processed_parquet"))
+
+        self.assertEqual(status["total_live_rows"], len(frame))
+        self.assertGreaterEqual(status["last_nonempty_new_rows"], 1)
+        self.assertTrue(status["recent_batches"])
+        self.assertEqual(status["sink"].replace("\\", "/"),
+                         "data/live/processed_parquet")
+
+        self.assertTrue(os.path.exists(alerts_path))
+        with open(alerts_path, "r", encoding="utf-8") as handle:
+            alerts = [json.loads(line) for line in handle if line.strip()]
+        self.assertGreater(len(alerts), 0)
+        # The alert log is append-only, so it can contain earlier batches too.
+        self.assertGreaterEqual(len(alerts), int(status.get("last_batch_alerts", 0)))
+        self.assertTrue(all(row.get("trigger") for row in alerts))
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)

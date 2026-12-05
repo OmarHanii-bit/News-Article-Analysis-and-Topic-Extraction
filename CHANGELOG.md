@@ -7,6 +7,46 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **Hybrid live RSS → Spark Structured Streaming layer (2026-12-05):**
+  added a genuine additive live path beside the untouched historical
+  lakehouse. `src/ingest_live_rss.py` polls BBC, NYT and NPR feeds with
+  retries/backoff, append-only 16-column provenance, ID + normalized-URL
+  deduplication, malformed-record quarantine and JSONL emission;
+  `src/streaming_news_pipeline.py` runs a real Spark `availableNow` file-source
+  query with schema enforcement, cleaning, a 7-day watermark,
+  `dropDuplicates`, reused VADER scoring and fitted-LDA `term-overlap` topic
+  inference, then writes a separate idempotent `data/live/processed_parquet`
+  sink with checkpoints, batch audit and `live_status.json`. The committed
+  snapshot is **521 genuine articles** (BBC 165, NYT 272, NPR 54, plus 30
+  retained CBS seed rows), **0 duplicate IDs** and **172 alerts**; a restart
+  stays at 521. Historical Reuters/synthetic SHA-256 hashes are unchanged.
+- **Six-section mode-aware dashboard (2026-12-05):** `src/dashboard.py` now
+  renders Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model
+  Performance and Live Monitoring in Historical (3,110), Live (521) and
+  Combined (3,631) modes, with configurable 15/30/60/120 s auto-refresh,
+  per-feed collection status, last successful collection, checkpoint/batch
+  audit, duplicate integrity and empty/error states. All twelve original
+  batch views remain in the same navigation radio. Mobile breakpoints cover
+  iOS Safari and Android Chrome.
+- **Consolidated offline dashboard (2026-12-05):** retired the two ~5 MB
+  Plotly exports; `dashboard/interactive_dashboard.html` and
+  `interactive_dashboard_real.html` are now ~2 KB redirects to the
+  posterior-joined Command Center, keeping both old public URLs alive while
+  removing ~10.6 MB of duplicate bundles.
+- **Portability and reliability (2026-12-05):** bundled a Windows-only
+  `winutils.exe`/`hadoop.dll` shim under `tools/winutils/`, activated only when
+  `os.name == "nt"`; macOS/Linux keep normal Spark native libraries.
+  `.gitignore` excludes checkpoints and runtime JSONL.
+- **Hybrid verification and documentation (2026-12-05):** added
+  `docs/HYBRID_ARCHITECTURE.md` (contracts, dedup/checkpoint design, 12-scenario
+  matrix, limitations) and `TEAM_ROLES.md` (read-only seven-member ownership
+  map); updated README, report, execution guide, manifest, slide outline,
+  architecture diagram and deck. The suite grew from 130 to **152 tests**
+  across 18 modules, including real Spark streaming restart/idempotence,
+  collector retry/outage, six-section × three-mode dashboard and portability
+  contracts. `data/real_news/live_rss_sentiment.json` was regenerated for the
+  521-row snapshot: mean **−0.1058** (95% CI **−0.1528 to −0.0573**), 245
+  negative / 196 positive / 80 neutral.
 - **Submission manifest and final compliance checklist (2026-12-04):**
   added `SUBMISSION_MANIFEST.md`, mapping each PDF deliverable to its exact
   file, command, artifact and public URL, with the 7-member roster, dataset

@@ -50,7 +50,7 @@
   .hero h2{font-size:30px;line-height:1.15;letter-spacing:-.035em;margin:0 0 10px;max-width:760px}
   .hero h2 em{font-style:normal;color:#67E8F9}
   .hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:760px;margin:0}
-  .grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+  .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
   .card{
     position:relative;overflow:hidden;display:flex;flex-direction:column;
     background:linear-gradient(180deg,rgba(17,24,39,.96),rgba(13,20,34,.9));
@@ -111,48 +111,37 @@
   </header>
 
   <div class="hero">
-    <h2>Three ways to explore the same <em>16,712-article</em> pipeline.</h2>
+    <h2>One command center for a <em>3,110-article</em> historical feed.</h2>
     <p>Every view is generated from the committed PySpark summaries, HBase article records and raw corpora.
-       The Command Center is a single self-contained HTML file; the two Plotly dashboards are offline-interactive
-       exports of the same 12-column lakehouse.</p>
+       The Command Center is a single self-contained HTML file with a synthetic/Reuters corpus filter;
+       the Streamlit application adds the live RSS layer and the full analytical workspace.</p>
   </div>
 
   <div class="grid">
     <a class="card primary" href="command_center.html">
-      <span class="tag">New · Intelligence Command Center</span>
+      <span class="tag">Intelligence Command Center</span>
       <h3>Dark-mode topic &amp; entity command center</h3>
-      <p>Zoomable topic clusters, brushable velocity timeline, entity sentiment bars, live feed and a slide-over
-         article inspector. Fully cross-filtered in vanilla JavaScript with no CDN dependency.</p>
+      <p>Zoomable topic clusters, brushable velocity timeline, entity sentiment bars, a committed feed and a
+         slide-over article inspector. One self-contained file with a synthetic/Reuters corpus filter and no
+         CDN dependency.</p>
       <div class="metrics">
         <div class="metric"><b>11</b><span>topics</span></div>
-        <div class="metric"><b>3,069</b><span>feed rows</span></div>
+        <div class="metric"><b>3,110</b><span>committed feed rows</span></div>
         <div class="metric"><b>16</b><span>entities</span></div>
       </div>
-      <span class="open">Open Command Center →</span>
+      <span class="open">Open Command Center &rarr;</span>
     </a>
 
-    <a class="card synth" href="interactive_dashboard.html">
-      <span class="tag">Synthetic benchmark · 6,000</span>
-      <h3>Synthetic benchmark dashboard</h3>
-      <p>Deterministic full-text corpus with post-hoc majority-category labels, 8 publishers and 24 months of traffic.
-         The stable grading and regression baseline.</p>
+    <a class="card synth" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/EXECUTION_GUIDE.md" target="_blank" rel="noopener">
+      <span class="tag">Live RSS + Streamlit</span>
+      <h3>History, Live and Combined workspace</h3>
+      <p>Genuine BBC / NYT / NPR RSS collection feeds a checkpointed Spark Structured Streaming path.
+         The Streamlit app serves six analytical sections across historical, live and combined data modes.</p>
       <div class="metrics">
-        <div class="metric"><b>6</b><span>LDA topics</span></div>
-        <div class="metric"><b>0.991</b><span>confidence</span></div>
+        <div class="metric"><b>289</b><span>genuine RSS articles</span></div>
+        <div class="metric"><b>6</b><span>dashboard sections</span></div>
       </div>
-      <span class="open">Open synthetic dashboard →</span>
-    </a>
-
-    <a class="card real" href="interactive_dashboard_real.html">
-      <span class="tag">Real wire · 10,712</span>
-      <h3>Reuters-21578 dashboard</h3>
-      <p>Authentic newswire documents with auto-derived topic labels. Lower, more realistic confidence and a
-         single-publisher corpus that tests generalisation.</p>
-      <div class="metrics">
-        <div class="metric"><b>6</b><span>LDA topics</span></div>
-        <div class="metric"><b>0.684</b><span>confidence</span></div>
-      </div>
-      <span class="open">Open Reuters dashboard →</span>
+      <span class="open">Open the run guide &rarr;</span>
     </a>
   </div>
 
@@ -162,14 +151,14 @@
       <a class="link" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction" target="_blank" rel="noopener">GitHub repository <small>source, CI and history</small></a>
       <a class="link" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/PROJECT_REPORT.md" target="_blank" rel="noopener">Project report <small>full academic write-up</small></a>
       <a class="link" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/docs/SHARING.md" target="_blank" rel="noopener">Sharing guide <small>Pages, Streamlit Cloud, Docker</small></a>
-      <a class="link" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/tree/main/visualizations" target="_blank" rel="noopener">Visualization gallery <small>17 × 300-DPI charts</small></a>
+      <a class="link" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/tree/main/visualizations" target="_blank" rel="noopener">Visualization gallery <small>14 × 300-DPI charts</small></a>
     </div>
   </div>
 
   <div class="note">
-    Regenerate the Command Center with <code>python src/build_command_center.py</code>; the Plotly exports with
-    <code>python src/build_interactive_dashboard.py</code>. The live Streamlit application runs with
-    <code>streamlit run src/dashboard.py</code>. This page is served as-is by GitHub Pages.
+    Regenerate the Command Center with <code>python src/build_command_center.py</code>. The Streamlit workspace
+    (History / Live / Combined) runs with <code>streamlit run src/dashboard.py</code>; live collection uses
+    <code>python src/ingest_live_rss.py</code>. This page is served as-is by GitHub Pages.
   </div>
 
   <footer>

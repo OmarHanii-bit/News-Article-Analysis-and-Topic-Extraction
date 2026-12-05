@@ -1,0 +1,42 @@
+{
+  "schema_version": "3.0",
+  "mode": "structured-streaming",
+  "last_batch_at": "2026-12-05T08:40:41.729293+00:00",
+  "last_batch_id": 1,
+  "last_batch_incoming_rows": 0,
+  "last_batch_new_rows": 0,
+  "last_batch_duplicates": 0,
+  "last_batch_alerts": 0,
+  "last_nonempty_batch_at": "2026-12-05T08:40:18.609259+00:00",
+  "last_nonempty_batch_id": 0,
+  "last_nonempty_new_rows": 521,
+  "total_live_rows": 521,
+  "sink": "data/live/processed_parquet",
+  "checkpoint": "data/live/checkpoint",
+  "input_paths": [
+    "data\\live\\stream_input"
+  ],
+  "topic_model_source": "data/pipeline_analytics_summary.json",
+  "recent_batches": [
+    {
+      "batch_id": 0,
+      "finished_at": "2026-12-05T08:40:18.609259+00:00",
+      "incoming_rows": 521,
+      "new_rows": 521,
+      "duplicates": 0,
+      "alerts": 172,
+      "write_method": "spark",
+      "total_rows": 521
+    },
+    {
+      "batch_id": 1,
+      "finished_at": "2026-12-05T08:40:41.729293+00:00",
+      "incoming_rows": 0,
+      "new_rows": 0,
+      "duplicates": 0,
+      "alerts": 0,
+      "write_method": null,
+      "total_rows": 521
+    }
+  ]
+}
