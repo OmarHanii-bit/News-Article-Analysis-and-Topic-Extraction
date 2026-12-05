@@ -285,18 +285,37 @@ class TestCommittedLiveEvidence(unittest.TestCase):
         publishers = {row["publication"] for row in rows}
         self.assertTrue({"BBC News", "The New York Times", "NPR News"} <= publishers)
 
-    def test_historical_corpora_are_byte_identical(self):
+    def test_historical_corpora_are_content_identical(self):
+        # Git checks out CRLF on Windows and LF on Linux, so the raw byte hash
+        # is platform-dependent. The canonical LF hash is the committed blob;
+        # the CRLF hash is the Windows working-tree equivalent. Both are pinned
+        # here so a content change fails on either platform.
         expected = {
-            "data/real_news/raw_news_articles_real.csv":
-                "0c89e155713ae0a265f5101922a9b0e798bc51d5ba3e18552ed9fa0934f9f6d1",
-            "data/raw_news_articles.csv":
-                "5b404997986f98c493c4445ad7cbbd923d3234f433adbc76e67fd0ba841ca6b2",
+            "data/real_news/raw_news_articles_real.csv": {
+                "raw": "0c89e155713ae0a265f5101922a9b0e798bc51d5ba3e18552ed9fa0934f9f6d1",
+                "lf": "14c516c4e1de73d43af428b7bf6f6763c343b96ced1983bab57625ebe56da7cb",
+            },
+            "data/raw_news_articles.csv": {
+                "raw": "5b404997986f98c493c4445ad7cbbd923d3234f433adbc76e67fd0ba841ca6b2",
+                "lf": "6a7ca1206651f8feea363c89590d10835560d262ba8d6bbf66caea8badebe74a",
+            },
         }
-        for relative, digest in expected.items():
+        for relative, digests in expected.items():
             path = os.path.join(ROOT, relative)
             with open(path, "rb") as handle:
-                actual = hashlib.sha256(handle.read()).hexdigest()
-            self.assertEqual(actual, digest, f"historical corpus changed: {relative}")
+                data = handle.read()
+            raw = hashlib.sha256(data).hexdigest()
+            normalized = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+            self.assertIn(
+                raw,
+                {digests["raw"], digests["lf"]},
+                f"historical corpus changed: {relative}",
+            )
+            self.assertEqual(
+                normalized,
+                digests["lf"],
+                f"historical corpus changed after line-ending normalization: {relative}",
+            )
 
 
 if __name__ == "__main__":

@@ -361,6 +361,8 @@ the RSS feed mix is unbalanced and has no live ground truth.
 | **Live RSS — 521 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of BBC, The New York Times and NPR; 30 CBS rows retained from the original seed; refreshed 2026-12-05 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv`, `data/live/processed_parquet/` |
 | **Kaggle “All the News”** | **Reference schema only — no Kaggle file is committed or used at grading time** | <https://www.kaggle.com/datasets/snapcrack/all-the-news> (canonical; sign-in/availability varies); public CSV mirror: <https://github.com/hyunwookshin/all_news_dataset_kaggle> | Kaggle dataset terms; verify the licence on the dataset page before reuse | 12-column schema in `PROJECT_REPORT.md` §2.2; adapter `src/ingest_kaggle_real.py` |
 
+**Line endings and hashes.** The SHA-256 values above are for the Windows CRLF working tree. The committed LF-normalized content hashes are `14c516c4…34f9f6d1` (Reuters) and `6a7ca120…badebe74a` (synthetic). `tests/test_live_collector.py` pins both variants, so a Windows checkout and the Linux CI checkout verify the same data.
+
 **Authenticity statement.** Of the three corpora, only Reuters-21578 and the 521-article live RSS snapshot contain genuine news text. The 6,000-article benchmark is synthetic and is labelled “Synthetic benchmark” in every report, dashboard and slide. No Kaggle data is redistributed; Kaggle is cited only as the schema reference.
 
 ### Definitions
