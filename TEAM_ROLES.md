@@ -1,0 +1,141 @@
+# Team Roles & Final Ownership Map
+
+**Project:** News Article Analysis & Topic Extraction — hybrid historical + live platform  
+**Team:** The Distributed Insights Collective · **Term:** Fall 2026  
+**Status:** Read-only coordination document. It records what each member owns, what changed in the hybrid release, and what each member must verify before the defense. Student IDs are intentionally omitted here; they live in `README.md`, `PROJECT_REPORT.md/.docx`, `SUBMISSION_MANIFEST.md` and the PowerPoint.
+
+---
+
+## 1. Ownership at a glance
+
+| # | Member | Role | Hybrid deliverable | Primary files | Final verification |
+|---|---|---|---|---|---|
+| 1 | Omar Hani | Project Lead & Solutions Architect | Scope, history/live boundary, docs, deck, public delivery | `README.md`, `PROJECT_REPORT.md`, `SUBMISSION_MANIFEST.md`, `EXECUTION_GUIDE.md`, `presentation/` | SHA-256 guards, 4 public URLs, CI/Pages, doc consistency |
+| 2 | Mohammed Hossam | Hadoop Ecosystem & MapReduce | Batch HDFS/MapReduce stays authoritative; live file source is explicitly not HDFS | `src/hadoop/`, `src/mapreduce/`, `data/hadoop_ecosystem/` | 9-module stack, 77 `hdfs dfs` commands, no false live-HDFS claim |
+| 3 | Yasmine Mohamed | PySpark Distributed Computing | Genuine Spark Structured Streaming, schema, watermark, dedup, checkpoint, idempotent sink | `src/streaming_news_pipeline.py`, `src/spark_pipeline.py` | Restart 521 → 521, 0 duplicate IDs, historical pipeline unchanged |
+| 4 | Shehab Osama | NLP, Sentiment & Machine Learning | Reused VADER + fitted-LDA `term-overlap`; no live retraining; live sentiment artifact | `src/supervised_classifier.py`, `src/lda_topic_selection.py`, `src/ingest_live_rss.py` (scoring), `data/real_news/live_rss_sentiment.json` | Method label, 245/196/80 counts, model metrics unchanged |
+| 5 | Mohamed Ibrahim | NoSQL & MongoDB | MongoDB remains the historical serving layer; live rows are Parquet-only by design | `src/mongo_loader.py`, `data/mongodb_offline_collections/` | No claim that live data is in MongoDB; historical collections intact |
+| 6 | Mohamed Magdi | Visualization & Dashboards | Six-section Historical/Live/Combined workspace, auto-refresh, mobile, consolidated Command Center | `src/dashboard.py`, `src/build_command_center.py`, `dashboard/` | 18/18 section × mode, 24/24 legacy views, 12/12 filters, mobile |
+| 7 | Mazen Salem | QA, Benchmarking & Defense | 152-test suite, 12-scenario matrix, restart/idempotence evidence, CI/Pages, deck/report export | `tests/`, `run_all.py`, `.github/workflows/ci.yml`, `presentation/` | 152/152 pass, <50 MB, CI green, Pages live |
+
+---
+
+## 2. Member-by-member brief
+
+### Member 1 — Omar Hani · Project Lead & Solutions Architect
+
+**Owns the contract between the two worlds.** The historical 3,110-row posterior-joined dataset (2,750 synthetic + 360 Reuters) is authoritative and must never be rewritten by the live path. The live layer is additive: `RSS_...` IDs, a separate Parquet sink, and a separate provenance chain. The dashboard exposes Historical, Live and Combined modes precisely so the boundary is visible.
+
+**Must do / revise**
+- Keep the six-section + 12-legacy navigation and the mode-aware labels consistent across README, report, deck and manifest.
+- Confirm the four public URLs: landing, `command_center.html`, and the two legacy redirects.
+- Re-check the two historical SHA-256 guards and the live CSV hash after any data touch.
+- Ensure no student IDs appear in Streamlit or static dashboards.
+- Present slides 1, 2, 10 and 17; open with the data journey and close with the rubric/Q&A handoff.
+
+**Do not change without team sign-off:** historical Parquet/CSV content, `ART_...` ID semantics, root-level public URLs, the 7-member roster.
+
+### Member 2 — Mohammed Hossam · Hadoop Ecosystem & MapReduce
+
+**Owns the batch foundation.** The Hadoop stack demonstrates HDFS blocks/replication, YARN capacity planning, MapReduce shuffle/sort, and the wider ecosystem (Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper). The live path intentionally uses a local file-drop source, **not HDFS**, so the demo must not imply that RSS rows are written to HDFS.
+
+**Must do / revise**
+- Verify `python src/hadoop/run_hadoop_ecosystem.py` still reports 9/9 modules, 0 failures, and 77 production-equivalent `hdfs dfs` commands.
+- Verify `python src/mapreduce/run_mapreduce_local.py` still emits token/bigram counts.
+- In slides 3–5 and Q&A, describe the live file source as a deliberate local Structured Streaming input; HDFS remains the batch storage layer.
+- Keep the Hadoop claims simulation-scoped; do not claim a physical multi-node cluster.
+
+**Evidence:** `data/hadoop_ecosystem/hadoop_ecosystem_summary.json`, `data/hadoop_ecosystem/hadoop_cli_commands.md`, `data/mapreduce_term_counts.tsv`.
+
+### Member 3 — Yasmine Mohamed · PySpark Distributed Computing
+
+**Owns the streaming engine and the historical Spark pipeline.** `src/streaming_news_pipeline.py` runs a genuine Spark `availableNow` file-source query: schema enforcement, cleaning, 7-day watermark, `dropDuplicates` on `article_id`, VADER UDF, fitted-LDA `term-overlap` topic UDF, alert emission, checkpointing, batch audit and an idempotent snapshot merge into `data/live/processed_parquet`.
+
+**Must do / revise**
+- Re-run the streaming job twice and confirm the sink stays at 521 rows with 0 duplicate IDs; the second batch must add 0 rows.
+- Confirm `data/live/live_status.json` records `total_live_rows = 521`, `last_nonempty_new_rows = 521`, and the batch audit.
+- Keep the historical `src/spark_pipeline.py` behavior and metrics unchanged; the live layer must not retrain LDA.
+- Explain the 7-day watermark and why `dropDuplicates` is safe for append-only RSS.
+- Present slides 6–7 and answer Q5, Q7, Q8, Q10 and Q15.
+
+**Evidence:** `data/live/processed_parquet/`, `data/live/live_status.json`, `data/live/checkpoint/`, `tests/test_live_streaming.py`.
+
+### Member 4 — Shehab Osama · NLP, Sentiment & Machine Learning
+
+**Owns model reuse and the live scoring contract.** Live articles are scored with the already-fitted VADER analyzer and the already-fitted LDA vocabulary/term weights. Live topic assignment is explicitly **`term-overlap`**, not a new posterior, and no per-article or per-batch retraining occurs.
+
+**Must do / revise**
+- Confirm every live row carries a `topic_label` and `topic_method = term-overlap`; do not present it as an LDA posterior.
+- Reconcile `data/real_news/live_rss_sentiment.json`: mean **−0.1058**, 95% CI **−0.1528 to −0.0573**, 245 negative / 196 positive / 80 neutral.
+- Keep the historical supervised/unsupervised metrics unchanged: Reuters **0.9257** accuracy, **0.8411** macro-F1, LDA CV **4.9332 ± 0.0058** / **7.2349 ± 0.0306**.
+- Present slides 8–9 and answer Q2, Q3, Q9, Q13 and Q14.
+- If the live topic method changes, update the dashboard label, report, deck and tests together.
+
+**Evidence:** `data/real_news/live_rss_sentiment.json`, `data/live/processed_parquet/`, `data/spark_ml_pipeline_metrics.json`, `tests/test_live_collector.py`.
+
+### Member 5 — Mohamed Ibrahim · NoSQL & MongoDB
+
+**Owns the historical document-serving layer.** MongoDB stores the enriched historical articles, topic definitions and publisher rollups. The live path deliberately writes Parquet, not MongoDB, so a live refresh cannot mutate the graded NoSQL collections.
+
+**Must do / revise**
+- Verify `python src/mongo_loader.py` still loads the historical collections and runs the aggregation demo.
+- In slides 11–12 and Q&A, state clearly that MongoDB is the historical serving layer and live rows are Parquet-only by design.
+- Do not add live rows to `articles` without a schema, index and test plan; that would blur the historical/live boundary.
+- Answer Q6 and the NoSQL-vs-relational defense.
+
+**Evidence:** `data/mongodb_offline_collections/`, `src/mongo_loader.py`, MongoDB section of `EXECUTION_GUIDE.md`.
+
+### Member 6 — Mohamed Magdi · Visualization & Dashboards
+
+**Owns the user-facing hybrid workspace.** `src/dashboard.py` renders six mode-aware sections — Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance, Live Monitoring — in Historical, Live and Combined modes. The twelve original views remain in the same navigation radio as batch deep-dives. Live Monitoring shows per-feed status, last successful collection, checkpoint/batch audit, duplicate integrity and alerts, with 15/30/60/120 s auto-refresh. The consolidated `dashboard/command_center.html` carries the 3,110-row historical feed; the two old Plotly URLs are now redirects.
+
+**Must do / revise**
+- Re-run the 18 section × mode checks and 24 legacy view × corpus checks; confirm 0 exceptions.
+- Re-run the 12 filter/interaction checks, including the corpus and topic selectors.
+- Verify the 640 px mobile breakpoint on iOS Safari and Android Chrome; check loading, empty and error states.
+- Keep student IDs out of every dashboard surface.
+- Present slides 13–14 and demo the mode switch plus Live Monitoring.
+
+**Evidence:** `docs/DASHBOARD_VERIFICATION.md`, `docs/screenshots/`, `tests/test_hybrid_dashboard.py`, `tests/test_dashboard.py`, `tests/test_portability.py`.
+
+### Member 7 — Mazen Salem · QA, Benchmarking & Defense
+
+**Owns the evidence that the hybrid claim is true.** The suite is **152 tests across 18 modules**, including 12 collector tests, 4 real-Spark streaming tests, 7 hybrid dashboard tests, 6 portability tests and 3 committed-evidence tests. The runner fails below `MIN_EXPECTED_TESTS = 152`.
+
+**Must do / revise**
+- Run `python tests/run_tests.py` and confirm **152/152**, 0 skipped/failures/errors.
+- Re-run the 12-scenario matrix in `docs/HYBRID_ARCHITECTURE.md`; record any environment-specific deviation.
+- Verify restart idempotence, 0 duplicate IDs, 172 alerts, and that historical hashes are unchanged.
+- Verify CI and GitHub Pages, all four URLs (including redirects), and the <50 MB repository size.
+- Regenerate the PPTX and DOCX only from committed sources; keep the deck at 17 slides.
+- Present slides 15–16 and lead the performance/Q&A defense.
+
+**Evidence:** `tests/run_tests.py`, `docs/HYBRID_ARCHITECTURE.md` §7, `.github/workflows/ci.yml`, `presentation/`, `PROJECT_REPORT.docx`.
+
+---
+
+## 3. Shared rules (all members)
+
+1. **Historical results are authoritative.** Never rewrite the 3,110-row posterior-joined dataset, the two historical SHA-256 guards, or the `ART_...` ID semantics to make a live demo look better.
+2. **Live is additive.** Live IDs are `RSS_...`; live rows go to `data/live/processed_parquet`; historical Parquet and MongoDB stay separate.
+3. **No retraining per article.** Reuse the fitted VADER and LDA artifacts; label live topics `term-overlap`.
+4. **No invented numbers.** Every dashboard/report/deck figure must trace to a committed JSON, Parquet, CSV or test log.
+5. **No student IDs in dashboards.** They belong only in the written deliverables and the PowerPoint.
+6. **Keep public URLs alive.** Root-level landing, `command_center.html`, and both legacy redirects must return HTTP 200.
+7. **Fix only your owned files.** If a cross-cutting change is needed, raise it with Member 1 (scope) and Member 7 (verification) before editing shared docs.
+
+---
+
+## 4. Final sign-off sequence
+
+| Order | Owner | Check | Pass condition |
+|---:|---|---|---|
+| 1 | Member 3 | Streaming rerun | 521 → 521 rows, 0 new rows on restart |
+| 2 | Member 4 | Live scoring contract | `term-overlap` label present; sentiment counts match artifact |
+| 3 | Member 6 | Dashboard matrix | 18/18 + 24/24 + 12/12, 0 exceptions |
+| 4 | Member 2 | Hadoop/MapReduce | 9/9 modules, 0 failures; batch claims simulation-scoped |
+| 5 | Member 5 | MongoDB | Historical collections load; live-Parquet boundary stated |
+| 6 | Mazen Salem | Full suite + CI/Pages | 152/152, green CI, 4 URLs HTTP 200, <50 MB |
+| 7 | Member 1 | Submission review | README/report/deck/manifest consistent; IDs policy respected |
+
+*This document is read-only for the team: update it only through Member 1 and re-verify through Member 7.*

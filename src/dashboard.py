@@ -20,6 +20,7 @@ import sys
 import json
 import html
 import math
+import copy
 from datetime import datetime, timedelta
 import pandas as pd
 import plotly.express as px
@@ -198,6 +199,100 @@ st.markdown(
     .sentiment-badge-neu { background: rgba(245, 158, 11, 0.15); color: #FBBF24 !important; }
     .article-summary { font-size: 0.86rem; line-height: 1.65; color: #CBD5E1 !important; margin: 8px 0 10px 0; }
     .article-summary strong { color: #F8FAFC !important; }
+    /* ---- Hybrid workspace: hero, mode badges, empty states, responsive type ---- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .workspace-hero {
+        position: relative; overflow: hidden; padding: 26px 28px 24px;
+        border-radius: 18px; border: 1px solid rgba(148, 163, 184, 0.18);
+        background:
+            radial-gradient(720px 240px at 8% -30%, rgba(6, 182, 212, 0.22), transparent 70%),
+            radial-gradient(620px 240px at 92% 120%, rgba(139, 92, 246, 0.18), transparent 70%),
+            linear-gradient(180deg, #111827 0%, #0B1120 100%);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        margin-bottom: 22px;
+    }
+    .workspace-hero h1 {
+        font-size: 2.05rem !important; line-height: 1.12; letter-spacing: -0.035em;
+        margin: 8px 0 8px 0 !important; color: #F8FAFC !important;
+    }
+    .workspace-hero p {
+        color: #A8B4C7 !important; font-size: 0.98rem; line-height: 1.65;
+        max-width: 900px; margin: 0;
+    }
+    .workspace-kicker {
+        font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #67E8F9 !important;
+    }
+    .mode-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 5px 11px; border-radius: 999px; font-size: 0.72rem;
+        font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+        font-family: 'JetBrains Mono', monospace;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(148, 163, 184, 0.10); color: #CBD5E1 !important;
+    }
+    .mode-badge.historical { border-color: rgba(139, 92, 246, 0.45); background: rgba(139, 92, 246, 0.13); color: #C4B5FD !important; }
+    .mode-badge.live { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); color: #6EE7B7 !important; }
+    .mode-badge.combined { border-color: rgba(6, 182, 212, 0.45); background: rgba(6, 182, 212, 0.12); color: #67E8F9 !important; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .meta-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 10px; border-radius: 8px; font-size: 0.74rem;
+        color: #CBD5E1 !important; background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .meta-chip b { color: #F8FAFC !important; font-weight: 600; }
+    .section-kicker {
+        font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.13em; text-transform: uppercase; color: #67E8F9 !important;
+        margin: 6px 0 4px 0;
+    }
+    .empty-state {
+        padding: 28px; border-radius: 14px; text-align: center;
+        border: 1px dashed rgba(148, 163, 184, 0.3);
+        background: rgba(17, 24, 39, 0.55); margin: 14px 0 22px 0;
+    }
+    .empty-state h3 { margin: 0 0 8px 0 !important; color: #F8FAFC !important; }
+    .empty-state p { color: #94A3B8 !important; margin: 0 auto 10px auto; max-width: 620px; line-height: 1.65; }
+    .empty-state code { color: #A5F3FC; background: rgba(6, 182, 212, 0.10); padding: 2px 6px; border-radius: 4px; }
+    .status-pill {
+        display: inline-block; padding: 3px 8px; border-radius: 6px;
+        font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 0.02em;
+    }
+    .status-pill.ok { color: #6EE7B7 !important; background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status-pill.warn { color: #FBBF24 !important; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .status-pill.error { color: #FB7185 !important; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .method-note {
+        padding: 12px 14px; border-radius: 10px; font-size: 0.82rem; line-height: 1.65;
+        color: #CBD5E1 !important; background: rgba(6, 182, 212, 0.055);
+        border-left: 3px solid rgba(6, 182, 212, 0.65); margin: 10px 0 16px 0;
+    }
+    .method-note b { color: #F8FAFC !important; }
+    @media (max-width: 900px) {
+        .workspace-hero { padding: 20px 18px; }
+        .workspace-hero h1 { font-size: 1.55rem !important; }
+        .block-container { padding-left: 1rem; padding-right: 1rem; }
+    }
+    /* Phones (iOS Safari, Android Chrome): stack controls, shrink chrome and
+       keep every KPI readable without horizontal scrolling. */
+    @media (max-width: 640px) {
+        .block-container { padding-left: 0.65rem; padding-right: 0.65rem; padding-top: 0.9rem; }
+        .workspace-hero { padding: 16px 14px; border-radius: 14px; margin-bottom: 16px; }
+        .workspace-hero h1 { font-size: 1.28rem !important; letter-spacing: -0.02em; }
+        .workspace-hero p { font-size: 0.88rem; line-height: 1.55; }
+        .workspace-kicker { font-size: 0.64rem; letter-spacing: 0.1em; }
+        .meta-row { gap: 6px; margin-top: 12px; }
+        .meta-chip { font-size: 0.66rem; padding: 4px 7px; }
+        .method-note, .empty-state { padding: 14px; }
+        div[data-testid="stMetricValue"] { font-size: 1.3rem; }
+        div[data-testid="stMetricLabel"] { font-size: 0.78rem; }
+        .js-plotly-plot .plotly .modebar { display: none !important; }
+    }
     footer { visibility: hidden; }
     </style>
     """,
@@ -231,13 +326,13 @@ CORPORA = {
         "summary": "data/real_news/pipeline_analytics_summary.json",
         "parquet": "data/real_news/processed_parquet",
         "intelligence": "data/real_news/analytics_intelligence.json",
-        "html": "dashboard/interactive_dashboard_real.html",
+        "html": "dashboard/command_center.html",
     },
     "Synthetic Benchmark (6,000 articles)": {
         "summary": "data/pipeline_analytics_summary.json",
         "parquet": "data/processed_parquet",
         "intelligence": "data/analytics_intelligence.json",
-        "html": "dashboard/interactive_dashboard.html",
+        "html": "dashboard/command_center.html",
     },
 }
 
@@ -1398,6 +1493,984 @@ def compute_business_kpis(summary, df_articles):
     }
 
 
+# -----------------------------------------------------------------------------
+# HYBRID WORKSPACE: mode-aware data loading, six sections and live monitoring
+# -----------------------------------------------------------------------------
+# Environment overrides keep the dashboard testable without touching the
+# committed live evidence (used by the empty/error-state regression test).
+LIVE_PARQUET = os.environ.get("NEWS_LIVE_PARQUET", "data/live/processed_parquet")
+LIVE_STATUS = os.environ.get("NEWS_LIVE_STATUS", "data/live/live_status.json")
+COLLECTION_STATUS = os.environ.get(
+    "NEWS_LIVE_COLLECTION_STATUS", "data/live/collection_status.json")
+LIVE_PROVENANCE = os.environ.get(
+    "NEWS_LIVE_PROVENANCE", "data/real_news/live_rss_provenance.json")
+LIVE_ALERTS = os.environ.get("NEWS_LIVE_ALERTS", "data/live/alerts.jsonl")
+
+
+def _read_json(path, default=None):
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return {} if default is None else default
+
+
+@st.cache_data(ttl=30, show_spinner=False)
+def load_live_data(parquet_path=LIVE_PARQUET,
+                   summary_path="data/pipeline_analytics_summary.json"):
+    """Load the committed live Parquet snapshot and the fitted topic summary."""
+    base = _read_json(summary_path, {})
+    frame = pd.DataFrame()
+    if os.path.isdir(parquet_path):
+        try:
+            frame = pd.read_parquet(parquet_path)
+        except Exception:
+            frame = pd.DataFrame()
+    return base, frame
+
+
+@st.cache_data(ttl=15, show_spinner=False)
+def load_live_status(status_path=LIVE_STATUS):
+    return _read_json(status_path, {})
+
+
+@st.cache_data(ttl=15, show_spinner=False)
+def load_collection_status(status_path=COLLECTION_STATUS):
+    return _read_json(status_path, {})
+
+
+@st.cache_data(ttl=30, show_spinner=False)
+def load_live_provenance(provenance_path=LIVE_PROVENANCE):
+    return _read_json(provenance_path, {})
+
+
+@st.cache_data(ttl=15, show_spinner=False)
+def load_live_alerts(alerts_path=LIVE_ALERTS):
+    rows = []
+    if os.path.exists(alerts_path):
+        try:
+            with open(alerts_path, "r", encoding="utf-8") as handle:
+                for line in handle:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rows.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        continue
+        except OSError:
+            return []
+    return rows
+
+
+def _sentiment_bucket(score):
+    try:
+        value = float(score)
+    except (TypeError, ValueError):
+        return "neutral"
+    if value >= 0.05:
+        return "positive"
+    if value <= -0.05:
+        return "negative"
+    return "neutral"
+
+
+def harmonize_articles(frame, data_source, corpus_label):
+    """Normalise historical and live schemas into one analytics contract.
+
+    Historical Parquet stores `clean_word_count`, `dominant_topic` and a numeric
+    `sentiment_polarity`. Live Parquet stores `word_count`, `topic_id`, a numeric
+    `sentiment_compound` and a *label* in `sentiment_polarity`. The dashboard's
+    existing views expect the historical contract, so this function preserves it
+    while adding explicit `sentiment_label`, `data_source` and `corpus` columns.
+    """
+    if frame is None or frame.empty:
+        return pd.DataFrame()
+
+    df = frame.copy()
+    if "clean_word_count" not in df.columns:
+        df["clean_word_count"] = pd.to_numeric(df.get("word_count"), errors="coerce")
+    if "dominant_topic" not in df.columns:
+        df["dominant_topic"] = pd.to_numeric(df.get("topic_id"), errors="coerce")
+    if "topic_confidence" not in df.columns:
+        df["topic_confidence"] = 0.0
+    if "topic_label" not in df.columns:
+        df["topic_label"] = "Unassigned"
+    if "content" not in df.columns:
+        df["content"] = ""
+    if "url" not in df.columns:
+        df["url"] = ""
+    if "author" not in df.columns:
+        df["author"] = "Staff Wire Correspondent"
+    if "category" not in df.columns:
+        df["category"] = "General"
+    if "collected_at" not in df.columns:
+        df["collected_at"] = df.get("date", "")
+    if "topic_method" not in df.columns:
+        df["topic_method"] = "lda-posterior"
+    if "stream_batch_id" not in df.columns:
+        df["stream_batch_id"] = -1
+
+    raw_polarity = df.get("sentiment_polarity")
+    if raw_polarity is not None and raw_polarity.dtype == object:
+        labels = raw_polarity.astype(str).str.lower().str.strip()
+        score = pd.to_numeric(df.get("sentiment_compound"), errors="coerce")
+    else:
+        score = pd.to_numeric(raw_polarity, errors="coerce")
+        labels = score.map(_sentiment_bucket)
+
+    df["sentiment_compound"] = pd.to_numeric(score, errors="coerce").fillna(0.0)
+    df["sentiment_polarity"] = df["sentiment_compound"]
+    df["sentiment_label"] = labels.where(
+        labels.isin(["positive", "neutral", "negative"]),
+        df["sentiment_compound"].map(_sentiment_bucket),
+    )
+    df["date"] = df.get("date", "").astype(str)
+    df["date_dt"] = pd.to_datetime(df["date"], errors="coerce")
+    df["month_period"] = df["date_dt"].dt.strftime("%Y-%m")
+    df["year"] = pd.to_numeric(df.get("year"), errors="coerce").fillna(0).astype(int)
+    df["month"] = pd.to_numeric(df.get("month"), errors="coerce").fillna(0).astype(int)
+    df["clean_word_count"] = pd.to_numeric(df["clean_word_count"], errors="coerce").fillna(0)
+    df["topic_confidence"] = pd.to_numeric(df["topic_confidence"], errors="coerce").fillna(0.0)
+    df["topic_label"] = df["topic_label"].fillna("Unassigned").astype(str)
+    df["publication"] = df.get("publication", "Unknown").fillna("Unknown").astype(str)
+    df["data_source"] = data_source
+    df["corpus"] = corpus_label
+    return df
+
+
+def build_mode_summary(base_summary, frame, mode):
+    """Recompute the aggregate blocks the existing views expect for a data mode."""
+    summary = copy.deepcopy(base_summary or {})
+    metadata = dict(summary.get("metadata", {}))
+    metadata["data_mode"] = mode
+    metadata["total_articles_processed"] = int(len(frame)) if frame is not None else 0
+    if mode == "Live":
+        metadata["label_mode"] = "term-overlap (reused LDA terms)"
+        metadata["label_method"] = "weighted term overlap; no per-article training"
+    elif mode == "Combined":
+        metadata["label_mode"] = "historical LDA + live term-overlap"
+        metadata["label_method"] = "mode-aware merge; live rows labelled by term overlap"
+    summary["metadata"] = metadata
+
+    if frame is None or frame.empty:
+        summary["topic_summary"] = []
+        summary["temporal_trends"] = []
+        summary["publisher_distribution"] = []
+        return summary
+
+    topic_rows = []
+    for label, group in frame.groupby("topic_label", dropna=False):
+        topic_rows.append({
+            "topic_label": label,
+            "total_articles": int(len(group)),
+            "mean_sentiment": float(group["sentiment_polarity"].mean()),
+            "mean_confidence": float(group["topic_confidence"].mean()),
+            "mean_length": float(group["clean_word_count"].mean()),
+        })
+    summary["topic_summary"] = sorted(topic_rows, key=lambda row: -row["total_articles"])
+
+    trends = (
+        frame.groupby(["year", "month", "topic_label"], dropna=False)
+        .agg(article_count=("article_id", "count"),
+             avg_sentiment=("sentiment_polarity", "mean"))
+        .reset_index()
+    )
+    summary["temporal_trends"] = trends.to_dict("records")
+
+    publishers = (
+        frame.groupby(["publication", "topic_label"], dropna=False)
+        .size().reset_index(name="count")
+    )
+    summary["publisher_distribution"] = publishers.to_dict("records")
+    return summary
+
+
+def render_empty_state(title, message, command=None):
+    command_html = f"<p><code>{html.escape(command)}</code></p>" if command else ""
+    st.markdown(
+        f'<div class="empty-state"><h3>{html.escape(title)}</h3>'
+        f'<p>{html.escape(message)}</p>{command_html}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_workspace_hero(title, subtitle, mode, chips):
+    badge_class = {"Historical": "historical", "Live": "live",
+                   "Combined": "combined"}.get(mode, "historical")
+    chips_html = "".join(
+        f'<span class="meta-chip">{html.escape(str(chip))}</span>' for chip in chips
+    )
+    st.markdown(
+        f'<div class="workspace-hero">'
+        f'<span class="mode-badge {badge_class}">● {html.escape(mode)} mode</span>'
+        f'<p style="margin-top:12px;">{html.escape(subtitle)}</p>'
+        f'<div class="meta-row">{chips_html}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _fmt_int(value):
+    try:
+        return f"{int(value):,}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def _fmt_pct(value, digits=1):
+    try:
+        return f"{float(value):.{digits}f}%"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def _fmt_date_range(frame):
+    if frame is None or frame.empty or "date_dt" not in frame.columns:
+        return "—"
+    dates = frame["date_dt"].dropna()
+    if dates.empty:
+        return "—"
+    return f"{dates.min():%Y-%m-%d} → {dates.max():%Y-%m-%d}"
+
+
+def render_mode_overview(summary, frame, mode, corpus_label):
+    st.title("News Intelligence Overview")
+    chips = [
+        f"<b>{_fmt_int(len(frame))}</b> articles",
+        f"<b>{_fmt_date_range(frame)}</b>",
+        f"<b>{_fmt_int(frame['publication'].nunique() if not frame.empty else 0)}</b> publishers",
+    ]
+    if mode == "Combined" and not frame.empty:
+        counts = frame["data_source"].value_counts()
+        chips.append(f"<b>{_fmt_int(counts.get('Historical', 0))}</b> historical")
+        chips.append(f"<b>{_fmt_int(counts.get('Live', 0))}</b> live")
+    render_workspace_hero(
+        "News Intelligence Overview",
+        f"A mode-aware view of the {corpus_label} workspace. Every KPI, chart and "
+        "table below is recomputed from the active data mode, not from a static image.",
+        mode, chips,
+    )
+
+    if frame.empty:
+        render_empty_state(
+            "No articles in this mode",
+            "The live snapshot is empty or the selected historical lakehouse is missing. "
+            "Run the collector and stream, or rebuild the batch pipeline.",
+            "python src/ingest_live_rss.py  →  python src/streaming_news_pipeline.py",
+        )
+        return
+
+    avg_sentiment = float(frame["sentiment_polarity"].mean())
+    negative_share = float((frame["sentiment_label"] == "negative").mean() * 100)
+    assigned_share = float((frame["topic_label"] != "Unassigned").mean() * 100)
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Articles", _fmt_int(len(frame)))
+    k2.metric("Publishers", _fmt_int(frame["publication"].nunique()))
+    k3.metric("Mean sentiment", f"{avg_sentiment:+.3f}")
+    k4.metric("Negative share", _fmt_pct(negative_share))
+    k5.metric("Topic coverage", _fmt_pct(assigned_share))
+
+    if mode in ("Live", "Combined"):
+        status = load_live_status(LIVE_STATUS)
+        collection = load_collection_status(COLLECTION_STATUS)
+        st.markdown(
+            f'<div class="method-note"><b>Live freshness.</b> '
+            f'Last stream batch: <b>{html.escape(str(status.get("last_batch_at") or "not run"))}</b> · '
+            f'last non-empty batch: <b>{_fmt_int(status.get("last_nonempty_new_rows", 0))}</b> new rows · '
+            f'last collection: <b>{html.escape(str(collection.get("last_successful_collection") or "not run"))}</b>. '
+            f'Live topics use the fitted LDA term list (term overlap), not a new posterior.</div>',
+            unsafe_allow_html=True,
+        )
+
+    left, right = st.columns([1.55, 1])
+    with left:
+        st.subheader("Volume trajectory")
+        group_cols = ["month_period"] + (["data_source"] if mode == "Combined" else [])
+        monthly = (
+            frame.dropna(subset=["month_period"])
+            .groupby(group_cols, dropna=False)
+            .size().reset_index(name="articles")
+        )
+        if monthly.empty:
+            st.caption("No dated articles to plot.")
+        else:
+            fig = px.area(
+                monthly, x="month_period", y="articles",
+                color="data_source" if mode == "Combined" else None,
+                markers=True,
+                color_discrete_sequence=["#06B6D4", "#8B5CF6", "#10B981"],
+                labels={"month_period": "Month", "articles": "Articles",
+                        "data_source": "Source"},
+            )
+            st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+    with right:
+        st.subheader("Topic mix")
+        topic_counts = frame["topic_label"].value_counts().head(10).reset_index()
+        topic_counts.columns = ["topic_label", "articles"]
+        fig = px.bar(
+            topic_counts.sort_values("articles"), x="articles", y="topic_label",
+            orientation="h", color="articles", color_continuous_scale="Teal",
+            labels={"articles": "Articles", "topic_label": ""},
+        )
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Sentiment distribution")
+        fig = px.histogram(
+            frame, x="sentiment_polarity", color="sentiment_label", nbins=42,
+            color_discrete_map={"positive": "#10B981", "neutral": "#F59E0B",
+                                "negative": "#F43F5E"},
+            labels={"sentiment_polarity": "VADER compound", "sentiment_label": "Sentiment"},
+        )
+        fig.update_layout(barmode="overlay", legend_title_text="")
+        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+    with right:
+        st.subheader("Publisher mix")
+        pub_counts = frame["publication"].value_counts().head(12).reset_index()
+        pub_counts.columns = ["publication", "articles"]
+        fig = px.bar(
+            pub_counts.sort_values("articles"), x="articles", y="publication",
+            orientation="h", color="articles", color_continuous_scale="Bluyl",
+            labels={"articles": "Articles", "publication": ""},
+        )
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+
+    st.subheader("Latest articles")
+    latest = frame.sort_values("date_dt", ascending=False).head(12)
+    display = latest[["title", "date", "publication", "topic_label",
+                      "sentiment_label", "data_source"]].copy()
+    display.columns = ["Title", "Date", "Publisher", "Topic", "Sentiment", "Source"]
+    st.dataframe(display, use_container_width=True, hide_index=True)
+
+
+def render_news_explorer(frame, mode):
+    st.title("News Explorer")
+    render_workspace_hero(
+        "News Explorer",
+        "Search and filter the active mode across titles, bylines, publishers, "
+        "topics, sentiment and dates. Live rows additionally expose full RSS text and URLs.",
+        mode,
+        [f"<b>{_fmt_int(len(frame))}</b> articles", f"<b>{mode}</b> data mode"],
+    )
+    if frame.empty:
+        render_empty_state("No articles to explore",
+                           "Run the pipeline or switch to a mode with committed data.")
+        return
+
+    search = st.text_input("Search title, byline, publisher, topic or content",
+                           key=f"explorer_search_{mode}")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        publications = st.multiselect(
+            "Publisher", sorted(frame["publication"].dropna().unique()),
+            key=f"explorer_pub_{mode}")
+    with c2:
+        topics = st.multiselect(
+            "Topic", sorted(frame["topic_label"].dropna().unique()),
+            key=f"explorer_topic_{mode}")
+    with c3:
+        sentiments = st.multiselect(
+            "Sentiment", ["positive", "neutral", "negative"],
+            key=f"explorer_sent_{mode}")
+
+    source_filter = None
+    if mode == "Combined":
+        source_filter = st.multiselect(
+            "Data source", ["Historical", "Live"], key="explorer_source_combined")
+
+    dates = frame["date_dt"].dropna()
+    date_range = None
+    if not dates.empty:
+        date_range = st.date_input(
+            "Date range",
+            value=(dates.min().date(), dates.max().date()),
+            min_value=dates.min().date(), max_value=dates.max().date(),
+            key=f"explorer_dates_{mode}",
+        )
+
+    filtered = frame.copy()
+    if search.strip():
+        query = search.strip().lower()
+        haystack = (
+            filtered["title"].fillna("").astype(str) + " "
+            + filtered["author"].fillna("").astype(str) + " "
+            + filtered["publication"].fillna("").astype(str) + " "
+            + filtered["topic_label"].fillna("").astype(str) + " "
+            + filtered["content"].fillna("").astype(str)
+        ).str.lower()
+        filtered = filtered[haystack.str.contains(query, regex=False)]
+    if publications:
+        filtered = filtered[filtered["publication"].isin(publications)]
+    if topics:
+        filtered = filtered[filtered["topic_label"].isin(topics)]
+    if sentiments:
+        filtered = filtered[filtered["sentiment_label"].isin(sentiments)]
+    if source_filter:
+        filtered = filtered[filtered["data_source"].isin(source_filter)]
+    if date_range:
+        if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+            start, end = date_range
+            filtered = filtered[
+                (filtered["date_dt"].dt.date >= start)
+                & (filtered["date_dt"].dt.date <= end)
+            ]
+        elif hasattr(date_range, "year"):
+            filtered = filtered[filtered["date_dt"].dt.date == date_range]
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Matching articles", _fmt_int(len(filtered)))
+    m2.metric("Mean sentiment",
+              f"{filtered['sentiment_polarity'].mean():+.3f}" if len(filtered) else "—")
+    m3.metric("Negative share",
+              _fmt_pct((filtered["sentiment_label"] == "negative").mean() * 100)
+              if len(filtered) else "—")
+    m4.metric("Publishers", _fmt_int(filtered["publication"].nunique()))
+
+    if filtered.empty:
+        render_empty_state("No articles match these filters",
+                           "Clear one or more filters to widen the result set.")
+        return
+
+    st.subheader(f"Results · {len(filtered):,} articles")
+    page_size = st.selectbox("Rows per page", [25, 50, 100, 250], index=1,
+                             key=f"explorer_page_{mode}")
+    display = filtered.sort_values("date_dt", ascending=False).head(int(page_size)).copy()
+    table = display[["title", "date", "publication", "topic_label",
+                     "sentiment_label", "topic_confidence", "data_source"]].copy()
+    table.columns = ["Title", "Date", "Publisher", "Topic", "Sentiment",
+                     "Topic confidence", "Source"]
+    st.dataframe(table, use_container_width=True, hide_index=True)
+
+    st.subheader("Article inspector")
+    choices = filtered.sort_values("date_dt", ascending=False).head(250)
+    labels = {
+        row.article_id: f"{row.title[:110]} · {row.publication} · {row.date}"
+        for row in choices.itertuples()
+    }
+    selected = st.selectbox("Choose an article", list(labels.keys()),
+                            format_func=lambda key: labels.get(key, key),
+                            key=f"explorer_inspect_{mode}")
+    if selected:
+        row = filtered[filtered["article_id"] == selected].iloc[0]
+        st.markdown(f"### {html.escape(str(row['title']))}")
+        st.caption(
+            f"{row['publication']} · {row['date']} · {row['author']} · "
+            f"topic **{row['topic_label']}** ({float(row['topic_confidence']):.3f}) · "
+            f"sentiment **{row['sentiment_label']}** ({float(row['sentiment_polarity']):+.3f}) · "
+            f"source **{row['data_source']}**"
+        )
+        body = str(row.get("content") or "").strip()
+        if body:
+            st.write(body)
+        else:
+            st.caption("Full text is stored in the historical raw corpus; this lakehouse "
+                       "row carries the title, byline, topic and sentiment fields.")
+        url = str(row.get("url") or "").strip()
+        if url:
+            st.markdown(f"[Open the original article]({url})")
+
+    export = filtered.drop(columns=["date_dt"], errors="ignore")
+    st.download_button(
+        "⬇ Download filtered CSV",
+        export.to_csv(index=False).encode("utf-8"),
+        file_name=f"news_explorer_{mode.lower()}.csv",
+        mime="text/csv",
+        key=f"explorer_download_{mode}",
+    )
+
+
+def render_topic_analysis(summary, frame, mode):
+    st.title("Topic Analysis")
+    render_workspace_hero(
+        "Topic Analysis",
+        "Topic volume, share, sentiment and confidence, plus the fitted LDA term "
+        "lists that drive the live term-overlap assignment.",
+        mode,
+        [f"<b>{_fmt_int(frame['topic_label'].nunique() if not frame.empty else 0)}</b> labels",
+         f"<b>{mode}</b> data mode"],
+    )
+    if frame.empty:
+        render_empty_state("No topics to analyse",
+                           "The active mode has no committed articles.")
+        return
+
+    counts = frame["topic_label"].value_counts()
+    top_topic = counts.index[0] if len(counts) else "—"
+    assigned = (frame["topic_label"] != "Unassigned").mean() * 100
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Topic labels", _fmt_int(frame["topic_label"].nunique()))
+    k2.metric("Largest topic", top_topic)
+    k3.metric("Mean confidence", f"{frame['topic_confidence'].mean():.3f}")
+    k4.metric("Assigned share", _fmt_pct(assigned))
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Volume by topic")
+        rows = counts.head(12).reset_index()
+        rows.columns = ["topic_label", "articles"]
+        fig = px.bar(rows.sort_values("articles"), x="articles", y="topic_label",
+                     orientation="h", color="articles", color_continuous_scale="Teal",
+                     labels={"articles": "Articles", "topic_label": ""})
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=380), use_container_width=True)
+    with right:
+        st.subheader("Share of corpus")
+        share = counts.head(8).reset_index()
+        share.columns = ["topic_label", "articles"]
+        fig = px.pie(share, names="topic_label", values="articles", hole=0.48,
+                     color_discrete_sequence=TOPIC_PALETTE)
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        st.plotly_chart(style_plotly(fig, height=380), use_container_width=True)
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Mean sentiment by topic")
+        sent = frame.groupby("topic_label")["sentiment_polarity"].mean().sort_values()
+        fig = px.bar(sent.reset_index(), x="sentiment_polarity", y="topic_label",
+                     orientation="h", color="sentiment_polarity",
+                     color_continuous_scale="RdYlGn", range_color=[-1, 1],
+                     labels={"sentiment_polarity": "Mean compound", "topic_label": ""})
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+    with right:
+        st.subheader("Mean confidence by topic")
+        conf = frame.groupby("topic_label")["topic_confidence"].mean().sort_values()
+        fig = px.bar(conf.reset_index(), x="topic_confidence", y="topic_label",
+                     orientation="h", color="topic_confidence",
+                     color_continuous_scale="Bluyl",
+                     labels={"topic_confidence": "Mean confidence", "topic_label": ""})
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+
+    st.subheader("Topic trajectory")
+    trend = (
+        frame.dropna(subset=["month_period"])
+        .groupby(["month_period", "topic_label"]).size()
+        .reset_index(name="articles")
+    )
+    if trend.empty:
+        st.caption("No dated articles to plot.")
+    else:
+        fig = px.area(trend, x="month_period", y="articles", color="topic_label",
+                      color_discrete_sequence=TOPIC_PALETTE,
+                      labels={"month_period": "Month", "articles": "Articles",
+                              "topic_label": ""})
+        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+
+    st.subheader("Publisher × topic heatmap")
+    pivot = frame.pivot_table(index="publication", columns="topic_label",
+                              values="article_id", aggfunc="count", fill_value=0)
+    if pivot.empty:
+        st.caption("No publisher/topic combinations available.")
+    else:
+        fig = px.imshow(pivot, aspect="auto", color_continuous_scale="Teal",
+                        labels={"x": "Topic", "y": "Publisher", "color": "Articles"})
+        st.plotly_chart(style_plotly(fig, height=max(300, 26 * len(pivot))),
+                        use_container_width=True)
+
+    st.subheader("Fitted LDA terms (reused by live inference)")
+    topics = summary.get("topics", {})
+    labels = summary.get("metadata", {}).get("topic_labels", {})
+    term_rows = []
+    for key, topic in topics.items():
+        topic_id = int(topic.get("topic_id", str(key).split("_")[-1]))
+        term_rows.append({
+            "Topic": labels.get(str(topic_id), f"Topic {topic_id}"),
+            "Top terms": ", ".join(topic.get("terms", [])[:10]),
+            "Weight sum": round(sum(topic.get("weights", [])), 4),
+        })
+    if term_rows:
+        st.dataframe(pd.DataFrame(term_rows), use_container_width=True, hide_index=True)
+    st.markdown(
+        '<div class="method-note"><b>Method note.</b> Historical rows carry a true '
+        'LDA posterior from the PySpark batch model. Live rows reuse those fitted '
+        'topic terms and are scored by weighted term overlap; they are never '
+        'retrained per article. Unassigned live rows have no distinctive term match.</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_sentiment_analysis(frame, mode):
+    st.title("Sentiment Analysis")
+    render_workspace_hero(
+        "Sentiment Analysis",
+        "VADER compound scores across topics, publishers and time, with the most "
+        "negative and positive articles and the live negative-spike alerts.",
+        mode,
+        [f"<b>{_fmt_int(len(frame))}</b> articles", f"<b>{mode}</b> data mode"],
+    )
+    if frame.empty:
+        render_empty_state("No sentiment data",
+                           "The active mode has no committed articles.")
+        return
+
+    labels = frame["sentiment_label"].value_counts()
+    total = len(frame)
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Mean compound", f"{frame['sentiment_polarity'].mean():+.3f}")
+    k2.metric("Positive", _fmt_pct(labels.get("positive", 0) / total * 100))
+    k3.metric("Neutral", _fmt_pct(labels.get("neutral", 0) / total * 100))
+    k4.metric("Negative", _fmt_pct(labels.get("negative", 0) / total * 100))
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Sentiment counts")
+        counts = labels.reset_index()
+        counts.columns = ["sentiment_label", "articles"]
+        fig = px.bar(counts, x="sentiment_label", y="articles", color="sentiment_label",
+                     color_discrete_map={"positive": "#10B981", "neutral": "#F59E0B",
+                                         "negative": "#F43F5E"},
+                     labels={"sentiment_label": "", "articles": "Articles"})
+        fig.update_layout(showlegend=False)
+        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+    with right:
+        st.subheader("Compound distribution")
+        fig = px.histogram(frame, x="sentiment_polarity", nbins=48,
+                           color="sentiment_label",
+                           color_discrete_map={"positive": "#10B981",
+                                               "neutral": "#F59E0B",
+                                               "negative": "#F43F5E"},
+                           labels={"sentiment_polarity": "VADER compound",
+                                   "sentiment_label": ""})
+        fig.update_layout(barmode="overlay", showlegend=False)
+        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Mean sentiment by topic")
+        sent = frame.groupby("topic_label")["sentiment_polarity"].mean().sort_values()
+        fig = px.bar(sent.reset_index(), x="sentiment_polarity", y="topic_label",
+                     orientation="h", color="sentiment_polarity",
+                     color_continuous_scale="RdYlGn", range_color=[-1, 1],
+                     labels={"sentiment_polarity": "Mean compound", "topic_label": ""})
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+    with right:
+        st.subheader("Mean sentiment by publisher")
+        sent = frame.groupby("publication")["sentiment_polarity"].mean().sort_values()
+        fig = px.bar(sent.reset_index(), x="sentiment_polarity", y="publication",
+                     orientation="h", color="sentiment_polarity",
+                     color_continuous_scale="RdYlGn", range_color=[-1, 1],
+                     labels={"sentiment_polarity": "Mean compound", "publication": ""})
+        fig.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+
+    st.subheader("Sentiment trajectory")
+    monthly = (
+        frame.dropna(subset=["month_period"])
+        .groupby(["month_period"] + (["data_source"] if mode == "Combined" else []))
+        .agg(mean_sentiment=("sentiment_polarity", "mean"),
+             articles=("article_id", "count"))
+        .reset_index()
+    )
+    if monthly.empty:
+        st.caption("No dated articles to plot.")
+    else:
+        fig = px.line(monthly, x="month_period", y="mean_sentiment",
+                      color="data_source" if mode == "Combined" else None,
+                      markers=True, range_y=[-1, 1],
+                      labels={"month_period": "Month",
+                              "mean_sentiment": "Mean compound",
+                              "data_source": "Source"})
+        fig.add_hline(y=0, line_dash="dot", line_color="#64748B")
+        st.plotly_chart(style_plotly(fig, height=330), use_container_width=True)
+
+    st.subheader("Most negative and most positive articles")
+    left, right = st.columns(2)
+    cols = ["title", "publication", "date", "sentiment_polarity", "topic_label"]
+    with left:
+        st.caption("Most negative")
+        neg = frame.nsmallest(10, "sentiment_polarity")[cols].copy()
+        neg.columns = ["Title", "Publisher", "Date", "Compound", "Topic"]
+        st.dataframe(neg, use_container_width=True, hide_index=True)
+    with right:
+        st.caption("Most positive")
+        pos = frame.nlargest(10, "sentiment_polarity")[cols].copy()
+        pos.columns = ["Title", "Publisher", "Date", "Compound", "Topic"]
+        st.dataframe(pos, use_container_width=True, hide_index=True)
+
+    if mode in ("Live", "Combined"):
+        st.subheader("Live negative-spike alerts")
+        alerts = load_live_alerts(LIVE_ALERTS)
+        if not alerts:
+            st.caption("No live alerts recorded yet.")
+        else:
+            alert_df = pd.DataFrame(alerts).tail(15).iloc[::-1]
+            keep = [column for column in ("severity", "publication", "title",
+                                          "compound_score", "timestamp")
+                    if column in alert_df.columns]
+            st.dataframe(alert_df[keep], use_container_width=True, hide_index=True)
+
+    st.markdown(
+        '<div class="method-note"><b>Method note.</b> Sentiment is VADER compound, '
+        'reused unchanged for live articles. Buckets: positive ≥ 0.05, negative ≤ −0.05, '
+        'otherwise neutral. Alerts fire at ≤ −0.35 (CRITICAL at ≤ −0.60).</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_live_monitoring(mode):
+    st.title("Live Monitoring")
+    render_workspace_hero(
+        "Live Monitoring",
+        "Collection health, Structured Streaming batches, deduplication integrity "
+        "and the genuine RSS articles that arrived after the historical snapshot.",
+        mode,
+        [f"<b>{mode}</b> data mode", "<b>BBC · NYT · NPR</b> feeds"],
+    )
+
+    control_left, control_right, control_action = st.columns([1.1, 1, 0.8])
+    with control_left:
+        auto_refresh = st.toggle(
+            "Auto-refresh live status", value=False, key="live_auto_refresh",
+            help="Refreshes only the live-status fragment, not the whole page.",
+        )
+    with control_right:
+        refresh_seconds = st.selectbox(
+            "Refresh interval",
+            [15, 30, 60, 120],
+            index=1,
+            format_func=lambda value: f"Every {value} seconds",
+            disabled=not auto_refresh,
+            key="live_refresh_interval",
+        )
+    with control_action:
+        st.write("")
+        if st.button("🔄 Refresh now", key="refresh_live_status"):
+            st.cache_data.clear()
+            st.rerun()
+
+    @st.fragment(run_every=(f"{refresh_seconds}s" if auto_refresh else None))
+    def _live_body():
+        _render_live_monitoring_body(mode)
+
+    _live_body()
+
+
+def _render_live_monitoring_body(mode):
+    base, live_frame = load_live_data(LIVE_PARQUET)
+    live = harmonize_articles(live_frame, "Live", "Live RSS wire")
+    status = load_live_status(LIVE_STATUS)
+    collection = load_collection_status(COLLECTION_STATUS)
+    provenance = load_live_provenance(LIVE_PROVENANCE)
+    alerts = load_live_alerts(LIVE_ALERTS)
+
+    if live.empty and not status and not collection:
+        render_empty_state(
+            "No live evidence found",
+            "Run the collector to append genuine RSS rows, then run the Structured "
+            "Streaming query to build the live Parquet snapshot.",
+            "python src/ingest_live_rss.py  →  python src/streaming_news_pipeline.py --available-now",
+        )
+        return
+
+    feeds = collection.get("feeds", []) if isinstance(collection, dict) else []
+    errors = sum(1 for feed in feeds if feed.get("status") not in ("ok", None))
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Live articles", _fmt_int(len(live)))
+    k2.metric("Last collection",
+              str(collection.get("last_successful_collection", "—"))[:16].replace("T", " "))
+    k3.metric("Last non-empty batch",
+              _fmt_int(status.get("last_nonempty_new_rows", 0)))
+    k4.metric("Alerts", _fmt_int(len(alerts)))
+    k5.metric("Feed errors", _fmt_int(errors))
+
+    st.markdown(
+        '<div class="method-note"><b>Pipeline status.</b> The collector appends only '
+        'new ids/URLs; Spark uses a checkpoint plus a watermark and an idempotent '
+        'anti-join. The sink row count therefore cannot double-count a replay.</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("Collection status")
+    if feeds:
+        feed_df = pd.DataFrame(feeds)
+        keep = [column for column in ("publication", "category", "status", "fetched",
+                                      "accepted", "duplicates", "malformed",
+                                      "attempts", "http_status", "error")
+                if column in feed_df.columns]
+        st.dataframe(feed_df[keep], use_container_width=True, hide_index=True)
+        totals = collection.get("totals", {})
+        st.caption(
+            f"Run {collection.get('run_id', '—')} · fetched {totals.get('fetched', 0)} · "
+            f"new {totals.get('new', 0)} · duplicates {totals.get('duplicates', 0)} · "
+            f"malformed {totals.get('malformed', 0)} · errors {totals.get('errors', 0)}"
+        )
+    else:
+        st.caption("No collection_status.json found. Run `python src/ingest_live_rss.py`.")
+
+    st.subheader("Structured Streaming batches")
+    batches = status.get("recent_batches", []) if isinstance(status, dict) else []
+    if batches:
+        batch_df = pd.DataFrame(batches)
+        st.dataframe(batch_df, use_container_width=True, hide_index=True)
+        st.caption(
+            f"Sink: `{status.get('sink', '—')}` · checkpoint: "
+            f"`{status.get('checkpoint', '—')}` · last batch: "
+            f"{status.get('last_batch_at', '—')}"
+        )
+    else:
+        st.caption("No live_status.json found. Run "
+                   "`python src/streaming_news_pipeline.py --available-now`.")
+
+    st.subheader("Deduplication and coverage integrity")
+    csv_rows = 0
+    try:
+        csv_rows = len(pd.read_csv("data/real_news/live_rss_articles.csv"))
+    except Exception:
+        csv_rows = 0
+    unassigned = int((live["topic_label"] == "Unassigned").sum()) if not live.empty else 0
+    dupes = int(live["article_id"].duplicated().sum()) if not live.empty else 0
+    i1, i2, i3, i4 = st.columns(4)
+    i1.metric("Append-only CSV rows", _fmt_int(csv_rows))
+    i2.metric("Live Parquet rows", _fmt_int(len(live)))
+    i3.metric("Duplicate ids", _fmt_int(dupes))
+    i4.metric("Unassigned topics", _fmt_int(unassigned))
+
+    if not live.empty:
+        st.subheader("Latest live articles")
+        latest = live.sort_values("date_dt", ascending=False).head(12)
+        display = latest[["title", "date", "publication", "topic_label",
+                          "sentiment_label", "collected_at"]].copy()
+        display.columns = ["Title", "Published", "Publisher", "Topic",
+                           "Sentiment", "Collected at"]
+        st.dataframe(display, use_container_width=True, hide_index=True)
+
+    st.subheader("Recent negative-spike alerts")
+    if alerts:
+        alert_df = pd.DataFrame(alerts).tail(20).iloc[::-1]
+        keep = [column for column in ("severity", "publication", "title",
+                                      "compound_score", "timestamp")
+                if column in alert_df.columns]
+        st.dataframe(alert_df[keep], use_container_width=True, hide_index=True)
+    else:
+        st.caption("No alerts recorded.")
+
+    if provenance:
+        st.subheader("Provenance")
+        p1, p2, p3 = st.columns(3)
+        p1.metric("Provenance rows", _fmt_int(provenance.get("total_records", 0)))
+        p2.metric("Publishers", _fmt_int(len(provenance.get("publishers_represented", {}))))
+        p3.metric("Date range",
+                  " → ".join(provenance.get("date_range", [])) or "—")
+        runs = provenance.get("collection_runs", [])[-5:]
+        if runs:
+            st.dataframe(pd.DataFrame(runs), use_container_width=True, hide_index=True)
+        st.caption(
+            f"Publishers: {provenance.get('publishers_represented', {})} · "
+            f"categories: {provenance.get('categories_represented', {})}"
+        )
+
+def render_model_performance(mode):
+    st.title("Model Performance")
+    render_workspace_hero(
+        "Model Performance",
+        "Held-out supervised benchmarks, the required Spark MLlib pipeline, "
+        "statistical drift monitoring and the inference contract reused by the "
+        "live streaming path.",
+        mode,
+        ["<b>Reuters-21578</b> ground truth", "<b>17</b> classes",
+         "<b>3-fold</b> CV"],
+    )
+
+    st.subheader("Supervised ground-truth benchmark")
+    sup_path = "data/supervised_classification_metrics.json"
+    if not os.path.exists(sup_path):
+        render_empty_state("Benchmark not found",
+                           "Run `python src/supervised_classifier.py` to rebuild the metrics.")
+    else:
+        sup = _read_json(sup_path, {})
+        models = sup.get("models_benchmarked", {})
+        best = sup.get("best_model") or (next(iter(models)) if models else "n/a")
+        best_metrics = models.get(best, {})
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Top model", str(best).split("(")[0].strip())
+        k2.metric("Test accuracy", _fmt_pct(float(best_metrics.get("accuracy", 0)) * 100, 2))
+        k3.metric("Macro-F1", f"{float(sup.get('best_test_macro_f1', 0)):.4f}")
+        k4.metric("5-fold CV macro-F1",
+                  f"{float(best_metrics.get('cv_f1_macro_mean', 0)):.4f}")
+        st.caption(
+            f"{sup.get('total_articles_evaluated', 0):,} Reuters articles evaluated · "
+            f"{sup.get('train_set_size', 0):,} train · {sup.get('test_set_size', 0):,} test · "
+            f"{sup.get('num_classes', 0)} classes."
+        )
+
+        rows = []
+        for name, metrics in models.items():
+            rows.append({
+                "Model": name,
+                "Accuracy": metrics.get("accuracy", 0.0),
+                "Macro-F1": metrics.get("macro_f1", 0.0),
+                "Weighted-F1": metrics.get("weighted_f1", 0.0),
+                "CV macro-F1": metrics.get("cv_f1_macro_mean", 0.0),
+            })
+        st.dataframe(
+            pd.DataFrame(rows).style.format({
+                "Accuracy": "{:.4f}", "Macro-F1": "{:.4f}",
+                "Weighted-F1": "{:.4f}", "CV macro-F1": "{:.4f}",
+            }),
+            use_container_width=True, hide_index=True,
+        )
+
+    st.subheader("Required Spark MLlib pipeline — dual corpus")
+    spark_path = "data/spark_ml_pipeline_metrics.json"
+    if os.path.exists(spark_path):
+        bench = _read_json(spark_path, {})
+        corpora = bench.get("corpora", {})
+        syn = corpora.get("synthetic_6000", {})
+        reu = corpora.get("reuters_10712", {})
+        if syn and reu:
+            sm, rm = syn.get("metrics", {}), reu.get("metrics", {})
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Synthetic accuracy", f"{float(sm.get('accuracy', 0)):.4f}")
+            c2.metric("Reuters accuracy", f"{float(rm.get('accuracy', 0)):.4f}")
+            c3.metric("Reuters macro-F1", f"{float(rm.get('macro_f1', 0)):.4f}")
+            c4.metric("Pipeline stages", _fmt_int(len(bench.get("pipeline_stages", []))))
+            st.markdown(" → ".join(f"`{stage}`" for stage in bench.get("pipeline_stages", [])))
+            st.caption(
+                "Synthetic scores are a pipeline-correctness check; Reuters is the "
+                "external-validity claim. Open **Cross-Corpus Benchmark** for per-class "
+                "detail and the prediction sample."
+            )
+        else:
+            st.caption("Run `python src/supervised_classifier.py --spark-ml`.")
+    else:
+        st.caption("Run `python src/supervised_classifier.py --spark-ml`.")
+
+    st.subheader("Statistical drift monitoring")
+    drift_path = "data/topic_drift_analysis.json"
+    if os.path.exists(drift_path):
+        drift = _read_json(drift_path, {})
+        history = pd.DataFrame(drift.get("quarterly_drift_history", []))
+        d1, d2, d3 = st.columns(3)
+        d1.metric("Documents monitored", _fmt_int(drift.get("total_documents_monitored", 0)))
+        d2.metric("Quarters evaluated", _fmt_int(len(history)))
+        if not history.empty and "drift_status" in history.columns:
+            d3.metric("Latest status", str(history.iloc[-1]["drift_status"]))
+        if not history.empty:
+            keep = [column for column in ("quarter", "article_count", "jsd_vs_baseline",
+                                          "psi_vs_baseline", "drift_status")
+                    if column in history.columns]
+            st.dataframe(history[keep], use_container_width=True, hide_index=True)
+    else:
+        st.caption("Run `python src/topic_drift_monitor.py` to rebuild drift evidence.")
+
+    st.subheader("Live inference contract")
+    st.markdown(
+        '<div class="method-note"><b>No per-article retraining.</b> The streaming path '
+        'reuses the fitted VADER lexicon and the fitted LDA topic terms. Live topic '
+        'labels are assigned by weighted term overlap and are explicitly labelled '
+        '`term-overlap`; they are not a new LDA posterior. Model performance above '
+        'therefore describes the historical batch models, which remain authoritative.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+
 STATUS_ICON = {"green": "🟢", "amber": "🟡", "red": "🔴"}
 
 
@@ -1423,35 +2496,96 @@ TOPIC_COLOR_MAP = color_map(topic_labels)
 STATIC_BADGE = "Synthetic benchmark only" if is_real_corpus else "Synthetic benchmark artifact"
 
 label_mode = summary.get("metadata", {}).get("label_mode", "n/a")
-st.sidebar.caption(f"Loaded **{len(df_articles):,}** articles · label mode: `{label_mode}`")
 
-view_mode = st.sidebar.radio(
-    "Navigation Menu",
-    ["Intelligence Command Center", "Executive Overview", "Topic Modeling & Keywords", "Publisher Editorial Analysis",
-     "Temporal Trajectory", "Analytics Intelligence", "Article Explorer", "Hadoop Ecosystem Stack",
-     "Architecture & 7-Member Team", "Supervised ML & Drift Monitoring",
-     "Cross-Corpus Benchmark", "Insights & What Next"]
+# Data-mode selector: Historical (authoritative batch lakehouse), Live (genuine
+# RSS snapshot produced by Structured Streaming) or Combined (additive merge).
+# Placed after the corpus selector so the historical corpus remains the first
+# sidebar control and every existing deep-dive view keeps its batch context.
+data_mode = st.sidebar.selectbox(
+    "Data Mode",
+    ["Historical", "Live", "Combined"],
+    help="Historical = batch lakehouse. Live = genuine RSS streaming snapshot. "
+         "Combined = historical plus live, never double-counted.",
 )
 
-# Offline (server-less) dashboard handoff — always the artifact for the ACTIVE corpus
+if data_mode == "Historical":
+    mode_frame = harmonize_articles(df_articles, "Historical", corpus_label)
+    mode_summary = summary
+    mode_corpus_label = corpus_label
+elif data_mode == "Live":
+    _live_base, _live_raw = load_live_data(LIVE_PARQUET)
+    mode_frame = harmonize_articles(_live_raw, "Live", "Live RSS wire")
+    mode_summary = build_mode_summary(_live_base, mode_frame, "Live")
+    mode_corpus_label = "Live RSS wire"
+else:
+    _live_base, _live_raw = load_live_data(LIVE_PARQUET)
+    _hist = harmonize_articles(df_articles, "Historical", corpus_label)
+    _live = harmonize_articles(_live_raw, "Live", "Live RSS wire")
+    _parts = [part for part in (_hist, _live) if part is not None and not part.empty]
+    mode_frame = pd.concat(_parts, ignore_index=True) if _parts else pd.DataFrame()
+    mode_summary = build_mode_summary(summary, mode_frame, "Combined")
+    mode_corpus_label = f"{corpus_label} + Live RSS"
+
+st.sidebar.caption(
+    f"**{data_mode}** mode · {len(mode_frame):,} articles · "
+    f"label mode: `{mode_summary.get('metadata', {}).get('label_mode', label_mode)}`"
+)
+st.sidebar.caption(
+    "Primary sections follow the active data mode. Batch deep-dive views below "
+    "always use the selected historical corpus."
+)
+
+view_mode = st.sidebar.radio(
+    "Workspace Section",
+    ["Overview", "News Explorer", "Topic Analysis", "Sentiment Analysis",
+     "Model Performance", "Live Monitoring",
+     "Intelligence Command Center", "Executive Overview", "Topic Modeling & Keywords",
+     "Publisher Editorial Analysis", "Temporal Trajectory", "Analytics Intelligence",
+     "Article Explorer", "Hadoop Ecosystem Stack", "Architecture & 7-Member Team",
+     "Supervised ML & Drift Monitoring", "Cross-Corpus Benchmark", "Insights & What Next"]
+)
+
+# Offline (server-less) dashboard handoff — one consolidated Command Center
+# serves both corpora through its own corpus filter.
 st.sidebar.divider()
-st.sidebar.markdown("**Offline Interactive Dashboard**")
-st.sidebar.caption("Self-contained Plotly HTML — opens in any browser, no server or internet required.")
+st.sidebar.markdown("**Offline Intelligence Command Center**")
+st.sidebar.caption("Self-contained HTML with a built-in synthetic/Reuters filter — no server or internet required.")
 if os.path.exists(corpus["html"]):
     with open(corpus["html"], "rb") as _fh:
         st.sidebar.download_button(
-            f"⬇ Download {os.path.basename(corpus['html'])}",
+            "⬇ Download command_center.html",
             _fh.read(),
-            file_name=os.path.basename(corpus["html"]),
+            file_name="command_center.html",
             mime="text/html",
         )
 else:
-    st.sidebar.caption("Generate it with `python src/build_interactive_dashboard.py`.")
+    st.sidebar.caption("Generate it with `python src/build_command_center.py`.")
 
 # -----------------------------------------------------------------------------
-# VIEW 0: INTELLIGENCE COMMAND CENTER
+# PRIMARY WORKSPACE: six mode-aware sections (Historical / Live / Combined)
 # -----------------------------------------------------------------------------
-if view_mode == "Intelligence Command Center":
+if view_mode == "Overview":
+    render_mode_overview(mode_summary, mode_frame, data_mode, mode_corpus_label)
+
+elif view_mode == "News Explorer":
+    render_news_explorer(mode_frame, data_mode)
+
+elif view_mode == "Topic Analysis":
+    render_topic_analysis(mode_summary, mode_frame, data_mode)
+
+elif view_mode == "Sentiment Analysis":
+    render_sentiment_analysis(mode_frame, data_mode)
+
+elif view_mode == "Model Performance":
+    render_model_performance(data_mode)
+
+elif view_mode == "Live Monitoring":
+    render_live_monitoring(data_mode)
+
+# -----------------------------------------------------------------------------
+# VIEW 0: INTELLIGENCE COMMAND CENTER (batch deep-dive)
+# -----------------------------------------------------------------------------
+elif view_mode == "Intelligence Command Center":
     render_command_center(summary, df_articles, corpus_label)
 
 # -----------------------------------------------------------------------------
@@ -2129,8 +3263,8 @@ elif view_mode == "Architecture & 7-Member Team":
         {"Member": "Member 3", "Name": "Yasmine Mohamed", "Role": "PySpark Distributed Computing Engineer", "Primary Responsibility": "PySpark pipeline implementation, memory tuning, schema enforcement, partitioned Parquet lakehouse, and Stage 4b 3-fold unsupervised LDA cross-validation."},
         {"Member": "Member 4", "Name": "Shehab Osama", "Role": "NLP, Sentiment & Machine Learning Scientist", "Primary Responsibility": "Distributed TF-IDF, PySpark MLlib LDA tuning + k-sweep/3-fold unsupervised CV, VADER sentiment scoring, and Spark MLlib logistic regression with 3-fold supervised CV."},
         {"Member": "Member 5", "Name": "Mohamed Ibrahim", "Role": "NoSQL & MongoDB Database Specialist", "Primary Responsibility": "MongoDB polymorphic document modeling, BSON ingestion, compound indexing, aggregation pipelines."},
-        {"Member": "Member 6", "Name": "Mohamed Magdi", "Role": "Visualization & Dashboards Lead", "Primary Responsibility": "14-chart Matplotlib/Seaborn suite, 12-view Streamlit app, LDA-posterior-joined Command Center, self-contained Plotly HTML dashboards, word clouds and GitHub Pages."},
-        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "Cluster benchmarking, 130-test automated suite, slide deck formulation, technical Q&A defense preparation."}
+        {"Member": "Member 6", "Name": "Mohamed Magdi", "Role": "Visualization & Dashboards Lead", "Primary Responsibility": "14-chart Matplotlib/Seaborn suite, six-section Historical/Live/Combined Streamlit workspace with configurable auto-refresh, consolidated Command Center, mobile-responsive GitHub Pages and word clouds."},
+        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "152-test automated suite covering all 12 hybrid scenarios, checkpoint/restart verification, cluster benchmarking, 17-slide deck and technical Q&A defense preparation."}
     ]
     st.table(pd.DataFrame(team_data))
 
@@ -2237,16 +3371,25 @@ elif view_mode == "Supervised ML & Drift Monitoring":
     with tab_stream:
         st.subheader("PySpark Structured Streaming Ingestion & Real-Time Alerts")
         st.markdown(
-            "Monitors high-velocity incoming breaking news wire events from `data/streaming_input/`, "
-            "scores sentiment in micro-batches, and commits to partitioned Parquet storage in `data/streaming_parquet/`."
+            "The live path is genuine RSS, not a simulator: Python collects BBC / NYT / NPR "
+            "feeds into append-only JSONL, and Spark Structured Streaming cleans, deduplicates, "
+            "scores VADER sentiment and assigns reused-LDA topics before an idempotent Parquet merge."
         )
-        stream_parquet = "data/streaming_parquet"
-        if os.path.exists(stream_parquet):
-            stream_files = [f for f in os.listdir(stream_parquet) if f.endswith(".parquet")]
-            st.success(f"⚡ Streaming Engine Active: Committed **{len(stream_files)} micro-batch Parquet parts**.")
-            st.caption(f"Storage Sink: `{stream_parquet}`")
+        live_status = load_live_status(LIVE_STATUS)
+        live_frame = harmonize_articles(load_live_data(LIVE_PARQUET)[1], "Live", "Live RSS wire")
+        if live_status or not live_frame.empty:
+            s1, s2, s3 = st.columns(3)
+            s1.metric("Live articles", _fmt_int(len(live_frame)))
+            s2.metric("Last batch", str(live_status.get("last_batch_at", "—"))[:19].replace("T", " "))
+            s3.metric("Last new rows", _fmt_int(live_status.get("last_nonempty_new_rows", 0)))
+            st.caption(
+                f"Input: `{', '.join(live_status.get('input_paths', [])) or 'data/live/stream_input'}` · "
+                f"sink: `{live_status.get('sink', 'data/live/processed_parquet')}` · "
+                f"checkpoint: `{live_status.get('checkpoint', 'data/live/checkpoint')}`"
+            )
         else:
-            st.info("Run `python src/streaming_news_pipeline.py` to simulate streaming micro-batches.")
+            st.info("Run `python src/ingest_live_rss.py` then "
+                    "`python src/streaming_news_pipeline.py --available-now` to build live evidence.")
 
 # -----------------------------------------------------------------------------
 # VIEW 8b: CROSS-CORPUS BENCHMARK — synthetic vs real Reuters
@@ -2615,7 +3758,6 @@ elif view_mode == "Insights & What Next":
         "re-test publisher priors on the real multi-publisher RSS corpus before using them."
     )
     st.caption(
-        "Portable equivalent: open `dashboard/index.html` → "
-        "`interactive_dashboard.html` (synthetic) or `interactive_dashboard_real.html` "
-        "(Reuters); both repeat this decision panel."
+        "Portable equivalent: open `dashboard/index.html` → `command_center.html`; "
+        "its corpus filter isolates the synthetic and Reuters views."
     )

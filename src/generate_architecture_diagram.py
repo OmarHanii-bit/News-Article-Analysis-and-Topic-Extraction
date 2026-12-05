@@ -39,21 +39,22 @@ PLUM = TOPIC_PALETTE[5]
 # (tier label, accent, [(box title, box subtitle), ...])
 TIERS = [
     ("1 · SOURCES", TEAL, [
-        ("Synthetic Benchmark", "6,000 full-text articles\nKaggle 'All the News' schema"),
-        ("Reuters-21578 Wire", "10,712 real full-text\ndocuments (NLTK)"),
-        ("Live RSS Wire Feeds", "NYT, BBC, CBS, NPR\nRFC-822 live syndication"),
+        ("Historical Corpora", "2,750 synthetic + 360 Reuters\n3,110 committed rows"),
+        ("Live RSS Wire Feeds", "BBC · NYT · NPR\nRFC-822 syndication"),
+        ("RSS JSONL Hand-off", "Append-only collector\none JSON object per line"),
         ("Messy Web Feeds", "HTML tags · XML entities\n· tracking parameters"),
     ]),
     ("2 · INGESTION", ORANGE, [
-        ("Apache Sqoop", "RDBMS ↔ HDFS\nparallel bulk transfer"),
-        ("Apache Flume", "Spool source → memory\nchannel → HDFS sink"),
-        ("Streaming Ingestor", "Live RSS fetcher &\nnormalizer daemon"),
-        ("Schema Contract", "12-column StructType\nUTF-8 CSV enforcement"),
+        ("Python RSS Collector", "urllib + retries/backoff\nper-feed status & provenance"),
+        ("Append-Only CSV", "16-column live schema\nID + normalised-URL dedup"),
+        ("Schema Contract", "12-column historical\nUTF-8 StructType enforcement"),
+        ("Spark File Source", "JSONL drop folder\ncheckpointed discovery"),
     ]),
-    ("3 · HDFS STORAGE", SAGE, [
+    ("3 · STORAGE / LAKEHOUSE", SAGE, [
         ("Apache HDFS Core", "128 MB blocks · 3×\nreplication · rack-aware"),
-        ("NameNode & DataNodes", "Active NameNode metadata\n· 3 cluster DataNodes"),
-        ("HDFS Storage Integrity", "27 objects · zero loss\nlogical × 3 = physical"),
+        ("Historical Parquet", "Snappy · partitioned\nby year / month"),
+        ("Live Parquet Sink", "Separate directory\n521 deduplicated rows"),
+        ("HDFS Integrity", "27 objects · zero loss\nlogical × 3 = physical"),
     ]),
     ("4 · RESOURCE / COORD", GOLD, [
         ("Apache YARN RM", "ResourceManager · cluster\ncapacity scheduler"),
@@ -61,24 +62,26 @@ TIERS = [
         ("YARN NodeManagers", "Containerized execution\nworkers & AM lifecycle"),
     ]),
     ("5 · COMPUTE ENGINES", TEAL, [
-        ("MapReduce", "Streaming mapper/reducer\nregex N-gram counting"),
-        ("Apache Pig & Hive", "Pig Latin ETL filter\nHiveQL external schema"),
         ("PySpark Batch MLlib", "TF-IDF · Online LDA k=6\nVADER sentiment UDF"),
-        ("PySpark Streaming", "Micro-batch streaming &\nvolatility alerts"),
+        ("Structured Streaming", "File source · 7-day\nwatermark · dropDuplicates"),
+        ("Reused Inference", "LDA term-overlap + VADER\nno per-article retraining"),
+        ("MapReduce / Pig / Hive", "Streaming N-grams · ETL\nHiveQL external tables"),
     ]),
     ("6 · PERSISTENCE", PLUM, [
-        ("Parquet Lakehouse", "Snappy · partitioned\nby year / month"),
+        ("Historical Parquet", "3,110 posterior-joined\nrows · 100% coverage"),
+        ("Live Parquet + Status", "521 rows · 172 alerts\nbatch audit & checkpoint"),
         ("Apache HBase", "cf_meta / cf_nlp / cf_raw\n3 families · 16 regions"),
         ("MongoDB NoSQL", "BSON articles · compound\n+ text search indexes"),
     ]),
     ("7 · ANALYTICS / UI", ORANGE, [
-        ("Matplotlib / Seaborn", "14 unique 300 DPI\nanalytical charts"),
-        ("Streamlit Command Center", "Executive dashboard +\n2 offline Plotly suites"),
-        ("Jupyter / Colab", "29-cell reproducible\nend-to-end notebooks"),
+        ("Hybrid Streamlit", "6 sections × Historical /\nLive / Combined + refresh"),
+        ("Command Center", "One consolidated offline\nHTML dashboard"),
+        ("Matplotlib / Plotly", "14 static 300-DPI charts\n+ interactive figures"),
+        ("Jupyter / Colab", "38-cell reproducible\nend-to-end notebook"),
     ]),
     ("8 · INSIGHTS", NAVY, [
-        ("Risk Alerts", "Regulatory volume\n> mean + 2σ anomaly"),
-        ("Editorial Assignments", "Topic velocity &\npeer share shifts > 10 pp"),
+        ("Hybrid KPIs", "3,110 historical +\n521 genuine live rows"),
+        ("Live Risk Alerts", "172 negative-sentiment\ntriggers at ≤ −0.35"),
         ("Supervised Truth", "Reuters ground truth\n92.6% Acc / 0.84 Macro-F1"),
     ]),
 ]
@@ -139,8 +142,8 @@ def build_diagram():
 
     ax.text(50, 98.4, "News Article Analysis & Topic Extraction",
             ha="center", va="center", fontsize=19, fontweight="bold", color=NAVY)
-    ax.text(50, 95.6, "Distributed Big Data Architecture — sources → ingestion → HDFS → YARN/ZooKeeper → "
-                      "processing → persistence → UI → insights (PROJECT_REPORT.md §3.1)",
+    ax.text(50, 95.6, "Hybrid Big Data Architecture — historical batch + genuine RSS Structured Streaming "
+                      "→ one unified Historical / Live / Combined dashboard (PROJECT_REPORT.md §3.1)",
             ha="center", va="center", fontsize=9.4, color="#505F6E")
 
     tier_top = 91.5
@@ -186,8 +189,8 @@ def build_diagram():
     )
 
     ax.text(50, 1.4,
-            "Verified stack: 9/9 Hadoop services executed · Oozie DAG SUCCEEDED · "
-            "HDFS invariant: logical × 3 = physical · 17 × 300-DPI static artifacts",
+            "Verified hybrid stack: 152 tests · 521 genuine live rows · 0 duplicates on restart · "
+            "9/9 Hadoop services executed · HDFS invariant: logical × 3 = physical",
             ha="center", va="center", fontsize=8.2, color="#505F6E")
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)

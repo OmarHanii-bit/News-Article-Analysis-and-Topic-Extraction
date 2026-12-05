@@ -19,6 +19,11 @@ data/processed_parquet/
 data/real_news/processed_parquet/
 data/streaming_parquet/
 data/streaming_input/
+# Live hybrid runtime: checkpoints and collector drop files are rebuildable.
+# The small processed snapshot and status files are committed as evidence.
+data/live/checkpoint/
+data/live/stream_input/*.jsonl
+*.crc
 data/mongodb_offline_collections/
 data/hadoop_ecosystem/hdfs/
 # Hadoop staging/spool files are rebuilt by run_all.py; the committed

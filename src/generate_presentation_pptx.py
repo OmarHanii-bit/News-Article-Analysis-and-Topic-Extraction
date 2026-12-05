@@ -208,10 +208,11 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
     tf_journey.margin_bottom = Inches(0.02)
     pj = tf_journey.paragraphs[0]
     pj.text = (
-        "DATA JOURNEY:  Raw CSV / RSS  →  Schema + cleaning  →  HDFS / MapReduce  →  "
-        "PySpark LDA + ML  →  Parquet / MongoDB  →  Streamlit + HTML  →  Findings"
+        "DATA JOURNEY:  Raw CSV / RSS  →  Collector + JSONL  →  Schema + cleaning  →  "
+        "HDFS / MapReduce  →  PySpark LDA + ML  →  Structured Streaming  →  "
+        "Parquet / MongoDB  →  Streamlit + HTML  →  Findings"
     )
-    pj.font.size = Pt(9.5)
+    pj.font.size = Pt(8.2)
     pj.font.bold = True
     pj.font.color.rgb = TEAL
     pj.alignment = PP_ALIGN.CENTER
@@ -417,9 +418,10 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Supervised CV: 3-fold Spark CrossValidator over regParam {0.01, 0.05, 0.1, 0.5} selects 0.01 for Reuters (mean val F1 0.9265 vs 0.9117 at 0.1) and refits before test; synthetic F1 1.0000.",
         "Unsupervised CV: Stage 4b 3-fold LDA at k=6 gives held-out log perplexity 4.9332±0.0058 synthetic / 7.2349±0.0306 Reuters, emitted with every pipeline run.",
         "Spark MLlib Chain: StringIndexer -> RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF -> StringIndexer -> OneHotEncoder -> VectorAssembler -> StandardScaler -> VectorAssembler -> LogisticRegression.",
-        "Live RSS Feed: 289 live multi-publisher articles acquired from NYT, BBC, CBS, NPR with authentic RFC-822 timestamps (src/ingest_live_rss.py).",
-        "Validation: 130 automated tests pass; both lakehouses verified coherent."
-    ], highlight=True, font_size=8.5)
+        "Live RSS Feed: 521 deduplicated BBC / NYT / NPR articles (plus 30 retained CBS seed rows) with RFC-822 timestamps and append-only provenance (src/ingest_live_rss.py).",
+        "Structured Streaming: genuine Spark availableNow file source, 7-day watermark, dropDuplicates, reused VADER + fitted-LDA term-overlap, checkpoints; 521 rows, 0 duplicate IDs, 172 alerts, restart adds 0.",
+        "Validation: 152 automated tests pass; historical SHA-256 unchanged; both historical lakehouses and the live sink verified coherent."
+    ], highlight=True, font_size=8.0)
 
     # =========================================================================
     # SLIDE 11: NoSQL Serving Layer: MongoDB (Mohamed Ibrahim)
@@ -499,7 +501,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Specificity: merged Markets/Politics cluster 0.290 (purity 0.563); four single-category clusters 0.732-0.756.",
         "Temporal Trajectories: stable at ~250 articles/month by construction; no synthetic event-spike claim is made.",
         "Held-Out Forecast (2024->2025): naive persistence beat the linear trend (macro MAE 10.03 vs 10.72) - an honest negative result on 24 monthly points.",
-        "Interactive Dashboard: 12 Obsidian Dark Streamlit views, including Analytics Intelligence and Cross-Corpus Benchmark with both CV tracks; Command Center feed joins Parquet LDA posteriors (100% of 3,110 rows)."
+        "Hybrid Dashboard: six mode-aware sections (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance, Live Monitoring) in Historical/Live/Combined modes, plus 12 legacy deep-dives; Command Center joins Parquet LDA posteriors (100% of 3,110 historical rows)."
     ], font_size=9)
     
     # Right: Embed Sentiment Boxplot
@@ -521,7 +523,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "PySpark Pipeline (10,712 real Reuters articles + Stage 4b CV): 228.39 s.",
         "Parquet: 5.72 MB CSV -> 424.6 KB Parquet (92.58% reduction).",
         "MongoDB ingestion: 5,000 article documents + 40 publisher rollups (offline BSON export).",
-        "Reproducibility: 130 automated tests; supervised 3-fold CV 39.32 s synthetic / 35.94 s Reuters (92.57% Acc / 0.8411 Macro-F1); unsupervised LDA CV 4.9332±0.0058 / 7.2349±0.0306; CI regenerates artifacts."
+        "Reproducibility: 152 automated tests; supervised 3-fold CV 39.32 s synthetic / 35.94 s Reuters (92.57% Acc / 0.8411 Macro-F1); unsupervised LDA CV 4.9332±0.0058 / 7.2349±0.0306.",
+        "Live Structured Streaming: first batch 521 rows + 172 alerts; restart adds 0 rows; checkpoint retained; CI regenerates artifacts."
     ])
     add_card(s13, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Horizontal Cluster Scaling", [
         "Measured single host: 174.25 s for 6K articles including Stage 4b CV (local[*], one host); pre-CV fit baseline 52.08 s.",
@@ -545,9 +548,9 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
     ])
     add_card(s14, Inches(4.8), Inches(1.6), Inches(3.7), Inches(5.3), "Action 2: Streaming Architecture", [
         "Target: Enterprise Data Engineering Teams.",
-        "Mechanism: Deploy Apache Kafka upstream to stream live news wire feeds.",
-        "Decision Rule: Transition from batch PySpark to PySpark Structured Streaming with 10-second micro-batches.",
-        "Impact: Reduces topic classification latency from 3 minutes to under 5 seconds."
+        "Mechanism: The RSS -> JSONL -> Spark Structured Streaming path is already running; add Kafka as the production source without changing the schema, watermark or idempotent-sink contract.",
+        "Decision Rule: 10-second micro-batches, a separate live Parquet sink and checkpointed restart recovery; historical batch stays authoritative.",
+        "Impact: Live topic/sentiment latency under 5 seconds with no double counting."
     ], highlight=True)
     add_card(s14, Inches(8.8), Inches(1.6), Inches(3.7), Inches(5.3), "Action 3: Editorial Gap Alerts", [
         "Target: Newsroom Chief Editors.",
@@ -568,8 +571,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "3. System Architecture (2/2): End-to-end HDFS -> YARN -> MapReduce/Spark -> Hive/HBase -> MongoDB/Parquet -> Streamlit.",
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
         "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, Spark MLlib Pipeline + supervised 3-fold CV (92.57% Reuters Acc), 4 analytics layers and stats.",
-        "6. Visualization (1/1): 14 unique 300-DPI charts, 12-view Obsidian Dark Streamlit UI + What Next, 3 offline HTML dashboards incl. posterior-joined Command Center (100% of 3,110 rows), 3 business actions.",
-        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 130 passing tests."
+        "6. Visualization (1/1): 14 unique 300-DPI charts, six-section Historical/Live/Combined Streamlit workspace + 12 legacy deep-dives, consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
+        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 152 passing tests."
     ], font_size=9)
     add_card(s15, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Live Demo & Technical Defense Ready", [
         "Live Demo Order (5 min):",
@@ -577,7 +580,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "  2. MapReduce streaming execution (mapper/reducer).",
         "  3. PySpark distributed pipeline execution & Parquet write.",
         "  4. MongoDB collection query & aggregation pipeline.",
-        "  5. Streamlit interactive dashboard exploration.",
+        "  5. Streamlit six-section exploration (Historical -> Live -> Combined) + Live Monitoring audit.",
         "Technical Q&A Defense Ready:",
         "  • Spark vs MapReduce trade-offs (disk streaming vs DAG).",
         "  • LDA k=6 engineering/interpretability choice & Online Variational Bayes (k sweep figure embedded).",

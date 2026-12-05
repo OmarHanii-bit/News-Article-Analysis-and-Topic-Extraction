@@ -15,8 +15,8 @@
 | **Member 3** | Yasmine Mohamed | **692400546** | **PySpark Distributed Computing Engineer** | Slides 6, 7 | PySpark Pipeline + Stage 4b CV Execution |
 | **Member 4** | Shehab Osama | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Slides 8, 9 | LDA, Sentiment, Supervised + Unsupervised CV |
 | **Member 5** | Mohamed Ibrahim | **692300381** | **NoSQL & MongoDB Database Specialist** | Slides 11, 12 | MongoDB Aggregation Queries |
-| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | Streamlit + posterior-joined HTML Dashboards |
-| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | Performance & Q&A Defense |
+| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | Six-section Historical/Live/Combined Streamlit + posterior-joined HTML Dashboards |
+| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | 152-test suite, streaming restart evidence, Performance & Q&A Defense |
 
 ---
 
@@ -26,7 +26,7 @@
 - **Speaker:** Omar Hani (Project Lead)
 - **Title:** News Article Analysis & Topic Extraction at Big Data Scale
 - **Subtitle:** An End-to-End Distributed Lakehouse Pipeline (Hadoop Ecosystem, PySpark, MongoDB, Streamlit)
-- **Key Visual:** System architecture banner, university/track insignia, team member badges, and an explicit **data journey strip**: Raw CSV / RSS → Schema + cleaning → HDFS / MapReduce → PySpark LDA + ML → Parquet / MongoDB → Streamlit + HTML → Findings.
+- **Key Visual:** System architecture banner, university/track insignia, team member badges, and an explicit **data journey strip**: Raw CSV / RSS → Collector + JSONL → Schema + cleaning → HDFS / MapReduce → PySpark LDA + ML → Structured Streaming → Parquet / MongoDB → Streamlit + HTML → Findings.
 - **Talking Points:**
   - Brief welcome and problem framing: the exponential proliferation of global uncurated digital news wires.
   - Why traditional tabular spreadsheets collapse under multi-gigabyte unstructured text streams.
@@ -118,12 +118,13 @@
 - **Speaker:** Omar Hani (Project Lead)
 - **Core Headings:**
   - **Authentic Dataset:** NLTK Reuters-21578 news wire corpus - genuine article text (not just headlines), with source links (nltk.org/nltk_data, UCI KDD archive), the Reuters Ltd. research-use licence and a SHA-256 in `data/real_news/provenance.json`.
-  - **Authenticity Boundary:** the 6,000-article benchmark is synthetic (seed 42); no Kaggle file is redistributed or used for any reported metric. The 289-article RSS sample is headline + summary only.
+  - **Authenticity Boundary:** the 6,000-article benchmark is synthetic (seed 42); no Kaggle file is redistributed or used for any reported metric. The 521-article RSS snapshot is headline + summary only and stays in a separate live sink.
   - **Scale:** 10,712 full-text articles ingested (1,377,941 words; mean 128.6 words/article) across the 90-category Reuters taxonomy (25 sampled labels recorded in `provenance.json`).
   - **Honest Provenance:** Reuters-21578 carries no timestamps, so dates are derived deterministically across 2024–2025 for `year`/`month` partitioning.
   - **Schema-Faithful:** mapped to the identical 12-column canonical contract, so zero pipeline code changes were required.
   - **One Pipeline, Two Corpora:** `python src/spark_pipeline.py --input-csv <corpus> --auto-labels` — synthetic (6,000) and real (10,712) lakehouses both produced and verified.
   - **Required Spark MLlib Pipeline:** the same explicit 11-stage chain (`StringIndexer → RegexTokenizer → StopWordsRemover → CountVectorizer → IDF → StringIndexer → OneHotEncoder → VectorAssembler → StandardScaler → VectorAssembler → LogisticRegression`) scores **1.0000 accuracy / 1.0000 macro-F1** on the template-separable synthetic corpus and **0.9257 accuracy / 0.8411 macro-F1 / 0.9250 weighted-F1** on 9,549 real Reuters articles across 17 categories. A 3-fold Spark MLlib `CrossValidator` over `regParam ∈ {0.01, 0.05, 0.1, 0.5}` selects `regParam=0.01` for Reuters (mean validation F1 **0.9265** vs 0.9215/0.9117/0.8318) and refits before the held-out test; synthetic validation F1 is 1.0000. The unsupervised counterpart (Stage 4b of `src/spark_pipeline.py`) gives held-out log perplexity **4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters at k=6. Evidence: `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`.
+  - **Genuine Live Layer:** 521 deduplicated BBC/NYT/NPR RSS articles flow through a Python collector into JSONL, then a real Spark Structured Streaming `availableNow` query with a 7-day watermark, `dropDuplicates`, reused VADER and fitted-LDA `term-overlap` topics, checkpoints and a separate `data/live/processed_parquet` sink (**0 duplicate IDs**, **172 alerts**; restart stays at 521). The historical 3,110-row posterior-joined snapshot is untouched.
 
 ### Slide 11: Serving & Persistence: MongoDB NoSQL Document Store
 - **Speaker:** Mohamed Ibrahim (MongoDB Specialist)
@@ -147,6 +148,7 @@
 - **Core Headings:**
   - Cross-tabulation heatmap: Publisher coverage mix across topics (Reuters, Bloomberg, WSJ, NYT, TechCrunch, BBC).
   - Honest null result: publishers broadly track the corpus base rates. Every publisher allocates **38.3–41.6%** to Markets, Politics & Regulation and **21.0–26.8%** to AI Infrastructure & Compute; Clinical is 14.5–17.1%, Clean Energy 10.7–13.9% and Quantum 6.8–9.4%. WSJ has the highest AI share (26.8%), Reuters the highest Markets share (41.6%), the FT the highest Clean Energy share (13.9%) and the NYT the highest Quantum share (9.4%). The synthetic generator assigns topic/category independently of publisher, so this is a **null validation check**, not evidence of editorial bias — computed from `data/pipeline_analytics_summary.json` → `publisher_distribution`.
+  - **Hybrid dashboard:** the Streamlit workspace renders six sections (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance, Live Monitoring) in Historical, Live and Combined modes, with 15/30/60/120 s auto-refresh; the twelve original views remain as batch deep-dives. The consolidated Command Center keeps the 3,110-row historical feed, and the two legacy URLs redirect to it.
 - **Key Visual:** Side-by-side display of `publisher_topic_heatmap.png` and `topic_volume_distribution.png`.
 
 ### Slide 14: Sentiment Dynamics & Temporal Trajectories
@@ -170,6 +172,7 @@
     - PySpark Pipeline (10,712 real Reuters documents + Stage 4b 3-fold CV): **228.39 s**; pre-CV fit baseline **68.4 s**
     - Spark MLlib Pipeline (11 stages + 3-fold CrossValidator over 4 `regParam` values): **39.32 s** synthetic / **35.94 s** Reuters reusing one SparkSession (`0.9257` Reuters accuracy / `0.8411` macro-F1)
     - Unsupervised LDA CV (Stage 4b, k=6): **4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters held-out log perplexity
+    - Spark Structured Streaming live batch: 521 rows in the first batch, **172 alerts**, restart adds **0** rows (idempotent sink, checkpoint retained)
     - Parquet Columnar Querying vs. CSV: indicative columnar-scan advantage (not a controlled benchmark)
   - Horizontal scalability projections: projected scale-out model (not measured; pipeline runs `local[*]` on one host).
   - Measured scale benchmark: 50,000 articles at 10,108 rows/s (45 MiB CSV → 7.3 MiB Parquet); labelled linear projection (NOT measured) ~14 s for 143k and ~4.45 min for 2.7M articles. Details in `docs/SCALABILITY_AND_KAGGLE.md`.
@@ -177,7 +180,7 @@
 ### Slide 16: Managerial Recommendations & "What Next?" Decisions
 - **Speaker:** Mazen Salem (Benchmarking Lead)
 - **Core Headings:**
-  - **Action 1 (Enterprise Intelligence):** Deploy real-time Kafka streaming consumer to feed the PySpark Structured Streaming pipeline for live breaking alerts.
+  - **Action 1 (Enterprise Intelligence):** The genuine file-drop RSS → Structured Streaming path is already running; the production next step is to replace the collector's file drop with a Kafka topic while keeping the same schema, watermark and idempotent-sink contract.
   - **Action 2 (Financial Risk Hedging):** Correlate extracted central bank topic sentiment directly with algorithmic trading volatility signals.
   - **Action 3 (Automated Editorial Monitoring):** Provide media analysts with automated competitor topic gap detection.
   - **Resource optimization:** reallocate 40 weekly analyst-review hours by volume × (1 + positive momentum) × (1 + negative-sentiment risk), clipped to 2–16 h/topic. Synthetic: Markets 15.28 h (baseline 15.91), Grid +0.61 h, Clinical +0.44 h. Reuters: Mln/Dlrs/Net 11.62 h (baseline 12.30), Pct/Bank/Rate +0.50 h, Nil/Prev/Usda +1.51 h. This is a transparent heuristic, not a solved optimization model.
@@ -189,7 +192,7 @@
   - Summary of accomplishments: full rubric coverage (10/10 self-assessed target; instructor final).
   - Verified integration across the 9-module Hadoop ecosystem stack (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), PySpark, MongoDB, and Streamlit.
   - Dual-corpus validation: 6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus.
-  - Evidence depth: 130 passing tests, held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the required Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), and a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage.
+  - Evidence depth: **152 passing tests**, held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the required Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage, and a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**.
   - Seamless handoff to Live Interactive Demonstration and technical Q&A session.
 
 ---
@@ -215,7 +218,7 @@
 
 ### Step 4: Interactive Web Dashboard Exploration (1 min) - Member 6 (Mohamed Magdi)
 - Command: `streamlit run src/dashboard.py`
-- Highlight: Walk through KPI metric cards, interact with LDA keyword distribution, filter articles by publisher, demonstrate topic sentiment boxplots, switch to the real Reuters corpus, and open **Cross-Corpus Benchmark** to compare the identical Spark MLlib Pipeline on both corpora.
+- Highlight: Switch **Data Mode** between Historical (3,110), Live (521) and Combined (3,631); walk Overview KPIs, filter News Explorer by publisher/sentiment, inspect topic and sentiment views, open **Model Performance** for both CV tracks, and finish on **Live Monitoring** (per-feed status, last successful collection, checkpoint/batch audit, duplicate integrity, 172 alerts, 15/30/60/120 s auto-refresh). Then open the consolidated Command Center and show that both legacy URLs redirect to it.
 
 ---
 
@@ -286,7 +289,7 @@ In Spark MLlib, this is solved via the Online Variational Bayes algorithm (Hoffm
 
 ### Q15: How does this architecture handle high-velocity streaming data versus batch runs?
 **Answer (Member 3 - Yasmine Mohamed):**  
-"We engineered a PySpark Structured Streaming micro-batch pipeline (`src/streaming_news_pipeline.py`) that watches an ingestion directory, executes real-time cleaning and VADER sentiment scoring, fires critical alerts on breaking volatility spikes ($\text{sentiment} \le -0.35$), and appends to a streaming Parquet sink with full checkpointing."
+"We run a genuine Spark Structured Streaming `availableNow` query (`src/streaming_news_pipeline.py`) over JSONL dropped by `src/ingest_live_rss.py`. It enforces the live schema, cleans text, applies a 7-day watermark and `dropDuplicates` on `article_id`, reuses the fitted VADER and LDA term-overlap models without retraining, fires alerts when sentiment is at or below -0.35, and merges into a separate live Parquet sink. Checkpoints plus an idempotent snapshot merge make restarts safe: the first batch wrote 521 rows and 172 alerts, and a restart added 0 rows. The historical 3,110-row lakehouse is never touched, so batch and live results cannot double-count. We deliberately use a file drop instead of Kafka to keep the university deployment reproducible; the same schema/watermark/sink contract would accept a Kafka source unchanged."
 
 ### Q16: How does the deployment scale to a true physical cluster?
 **Answer (Member 2 - Mohammed Hossam):**  
