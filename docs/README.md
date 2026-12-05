@@ -9,6 +9,7 @@ This folder holds focused technical notes that would otherwise bloat the report.
 | [`../PROJECT_REPORT.md`](../PROJECT_REPORT.md) | Concise submission report aligned to the ten assignment sections | §1-§10 |
 | [`../SUBMISSION_MANIFEST.md`](../SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist | §1–§10 |
 | [`../TEAM_ROLES.md`](../TEAM_ROLES.md) | Read-only seven-member hybrid ownership map, revision briefs and sign-off sequence | §7 |
+| [`REQUIREMENTS_COMPLIANCE.md`](REQUIREMENTS_COMPLIANCE.md) | Project Requirements PDF audit: 9/9 groups, 100/100 weighted coverage and Level 5/5 scale rating | §10 / Appendix B |
 | [`HYBRID_ARCHITECTURE.md`](HYBRID_ARCHITECTURE.md) | Historical + live design, dedup/checkpoint contract, model reuse, 12-scenario verification matrix and limitations | §3-§6 |
 | [`SCALABILITY_AND_KAGGLE.md`](SCALABILITY_AND_KAGGLE.md) | Measured 50k-article benchmark, projection method, and Kaggle ingestion commands | §5.5, §8 |
 | [`DASHBOARD_VERIFICATION.md`](DASHBOARD_VERIFICATION.md) | 6 sections × 3 modes + 12 legacy deep-dives, 12 filter interactions, live monitoring and the selector regression | §6 |

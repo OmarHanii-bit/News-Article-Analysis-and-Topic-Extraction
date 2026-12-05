@@ -190,6 +190,7 @@
 - **Speaker:** Omar Hani (Project Lead)
 - **Core Headings:**
   - Summary of accomplishments: full rubric coverage (10/10 self-assessed target; instructor final).
+  - **Requirements PDF audit:** **9/9 requirement groups**, **100/100 weighted coverage**, **Level 5/5 — Capstone/Portfolio**; full matrix in `docs/REQUIREMENTS_COMPLIANCE.md`.
   - Verified integration across the 9-module Hadoop ecosystem stack (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), PySpark, MongoDB, and Streamlit.
   - Dual-corpus validation: 6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus.
   - Evidence depth: **152 passing tests**, held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the required Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage, and a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**.

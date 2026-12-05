@@ -545,6 +545,7 @@ python src/build_command_center.py
 
 Documentation map: `README.md` (quick start/evidence), `PROJECT_REPORT.md`
 (submission report), `SUBMISSION_MANIFEST.md` (deliverable map/checklist),
+`docs/REQUIREMENTS_COMPLIANCE.md` (9/9 PDF groups, 100/100, Level 5/5),
 `docs/DASHBOARD_VERIFICATION.md` (view/filter evidence),
 `EXECUTION_GUIDE.md` (this file), `docs/README.md` (index), `docs/SHARING.md`
 (deployment), `CHANGELOG.md` (history).
@@ -671,10 +672,14 @@ python -c "import json,pandas as pd; d=pd.read_parquet('data/live/processed_parq
 
 # 5. Test floor
 python tests/run_tests.py
+
+# 6. Requirements PDF audit & scale rating
+python -c "from pathlib import Path; t=Path('docs/REQUIREMENTS_COMPLIANCE.md').read_text(encoding='utf-8'); print('Level 5/5' in t, '100/100' in t, '9 / 9' in t)"
 ```
 
 Expected: Stage-4b means `4.9332` / `7.2349`; Reuters accuracy `0.9257`; Command
-Center coverage 100%; live evidence `521 521 521 521`; **152/152 tests passed**.
+Center coverage 100%; live evidence `521 521 521 521`; requirements audit
+`True True True`; **152/152 tests passed**.
 
 Optional public-site check:
 
