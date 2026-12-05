@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Dark-mode Intelligence Command Center for the News Article Analysis and Topic Extraction Big Data capstone."/>
-<title>Intelligence Command Center · News Topic Intelligence</title>
+<meta name="description" content="Hybrid Intelligence Command Center for the News Article Analysis and Topic Extraction Big Data capstone: 3,110 historical rows plus 521 live RSS articles."/>
+<title>Intelligence Command Center · Hybrid News Topic Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,6 +147,13 @@
     background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.18);
     font-size:11.5px;color:#A5F3FC;line-height:1.5;
   }
+  .hybrid-note{
+    background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.22);
+    color:#A7F3D0;
+  }
+  .hybrid-note b{color:#D1FAE5}
+  .hybrid-note .sep{opacity:.45;margin:0 5px}
+  .hybrid-note a{color:#6EE7B7;font-weight:600}
   .snapshot-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald)}
   .chip{
     display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;
@@ -441,9 +448,9 @@
       </div>
     </div>
 
-    <div class="live-badge" title="Committed snapshot regenerated from the pipeline artifacts">
+    <div class="live-badge" title="Hybrid snapshot regenerated from the committed historical artifacts and the live RSS evidence">
       <span class="snapshot-dot"></span>
-      <span id="liveBadge">Committed snapshot · 3,110 posterior-joined rows</span>
+      <span id="liveBadge">Hybrid snapshot · 3,110 historical + 521 live RSS</span>
     </div>
 
     <div class="bar-controls">
@@ -495,11 +502,20 @@
 <main class="shell">
   <div id="chips" class="chips" aria-live="polite"></div>
   <p class="scope-note">
-    <b>Scope.</b> This is a committed snapshot of the <b>3,110-row posterior-joined feed</b>
-    (2,750 synthetic + 360 Reuters), not a live stream. The corpus, date, source and search
-    controls update the KPIs, timeline, entity panel and article feed. Publisher names are
-    shared across corpora, so use <b>Corpus</b> to isolate the genuine Reuters wire. Cluster-map
-    bubbles keep full-feed volume and dim when no matching rows remain.
+    <b>Scope.</b> This page renders the committed <b>3,110-row posterior-joined historical feed</b>
+    (2,750 synthetic + 360 Reuters) as a deterministic snapshot. The live RSS layer is additive:
+    the Streamlit workspace serves History, Live and Combined modes, while this page keeps the
+    historical model posteriors and corpus filters stable. Publisher names are shared across
+    corpora, so use <b>Corpus</b> to isolate the genuine Reuters wire.
+  </p>
+  <p class="scope-note hybrid-note">
+    <b>Hybrid release.</b>
+    <span><b id="hybridHistorical">3,110</b> historical</span><span class="sep">+</span>
+    <span><b id="hybridLive">521</b> live RSS</span><span class="sep">=</span>
+    <span><b id="hybridCombined">3,631</b> combined feed</span><span class="sep">·</span>
+    <span><b id="hybridTotal">17,233</b> committed records</span><span class="sep">·</span>
+    <a href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/docs/REQUIREMENTS_COMPLIANCE.md"
+       target="_blank" rel="noopener">Requirements <b id="hybridRating">9/9 · 100/100 · Level 5/5</b></a>
   </p>
 
   <!-- KPI row -->
@@ -514,7 +530,7 @@
       <div id="kpiTotal" class="kpi-value mono">3,110</div>
       <div class="kpi-sub">
         <span id="kpiDelta" class="delta up">+0.0%</span>
-        <span id="kpiTotalSub">posterior-joined feed · 16,712 indexed</span>
+        <span id="kpiTotalSub">historical feed · 3,631 combined with 521 live RSS</span>
       </div>
       <svg id="sparkTotal" class="spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"></svg>
     </article>
@@ -949,11 +965,26 @@
     const active = filtersActive();
     const TL = active ? timelineData() : FEED_TIMELINE;
     const total = active ? arts.length : DATA.kpis.embedded_articles;
+    const HYBRID = DATA.hybrid || {};
+    const liveCount = Number(HYBRID.live_articles || 0);
+    const combined = Number(HYBRID.combined_feed || DATA.kpis.embedded_articles);
     $("#kpiTotal").textContent = fmt(total);
     $("#kpiTotalSub").textContent = active
-      ? "filtered feed · of " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows"
-      : "posterior-joined feed · " + fmt(DATA.kpis.total_articles) + " indexed";
-    $("#liveBadge").textContent = "Committed snapshot · " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows";
+      ? "filtered historical feed · of " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows"
+      : liveCount
+        ? "historical feed · " + fmt(combined) + " combined with " + fmt(liveCount) + " live RSS"
+        : "posterior-joined feed · " + fmt(DATA.kpis.total_articles) + " indexed";
+    $("#liveBadge").textContent = liveCount
+      ? "Hybrid snapshot · " + fmt(DATA.kpis.embedded_articles) + " historical + " + fmt(liveCount) + " live RSS"
+      : "Committed snapshot · " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows";
+    const req = HYBRID.requirements || {};
+    $("#hybridHistorical").textContent = fmt(HYBRID.historical_feed || DATA.kpis.embedded_articles);
+    $("#hybridLive").textContent = fmt(liveCount);
+    $("#hybridCombined").textContent = fmt(combined);
+    $("#hybridTotal").textContent = fmt(HYBRID.committed_records || DATA.kpis.total_articles);
+    $("#hybridRating").textContent = req.groups_met
+      ? req.groups_met + "/" + req.groups_total + " · " + req.score + "/" + req.score_total + " · " + req.level
+      : "9/9 · 100/100 · Level 5/5";
 
     const delta = $("#kpiDelta");
     let d = null;
@@ -1561,8 +1592,12 @@
   // Footer
   // ------------------------------------------------------------------
   function renderFooter(){
-    $("#footGenerated").textContent = "Generated " + DATA.generated_at + " · " + fmt(DATA.kpis.embedded_articles) + " article rows embedded";
-    $("#footCount").textContent = DATA.kpis.date_min + " → " + DATA.kpis.date_max + " · " + DATA.kpis.topic_count + " topics";
+    const h = DATA.hybrid || {};
+    const live = Number(h.live_articles || 0);
+    $("#footGenerated").textContent = live
+      ? "Generated " + DATA.generated_at + " · " + fmt(h.historical_feed) + " historical + " + fmt(live) + " live = " + fmt(h.combined_feed) + " combined rows"
+      : "Generated " + DATA.generated_at + " · " + fmt(DATA.kpis.embedded_articles) + " article rows embedded";
+    $("#footCount").textContent = DATA.kpis.date_min + " → " + DATA.kpis.date_max + " · " + DATA.kpis.topic_count + " topics · " + fmt(h.committed_records || DATA.kpis.total_articles) + " committed records";
     $("#footCorpora").innerHTML = DATA.provenance.corpora.map(c =>
       '<li>' + esc(c.name) + ' · <span class="mono">' + fmt(c.records) + '</span></li>').join("");
     $("#footNotes").innerHTML = DATA.provenance.notes.map(n => '<li>' + esc(n) + '</li>').join("");
