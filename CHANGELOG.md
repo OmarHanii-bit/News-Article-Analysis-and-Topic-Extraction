@@ -7,6 +7,16 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **Transparent live topic fallback and source profiles (2026-12-06):** the
+  streaming inference now excludes the synthetic placeholder topic, scores
+  title + cleaned content with stemming and IDF weighting, and accepts a
+  fitted-LDA topic only when at least two distinctive terms match at score
+  ≥ 0.07. Other rows keep the publisher's genuine feed section
+  (`World`/`Business`/`Technology`) as `feed-category`. The 521-row snapshot is
+  **19 `term-overlap` + 502 `feed-category`, 0 `Unassigned`, 0 placeholder**.
+  The Streamlit topic views distinguish model-labelled from feed-category rows,
+  and the single-publisher Reuters profile now shows a within-publisher topic
+  mix instead of a dead-end lift message.
 - **Project Requirements PDF audit and scale rating (2026-12-05):** added
   `docs/REQUIREMENTS_COMPLIANCE.md` with a 9/9 requirement-group matrix,
   a transparent 100-point weighting and a five-level maturity scale. The
@@ -29,8 +39,9 @@ and the project uses semantic versioning.
   stays at 521. Historical Reuters/synthetic SHA-256 hashes are unchanged.
 - **Six-section mode-aware dashboard (2026-12-05):** `src/dashboard.py` now
   renders Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model
-  Performance and Live Monitoring in Historical (3,110), Live (521) and
-  Combined (3,631) modes, with configurable 15/30/60/120 s auto-refresh,
+  Performance and Live Monitoring in Historical (full selected lakehouse:
+  6,000 synthetic or 10,712 Reuters), Live (521) and Combined (6,521 or
+  11,233) modes, with configurable 15/30/60/120 s auto-refresh,
   per-feed collection status, last successful collection, checkpoint/batch
   audit, duplicate integrity and empty/error states. All twelve original
   batch views remain in the same navigation radio. Mobile breakpoints cover

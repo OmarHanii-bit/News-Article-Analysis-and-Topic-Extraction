@@ -39,7 +39,7 @@ PLUM = TOPIC_PALETTE[5]
 # (tier label, accent, [(box title, box subtitle), ...])
 TIERS = [
     ("1 · SOURCES", TEAL, [
-        ("Historical Corpora", "2,750 synthetic + 360 Reuters\n3,110 committed rows"),
+        ("Historical Corpora", "6,000 synthetic + 10,712 Reuters\n16,712 committed rows"),
         ("Live RSS Wire Feeds", "BBC · NYT · NPR\nRFC-822 syndication"),
         ("RSS JSONL Hand-off", "Append-only collector\none JSON object per line"),
         ("Messy Web Feeds", "HTML tags · XML entities\n· tracking parameters"),
@@ -64,23 +64,23 @@ TIERS = [
     ("5 · COMPUTE ENGINES", TEAL, [
         ("PySpark Batch MLlib", "TF-IDF · Online LDA k=6\nVADER sentiment UDF"),
         ("Structured Streaming", "File source · 7-day\nwatermark · dropDuplicates"),
-        ("Reused Inference", "LDA term-overlap + VADER\nno per-article retraining"),
+        ("Reused Inference", "LDA term-overlap/feed-cat.\n+ VADER; no retraining"),
         ("MapReduce / Pig / Hive", "Streaming N-grams · ETL\nHiveQL external tables"),
     ]),
     ("6 · PERSISTENCE", PLUM, [
-        ("Historical Parquet", "3,110 posterior-joined\nrows · 100% coverage"),
+        ("Historical Parquet", "6K / 10.7K rows\n100% LDA coverage"),
         ("Live Parquet + Status", "521 rows · 172 alerts\nbatch audit & checkpoint"),
         ("Apache HBase", "cf_meta / cf_nlp / cf_raw\n3 families · 16 regions"),
         ("MongoDB NoSQL", "BSON articles · compound\n+ text search indexes"),
     ]),
     ("7 · ANALYTICS / UI", ORANGE, [
         ("Hybrid Streamlit", "6 sections × Historical /\nLive / Combined + refresh"),
-        ("Command Center", "One consolidated offline\nHTML dashboard"),
+        ("Command Center", "3,110-row posterior\nHTML snapshot"),
         ("Matplotlib / Plotly", "14 static 300-DPI charts\n+ interactive figures"),
         ("Jupyter / Colab", "38-cell reproducible\nend-to-end notebook"),
     ]),
     ("8 · INSIGHTS", NAVY, [
-        ("Hybrid KPIs", "3,110 historical +\n521 genuine live rows"),
+        ("Hybrid KPIs", "6K/10.7K hist. +\n521 live; CC 3,110"),
         ("Live Risk Alerts", "172 negative-sentiment\ntriggers at ≤ −0.35"),
         ("Supervised Truth", "Reuters ground truth\n92.6% Acc / 0.84 Macro-F1"),
     ]),
@@ -196,7 +196,13 @@ def build_diagram():
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     fig.savefig(OUTPUT, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"[+] Saved architecture diagram: {OUTPUT} (300 DPI)")
+    try:
+        from png_optimize import optimize_png
+    except ImportError:  # pragma: no cover - package import
+        from src.png_optimize import optimize_png
+    saved = optimize_png(OUTPUT)
+    print(f"[+] Saved architecture diagram: {OUTPUT} (300 DPI, "
+          f"{saved / 1024:.0f} KB saved)")
 
 
 if __name__ == "__main__":

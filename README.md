@@ -28,7 +28,7 @@
 
 ## 📋 Project Summary
 
-This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: **the 9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus historical design** (6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every historical dashboard, one-click orchestrators, an automated **152-test** suite, a 17-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), and a **genuine RSS → PySpark Structured Streaming hybrid layer** that adds 521 deduplicated live BBC / NYT / NPR articles without retraining the fitted models or overwriting historical data.
+This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: **the 9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus historical design** (6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every historical dashboard, one-click orchestrators, an automated **152-test** suite, a 17-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), and a **genuine RSS → PySpark Structured Streaming hybrid layer** that adds 521 deduplicated live BBC / NYT / NPR / CBS articles without retraining the fitted models or overwriting historical data.
 
 ---
 
@@ -118,7 +118,7 @@ c:\News Article Analysis and Topic Extraction\
 │   │   ├── live_status.json           # Checkpoint, batch audit, totals, model source
 │   │   ├── alerts.jsonl               # Negative-sentiment alerts (172 triggers)
 │   │   ├── collection_status.json     # Per-feed fetch status and malformed counts
-│   │   └── seed/stream_input/         # 289-row committed JSONL seed for offline replay
+│   │   └── seed/stream_input/         # 521-row committed JSONL seed for offline replay
 │   ├── hadoop_ecosystem/              # FULL HADOOP ECOSYSTEM EVIDENCE (the 9-module Hadoop ecosystem stack)
 │   │   ├── hdfs/                      # Simulated HDFS: 3 DataNodes, blocks, NameNode fsimage
 │   │   ├── cluster/                   # core-site/hdfs-site/yarn-site/mapred-site XML + capacity plan
@@ -292,8 +292,8 @@ Report §9.1 discloses the project's initial boundaries; §9.2 shows how five of
 
 - **Supervised ground truth (`src/supervised_classifier.py`):** 9,549 Reuters-21578 articles across 17 editorial categories → **92.57% test accuracy**, **0.8423 macro-F1**, **0.8515 5-fold CV macro-F1** (Linear SVM/SGD). Evidence: `data/supervised_classification_metrics.json`, `visualizations/supervised_model_comparison.png`, `visualizations/supervised_confusion_matrix.png`.
 - **Required Spark MLlib Pipeline (`src/supervised_classifier.py --spark-ml`):** one explicit 11-stage `Pipeline` — `StringIndexer → RegexTokenizer → StopWordsRemover → CountVectorizer → IDF → StringIndexer → OneHotEncoder → VectorAssembler → StandardScaler → VectorAssembler → LogisticRegression` — trained on **both** corpora. Synthetic benchmark: **1.0000 accuracy / 1.0000 macro-F1** (template-separable correctness check). Real Reuters: **0.9257 accuracy / 0.8411 macro-F1 / 0.9250 weighted-F1** across 17 classes. A Spark MLlib `CrossValidator` (3 folds, `regParam ∈ {0.01, 0.05, 0.1, 0.5}`) selected `regParam=0.01` for Reuters with a **0.9265 mean validation F1** (synthetic: 1.0000); the held-out test split stayed untouched. Evidence: `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`; five regression tests in `tests/test_supervised_classifier.py`.
-- **Live multi-publisher RSS (`src/ingest_live_rss.py`):** **521 genuine articles** from BBC, The New York Times and NPR, with real RFC-822 timestamps, canonical URLs, collection timestamps and provenance. The original seed also retains 30 CBS rows. Evidence: `data/real_news/live_rss_articles.csv`, `data/real_news/live_rss_provenance.json`.
-- **Spark Structured Streaming (`src/streaming_news_pipeline.py`):** a genuine local file-source query with `availableNow`, schema validation, 7-day watermark + `dropDuplicates(article_id)`, reused VADER and LDA term-overlap inference, breaking-news alerts at sentiment ≤ −0.35, checkpointing and an idempotent Parquet sink (`data/live/processed_parquet/`). Verified: **521 rows, 0 duplicates, 172 alerts**, restart stayed at 521.
+- **Live multi-publisher RSS (`src/ingest_live_rss.py`):** **521 genuine articles** from BBC, The New York Times, NPR and CBS (the 30 CBS rows are retained from the original seed), with real RFC-822 timestamps, canonical URLs, collection timestamps and provenance. Evidence: `data/real_news/live_rss_articles.csv`, `data/real_news/live_rss_provenance.json`.
+- **Spark Structured Streaming (`src/streaming_news_pipeline.py`):** a genuine local file-source query with `availableNow`, schema validation, 7-day watermark + `dropDuplicates(article_id)`, reused VADER and LDA term-overlap/feed-category inference, breaking-news alerts at sentiment ≤ −0.35, checkpointing and an idempotent Parquet sink (`data/live/processed_parquet/`). Verified: **521 rows, 0 duplicates, 172 alerts**, restart stayed at 521; **19 term-overlap + 502 feed-category, 0 Unassigned**.
 - **Topic-drift monitoring (`src/topic_drift_monitor.py`):** quarterly Jensen-Shannon divergence and PSI over eight windows (max baseline JSD 0.0375, max quarter-over-quarter JSD 0.0650, max PSI 0.0113). Evidence: `data/topic_drift_analysis.json`, `visualizations/topic_drift_monitoring.png`.
 - **Cluster IaC (`docker-compose-cluster.yml`):** 10 containers — NameNode, 3 DataNodes, YARN ResourceManager, 2 NodeManagers, Spark master, 2 workers and MongoDB.
 
@@ -309,18 +309,18 @@ separate, checkpointed live path. Full design and verification matrix:
 [`docs/HYBRID_ARCHITECTURE.md`](docs/HYBRID_ARCHITECTURE.md).
 
 ```
-BBC / NYT / NPR RSS
+BBC / NYT / NPR / CBS RSS
   -> src/ingest_live_rss.py        # append-only CSV + provenance + JSONL
   -> data/live/seed/stream_input/  # or a fresh drop folder
   -> src/streaming_news_pipeline.py# Spark availableNow, clean, watermark, dedup
-  -> data/live/processed_parquet/  # VADER + reused LDA term-overlap inference
+  -> data/live/processed_parquet/  # VADER + LDA term-overlap/feed-category
   -> Streamlit Historical / Live / Combined modes
 ```
 
 **Run it:**
 
 ```bash
-# Offline-safe replay of the committed 289-row seed (no network)
+# Offline-safe replay of the committed 521-row seed (no network)
 python src/streaming_news_pipeline.py
 
 # Genuine refresh from the public feeds, then stream the new rows
@@ -343,13 +343,16 @@ python run_all.py --live
 | History protection | Live writes only to `data/real_news/live_rss_articles.csv` and `data/live/` | Historical SHA-256 guards in `tests/test_live_collector.py` |
 | Restart recovery | Spark checkpoint in `data/live/checkpoint/` | Replay test stays at the same row count |
 | Outages / malformed rows | Bounded retries, 429 handling, per-feed status, malformed counter | Mocked outage and malformed tests |
-| Model reuse | VADER + fitted LDA term dictionary; no retraining | `topic_method = term-overlap`, `sentiment_compound` on every live row |
+| Model reuse | VADER + fitted LDA term dictionary; no retraining | `topic_method = term-overlap` or `feed-category`, `sentiment_compound` on every live row |
 | Live visibility | Collection status, last success, batch audit, alerts | `data/live/live_status.json`, `data/live/alerts.jsonl` |
 
 The dashboard labels every row as **Synthetic benchmark**, **Reuters wire** or
-**Live RSS**. Live topic assignment is explicitly term-overlap against the
-fitted LDA topics, not a new posterior; live sentiment is descriptive because
-the RSS feed mix is unbalanced and has no live ground truth.
+**Live RSS**. Live topic assignment is explicitly `term-overlap` against the
+fitted LDA topics only when at least two distinctive terms match at score
+≥ 0.07; otherwise the publisher's genuine feed section (World/Business/
+Technology) is kept as `feed-category`. Neither is a new posterior, no row is
+`Unassigned`, and live sentiment is descriptive because the RSS feed mix is
+unbalanced and has no live ground truth.
 
 ---
 
@@ -361,7 +364,7 @@ the RSS feed mix is unbalanced and has no live ground truth.
 |---|---|---|---|---|
 | **Synthetic benchmark — 6,000 articles** | **Synthetic. Not Reuters and not Kaggle data.** Generated by our own template synthesizer | `src/generate_sample_data.py` (seed 42); 12-column schema modeled on Kaggle's *All the News* | Project code is MIT; no third-party article text is included | `data/raw_news_articles.csv` (SHA-256 `5b404997…41ca6b2`), 6,000 rows |
 | **Reuters-21578 — 10,712 articles** | **Genuine Reuters newswire text** | NLTK `reuters` corpus: <https://www.nltk.org/nltk_data/> (original archive: <https://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html>); ingested by `src/ingest_real_news.py` | Copyright Reuters Ltd.; free distribution **for research purposes only**. Cite “Reuters-21578, Distribution 1.0” | `data/real_news/provenance.json` (SHA-256 `0c89e155…34f9f6d1`), 10,712 rows |
-| **Live RSS — 521 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of BBC, The New York Times and NPR; 30 CBS rows retained from the original seed; refreshed 2026-12-05 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv` (SHA-256 `31ef9f2b…24dffece` CRLF / `9d917d27…e5c29739` LF), `data/live/processed_parquet/` |
+| **Live RSS — 521 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of BBC, The New York Times and NPR; the 521-row snapshot includes 30 CBS rows retained from the original seed; refreshed 2026-12-05 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv` (SHA-256 `31ef9f2b…24dffece` CRLF / `9d917d27…e5c29739` LF), `data/live/processed_parquet/` |
 | **Kaggle “All the News”** | **Reference schema only — no Kaggle file is committed or used at grading time** | <https://www.kaggle.com/datasets/snapcrack/all-the-news> (canonical; sign-in/availability varies); public CSV mirror: <https://github.com/hyunwookshin/all_news_dataset_kaggle> | Kaggle dataset terms; verify the licence on the dataset page before reuse | 12-column schema in `PROJECT_REPORT.md` §2.2; adapter `src/ingest_kaggle_real.py` |
 
 **Line endings and hashes.** The SHA-256 values above are for the Windows CRLF working tree. The committed LF-normalized content hashes are `14c516c4…34f9f6d1` (Reuters), `6a7ca120…badebe74a` (synthetic) and `9d917d27…e5c29739` (live RSS). `tests/test_live_collector.py` pins both historical variants and the live snapshot's shape, unique IDs, provenance and publisher coverage, so a Windows checkout and the Linux CI checkout verify the same data.
@@ -517,7 +520,7 @@ Double-click `run_all.bat`.
 | **3** | **PySpark Distributed Processing** | `src/spark_pipeline.py` | Cleaning, VADER sentiment, MLlib LDA + **Stage 4b 3-fold LDA CV**, Parquet lakehouse (`data/processed_parquet/`) |
 | **4** | **Hadoop Ecosystem Stack** | `src/hadoop/run_hadoop_ecosystem.py` | Runs the 9-module Hadoop ecosystem stack (HDFS/YARN/MapReduce/Hive/HBase/Pig/Sqoop/Flume/Oozie/ZooKeeper) → `data/hadoop_ecosystem/` |
 | **5** | **Real-World Corpus Re-Run** | `src/ingest_real_news.py` + `src/spark_pipeline.py` | Ingests 10,712 real Reuters articles → `data/real_news/` lakehouse + summary |
-| **6** | **Live Multi-Publisher RSS** | `src/ingest_live_rss.py` | Appends new genuine BBC / NYT / NPR articles; 521-row snapshot with provenance (offline seed by default, `--live` to refresh) |
+| **6** | **Live Multi-Publisher RSS** | `src/ingest_live_rss.py` | Appends new genuine BBC / NYT / NPR articles; 521-row snapshot includes 30 retained CBS rows, with provenance (offline seed by default, `--live` to refresh) |
 | **7** | **Spark Structured Streaming** | `src/streaming_news_pipeline.py` | Genuine file-source `availableNow` query: clean, watermark dedup, VADER, topic inference, checkpoint and live Parquet sink |
 | **8** | **Supervised Benchmarks** | `src/supervised_classifier.py --all` | Reuters sklearn benchmark + dual-corpus Spark MLlib Pipeline metrics and predictions |
 | **9** | **Topic-Drift Monitoring** | `src/topic_drift_monitor.py` | Quarterly JSD/PSI stability evidence |
@@ -542,7 +545,7 @@ streamlit run src/dashboard.py
 ```
 - **URL**: `http://localhost:8501` (also reachable from phones/tablets on the same LAN)
 - **Primary navigation (mode-aware)**:
-  - **Data Mode** in the sidebar: **Historical** (3,110 authoritative batch rows), **Live** (521 genuine RSS rows), or **Combined** (3,631 rows with disjoint IDs).
+  - **Data Mode** in the sidebar: **Historical** (full selected lakehouse: 6,000 synthetic or 10,712 Reuters), **Live** (521 genuine RSS rows), or **Combined** (6,521 or 11,233 rows with disjoint IDs). The separate Command Center embeds a 3,110-row historical sample; that is not the Historical mode.
   - **Overview**, **News Explorer**, **Topic Analysis**, **Sentiment Analysis**, **Model Performance** and **Live Monitoring** render consistently in all three modes.
   - **Live Monitoring** shows per-feed collection status, last successful collection, checkpoint/batch audit, duplicate-integrity count and recent negative-sentiment alerts. Auto-refresh is configurable (15/30/60/120 s) and can be toggled off.
 - **Retained batch deep-dives** (same navigation radio): Intelligence Command Center, Executive Overview, Topic Modeling & Keywords, Publisher Editorial Analysis, Temporal Trajectory, Analytics Intelligence, Article Explorer, Hadoop Ecosystem Stack, Architecture & 7-Member Team, Supervised ML & Drift Monitoring, Cross-Corpus Benchmark, Insights & What Next.
@@ -564,9 +567,9 @@ Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas 
 
 | Primary section | Historical | Live | Combined |
 |---|---|---|---|
-| **Overview** | 3,110 rows, batch KPIs | 521 RSS rows, collection status | 3,631 rows, source-labelled KPIs |
+| **Overview** | Full selected lakehouse (6,000 synthetic or 10,712 Reuters), batch KPIs | 521 RSS rows, collection status | 6,521 or 11,233 rows, source-labelled KPIs |
 | **News Explorer** | Full-text search + filters | Latest live feed | Unified search across both |
-| **Topic Analysis** | LDA posterior topics | Reused term-overlap labels | Side-by-side topic shares |
+| **Topic Analysis** | LDA posterior topics | Reused term-overlap/feed-category labels | Side-by-side topic shares |
 | **Sentiment Analysis** | VADER distribution by topic | Live sentiment + alerts | Combined distribution |
 | **Model Performance** | Supervised/unsupervised metrics | Inference contract + drift | Both, clearly separated |
 | **Live Monitoring** | — | Feed status, checkpoint, alerts | Live slice of the merged view |

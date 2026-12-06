@@ -198,7 +198,7 @@ class HBaseSimulator:
         """Persists one table's rows and refreshes its row count in the catalog."""
         data = self._cache.get(table_name, {})
         with open(self._table_path(table_name), "w", encoding="utf-8") as fh:
-            json.dump(data, fh, indent=2, default=str)
+            json.dump(data, fh, separators=(",", ":"), default=str)
         # Keep the catalog's row count accurate for `describe_table`.
         if table_name in self.metadata["tables"]:
             self.metadata["tables"][table_name]["row_count"] = len(data)

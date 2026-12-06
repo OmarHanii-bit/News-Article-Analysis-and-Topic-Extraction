@@ -273,6 +273,32 @@ st.markdown(
         border-left: 3px solid rgba(6, 182, 212, 0.65); margin: 10px 0 16px 0;
     }
     .method-note b { color: #F8FAFC !important; }
+    /* KPI cards sit five-across on desktop; scale the number with the viewport
+       so 10,712 / 100% never collapse to an ellipsis when the sidebar is open. */
+    [data-testid="stMetricValue"] {
+        font-size: clamp(1.15rem, 2vw, 2rem);
+        overflow: visible; text-overflow: clip;
+        white-space: normal; overflow-wrap: anywhere; line-height: 1.15;
+    }
+    [data-testid="stMetricValue"] > div {
+        white-space: normal !important; overflow: visible !important;
+        text-overflow: clip !important; overflow-wrap: anywhere;
+    }
+    [data-testid="stMetric"] > div { width: 100% !important; }
+    [data-testid="stMetricLabel"] {
+        width: 100% !important; font-size: 0.78rem; white-space: normal;
+        overflow: visible;
+    }
+    [data-testid="stMetricLabel"] > div { white-space: normal !important; }
+    [data-testid="stMetricLabel"] p {
+        font-size: 0.78rem; line-height: 1.25; white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    @media (max-width: 1200px) {
+        [data-testid="stMetric"] { padding: 12px 10px !important; }
+        [data-testid="stMetricValue"] { font-size: 1.25rem; }
+        [data-testid="stMetricLabel"] p { font-size: 0.7rem; }
+    }
     @media (max-width: 900px) {
         .workspace-hero { padding: 20px 18px; }
         .workspace-hero h1 { font-size: 1.55rem !important; }
@@ -1595,7 +1621,7 @@ def harmonize_articles(frame, data_source, corpus_label):
     if "topic_confidence" not in df.columns:
         df["topic_confidence"] = 0.0
     if "topic_label" not in df.columns:
-        df["topic_label"] = "Unassigned"
+        df["topic_label"] = "General News"
     if "content" not in df.columns:
         df["content"] = ""
     if "url" not in df.columns:
@@ -1632,7 +1658,7 @@ def harmonize_articles(frame, data_source, corpus_label):
     df["month"] = pd.to_numeric(df.get("month"), errors="coerce").fillna(0).astype(int)
     df["clean_word_count"] = pd.to_numeric(df["clean_word_count"], errors="coerce").fillna(0)
     df["topic_confidence"] = pd.to_numeric(df["topic_confidence"], errors="coerce").fillna(0.0)
-    df["topic_label"] = df["topic_label"].fillna("Unassigned").astype(str)
+    df["topic_label"] = df["topic_label"].fillna("General News").astype(str)
     df["publication"] = df.get("publication", "Unknown").fillna("Unknown").astype(str)
     df["data_source"] = data_source
     df["corpus"] = corpus_label
@@ -1646,11 +1672,15 @@ def build_mode_summary(base_summary, frame, mode):
     metadata["data_mode"] = mode
     metadata["total_articles_processed"] = int(len(frame)) if frame is not None else 0
     if mode == "Live":
-        metadata["label_mode"] = "term-overlap (reused LDA terms)"
-        metadata["label_method"] = "weighted term overlap; no per-article training"
+        metadata["label_mode"] = "term-overlap + publisher feed category"
+        metadata["label_method"] = (
+            "weighted term overlap against fitted LDA terms; publisher section "
+            "fallback when fewer than two distinctive terms match")
     elif mode == "Combined":
-        metadata["label_mode"] = "historical LDA + live term-overlap"
-        metadata["label_method"] = "mode-aware merge; live rows labelled by term overlap"
+        metadata["label_mode"] = "historical LDA + live term-overlap/feed category"
+        metadata["label_method"] = (
+            "mode-aware merge; live rows use term overlap when confident, "
+            "otherwise the publisher's own section label")
     summary["metadata"] = metadata
 
     if frame is None or frame.empty:
@@ -1698,8 +1728,11 @@ def render_empty_state(title, message, command=None):
 def render_workspace_hero(title, subtitle, mode, chips):
     badge_class = {"Historical": "historical", "Live": "live",
                    "Combined": "combined"}.get(mode, "historical")
+    # Chips are internal HTML fragments (bold values over plain counts); their
+    # dynamic parts are already formatted numbers/dates, so they are not
+    # escaped here. Escaping the whole fragment used to print literal <b> tags.
     chips_html = "".join(
-        f'<span class="meta-chip">{html.escape(str(chip))}</span>' for chip in chips
+        f'<span class="meta-chip">{chip}</span>' for chip in chips
     )
     st.markdown(
         f'<div class="workspace-hero">'
@@ -1763,23 +1796,30 @@ def render_mode_overview(summary, frame, mode, corpus_label):
 
     avg_sentiment = float(frame["sentiment_polarity"].mean())
     negative_share = float((frame["sentiment_label"] == "negative").mean() * 100)
-    assigned_share = float((frame["topic_label"] != "Unassigned").mean() * 100)
+    labelled_share = float(frame["topic_label"].astype(str).str.len().gt(0).mean() * 100)
     k1, k2, k3, k4, k5 = st.columns(5)
     k1.metric("Articles", _fmt_int(len(frame)))
     k2.metric("Publishers", _fmt_int(frame["publication"].nunique()))
     k3.metric("Mean sentiment", f"{avg_sentiment:+.3f}")
     k4.metric("Negative share", _fmt_pct(negative_share))
-    k5.metric("Topic coverage", _fmt_pct(assigned_share))
+    k5.metric("Topic-labelled", _fmt_pct(labelled_share, digits=0))
 
     if mode in ("Live", "Combined"):
         status = load_live_status(LIVE_STATUS)
         collection = load_collection_status(COLLECTION_STATUS)
+        live_rows = frame if mode == "Live" else frame[frame["data_source"] == "Live"]
+        methods = (live_rows["topic_method"].value_counts()
+                   if "topic_method" in live_rows.columns else {})
+        term_overlap = int(methods.get("term-overlap", 0))
+        feed_category = int(methods.get("feed-category", 0))
         st.markdown(
             f'<div class="method-note"><b>Live freshness.</b> '
             f'Last stream batch: <b>{html.escape(str(status.get("last_batch_at") or "not run"))}</b> · '
             f'last non-empty batch: <b>{_fmt_int(status.get("last_nonempty_new_rows", 0))}</b> new rows · '
             f'last collection: <b>{html.escape(str(collection.get("last_successful_collection") or "not run"))}</b>. '
-            f'Live topics use the fitted LDA term list (term overlap), not a new posterior.</div>',
+            f'<b>{_fmt_int(term_overlap)} term-overlap + {_fmt_int(feed_category)} feed-category</b> labels: '
+            f'the fitted LDA term list is used only when at least two distinctive terms score ≥ 0.07; '
+            f'otherwise the publisher feed section is retained. Neither is a new posterior.</div>',
             unsafe_allow_html=True,
         )
 
@@ -1988,7 +2028,7 @@ def render_topic_analysis(summary, frame, mode):
     render_workspace_hero(
         "Topic Analysis",
         "Topic volume, share, sentiment and confidence, plus the fitted LDA term "
-        "lists that drive the live term-overlap assignment.",
+        "lists and the publisher feed sections used for transparent fallback labels.",
         mode,
         [f"<b>{_fmt_int(frame['topic_label'].nunique() if not frame.empty else 0)}</b> labels",
          f"<b>{mode}</b> data mode"],
@@ -2000,12 +2040,18 @@ def render_topic_analysis(summary, frame, mode):
 
     counts = frame["topic_label"].value_counts()
     top_topic = counts.index[0] if len(counts) else "—"
-    assigned = (frame["topic_label"] != "Unassigned").mean() * 100
+    model_labelled = frame["topic_method"].isin({"lda-posterior", "term-overlap"}).mean() * 100
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Topic labels", _fmt_int(frame["topic_label"].nunique()))
     k2.metric("Largest topic", top_topic)
     k3.metric("Mean confidence", f"{frame['topic_confidence'].mean():.3f}")
-    k4.metric("Assigned share", _fmt_pct(assigned))
+    k4.metric("Model-labelled", _fmt_pct(model_labelled))
+    if model_labelled < 100:
+        st.caption(
+            f"{_fmt_pct(100 - model_labelled)} of rows keep the publisher's own feed "
+            "section (World, Business or Technology) because the specialised batch "
+            "taxonomy had fewer than two distinctive term matches. No row is left "
+            "unlabelled.")
 
     left, right = st.columns(2)
     with left:
@@ -2089,7 +2135,11 @@ def render_topic_analysis(summary, frame, mode):
         '<div class="method-note"><b>Method note.</b> Historical rows carry a true '
         'LDA posterior from the PySpark batch model. Live rows reuse those fitted '
         'topic terms and are scored by weighted term overlap; they are never '
-        'retrained per article. Unassigned live rows have no distinctive term match.</div>',
+        'retrained per article. A live row is mapped to the batch taxonomy only '
+        'when at least two distinctive terms match at a confidence of 0.07 or more. '
+        'Otherwise it keeps its publisher feed section (World, Business or '
+        'Technology), which is explicitly labelled <code>feed-category</code>. '
+        'That fallback is descriptive metadata, not an LDA posterior.</div>',
         unsafe_allow_html=True,
     )
 
@@ -2220,7 +2270,7 @@ def render_live_monitoring(mode):
         "Collection health, Structured Streaming batches, deduplication integrity "
         "and the genuine RSS articles that arrived after the historical snapshot.",
         mode,
-        [f"<b>{mode}</b> data mode", "<b>BBC · NYT · NPR</b> feeds"],
+        [f"<b>{mode}</b> data mode", "<b>BBC · NYT · NPR · CBS</b> feeds"],
     )
 
     control_left, control_right, control_action = st.columns([1.1, 1, 0.8])
@@ -2271,9 +2321,10 @@ def _render_live_monitoring_body(mode):
     feeds = collection.get("feeds", []) if isinstance(collection, dict) else []
     errors = sum(1 for feed in feeds if feed.get("status") not in ("ok", None))
     k1, k2, k3, k4, k5 = st.columns(5)
+    last_collection = str(collection.get("last_successful_collection", "—")).replace("T", " ")
     k1.metric("Live articles", _fmt_int(len(live)))
-    k2.metric("Last collection",
-              str(collection.get("last_successful_collection", "—"))[:16].replace("T", " "))
+    k2.metric("Last collection", last_collection[:10],
+              help=f"Last successful collection: {last_collection}")
     k3.metric("Last non-empty batch",
               _fmt_int(status.get("last_nonempty_new_rows", 0)))
     k4.metric("Alerts", _fmt_int(len(alerts)))
@@ -2323,13 +2374,19 @@ def _render_live_monitoring_body(mode):
         csv_rows = len(pd.read_csv("data/real_news/live_rss_articles.csv"))
     except Exception:
         csv_rows = 0
-    unassigned = int((live["topic_label"] == "Unassigned").sum()) if not live.empty else 0
+    fallback = int((live["topic_method"] == "feed-category").sum()) if not live.empty else 0
+    model_labelled = int(live["topic_method"].isin(
+        {"lda-posterior", "term-overlap"}).sum()) if not live.empty else 0
     dupes = int(live["article_id"].duplicated().sum()) if not live.empty else 0
     i1, i2, i3, i4 = st.columns(4)
     i1.metric("Append-only CSV rows", _fmt_int(csv_rows))
     i2.metric("Live Parquet rows", _fmt_int(len(live)))
     i3.metric("Duplicate ids", _fmt_int(dupes))
-    i4.metric("Unassigned topics", _fmt_int(unassigned))
+    i4.metric("Feed-category labels", _fmt_int(fallback))
+    st.caption(
+        f"{_fmt_int(model_labelled)} rows matched the fitted LDA taxonomy through "
+        f"distinctive term overlap; {_fmt_int(fallback)} kept their publisher feed "
+        "section. Every live row is labelled.")
 
     if not live.empty:
         st.subheader("Latest live articles")
@@ -2462,11 +2519,12 @@ def render_model_performance(mode):
     st.subheader("Live inference contract")
     st.markdown(
         '<div class="method-note"><b>No per-article retraining.</b> The streaming path '
-        'reuses the fitted VADER lexicon and the fitted LDA topic terms. Live topic '
-        'labels are assigned by weighted term overlap and are explicitly labelled '
-        '`term-overlap`; they are not a new LDA posterior. Model performance above '
-        'therefore describes the historical batch models, which remain authoritative.'
-        '</div>',
+        'reuses the fitted VADER lexicon and the fitted LDA topic terms. Live rows '
+        'that clear the term-overlap rule are labelled <code>term-overlap</code>; the '
+        'rest keep the publisher\'s feed section and are labelled '
+        '<code>feed-category</code>. Neither is a new LDA posterior. Model performance '
+        'above therefore describes the historical batch models, which remain '
+        'authoritative.</div>',
         unsafe_allow_html=True,
     )
 
@@ -2953,8 +3011,8 @@ elif view_mode == "Analytics Intelligence":
                 "inside the topic. A low value for a merged cluster is expected, not a defect."
             )
             st.subheader("News-source profiles")
+            profiles = pd.DataFrame(intel["publisher_profiles"])
             if source["publishers"] > 1:
-                profiles = pd.DataFrame(intel["publisher_profiles"])
                 st.dataframe(
                     profiles[["source", "articles", "share_of_corpus_pct", "top_topic",
                               "top_topic_share_pct", "most_overrepresented_topic", "max_lift"]],
@@ -2980,8 +3038,38 @@ elif view_mode == "Analytics Intelligence":
                     style_plotly(heat, height=420)
                     st.plotly_chart(heat, width="stretch")
             else:
-                st.info("Reuters-21578 has one publisher, so source×topic lift is not defined. "
-                        "The topic specificity table above remains valid.")
+                st.info(
+                    "Reuters-21578 is a single-publisher wire archive, so source×topic "
+                    "lift and publisher-specialization claims are not defined. The topic "
+                    "specificity table above remains valid; the within-publisher topic "
+                    "mix below is descriptive only.")
+                if not profiles.empty:
+                    st.dataframe(
+                        profiles[["source", "articles", "share_of_corpus_pct", "top_topic",
+                                  "top_topic_share_pct", "topic_entropy"]],
+                        hide_index=True, width="stretch",
+                    )
+                    mix = pd.DataFrame([
+                        {"Topic": item["topic"], "Share (%)": item["share_pct"]}
+                        for item in intel["publisher_profiles"][0]["topic_mix"]
+                    ]).sort_values("Share (%)")
+                    if not mix.empty:
+                        fig = px.bar(
+                            mix, x="Share (%)", y="Topic", orientation="h",
+                            text="Share (%)", color="Share (%)",
+                            color_continuous_scale="Teal", range_x=[0, 100],
+                        )
+                        fig.update_traces(texttemplate="%{text:.1f}%",
+                                          textposition="outside")
+                        fig.update_layout(coloraxis_showscale=False,
+                                          xaxis_title="Share of Reuters articles (%)",
+                                          yaxis_title="")
+                        style_plotly(fig, height=340)
+                        st.plotly_chart(fig, width="stretch")
+                    st.caption(
+                        "Share is the percentage of this publisher's articles assigned "
+                        "to each topic. Lift would be 1.0 for every topic by construction, "
+                        "so it is not shown.")
 
         with tabs[3]:
             st.subheader("Pattern discovery")

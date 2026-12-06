@@ -155,7 +155,7 @@ def publisher_profiles(df: pd.DataFrame) -> list[dict]:
             "topic_entropy": _fmt(_entropy(shares), 3),
             "topic_mix": [
                 {"topic": topic, "share_pct": _fmt(100 * value, 2), "lift": _fmt(lift.get(topic, 1.0), 3)}
-                for topic, value in shares.head(4).items()
+                for topic, value in shares.items()
             ],
         })
     return sorted(rows, key=lambda item: item["articles"], reverse=True)
@@ -505,7 +505,9 @@ def _insights(corpus: str, topics: list[dict], profiles: list[dict], trending: d
         effective_sources = (1 / hhi) if hhi else 0.0
         if len(profiles) == 1:
             finding = f"Single-publisher corpus: '{source['source']}' supplies 100% of articles."
-            evidence = "Publisher HHI 1.00 (1 effective source); source x topic lift is undefined."
+            evidence = (f"Publisher HHI 1.00 (1 effective source); source x topic lift is "
+                        f"undefined. Largest topic: {source['top_topic']} at "
+                        f"{source['top_topic_share_pct']:.2f}% of the wire.")
             action = ("Report topic and sentiment trends only; add a second wire before making "
                       "source-lift or editorial-bias claims.")
             confidence = "high"

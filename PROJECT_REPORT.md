@@ -31,7 +31,7 @@ Two corpora answer two questions. A **6,000-article synthetic benchmark** provid
 
 The stack combines Hadoop-style batch processing, a seven-stage PySpark workflow, Spark MLlib LDA and logistic regression, distributed VADER sentiment, a Snappy Parquet lakehouse, MongoDB and a six-section Streamlit workspace with Historical / Live / Combined modes. A genuine RSS collector feeds a separate PySpark Structured Streaming path; the historical results remain authoritative and are never overwritten. Both model-selection tracks run in production: a supervised 3-fold `CrossValidator` and a Stage-4b unsupervised 3-fold LDA cross-validation.
 
-On Reuters the supervised pipeline reaches **0.9257** accuracy and **0.8411** macro-F1 after cross-validation selects `regParam=0.01` (**0.9265** validation F1); the synthetic **1.0000** is a correctness check. LDA held-out log perplexity is **4.9332 ± 0.0058** (synthetic) and **7.2349 ± 0.0306** (Reuters). VADER averages **+0.4543** and **+0.2553** (95% CI **+0.2453 to +0.2665**). Full runtime including Stage 4b is **174.25 s** and **228.39 s**. The hybrid layer adds **521 genuine BBC / NYT / NPR RSS articles**, processed by Spark Structured Streaming into a separate live Parquet sink with **0 duplicate IDs** and **172** negative-sentiment alerts. The deliverable ships **152 passing tests**, a 38-cell notebook, a 17-slide deck and a 3,110-row Command Center with **100%** LDA-posterior coverage. Against the requirements PDF, the project is rated **100/100** and **Level 5/5 — Capstone/Portfolio** (Appendix B).
+On Reuters the supervised pipeline reaches **0.9257** accuracy and **0.8411** macro-F1 after cross-validation selects `regParam=0.01` (**0.9265** validation F1); the synthetic **1.0000** is a correctness check. LDA held-out log perplexity is **4.9332 ± 0.0058** (synthetic) and **7.2349 ± 0.0306** (Reuters). VADER averages **+0.4543** and **+0.2553** (95% CI **+0.2453 to +0.2665**). Full runtime including Stage 4b is **174.25 s** and **228.39 s**. The hybrid layer adds **521 genuine BBC / NYT / NPR / CBS RSS articles**, processed by Spark Structured Streaming into a separate live Parquet sink with **0 duplicate IDs** and **172** negative-sentiment alerts. The deliverable ships **152 passing tests**, a 38-cell notebook, a 17-slide deck and a 3,110-row Command Center with **100%** LDA-posterior coverage. Against the requirements PDF, the project is rated **100/100** and **Level 5/5 — Capstone/Portfolio** (Appendix B).
 
 ## 1. Problem Definition & Scope
 
@@ -94,7 +94,7 @@ Runtimes include Stage 4b; the pre-CV baselines are **52.08 s** and **68.4 s**. 
 | Batch compute | Hadoop Streaming MapReduce | Tokenization and N-gram counting with bounded memory |
 | Resource management | YARN-style capacity plan | Queue and container accounting |
 | Distributed ML | PySpark DataFrame, Spark SQL, MLlib | Cleaning, VADER, TF-IDF, LDA, logistic regression, CV |
-| Live collection | Python `urllib`, RSS, append-only CSV + JSONL | Genuine BBC / NYT / NPR acquisition, retries, provenance |
+| Live collection | Python `urllib`, RSS, append-only CSV + JSONL | Genuine BBC / NYT / NPR acquisition plus 30 retained CBS seed rows, retries, provenance |
 | Stream processing | PySpark Structured Streaming | File source, watermark dedup, reused VADER/LDA inference, checkpointed live sink |
 | NoSQL | MongoDB with offline JSON fallback | Article documents, indexes, aggregations |
 | Serving | Streamlit, Plotly, self-contained HTML | Six hybrid sections + 12 batch deep-dives + one Command Center |
@@ -105,12 +105,29 @@ MapReduce is retained as the disk-streaming first pass to demonstrate shuffle/so
 ### 3.1 Hybrid data flow
 
 ```
-Historical: 2,750 synthetic + 360 Reuters -> PySpark batch -> historical Parquet
-Live:       BBC/NYT/NPR RSS -> Python collector -> JSONL -> Spark Structured Streaming
-            -> clean + watermark + dropDuplicates -> VADER + LDA term-overlap
+Historical: 6,000 synthetic + 10,712 Reuters -> PySpark batch
+            -> separate Parquet lakehouses (data/processed_parquet,
+               data/real_news/processed_parquet)
+Live:       BBC/NYT/NPR/CBS RSS -> Python collector -> JSONL -> Spark Structured Streaming
+            -> clean + watermark + dropDuplicates
+            -> VADER + LDA term-overlap / feed-category fallback
             -> data/live/processed_parquet
-Dashboard:  Historical (3,110) | Live (521) | Combined (3,631)
+Dashboard:  Historical (6,000 or 10,712) | Live (521)
+            | Combined (6,521 or 11,233)
+Command Center sample: 3,110 posterior-joined rows (2,750 synthetic + 360 Reuters)
 ```
+
+The three dashboard modes are deliberately separate. **Historical** reads the
+full selected batch lakehouse and its stored LDA posterior; **Live** reads only
+the 521-row streaming sink; **Combined** unions the two after checking that the
+`ART_` and `RSS_` ID sets are disjoint. The 3,110-row Command Center is an
+embedded static sample, not the Historical mode, and 3,631 is its sample plus
+the live rows, not the Combined mode. Live topic labels use weighted overlap
+against the fitted LDA terms only when at least two distinctive terms match at
+score ≥ 0.07; otherwise the row keeps the publisher's own feed section
+(`World`, `Business`, `Technology`) and is labelled `feed-category`. The
+placeholder `Unused topic` is excluded, so every live row has a meaningful
+label and none is left `Unassigned`.
 
 The two paths share the analytical contract but not their storage. Live IDs use
 the `RSS_` prefix, historical IDs use `ART_`, and the combined view unions them
@@ -158,7 +175,7 @@ VADER runs as a distributed Spark UDF. Synthetic sentiment averages **+0.4543**,
 
 ## 6. Dashboard Suite & Verification
 
-The Streamlit app has **six mode-aware sections** — Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance and Live Monitoring — that render in **Historical**, **Live** and **Combined** modes. Historical mode exposes the authoritative 3,110 rows; Live mode exposes the 521 genuine RSS rows; Combined mode unions them to 3,631 with disjoint IDs and explicit source labels. Live Monitoring shows per-feed collection status, last successful collection, checkpoint/batch audit, duplicate integrity and recent alerts, with a configurable auto-refresh (15/30/60/120 s) and a manual refresh button. The twelve original views remain available as batch deep-dives in the same navigation radio: Intelligence Command Center, Executive Overview, Topic Modeling & Keywords, Publisher Editorial Analysis, Temporal Trajectory, Analytics Intelligence, Article Explorer, Hadoop Ecosystem Stack, Architecture & 7-Member Team, Supervised ML & Drift Monitoring, Cross-Corpus Benchmark, and Insights & What Next.
+The Streamlit app has **six mode-aware sections** — Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance and Live Monitoring — that render in **Historical**, **Live** and **Combined** modes. Historical mode exposes the authoritative full lakehouse for the selected corpus (6,000 synthetic or 10,712 Reuters); Live mode exposes the 521 genuine RSS rows from the separate streaming sink; Combined mode unions them to 6,521 or 11,233 with disjoint `ART_`/`RSS_` IDs and explicit source labels. Live rows carry `term-overlap` labels only when at least two distinctive LDA terms match at score ≥ 0.07; the remaining rows keep their publisher feed section as `feed-category`. The 3,110-row Command Center remains a separate static sample, not the Historical mode. Live Monitoring shows per-feed collection status, last successful collection, checkpoint/batch audit, duplicate integrity and recent alerts, with a configurable auto-refresh (15/30/60/120 s) and a manual refresh button. The twelve original views remain available as batch deep-dives in the same navigation radio: Intelligence Command Center, Executive Overview, Topic Modeling & Keywords, Publisher Editorial Analysis, Temporal Trajectory, Analytics Intelligence, Article Explorer, Hadoop Ecosystem Stack, Architecture & 7-Member Team, Supervised ML & Drift Monitoring, Cross-Corpus Benchmark, and Insights & What Next.
 
 One consolidated offline HTML dashboard needs no server: `dashboard/command_center.html`. It embeds 3,110 historical rows (2,750 synthetic + 360 Reuters); every row joins the Parquet lakehouse and carries the Stage-5 LDA posterior, for **100%** coverage with no keyword fallback. The old `interactive_dashboard.html` and `interactive_dashboard_real.html` URLs are now lightweight redirect pages to the Command Center, so both public links stay alive while the repository sheds ~10.6 MB of duplicate Plotly bundles.
 
@@ -220,13 +237,13 @@ Both raw corpora are committed, so grading needs no download. To re-fetch Reuter
 | Fixed `k=6` | Other `k` may fit better | k-sweep diagnostic and Stage 4b stability reported |
 | Reuters' 17-category imbalance | Accuracy alone misleads | Macro/weighted/per-class F1 and confusion matrix reported |
 | Small, time-bound RSS sample (521) | Not representative | Separate provenance-tracked artifact; not used in training; descriptive only |
-| Live topics use term-overlap, not a new posterior | Live labels are coarser than historical labels | Explicitly labelled `term-overlap`; fitted LDA terms reused; no per-article retraining |
+| Live topics use term-overlap or the publisher feed section, not a new posterior | Live labels are coarser than historical labels | `term-overlap` requires ≥2 distinctive terms at score ≥ 0.07; otherwise `feed-category` is used. Both are explicit; fitted LDA terms are reused with no per-article retraining and no `Unassigned` rows |
 | RSS polling is periodic, not continuous | Collection latency depends on the schedule | Documented 5–10 minute operating point; dashboard shows last successful collection; no “real-time” claim |
 | Live corpus has no ground truth | Cannot compute live accuracy | Supervised metrics remain historical; live results are descriptive |
 
 ## 10. Conclusion
 
-The project delivers a reproducible hybrid big-data news pipeline: genuine Reuters text plus a disclosed synthetic benchmark, a genuine RSS → Spark Structured Streaming live path, Hadoop-style batch and storage, a seven-stage PySpark workflow with LDA and VADER, supervised and unsupervised 3-fold CV in production, Parquet/MongoDB serving, a six-section Historical / Live / Combined Streamlit workspace and one consolidated Command Center. Reuters reaches **0.9257** accuracy and **0.8411** macro-F1; LDA log perplexity is **4.9332 ± 0.0058** and **7.2349 ± 0.0306**; sentiment averages **+0.4543** and **+0.2553**. The live path adds **521 genuine articles, 0 duplicate IDs and 172 alerts**, with historical SHA-256 hashes unchanged. The 152-test suite, committed artifacts, 38-cell notebook, 17-slide deck and public dashboards make the work inspectable and defensible. Limitations — synthetic templates, a single-publisher Reuters corpus, a simulated cluster, periodic RSS polling and term-overlap live topics — are disclosed with mitigations. The project meets the assignment's team-size, technical, dashboard and deliverable requirements; an evidence-based audit of the requirements PDF rates coverage at **100/100** and maturity at **Level 5/5 — Capstone/Portfolio** (Appendix B).
+The project delivers a reproducible hybrid big-data news pipeline: genuine Reuters text plus a disclosed synthetic benchmark, a genuine RSS → Spark Structured Streaming live path, Hadoop-style batch and storage, a seven-stage PySpark workflow with LDA and VADER, supervised and unsupervised 3-fold CV in production, Parquet/MongoDB serving, a six-section Historical / Live / Combined Streamlit workspace and one consolidated Command Center. Reuters reaches **0.9257** accuracy and **0.8411** macro-F1; LDA log perplexity is **4.9332 ± 0.0058** and **7.2349 ± 0.0306**; sentiment averages **+0.4543** and **+0.2553**. The live path adds **521 genuine articles, 0 duplicate IDs and 172 alerts**, with historical SHA-256 hashes unchanged. The 152-test suite, committed artifacts, 38-cell notebook, 17-slide deck and public dashboards make the work inspectable and defensible. Limitations — synthetic templates, a single-publisher Reuters corpus, a simulated cluster, periodic RSS polling and term-overlap/feed-category live topics — are disclosed with mitigations. The project meets the assignment's team-size, technical, dashboard and deliverable requirements; an evidence-based audit of the requirements PDF rates coverage at **100/100** and maturity at **Level 5/5 — Capstone/Portfolio** (Appendix B).
 
 ## References
 

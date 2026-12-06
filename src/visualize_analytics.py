@@ -31,9 +31,11 @@ from wordcloud import WordCloud
 
 try:  # supports `import src.visualize_analytics` from the project root
     from src.viz_palette import TOPIC_PALETTE, TOPIC_COLORMAP, CONTINUOUS_CMAP_MPL
+    from src.png_optimize import optimize_png
 except ImportError:  # pragma: no cover - direct script execution
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from viz_palette import TOPIC_PALETTE, TOPIC_COLORMAP, CONTINUOUS_CMAP_MPL
+    from png_optimize import optimize_png
 
 # Configure Matplotlib styling for professional publication standards
 plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
@@ -320,6 +322,16 @@ def generate_all_visualizations(
     plot_sentiment_distribution(df_parquet, output_dir)
     plot_wordclouds_grid(summary_data, output_dir)
 
+    charts = (
+        "topic_volume_distribution.png",
+        "lda_topic_top_terms.png",
+        "publisher_topic_heatmap.png",
+        "temporal_topic_trends.png",
+        "topic_sentiment_distribution.png",
+        "topic_wordclouds_grid.png",
+    )
+    saved = sum(optimize_png(os.path.join(output_dir, name)) for name in charts)
+    print(f"[+] PNG optimization saved {saved / 1024 / 1024:.2f} MB at 300 DPI")
     print(f"\n[+] All visual analytics successfully generated and saved to: {output_dir}/")
     return True
 

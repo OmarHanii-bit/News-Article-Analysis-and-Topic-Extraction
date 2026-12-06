@@ -57,7 +57,11 @@ class TestLiveRSSAndStreaming(unittest.TestCase):
                     "processed_at", "stream_batch_id"}
         self.assertTrue(required <= set(frame.columns),
                         f"missing columns: {required - set(frame.columns)}")
-        self.assertTrue((frame["topic_method"] == "term-overlap").all())
+        self.assertTrue(set(frame["topic_method"]).issubset(
+            {"term-overlap", "feed-category"}))
+        self.assertFalse(frame["topic_label"].isin(
+            ["Unassigned", "Unused topic (no dominant assignments)"]).any())
+        self.assertTrue(frame["topic_label"].notna().all())
         self.assertTrue(frame["sentiment_compound"].between(-1, 1).all())
 
     def test_live_status_matches_sink_and_alerts(self):

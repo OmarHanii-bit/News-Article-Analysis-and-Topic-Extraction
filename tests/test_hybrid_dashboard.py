@@ -84,6 +84,12 @@ class TestSixSections(HybridDashboardTestCase):
                 )
                 self.assertGreaterEqual(len(app.title), 1,
                                         msg=f"{mode}/{section} rendered no title")
+            # Hero chips carry intentional <b> markup; it must render as HTML,
+            # not as escaped literal tags.
+            self.assertFalse(
+                any("&lt;b&gt;" in markdown.value for markdown in app.markdown),
+                msg=f"{mode} mode rendered escaped hero markup",
+            )
 
     def test_model_performance_reports_the_authoritative_metrics(self):
         app = self._app()
@@ -117,8 +123,12 @@ class TestDataModes(HybridDashboardTestCase):
         self._select_section(app, "Overview")
         self.assertEqual(_metric(app, "Articles"), "521")
         self.assertTrue(any("Live mode" in markdown.value for markdown in app.markdown))
-        self.assertTrue(any("term overlap" in markdown.value.lower()
-                            for markdown in app.markdown))
+        overview_text = " ".join(markdown.value.lower() for markdown in app.markdown)
+        self.assertIn("term-overlap", overview_text)
+        self.assertIn("feed-category", overview_text)
+        self.assertIn("19 term-overlap", overview_text)
+        self.assertIn("502 feed-category", overview_text)
+        self.assertNotIn("unassigned", overview_text)
 
         self._select_section(app, "Live Monitoring")
         self.assertEqual(_metric(app, "Live articles"), "521")

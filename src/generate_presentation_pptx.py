@@ -418,8 +418,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Supervised CV: 3-fold Spark CrossValidator over regParam {0.01, 0.05, 0.1, 0.5} selects 0.01 for Reuters (mean val F1 0.9265 vs 0.9117 at 0.1) and refits before test; synthetic F1 1.0000.",
         "Unsupervised CV: Stage 4b 3-fold LDA at k=6 gives held-out log perplexity 4.9332±0.0058 synthetic / 7.2349±0.0306 Reuters, emitted with every pipeline run.",
         "Spark MLlib Chain: StringIndexer -> RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF -> StringIndexer -> OneHotEncoder -> VectorAssembler -> StandardScaler -> VectorAssembler -> LogisticRegression.",
-        "Live RSS Feed: 521 deduplicated BBC / NYT / NPR articles (plus 30 retained CBS seed rows) with RFC-822 timestamps and append-only provenance (src/ingest_live_rss.py).",
-        "Structured Streaming: genuine Spark availableNow file source, 7-day watermark, dropDuplicates, reused VADER + fitted-LDA term-overlap, checkpoints; 521 rows, 0 duplicate IDs, 172 alerts, restart adds 0.",
+        "Live RSS Feed: 521 deduplicated RSS articles - BBC 165, NYT 272, NPR 54, CBS 30 (retained seed) - with RFC-822 timestamps and append-only provenance (src/ingest_live_rss.py).",
+        "Structured Streaming: genuine Spark availableNow file source, 7-day watermark, dropDuplicates, reused VADER + fitted-LDA terms; 521 rows, 0 duplicate IDs, 172 alerts, restart adds 0. Live labels: 19 term-overlap + 502 feed-category, 0 Unassigned.",
         "Validation: 152 automated tests pass; historical SHA-256 unchanged; both historical lakehouses and the live sink verified coherent."
     ], highlight=True, font_size=8.0)
 
@@ -476,8 +476,9 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "WSJ highest AI (26.8%); Reuters highest Markets (41.6%); FT highest Clean Energy (13.9%); NYT highest Quantum (9.4%).",
         "Computed from data/pipeline_analytics_summary.json publisher_distribution.",
         "Because the synthetic generator assigns topic/category independently of publisher, this is a null validation check - not evidence of editorial bias.",
+        "Reuters-21578 is single-publisher: source x topic lift is undefined. The real-corpus view therefore reports the within-publisher topic mix and top-topic share; the topic specificity table remains valid.",
         "Managerial Takeaway: publisher priors are unnecessary for this synthetic corpus; real corpora should be re-tested."
-    ])
+    ], font_size=8.5)
     
     # Right: Embed Heatmap Image
     img_path1 = "visualizations/publisher_topic_heatmap.png"
@@ -501,8 +502,10 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Specificity: merged Markets/Politics cluster 0.290 (purity 0.563); four single-category clusters 0.732-0.756.",
         "Temporal Trajectories: stable at ~250 articles/month by construction; no synthetic event-spike claim is made.",
         "Held-Out Forecast (2024->2025): naive persistence beat the linear trend (macro MAE 10.03 vs 10.72) - an honest negative result on 24 monthly points.",
-        "Hybrid Dashboard: six mode-aware sections (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance, Live Monitoring) in Historical/Live/Combined modes, plus 12 legacy deep-dives; Command Center joins Parquet LDA posteriors (100% of 3,110 historical rows)."
-    ], font_size=9)
+        "Dashboard modes: Historical = full selected lakehouse (6,000 synthetic or 10,712 Reuters) with stored LDA posteriors; Live = 521 RSS only; Combined = 6,521 or 11,233 with disjoint ART_/RSS_ IDs.",
+        "Live label contract: term-overlap only when >=2 distinctive LDA terms score >=0.07; otherwise the publisher's World/Business/Technology section is kept as feed-category. 19 term-overlap + 502 feed-category, 0 Unassigned.",
+        "Command Center: separate 3,110-row posterior-joined sample (2,750 synthetic + 360 Reuters), 100% LDA coverage; 3,631 is that sample + 521, not the Combined mode."
+    ], font_size=8)
     
     # Right: Embed Sentiment Boxplot
     img_path2 = "visualizations/topic_sentiment_distribution.png"
@@ -571,7 +574,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "3. System Architecture (2/2): End-to-end HDFS -> YARN -> MapReduce/Spark -> Hive/HBase -> MongoDB/Parquet -> Streamlit.",
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
         "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, Spark MLlib Pipeline + supervised 3-fold CV (92.57% Reuters Acc), 4 analytics layers and stats.",
-        "6. Visualization (1/1): 14 unique 300-DPI charts, six-section Historical/Live/Combined Streamlit workspace + 12 legacy deep-dives, consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
+        "6. Visualization (1/1): 14 unique 300-DPI charts, six-section Historical/Live/Combined Streamlit workspace (6K/10.7K historical, 521 live, combined; 0 unlabelled live rows) + 12 legacy deep-dives, consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
         "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 152 passing tests.",
         "PDF audit: 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
     ], font_size=9)

@@ -1,7 +1,7 @@
 {
   "corpus": "reuters",
   "corpus_label": "Real Reuters-21578 Wire (10,712 articles)",
-  "generated_at": "2026-12-01 14:12:27 UTC",
+  "generated_at": "2026-12-06 18:07:35 UTC",
   "source": {
     "parquet": "data/real_news/processed_parquet",
     "summary": "data/real_news/pipeline_analytics_summary.json",
@@ -240,6 +240,16 @@
         {
           "topic": "Trade / Japan / Market",
           "share_pct": 12.97,
+          "lift": 1.0
+        },
+        {
+          "topic": "Mln / Tonnes / Pct",
+          "share_pct": 11.59,
+          "lift": 1.0
+        },
+        {
+          "topic": "Nil / Prev / Usda",
+          "share_pct": 1.21,
           "lift": 1.0
         }
       ]
@@ -1430,7 +1440,7 @@
     {
       "title": "Source specificity",
       "finding": "Single-publisher corpus: 'Reuters' supplies 100% of articles.",
-      "evidence": "Publisher HHI 1.00 (1 effective source); source x topic lift is undefined.",
+      "evidence": "Publisher HHI 1.00 (1 effective source); source x topic lift is undefined. Largest topic: Mln / Dlrs / Net at 30.74% of the wire.",
       "action": "Report topic and sentiment trends only; add a second wire before making source-lift or editorial-bias claims.",
       "confidence": "high"
     },

@@ -12,6 +12,7 @@ DESIGN
         -> event-time watermark + dropDuplicates(article_id)
         -> VADER sentiment (reused, never retrained)
         -> topic inference from the fitted LDA terms (reused, never retrained)
+           with the publisher's feed section as a transparent fallback
         -> idempotent Parquet merge + batch audit + live status
 
 The historical batch pipeline is untouched. This stream writes only to
@@ -33,13 +34,14 @@ USAGE
     python src/streaming_news_pipeline.py --status
 
 The default input paths are the committed seed drop (`data/live/seed/stream_input`)
-and the collector's runtime drop (`data/live/runtime/stream_input`).
+and the collector's runtime drop (`data/live/stream_input`).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -108,6 +110,55 @@ NEGATIVE_ALERT_THRESHOLD = -0.35
 CRITICAL_ALERT_THRESHOLD = -0.60
 WATERMARK = "7 days"
 
+# Live topic assignment is deliberately conservative. The fitted LDA taxonomy
+# describes the synthetic/Reuters batch corpora; a general RSS article is only
+# mapped to it when at least two discriminative terms genuinely overlap. Every
+# other live row keeps the publisher's own section label (World/Business/
+# Technology), so no article is left in an opaque "Unassigned" bucket.
+LIVE_TOPIC_MIN_SCORE = 0.07
+LIVE_TOPIC_MIN_MATCHES = 2
+
+# These words occur in the LDA top-term lists but are too generic to identify a
+# topic on their own. Excluding them prevents false matches such as
+# "record high" -> Quantum Physics.
+GENERIC_TOPIC_TERMS = {
+    "across", "high", "record", "data", "report", "reports", "model", "models",
+    "benchmark", "empirical", "capital", "capacity", "trade", "offs", "iii",
+    "past", "indicate", "indicates", "surged", "surge", "new", "news", "article",
+    "according", "said", "say", "says", "one", "two", "three", "year", "years",
+    "month", "months", "week", "weeks", "day", "days", "time", "times",
+    "people", "percent", "pct", "representing", "supported", "integrated",
+    "modern", "industrial", "multi",
+}
+
+TOPIC_STOPWORDS = {
+    "a", "an", "the", "and", "or", "but", "if", "while", "of", "to", "in", "on",
+    "for", "with", "without", "from", "by", "as", "at", "is", "are", "was",
+    "were", "be", "been", "being", "this", "that", "these", "those", "it", "its",
+    "their", "his", "her", "our", "your", "they", "we", "you", "he", "she", "i",
+    "not", "no", "nor", "so", "than", "then", "there", "here", "what", "which",
+    "who", "whom", "whose", "when", "where", "why", "how", "all", "any", "both",
+    "each", "few", "more", "most", "other", "some", "such", "only", "own",
+    "same", "too", "very", "can", "will", "just", "should", "now", "also",
+    "into", "over", "after", "before", "under", "above", "between", "during",
+    "about", "against", "among", "around", "because", "below", "beneath",
+    "beside", "besides", "beyond", "despite", "down", "except", "inside", "like",
+    "near", "off", "onto", "out", "outside", "since", "through", "throughout",
+    "till", "toward", "underneath", "until", "up", "upon", "within", "would",
+    "could", "may", "might", "must", "much", "many", "even", "still", "yet",
+    "however", "s", "t", "don", "should", "have", "has", "had", "do", "does",
+    "did", "them", "my", "me", "us", "him", "am", "were", "been",
+}
+
+CATEGORY_LABELS = {
+    "world": "World",
+    "business": "Business",
+    "technology": "Technology",
+    "general": "General News",
+    "unknown": "General News",
+    "unassigned": "General News",
+}
+
 
 # -----------------------------------------------------------------------------
 # Spark session and model reuse
@@ -152,7 +203,9 @@ def load_topic_model(summary_path: str | Path = SUMMARY_PATH) -> dict:
 
     No model is trained here. Live articles are scored by weighted term overlap
     against the existing topic terms, which is explicitly labelled in the output
-    as `term-overlap`, not a new LDA posterior.
+    as `term-overlap`, not a new LDA posterior. The synthetic summary reserves
+    one topic for "no dominant assignments"; that placeholder is not a real
+    label and is excluded from live inference.
     """
     path = Path(summary_path)
     if not path.exists():
@@ -165,6 +218,8 @@ def load_topic_model(summary_path: str | Path = SUMMARY_PATH) -> dict:
     topics: dict[int, list[tuple[str, float]]] = {}
     for key, topic in payload.get("topics", {}).items():
         topic_id = int(topic.get("topic_id", str(key).split("_")[-1]))
+        if labels.get(topic_id, "").lower().startswith("unused topic"):
+            continue
         terms = topic.get("terms", []) or []
         weights = topic.get("weights", []) or []
         if len(weights) < len(terms):
@@ -175,9 +230,22 @@ def load_topic_model(summary_path: str | Path = SUMMARY_PATH) -> dict:
         ]
     if not topics:
         raise ValueError(f"No topics found in {path}")
+
+    # Down-weight terms that occur in several topics (e.g. "trade") and remove
+    # generic news words entirely. The remaining terms carry topic identity.
+    document_frequency: dict[str, int] = {}
+    for weighted_terms in topics.values():
+        for term, _ in weighted_terms:
+            document_frequency[term] = document_frequency.get(term, 0) + 1
+    topic_count = len(topics)
+    idf = {
+        term: math.log((1 + topic_count) / (1 + count)) + 1.0
+        for term, count in document_frequency.items()
+    }
     return {
         "labels": labels,
         "terms": topics,
+        "idf": idf,
         "source": str(path),
         "num_topics": len(topics),
     }
@@ -200,23 +268,66 @@ def _sentiment_compound(text: str) -> float:
         return 0.0
 
 
+_STEMMER = None
+
+
+def _stem(token: str) -> str:
+    """Light stemming so 'markets' matches 'market' and 'policies' matches 'policy'."""
+    global _STEMMER
+    if _STEMMER is None:
+        from nltk.stem import PorterStemmer
+        _STEMMER = PorterStemmer()
+    return _STEMMER.stem(token)
+
+
+def _topic_tokens(text: str) -> list[str]:
+    raw = re.findall(r"[a-z][a-z0-9']+", (text or "").lower())
+    return [_stem(token) for token in raw
+            if token not in TOPIC_STOPWORDS and len(token) > 2]
+
+
 def _make_topic_udf(topic_model: dict):
     labels = topic_model["labels"]
     terms = topic_model["terms"]
+    idf = topic_model.get("idf", {})
 
-    def infer(text: str):
-        tokens = set(re.findall(r"[a-z][a-z0-9']+", (text or "").lower()))
-        best_id, best_score = -1, 0.0
+    def infer(text: str, category: str):
+        counts: dict[str, int] = {}
+        for token in _topic_tokens(text):
+            counts[token] = min(counts.get(token, 0) + 1, 2)
+
+        best_id, best_score, best_matches = -1, 0.0, 0
         for topic_id, weighted_terms in terms.items():
-            denominator = sum(weight for _, weight in weighted_terms) or 1.0
-            numerator = sum(weight for term, weight in weighted_terms if term in tokens)
-            score = numerator / denominator
-            if score > best_score:
-                best_id, best_score = topic_id, score
-        if best_id < 0 or best_score <= 0:
-            return (-1, "Unassigned", 0.0, "term-overlap")
-        return (best_id, labels.get(best_id, f"Topic {best_id}"),
-                round(float(best_score), 4), "term-overlap")
+            denominator = 0.0
+            numerator = 0.0
+            matched = 0
+            for term, weight in weighted_terms:
+                if term in GENERIC_TOPIC_TERMS:
+                    continue
+                effective = weight * idf.get(term, 1.0)
+                denominator += effective
+                count = counts.get(_stem(term), 0)
+                if count:
+                    matched += 1
+                    numerator += effective * count
+            score = numerator / denominator if denominator else 0.0
+            if score > best_score or (score == best_score and matched > best_matches):
+                best_id, best_score, best_matches = topic_id, score, matched
+
+        if (best_id >= 0 and best_score >= LIVE_TOPIC_MIN_SCORE
+                and best_matches >= LIVE_TOPIC_MIN_MATCHES):
+            return (best_id, labels.get(best_id, f"Topic {best_id}"),
+                    round(float(best_score), 4), "term-overlap")
+
+        # The historical LDA vocabulary is intentionally specialised. When it
+        # does not confidently describe a general RSS article, retain the
+        # publisher's own section label instead of inventing a topic.
+        raw_category = (category or "").strip()
+        fallback = CATEGORY_LABELS.get(
+            raw_category.lower(),
+            raw_category.title() if raw_category else "General News",
+        )
+        return (-2, fallback, 0.0, "feed-category")
 
     return F.udf(infer, TOPIC_RESULT_SCHEMA)
 
@@ -273,7 +384,11 @@ def enrich_stream(cleaned: DataFrame, topic_model: dict) -> DataFrame:
         cleaned
         .withColumn("sentiment_compound", F.round(sentiment_udf(F.col("content")), 4))
         .withColumn("sentiment_polarity", sentiment_polarity(F.col("sentiment_compound")))
-        .withColumn("topic", topic_udf(F.col("content")))
+        .withColumn(
+            "topic",
+            topic_udf(F.concat_ws(" ", F.col("title"), F.col("content")),
+                      F.col("category")),
+        )
         .withColumn("topic_id", F.col("topic.topic_id"))
         .withColumn("topic_label", F.col("topic.topic_label"))
         .withColumn("topic_confidence", F.col("topic.topic_confidence"))

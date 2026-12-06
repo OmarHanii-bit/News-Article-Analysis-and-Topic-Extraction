@@ -288,7 +288,7 @@ the rest of the pipeline does not depend on a live feed.
 ### 3.7 Spark Structured Streaming (genuine file source)
 
 ```bash
-# Offline-safe replay of the committed 289-row seed
+# Offline-safe replay of the committed 521-row seed
 python src/streaming_news_pipeline.py
 
 # Stream a fresh collector drop folder
@@ -306,6 +306,14 @@ live schema, cleans text, applies a 7-day watermark and
 raises alerts at sentiment ≤ −0.35, checkpoints offsets and idempotently merges
 the batch into the live Parquet sink. A restart resumes from the checkpoint and
 does not double-count. No Kafka or external broker is required.
+
+The default run copies the 10 committed seed files (all **521** live rows) from
+`data/live/seed/stream_input/` into `data/live/stream_input/` before starting.
+A fresh clone therefore reproduces the full live sink without network access.
+When the fitted LDA taxonomy has fewer than two distinctive term matches, the
+article keeps its publisher feed section (`World`, `Business` or `Technology`)
+and is labelled `feed-category`; the placeholder `Unused topic` is excluded and
+no row is left `Unassigned`.
 
 ### 3.8 Supervised ground-truth + Spark MLlib benchmarks
 
@@ -403,8 +411,8 @@ streamlit run src/dashboard.py
 ```
 
 Open <http://localhost:8501>. The sidebar **Data Mode** selects Historical
-(3,110), Live (521) or Combined (3,631), and six mode-aware sections render in
-all three:
+(full selected lakehouse: 6,000 synthetic or 10,712 Reuters), Live (521) or
+Combined (6,521 or 11,233), and six mode-aware sections render in all three:
 
 1. Overview
 2. News Explorer
@@ -476,14 +484,37 @@ Expected: `{'embedded_articles': 3110, 'lda_posterior': 3110,
 
 Launch Streamlit, then use the sidebar:
 
-1. **Data Mode** → Historical (3,110), Live (521) or Combined (3,631).
+1. **Data Mode** → Historical, Live or Combined.
 2. **Live Monitoring** → collection status, last successful collection,
    checkpoint/batch audit, duplicate integrity and alerts.
 3. Toggle **Auto-refresh live status** and choose 15/30/60/120 s, or press
    **Refresh now**.
 
+The three modes read different storage paths and must not be conflated:
+
+| Mode | Rows | What the dashboard reads | Topic labels |
+|---|---|---|---|
+| **Historical** | 6,000 synthetic **or** 10,712 Reuters, selected by **Active Corpus** | The full batch Parquet lakehouse (`data/processed_parquet/` or `data/real_news/processed_parquet/`) plus its fitted summary | Stage-5 LDA posterior (`lda-posterior`); authoritative and never overwritten by streaming |
+| **Live** | 521 genuine RSS rows | Only the separate streaming sink (`data/live/processed_parquet/`) | Weighted `term-overlap` against the fitted LDA terms when at least two distinctive terms match at score ≥ 0.07; otherwise the publisher's own section (`World`, `Business`, `Technology`) as `feed-category` |
+| **Combined** | 6,521 synthetic + live **or** 11,233 Reuters + live | Selected historical lakehouse unioned with the live sink | Historical rows keep `lda-posterior`; live rows keep `term-overlap` or `feed-category`; IDs remain disjoint (`ART_` vs `RSS_`) |
+
+The **3,110-row** figure is a different artifact: it is the embedded
+posterior-joined sample in `dashboard/command_center.html` (2,750 synthetic +
+360 Reuters), not the Streamlit Historical mode. The Command Center is a
+committed static snapshot; the Streamlit workspace renders the full lakehouse
+for the selected corpus. The 3,631-row figure is likewise only
+3,110 + 521 for the Command Center sample, not the Combined mode.
+
+Live labels are deliberately conservative. The batch taxonomy describes the
+synthetic/Reuters corpora, so a general RSS article is mapped to it only when
+the overlap is specific. The 521-row snapshot produces 19 `term-overlap` labels
+and 502 `feed-category` labels, with **0** `Unassigned` and **0** placeholder
+`Unused topic` labels. `feed-category` is descriptive publisher metadata, not a
+new LDA posterior, and the dashboard states this in its method note.
+
 The live evidence is committed, so the modes work from a fresh clone. To
-refresh it, run §3.6 and §3.7 first.
+refresh it, run §3.6 and §3.7 first. `run_all.py` replays the 521-row seed, so a
+restart adds **0** rows and the sink remains at 521.
 
 ### 4.4 Legacy redirect pages
 

@@ -152,7 +152,18 @@ class TestStructuredStreamingQuery(unittest.TestCase):
                          "topic_label", "topic_confidence", "topic_method",
                          "processed_at", "stream_batch_id"} <= columns)
         rows = committed.collect()
-        self.assertTrue(all(row["topic_method"] == "term-overlap" for row in rows))
+        self.assertTrue(all(row["topic_method"] in {"term-overlap", "feed-category"}
+                            for row in rows))
+        self.assertTrue(all(row["topic_label"] not in
+                            {"Unassigned", "Unused topic (no dominant assignments)"}
+                            for row in rows))
+        for row in rows:
+            if row["topic_method"] == "feed-category":
+                self.assertIn(row["topic_label"],
+                              {"World", "Business", "Technology", "General News"})
+                self.assertEqual(float(row["topic_confidence"]), 0.0)
+            else:
+                self.assertGreater(float(row["topic_confidence"]), 0.0)
         self.assertTrue(all(-1.0 <= float(row["sentiment_compound"]) <= 1.0
                             for row in rows))
         self.assertTrue(all(row["sentiment_polarity"] in

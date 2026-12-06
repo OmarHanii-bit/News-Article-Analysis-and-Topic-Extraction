@@ -1,2 +1,2 @@
-{"batch_id": 0, "finished_at": "2026-12-05T08:40:18.609259+00:00", "incoming_rows": 521, "new_rows": 521, "duplicates": 0, "alerts": 172, "write_method": "spark", "total_rows": 521}
-{"batch_id": 1, "finished_at": "2026-12-05T08:40:41.729293+00:00", "incoming_rows": 0, "new_rows": 0, "duplicates": 0, "alerts": 0, "write_method": null, "total_rows": 521}
+{"batch_id": 0, "finished_at": "2026-12-06T18:04:30.975511+00:00", "incoming_rows": 521, "new_rows": 521, "duplicates": 0, "alerts": 172, "write_method": "spark", "total_rows": 521}
+{"batch_id": 1, "finished_at": "2026-12-06T18:04:38.459951+00:00", "incoming_rows": 0, "new_rows": 0, "duplicates": 0, "alerts": 0, "write_method": null, "total_rows": 521}

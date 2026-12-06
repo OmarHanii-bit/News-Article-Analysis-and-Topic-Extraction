@@ -32,9 +32,11 @@ sidebar navigation section, then assert that the script produced no exception.
 
 The committed regression tests are
 `tests/test_hybrid_dashboard.py::TestSixSections` and
-`TestDataModes`. They also assert the authoritative counts:
-Historical = **3,110**, Live = **521**, Combined = **3,631**, with disjoint
-`article_id` sets and no double counting.
+`TestDataModes`. They also assert the authoritative default-corpus counts:
+Historical = **10,712 Reuters**, Live = **521**, Combined = **11,233**, with
+disjoint `article_id` sets and no double counting. The synthetic corpus gives
+**6,000 / 521 / 6,521**. The 3,110-row Command Center sample is a separate
+static artifact, not the Historical mode.
 
 ---
 

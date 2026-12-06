@@ -13,7 +13,7 @@
 | 1 | Omar Hani | Project Lead & Solutions Architect | Scope, history/live boundary, docs, deck, public delivery | `README.md`, `PROJECT_REPORT.md`, `SUBMISSION_MANIFEST.md`, `EXECUTION_GUIDE.md`, `presentation/` | SHA-256 guards, 4 public URLs, CI/Pages, doc consistency |
 | 2 | Mohammed Hossam | Hadoop Ecosystem & MapReduce | Batch HDFS/MapReduce stays authoritative; live file source is explicitly not HDFS | `src/hadoop/`, `src/mapreduce/`, `data/hadoop_ecosystem/` | 9-module stack, 77 `hdfs dfs` commands, no false live-HDFS claim |
 | 3 | Yasmine Mohamed | PySpark Distributed Computing | Genuine Spark Structured Streaming, schema, watermark, dedup, checkpoint, idempotent sink | `src/streaming_news_pipeline.py`, `src/spark_pipeline.py` | Restart 521 → 521, 0 duplicate IDs, historical pipeline unchanged |
-| 4 | Shehab Osama | NLP, Sentiment & Machine Learning | Reused VADER + fitted-LDA `term-overlap`; no live retraining; live sentiment artifact | `src/supervised_classifier.py`, `src/lda_topic_selection.py`, `src/ingest_live_rss.py` (scoring), `data/real_news/live_rss_sentiment.json` | Method label, 245/196/80 counts, model metrics unchanged |
+| 4 | Shehab Osama | NLP, Sentiment & Machine Learning | Reused VADER + fitted-LDA `term-overlap`/`feed-category`; no live retraining; live sentiment artifact | `src/supervised_classifier.py`, `src/lda_topic_selection.py`, `src/ingest_live_rss.py` (scoring), `data/real_news/live_rss_sentiment.json` | Method label, 245/196/80 counts, model metrics unchanged |
 | 5 | Mohamed Ibrahim | NoSQL & MongoDB | MongoDB remains the historical serving layer; live rows are Parquet-only by design | `src/mongo_loader.py`, `data/mongodb_offline_collections/` | No claim that live data is in MongoDB; historical collections intact |
 | 6 | Mohamed Magdi | Visualization & Dashboards | Six-section Historical/Live/Combined workspace, auto-refresh, mobile, consolidated Command Center | `src/dashboard.py`, `src/build_command_center.py`, `dashboard/` | 18/18 section × mode, 24/24 legacy views, 12/12 filters, mobile |
 | 7 | Mazen Salem | QA, Benchmarking & Defense | 152-test suite, 12-scenario matrix, restart/idempotence evidence, CI/Pages, deck/report export | `tests/`, `run_all.py`, `.github/workflows/ci.yml`, `presentation/` | 152/152 pass, <50 MB, CI green, Pages live |
@@ -49,7 +49,7 @@
 
 ### Member 3 — Yasmine Mohamed · PySpark Distributed Computing
 
-**Owns the streaming engine and the historical Spark pipeline.** `src/streaming_news_pipeline.py` runs a genuine Spark `availableNow` file-source query: schema enforcement, cleaning, 7-day watermark, `dropDuplicates` on `article_id`, VADER UDF, fitted-LDA `term-overlap` topic UDF, alert emission, checkpointing, batch audit and an idempotent snapshot merge into `data/live/processed_parquet`.
+**Owns the streaming engine and the historical Spark pipeline.** `src/streaming_news_pipeline.py` runs a genuine Spark `availableNow` file-source query: schema enforcement, cleaning, 7-day watermark, `dropDuplicates` on `article_id`, VADER UDF, fitted-LDA `term-overlap`/`feed-category` topic UDF, alert emission, checkpointing, batch audit and an idempotent snapshot merge into `data/live/processed_parquet`.
 
 **Must do / revise**
 - Re-run the streaming job twice and confirm the sink stays at 521 rows with 0 duplicate IDs; the second batch must add 0 rows.
@@ -62,10 +62,10 @@
 
 ### Member 4 — Shehab Osama · NLP, Sentiment & Machine Learning
 
-**Owns model reuse and the live scoring contract.** Live articles are scored with the already-fitted VADER analyzer and the already-fitted LDA vocabulary/term weights. Live topic assignment is explicitly **`term-overlap`**, not a new posterior, and no per-article or per-batch retraining occurs.
+**Owns model reuse and the live scoring contract.** Live articles are scored with the already-fitted VADER analyzer and the already-fitted LDA vocabulary/term weights. Live topic assignment is **`term-overlap`** only when at least two distinctive terms match at score ≥ 0.07; otherwise the publisher's feed section is retained as **`feed-category`**. Neither is a new posterior, and no per-article or per-batch retraining occurs.
 
 **Must do / revise**
-- Confirm every live row carries a `topic_label` and `topic_method = term-overlap`; do not present it as an LDA posterior.
+- Confirm every live row carries a `topic_label` and `topic_method` of `term-overlap` or `feed-category`; do not present either as an LDA posterior.
 - Reconcile `data/real_news/live_rss_sentiment.json`: mean **−0.1058**, 95% CI **−0.1528 to −0.0573**, 245 negative / 196 positive / 80 neutral.
 - Keep the historical supervised/unsupervised metrics unchanged: Reuters **0.9257** accuracy, **0.8411** macro-F1, LDA CV **4.9332 ± 0.0058** / **7.2349 ± 0.0306**.
 - Present slides 8–9 and answer Q2, Q3, Q9, Q13 and Q14.
@@ -116,9 +116,9 @@
 
 ## 3. Shared rules (all members)
 
-1. **Historical results are authoritative.** Never rewrite the 3,110-row posterior-joined dataset, the two historical SHA-256 guards, or the `ART_...` ID semantics to make a live demo look better.
+1. **Historical results are authoritative.** Never rewrite the 6,000/10,712-row historical lakehouses, the 3,110-row Command Center sample, the two historical SHA-256 guards, or the `ART_...` ID semantics to make a live demo look better.
 2. **Live is additive.** Live IDs are `RSS_...`; live rows go to `data/live/processed_parquet`; historical Parquet and MongoDB stay separate.
-3. **No retraining per article.** Reuse the fitted VADER and LDA artifacts; label live topics `term-overlap`.
+3. **No retraining per article.** Reuse the fitted VADER and LDA artifacts; label live topics `term-overlap` when the overlap is specific, otherwise `feed-category`.
 4. **No invented numbers.** Every dashboard/report/deck figure must trace to a committed JSON, Parquet, CSV or test log.
 5. **No student IDs in dashboards.** They belong only in the written deliverables and the PowerPoint.
 6. **Keep public URLs alive.** Root-level landing, `command_center.html`, and both legacy redirects must return HTTP 200.
@@ -131,7 +131,7 @@
 | Order | Owner | Check | Pass condition |
 |---:|---|---|---|
 | 1 | Member 3 | Streaming rerun | 521 → 521 rows, 0 new rows on restart |
-| 2 | Member 4 | Live scoring contract | `term-overlap` label present; sentiment counts match artifact |
+| 2 | Member 4 | Live scoring contract | `term-overlap`/`feed-category` labels present, 0 Unassigned; sentiment counts match artifact |
 | 3 | Member 6 | Dashboard matrix | 18/18 + 24/24 + 12/12, 0 exceptions |
 | 4 | Member 2 | Hadoop/MapReduce | 9/9 modules, 0 failures; batch claims simulation-scoped |
 | 5 | Member 5 | MongoDB | Historical collections load; live-Parquet boundary stated |

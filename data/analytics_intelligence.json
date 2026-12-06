@@ -1,7 +1,7 @@
 {
   "corpus": "synthetic",
   "corpus_label": "Synthetic Benchmark (6,000 articles)",
-  "generated_at": "2026-12-01 14:12:27 UTC",
+  "generated_at": "2026-12-06 18:07:35 UTC",
   "source": {
     "parquet": "data/processed_parquet",
     "summary": "data/pipeline_analytics_summary.json",
@@ -478,6 +478,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 11.43,
           "lift": 0.948
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 6.88,
+          "lift": 0.878
         }
       ]
     },
@@ -510,6 +515,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 13.86,
           "lift": 1.15
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 7.71,
+          "lift": 0.985
         }
       ]
     },
@@ -542,6 +552,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 13.7,
           "lift": 1.137
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 7.18,
+          "lift": 0.917
         }
       ]
     },
@@ -574,6 +589,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 12.57,
           "lift": 1.043
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 8.42,
+          "lift": 1.075
         }
       ]
     },
@@ -606,6 +626,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 11.1,
           "lift": 0.921
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 8.29,
+          "lift": 1.058
         }
       ]
     },
@@ -638,6 +663,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 11.88,
           "lift": 0.986
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 8.1,
+          "lift": 1.034
         }
       ]
     },
@@ -670,6 +700,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 10.65,
           "lift": 0.884
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 6.78,
+          "lift": 0.865
         }
       ]
     },
@@ -702,6 +737,11 @@
           "topic": "Grid Decarbonization & Clean Energy",
           "share_pct": 11.14,
           "lift": 0.925
+        },
+        {
+          "topic": "Quantum Physics & Advanced Materials",
+          "share_pct": 9.45,
+          "lift": 1.206
         }
       ]
     }

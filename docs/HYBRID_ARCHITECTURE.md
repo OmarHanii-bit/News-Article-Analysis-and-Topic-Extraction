@@ -8,15 +8,17 @@ path is additive and never rewrites them.
 
 ```
 HISTORICAL (unchanged)
-  2,750 synthetic + 360 Reuters  ->  PySpark batch  ->  data/real_news/processed_parquet
-  3,110 posterior-joined rows       (LDA k=6, VADER)     data/processed_parquet
-                                                        ->  Historical dashboard mode
+  6,000 synthetic  ->  PySpark batch  ->  data/processed_parquet
+  10,712 Reuters   ->  same pipeline  ->  data/real_news/processed_parquet
+       ->  Historical dashboard mode (full selected lakehouse, LDA posteriors)
+  Command Center separately embeds a 3,110-row posterior-joined sample
+  (2,750 synthetic + 360 Reuters), not the Historical mode.
 
 LIVE (additive)
-  BBC / NYT / NPR RSS  ->  Python collector  ->  JSONL drop folder
+  BBC / NYT / NPR / CBS RSS  ->  Python collector  ->  JSONL drop folder
        ->  Spark Structured Streaming (availableNow)
        ->  clean + 7-day watermark + dropDuplicates(article_id)
-       ->  reused VADER + LDA term-overlap inference
+       ->  reused VADER + LDA term-overlap, with publisher feed-category fallback
        ->  data/live/processed_parquet + live_status.json + alerts.jsonl
        ->  Live / Combined dashboard modes
 ```
@@ -66,10 +68,14 @@ ID and the normalised URL (tracking parameters, `www`, fragments removed).
 `sentiment_compound`, `sentiment_polarity`, `topic_id`, `topic_label`,
 `topic_confidence`, `topic_method`, `processed_at`, `stream_batch_id`.
 
-`topic_method = term-overlap` is deliberate: the fitted LDA term dictionary is
-reused to assign the closest existing topic. This is an explicit inference
-contract, not a fabricated LDA posterior. Historical rows keep their true
-posterior in the batch lakehouse.
+`topic_method` is deliberate. A row is labelled `term-overlap` only when at
+least two distinctive fitted LDA terms match at a weighted score of 0.07 or
+more. Otherwise the genuine publisher section (`World`, `Business`,
+`Technology`) is retained as `feed-category` with confidence 0.0. The
+synthetic placeholder `Unused topic (no dominant assignments)` is excluded from
+inference, so the sink contains no `Unassigned` or placeholder labels. This is
+an explicit inference contract, not a fabricated LDA posterior. Historical rows
+keep their true posterior in the batch lakehouse.
 
 ## 4. Reliability and restart behaviour
 
@@ -106,12 +112,13 @@ and **172** alerts. A second run with the same checkpoint stayed at 521 rows.
 
 | Mode | Rows | Purpose |
 |---|---|---|
-| Historical | 3,110 | Authoritative batch view; all original KPIs and 12 deep-dives |
-| Live | 521 | Newly collected RSS rows, collection status, alerts, provenance |
-| Combined | 3,631 | Unified view with disjoint IDs and source labels |
+| Historical | 6,000 synthetic **or** 10,712 Reuters | Full selected batch lakehouse, authoritative LDA posteriors, all original KPIs and 12 deep-dives |
+| Live | 521 | Only the streaming sink; collection status, alerts, provenance, `term-overlap`/`feed-category` labels |
+| Combined | 6,521 synthetic **or** 11,233 Reuters | Unified view with disjoint `ART_`/`RSS_` IDs and explicit source labels |
 
-Every article carries a `source` / corpus label: Synthetic benchmark, Reuters
-wire, or Live RSS. The sidebar exposes Data Mode, Active Corpus, search,
+The 3,110-row Command Center feed and its 3,631-row "sample + live" count are
+separate from these Streamlit modes. Every article carries a `source` / corpus
+label: Synthetic benchmark, Reuters wire, or Live RSS. The sidebar exposes Data Mode, Active Corpus, search,
 publisher, topic, sentiment and date filters. Live Monitoring adds a manual
 refresh button and an auto-refresh interval (15/30/60/120 s) using
 `st.fragment(run_every=...)`.
@@ -156,7 +163,7 @@ event stream.
 | 6 | NLP on new articles | VADER + topic columns asserted on the live sink |
 | 7 | Persistence | `data/live/processed_parquet/`, `live_status.json`, `alerts.jsonl` |
 | 8 | Dashboard updates | `tests/test_hybrid_dashboard.py`, auto-refresh toggle |
-| 9 | Combined merge | 3,110 + 521 = 3,631 with disjoint IDs |
+| 9 | Combined merge | 6,000 + 521 = 6,521 (synthetic) or 10,712 + 521 = 11,233 (Reuters), with disjoint IDs |
 | 10 | History unchanged | SHA-256 guards in `test_live_collector.py` |
 | 11 | Restart without duplicates | checkpoint replay test stays at 3 rows after replay |
 | 12 | Outage/malformed handling | mocked feed outage and malformed-record tests |
@@ -176,6 +183,8 @@ Expected: **152/152 tests**, 0 failures, 0 errors, 0 skipped.
   the canonical source URL and publisher copyright.
 - The live corpus is unbalanced across publishers; live sentiment is
   descriptive, not a representative population estimate.
-- Live topic assignment is term-overlap against the fitted LDA topics, not a
-  new posterior, and is labelled as such in the dashboard and report.
+- Live topic assignment is term-overlap against the fitted LDA topics only
+  when at least two distinctive terms match at score ≥ 0.07; otherwise the
+  publisher feed section is kept as `feed-category`. Neither is a new
+  posterior, and both are labelled as such in the dashboard and report.
 - No live labelled ground truth exists; supervised metrics remain historical.

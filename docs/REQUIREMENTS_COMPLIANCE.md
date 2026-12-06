@@ -18,7 +18,7 @@
 | **Project scale** | **Large — hybrid batch + live capstone** |
 | **Maturity level** | **Level 5 / 5 — Capstone / Portfolio-grade** |
 | **Committed records** | **17,233** (6,000 synthetic + 10,712 Reuters + 521 live RSS) |
-| **Analytical dashboard feed** | **3,110** posterior-joined rows (2,750 synthetic + 360 Reuters) |
+| **Command Center embedded feed** | **3,110** posterior-joined rows (2,750 synthetic + 360 Reuters) |
 | **Scale benchmark** | **50,000** synthetic rows at **10,108 rows/s** |
 | **Engineering evidence** | **152 tests / 18 modules**, CI green, 4 public URLs, 17-slide deck |
 
@@ -56,7 +56,7 @@ Weights reflect implementation depth, not an official PDF weighting.
 Level 5 is supported by four independent signals:
 
 1. **Architectural scale:** batch Hadoop/MapReduce + PySpark + Spark SQL + MLlib + Spark Structured Streaming + Parquet + MongoDB + Streamlit/static dashboards.
-2. **Data scale:** 17,233 committed records across three corpora, a 3,110-row posterior-joined analytical feed, and a measured 50,000-row benchmark.
+2. **Data scale:** 17,233 committed records across three corpora, a 3,110-row posterior-joined Command Center sample, and a measured 50,000-row benchmark.
 3. **Evaluation depth:** supervised and unsupervised cross-validation, held-out forecast evaluation, topic-drift monitoring, VADER confidence intervals and a 12-scenario hybrid verification matrix.
 4. **Delivery maturity:** 152 automated tests, green CI, GitHub Pages deployment, four live URLs (including two legacy redirects), a 17-slide deck and a DOCX report generated from the same source.
 
@@ -70,8 +70,10 @@ Level 5 is supported by four independent signals:
 | Reuters-21578 | 10,712 articles | `data/real_news/raw_news_articles_real.csv` |
 | Live RSS snapshot | 521 articles | `data/real_news/live_rss_articles.csv` |
 | Total committed records | 17,233 | sum of the three corpora |
-| Posterior-joined dashboard feed | 3,110 | `dashboard/command_center.html` payload |
-| Combined dashboard mode | 3,631 | 3,110 historical + 521 live |
+| Command Center posterior-joined feed | 3,110 | `dashboard/command_center.html` payload |
+| Streamlit Historical mode | 10,712 Reuters / 6,000 synthetic | full selected Parquet lakehouse |
+| Streamlit Live mode | 521 | `data/live/processed_parquet/` |
+| Streamlit Combined mode | 11,233 Reuters / 6,521 synthetic | selected historical lakehouse + 521 live |
 | Scale benchmark | 50,000 rows / 10,108 rows/s | `data/scale_benchmark.json` |
 | Automated tests | 152 across 18 modules | `tests/run_tests.py` |
 | Notebook / deck / report | 38 cells / 17 slides / 10 DOCX tables | committed artifacts |
@@ -114,6 +116,6 @@ Expected: the audit shows **9/9 groups, 100/100, Level 5/5**; `run_all.py` ends 
 
 - The PDF does not prescribe a numeric scale; the score measures **coverage and depth of the required components**, not originality, writing quality or presentation delivery.
 - The synthetic 6,000-article benchmark is template-separable and is a pipeline-correctness check, not a real-world generalization claim.
-- Reuters-21578 is genuine wire text but single-publisher; live RSS has no ground truth and uses fitted-LDA `term-overlap` topic inference.
+- Reuters-21578 is genuine wire text but single-publisher; live RSS has no ground truth and uses fitted-LDA `term-overlap` when the overlap is specific, otherwise the publisher's own feed section as `feed-category`.
 - The Hadoop cluster is a local simulation; a 10-container Docker topology is provided for physical-cluster replication.
 - The instructor's final grade may weight dimensions differently; this document is a transparent self-assessment, not a substitute for the official rubric.
