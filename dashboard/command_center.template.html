@@ -153,7 +153,6 @@
   }
   .hybrid-note b{color:#D1FAE5}
   .hybrid-note .sep{opacity:.45;margin:0 5px}
-  .hybrid-note a{color:#6EE7B7;font-weight:600}
   .snapshot-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald)}
   .chip{
     display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;
@@ -513,9 +512,7 @@
     <span><b id="hybridHistorical">3,110</b> historical</span><span class="sep">+</span>
     <span><b id="hybridLive">521</b> live RSS</span><span class="sep">=</span>
     <span><b id="hybridCombined">3,631</b> combined feed</span><span class="sep">·</span>
-    <span><b id="hybridTotal">17,233</b> committed records</span><span class="sep">·</span>
-    <a href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/docs/REQUIREMENTS_COMPLIANCE.md"
-       target="_blank" rel="noopener">Requirements <b id="hybridRating">9/9 · 100/100 · Level 5/5</b></a>
+    <span><b id="hybridTotal">17,233</b> committed records</span>
   </p>
 
   <!-- KPI row -->
@@ -977,14 +974,10 @@
     $("#liveBadge").textContent = liveCount
       ? "Hybrid snapshot · " + fmt(DATA.kpis.embedded_articles) + " historical + " + fmt(liveCount) + " live RSS"
       : "Committed snapshot · " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows";
-    const req = HYBRID.requirements || {};
     $("#hybridHistorical").textContent = fmt(HYBRID.historical_feed || DATA.kpis.embedded_articles);
     $("#hybridLive").textContent = fmt(liveCount);
     $("#hybridCombined").textContent = fmt(combined);
     $("#hybridTotal").textContent = fmt(HYBRID.committed_records || DATA.kpis.total_articles);
-    $("#hybridRating").textContent = req.groups_met
-      ? req.groups_met + "/" + req.groups_total + " · " + req.score + "/" + req.score_total + " · " + req.level
-      : "9/9 · 100/100 · Level 5/5";
 
     const delta = $("#kpiDelta");
     let d = null;
