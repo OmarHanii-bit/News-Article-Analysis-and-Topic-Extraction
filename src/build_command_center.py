@@ -60,8 +60,6 @@ REAL_PARQUET = os.path.join(PROJECT_ROOT, "data", "real_news",
                             "processed_parquet")
 LIVE_CSV = os.path.join(PROJECT_ROOT, "data", "real_news",
                         "live_rss_articles.csv")
-REQUIREMENTS_DOC = os.path.join(PROJECT_ROOT, "docs",
-                                "REQUIREMENTS_COMPLIANCE.md")
 TEMPLATE = os.path.join(PROJECT_ROOT, "dashboard", "command_center.template.html")
 OUTPUT = os.path.join(PROJECT_ROOT, "dashboard", "command_center.html")
 PAYLOAD_PATTERN = re.compile(
@@ -662,42 +660,6 @@ def load_live_summary():
     return summary
 
 
-def load_requirements_summary():
-    """Reads the audited 9-group rating from the compliance document."""
-    fallback = {
-        "groups_met": 9,
-        "groups_total": 9,
-        "score": 100,
-        "score_total": 100,
-        "level": "Level 5/5 - Capstone/Portfolio",
-        "source": "docs/REQUIREMENTS_COMPLIANCE.md",
-    }
-    if not os.path.exists(REQUIREMENTS_DOC):
-        return fallback
-    with open(REQUIREMENTS_DOC, "r", encoding="utf-8") as handle:
-        text = handle.read()
-
-    def field(pattern):
-        match = re.search(pattern, text)
-        return match.group(1).strip() if match else None
-
-    groups = field(r"\*\*Requirement groups met\*\*\s*\|\s*\*\*([^*|]+)\*\*")
-    score = field(r"\*\*Weighted requirement score\*\*\s*\|\s*\*\*([^*|]+)\*\*")
-    level = field(r"\*\*Maturity level\*\*\s*\|\s*\*\*([^*|]+)\*\*")
-    if not (groups and score and level):
-        return fallback
-    group_parts = [part.strip() for part in groups.split("/")]
-    score_parts = [part.strip() for part in score.split("/")]
-    fallback.update({
-        "groups_met": int(group_parts[0]),
-        "groups_total": int(group_parts[1]),
-        "score": int(score_parts[0]),
-        "score_total": int(score_parts[1]),
-        "level": level,
-    })
-    return fallback
-
-
 # ---------------------------------------------------------------------------
 # KPIs
 # ---------------------------------------------------------------------------
@@ -802,7 +764,6 @@ def build_payload():
         "live_publications": live["publications"],
         "live_collected_at_min": live["collected_at_min"],
         "live_collected_at_max": live["collected_at_max"],
-        "requirements": load_requirements_summary(),
     }
 
     payload = {
