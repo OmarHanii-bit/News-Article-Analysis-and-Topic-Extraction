@@ -111,10 +111,11 @@
   </header>
 
   <div class="hero">
-    <h2>One command center for a <em>3,110-article</em> historical feed.</h2>
-    <p>Every view is generated from the committed PySpark summaries, HBase article records and raw corpora.
-       The Command Center is a single self-contained HTML file with a synthetic/Reuters corpus filter;
-       the Streamlit application adds the live RSS layer and the full analytical workspace.</p>
+    <h2>One command center for a <em>3,631-article</em> hybrid feed.</h2>
+    <p>3,110 posterior-joined historical rows (2,750 synthetic + 360 Reuters) plus 521 genuine live RSS
+       articles form the combined feed, drawn from <strong>17,233 committed records</strong>. The Command Center
+       is a single self-contained HTML file with a synthetic/Reuters corpus filter; the Streamlit application
+       adds the live RSS layer and the full analytical workspace.</p>
   </div>
 
   <div class="grid">
@@ -126,7 +127,8 @@
          CDN dependency.</p>
       <div class="metrics">
         <div class="metric"><b>11</b><span>topics</span></div>
-        <div class="metric"><b>3,110</b><span>committed feed rows</span></div>
+        <div class="metric"><b>3,110</b><span>historical rows</span></div>
+        <div class="metric"><b>3,631</b><span>combined feed</span></div>
         <div class="metric"><b>16</b><span>entities</span></div>
       </div>
       <span class="open">Open Command Center &rarr;</span>
@@ -138,7 +140,9 @@
       <p>Genuine BBC / NYT / NPR RSS collection feeds a checkpointed Spark Structured Streaming path.
          The Streamlit app serves six analytical sections across historical, live and combined data modes.</p>
       <div class="metrics">
-        <div class="metric"><b>289</b><span>genuine RSS articles</span></div>
+        <div class="metric"><b>521</b><span>genuine RSS articles</span></div>
+        <div class="metric"><b>17,233</b><span>committed records</span></div>
+        <div class="metric"><b>3,631</b><span>combined feed</span></div>
         <div class="metric"><b>6</b><span>dashboard sections</span></div>
       </div>
       <span class="open">Open the run guide &rarr;</span>
