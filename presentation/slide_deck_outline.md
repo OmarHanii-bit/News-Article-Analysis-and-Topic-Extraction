@@ -15,7 +15,7 @@
 | **Member 3** | Yasmine Mohamed | **692400546** | **PySpark Distributed Computing Engineer** | Slides 6, 7 | PySpark Pipeline + Stage 4b CV Execution |
 | **Member 4** | Shehab Osama | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Slides 8, 9 | LDA, Sentiment, Supervised + Unsupervised CV |
 | **Member 5** | Mohamed Ibrahim | **692300381** | **NoSQL & MongoDB Database Specialist** | Slides 11, 12 | MongoDB Aggregation Queries |
-| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | Six-section Historical/Live/Combined Streamlit + posterior-joined HTML Dashboards |
+| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | 18-section (six mode-aware + 12 batch deep-dives) Historical/Live/Combined Streamlit + posterior-joined HTML Dashboards |
 | **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | 152-test suite, streaming restart evidence, Performance & Q&A Defense |
 
 ---

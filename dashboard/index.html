@@ -111,11 +111,11 @@
   </header>
 
   <div class="hero">
-    <h2>One command center for a <em>3,631-article</em> hybrid feed.</h2>
-    <p>3,110 posterior-joined historical rows (2,750 synthetic + 360 Reuters) plus 521 genuine live RSS
-       articles form the combined feed, drawn from <strong>17,233 committed records</strong>. The Command Center
-       is a single self-contained HTML file with a synthetic/Reuters corpus filter; the Streamlit application
-       adds the live RSS layer and the full analytical workspace.</p>
+    <h2>One command center for a <em>3,110-row</em> historical sample.</h2>
+    <p>3,110 posterior-joined historical rows (2,750 synthetic + 360 Reuters), drawn from
+       <strong>17,233 committed records</strong>. The Command Center is a single self-contained HTML file
+       with a synthetic/Reuters corpus filter. The Streamlit workspace adds 521 genuine live RSS rows
+       (3,631 sample + live, not the Combined mode) across 18 sections.</p>
   </div>
 
   <div class="grid">
@@ -128,7 +128,7 @@
       <div class="metrics">
         <div class="metric"><b>11</b><span>topics</span></div>
         <div class="metric"><b>3,110</b><span>historical rows</span></div>
-        <div class="metric"><b>3,631</b><span>combined feed</span></div>
+        <div class="metric"><b>3,631</b><span>sample + live</span></div>
         <div class="metric"><b>16</b><span>entities</span></div>
       </div>
       <span class="open">Open Command Center &rarr;</span>
@@ -136,14 +136,15 @@
 
     <a class="card synth" href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/EXECUTION_GUIDE.md" target="_blank" rel="noopener">
       <span class="tag">Live RSS + Streamlit</span>
-      <h3>History, Live and Combined workspace</h3>
+      <h3>Historical, Live and Combined workspace</h3>
       <p>Genuine BBC / NYT / NPR RSS collection feeds a checkpointed Spark Structured Streaming path.
-         The Streamlit app serves six analytical sections across historical, live and combined data modes.</p>
+         The Streamlit app serves 18 sections: six mode-aware analytical views across historical, live
+         and combined data modes, plus twelve batch deep-dives.</p>
       <div class="metrics">
         <div class="metric"><b>521</b><span>genuine RSS articles</span></div>
-        <div class="metric"><b>17,233</b><span>committed records</span></div>
-        <div class="metric"><b>3,631</b><span>combined feed</span></div>
-        <div class="metric"><b>6</b><span>dashboard sections</span></div>
+        <div class="metric"><b>19</b><span>term-overlap labels</span></div>
+        <div class="metric"><b>502</b><span>feed-category labels</span></div>
+        <div class="metric"><b>18</b><span>dashboard sections</span></div>
       </div>
       <span class="open">Open the run guide &rarr;</span>
     </a>
@@ -161,7 +162,7 @@
 
   <div class="note">
     Regenerate the Command Center with <code>python src/build_command_center.py</code>. The Streamlit workspace
-    (History / Live / Combined) runs with <code>streamlit run src/dashboard.py</code>; live collection uses
+    (Historical / Live / Combined) runs with <code>streamlit run src/dashboard.py</code>; live collection uses
     <code>python src/ingest_live_rss.py</code>. This page is served as-is by GitHub Pages.
   </div>
 

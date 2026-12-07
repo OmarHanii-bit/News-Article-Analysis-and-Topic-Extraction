@@ -1,8 +1,9 @@
 """
 Verification Tests: Hybrid Historical / Live / Combined Dashboard
 =================================================================
-Component: Six-section Streamlit workspace, mode-aware merges, live status,
-           auto-refresh controls and empty/error states.
+Component: 18-section (six mode-aware + 12 batch deep-dives) Streamlit
+           workspace, mode-aware merges, live status, auto-refresh controls
+           and empty/error states.
 
 The tests use Streamlit's headless AppTest. They never mutate committed data;
 the empty-state test points the dashboard at a temporary directory through the

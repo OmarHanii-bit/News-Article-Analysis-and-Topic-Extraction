@@ -127,7 +127,7 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Dataset authenticity and attribution | ✅ | §2 register; provenance JSON; SHA-256 |
 | No Kaggle data redistributed or used in metrics | ✅ | Report §2; optional adapter only |
 | Runnable code / notebook | ✅ | `run_all.py`; 38-cell notebook |
-| Working interactive dashboard | ✅ | Six-section Streamlit workspace + one consolidated offline HTML page + two redirects; §4 URLs |
+| Working interactive dashboard | ✅ | 18-section Streamlit workspace (6 mode-aware + 12 batch deep-dives) + one consolidated offline HTML page + two redirects; §4 URLs |
 | Genuine live path, additive only | ✅ | 521-row RSS → JSONL → Spark Structured Streaming → separate live Parquet; historical SHA-256 unchanged; 0 duplicate IDs |
 | Concise report covers all required sections | ✅ | `PROJECT_REPORT.md` / `.docx` (Sections 1–10) |
 | Presentation and demo | ✅ | 17-slide deck; 5-minute demo script in report §7 |
@@ -138,7 +138,7 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Test floor | ✅ 152 | `tests/run_tests.py` (`MIN_EXPECTED_TESTS = 152`) |
 | Command Center accuracy (no fake live/streaming, no hard-coded MoM, exact entity counts) | ✅ | Committed snapshot badge; artifact-derived delta; exact `positive`/`neutral`/`negative` counts |
 | Corpus filter on both dashboards | ✅ | Streamlit `🗂️ Corpus`; static `#corpusFilter`; regression test |
-| Folder size under 50 MB | ✅ | **≈49.7 MB measured** (31.95 MB working tree + ~17.7 MB packed Git store); no new large binaries |
+| Folder size under 50 MB | ✅ | **36.65 MB measured** (27.50 MB working tree + 9.15 MB Git object store); no new large binaries |
 
 ---
 

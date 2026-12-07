@@ -17,7 +17,7 @@
 |---|---|---|
 | **Submission report (recommended for grading)** | [`PROJECT_REPORT.md`](PROJECT_REPORT.md) · [`PROJECT_REPORT.docx`](PROJECT_REPORT.docx) | Concise, assignment-aligned report (Sections 1–10, ~3,000 words) |
 | **Presentation** | [`presentation/News_Article_Analysis_Presentation.pptx`](presentation/News_Article_Analysis_Presentation.pptx) | 17-slide, 7-speaker defense deck |
-| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 6-section Historical / Live / Combined Streamlit workspace + one consolidated offline Command Center |
+| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 18-section workspace (6 mode-aware Historical / Live / Combined sections + 12 batch deep-dives) + one consolidated offline Command Center |
 | **Reproduction** | [`EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md) | Copy-paste runbook for every stage |
 | **Submission manifest** | [`SUBMISSION_MANIFEST.md`](SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist |
 | **Requirements PDF audit & scale rating** | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) | 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale rating |
@@ -60,7 +60,7 @@ Docker and LAN sharing are in [`docs/SHARING.md`](docs/SHARING.md).
 | **3** | **Yasmine Mohamed** | **692400546** | **PySpark Distributed Engineer** | PySpark 7-stage pipeline + Stage 4b unsupervised LDA cross-validation, YARN cluster configuration, explicit `StructType` schema enforcement, Parquet lakehouse (`src/spark_pipeline.py`) |
 | **4** | **Shehab Osama** | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Distributed TF-IDF vectorization, PySpark MLlib LDA + k-sweep/3-fold unsupervised CV, VADER sentiment UDF, Spark MLlib logistic-regression pipeline with 3-fold supervised `CrossValidator` (`src/supervised_classifier.py`, `src/lda_topic_selection.py`) |
 | **5** | **Mohamed Ibrahim** | **692300381** | **NoSQL & MongoDB Specialist** | MongoDB polymorphic document modeling, BSON schema design, compound B-tree & text search indexes, aggregation pipelines (`src/mongo_loader.py`) |
-| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, six-section Historical/Live/Combined Streamlit workspace, live monitoring and auto-refresh, LDA-posterior-joined Command Center, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`) |
+| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, 18-section Historical/Live/Combined workspace (six mode-aware + twelve batch deep-dives), live monitoring and auto-refresh, LDA-posterior-joined Command Center, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`) |
 | **7** | **Mazen Salem** | **692400708** | **QA, Benchmarking & Presentation Lead** | Automated 152-test suite, scale benchmark, temporal forecast evaluation, topic-drift monitoring, 17-slide PowerPoint deck, CI/Pages verification (`tests/`, `presentation/`, `.github/workflows/`) |
 
 The read-only hybrid ownership map — what each member owns, what changed in the live release, and the final verification each member signs off — is in [`TEAM_ROLES.md`](TEAM_ROLES.md).
@@ -439,7 +439,7 @@ unbalanced and has no live ground truth.
 | 3. Apache Spark / PySpark used meaningfully | 20/20 | ✅ | 7-stage DataFrame pipeline + Stage-4b LDA CV with filters/aggregations, Spark SQL queries (notebook §9), MLlib LDA + logistic regression | `src/spark_pipeline.py`, `notebooks/News_Article_Analysis_Pipeline.ipynb` |
 | 4. EDA + meaningful patterns | 10/10 | ✅ | 14 publication charts, trending topics, pattern discovery, non-parametric tests | `visualizations/`, `data/analytics_intelligence.json` |
 | 5. Project-specific analysis / ML + evaluation | 15/15 | ✅ | LDA topic model + unsupervised 3-fold CV, VADER sentiment, logistic regression with supervised 3-fold CV, forecast evaluation, scale benchmark | `data/spark_ml_pipeline_metrics.json`, `data/temporal_forecast_evaluation.json` |
-| 6. Interactive dashboard | 10/10 | ✅ | Six-section Historical/Live/Combined Streamlit workspace + 12 retained batch deep-dives + one consolidated offline Command Center | `src/dashboard.py`, `dashboard/command_center.html` |
+| 6. Interactive dashboard | 10/10 | ✅ | 18-section workspace (6 mode-aware Historical/Live/Combined sections + 12 batch deep-dives) + one consolidated offline Command Center | `src/dashboard.py`, `dashboard/command_center.html` |
 | Dashboard: title/description, KPIs, filters, findings, model results | 5/5 | ✅ | Every view carries a title/description, KPI cards, sidebar/corpus filters, findings and model metrics | Streamlit app, Command Center, public Pages site |
 | Final deliverables: code/notebook, dataset, dashboard, report, deck, README | 15/15 | ✅ | All six present and linked | Table below |
 | **Weighted total** | **100/100** | **✅ 9/9 groups** | **Level 5/5 — Capstone/Portfolio** | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) |
@@ -509,7 +509,7 @@ python run_all.py
 #### Via Windows File Explorer:
 Double-click `run_all.bat`.
 
-> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The delivered project is **under 50 MB including the Git object store** after the consolidation of the two 5 MB Plotly exports; regenerable Parquet/HDFS/checkpoint state is ignored.
+> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The delivered project is **36.65 MB including the Git object store** (27.50 MB working tree + 9.15 MB Git) — under the 50 MB limit — after the consolidation of the two 5 MB Plotly exports; regenerable Parquet/HDFS/checkpoint state is ignored.
 
 #### What Happens Under the Hood:
 | Stage | Operation | Module | Key Output / Verification |
@@ -592,7 +592,7 @@ Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas 
 
 The Streamlit app is a presentation layer over committed artifacts; it does not
 invent numbers. Every KPI and chart is traceable to a JSON/CSV/Parquet file in
-this repository. The six-section × three-mode matrix, the twelve retained
+this repository. The six mode-aware × three-mode matrix, the twelve retained
 deep-dives and live screenshots are recorded in
 [`docs/DASHBOARD_VERIFICATION.md`](docs/DASHBOARD_VERIFICATION.md). The hybrid
 design and reliability contract are in

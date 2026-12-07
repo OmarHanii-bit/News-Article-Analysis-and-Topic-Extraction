@@ -412,7 +412,8 @@ streamlit run src/dashboard.py
 
 Open <http://localhost:8501>. The sidebar **Data Mode** selects Historical
 (full selected lakehouse: 6,000 synthetic or 10,712 Reuters), Live (521) or
-Combined (6,521 or 11,233), and six mode-aware sections render in all three:
+Combined (6,521 or 11,233). The **18-section workspace** renders six
+mode-aware sections in all three modes:
 
 1. Overview
 2. News Explorer

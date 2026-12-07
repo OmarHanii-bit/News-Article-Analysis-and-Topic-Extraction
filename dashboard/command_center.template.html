@@ -503,7 +503,7 @@
   <p class="scope-note">
     <b>Scope.</b> This page renders the committed <b>3,110-row posterior-joined historical feed</b>
     (2,750 synthetic + 360 Reuters) as a deterministic snapshot. The live RSS layer is additive:
-    the Streamlit workspace serves History, Live and Combined modes, while this page keeps the
+    the Streamlit workspace serves Historical, Live and Combined modes, while this page keeps the
     historical model posteriors and corpus filters stable. Publisher names are shared across
     corpora, so use <b>Corpus</b> to isolate the genuine Reuters wire.
   </p>
@@ -511,7 +511,7 @@
     <b>Hybrid release.</b>
     <span><b id="hybridHistorical">3,110</b> historical</span><span class="sep">+</span>
     <span><b id="hybridLive">521</b> live RSS</span><span class="sep">=</span>
-    <span><b id="hybridCombined">3,631</b> combined feed</span><span class="sep">·</span>
+    <span><b id="hybridCombined">3,631</b> sample + live</span><span class="sep">·</span>
     <span><b id="hybridTotal">17,233</b> committed records</span>
   </p>
 
@@ -527,7 +527,7 @@
       <div id="kpiTotal" class="kpi-value mono">3,110</div>
       <div class="kpi-sub">
         <span id="kpiDelta" class="delta up">+0.0%</span>
-        <span id="kpiTotalSub">historical feed · 3,631 combined with 521 live RSS</span>
+        <span id="kpiTotalSub">historical sample · 3,631 including 521 live RSS</span>
       </div>
       <svg id="sparkTotal" class="spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"></svg>
     </article>
@@ -969,7 +969,7 @@
     $("#kpiTotalSub").textContent = active
       ? "filtered historical feed · of " + fmt(DATA.kpis.embedded_articles) + " posterior-joined rows"
       : liveCount
-        ? "historical feed · " + fmt(combined) + " combined with " + fmt(liveCount) + " live RSS"
+        ? "historical sample · " + fmt(combined) + " including " + fmt(liveCount) + " live RSS"
         : "posterior-joined feed · " + fmt(DATA.kpis.total_articles) + " indexed";
     $("#liveBadge").textContent = liveCount
       ? "Hybrid snapshot · " + fmt(DATA.kpis.embedded_articles) + " historical + " + fmt(liveCount) + " live RSS"
@@ -1588,7 +1588,7 @@
     const h = DATA.hybrid || {};
     const live = Number(h.live_articles || 0);
     $("#footGenerated").textContent = live
-      ? "Generated " + DATA.generated_at + " · " + fmt(h.historical_feed) + " historical + " + fmt(live) + " live = " + fmt(h.combined_feed) + " combined rows"
+      ? "Generated " + DATA.generated_at + " · " + fmt(h.historical_feed) + " historical + " + fmt(live) + " live = " + fmt(h.combined_feed) + " sample + live rows"
       : "Generated " + DATA.generated_at + " · " + fmt(DATA.kpis.embedded_articles) + " article rows embedded";
     $("#footCount").textContent = DATA.kpis.date_min + " → " + DATA.kpis.date_max + " · " + DATA.kpis.topic_count + " topics · " + fmt(h.committed_records || DATA.kpis.total_articles) + " committed records";
     $("#footCorpora").innerHTML = DATA.provenance.corpora.map(c =>

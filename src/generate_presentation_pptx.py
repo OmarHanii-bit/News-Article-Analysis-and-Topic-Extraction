@@ -574,7 +574,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "3. System Architecture (2/2): End-to-end HDFS -> YARN -> MapReduce/Spark -> Hive/HBase -> MongoDB/Parquet -> Streamlit.",
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
         "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, Spark MLlib Pipeline + supervised 3-fold CV (92.57% Reuters Acc), 4 analytics layers and stats.",
-        "6. Visualization (1/1): 14 unique 300-DPI charts, six-section Historical/Live/Combined Streamlit workspace (6K/10.7K historical, 521 live, combined; 0 unlabelled live rows) + 12 legacy deep-dives, consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
+        "6. Visualization (1/1): 14 unique 300-DPI charts, 18-section Historical/Live/Combined Streamlit workspace (six mode-aware + 12 batch deep-dives; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
         "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 152 passing tests.",
         "PDF audit: 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
     ], font_size=9)
@@ -584,7 +584,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "  2. MapReduce streaming execution (mapper/reducer).",
         "  3. PySpark distributed pipeline execution & Parquet write.",
         "  4. MongoDB collection query & aggregation pipeline.",
-        "  5. Streamlit six-section exploration (Historical -> Live -> Combined) + Live Monitoring audit.",
+        "  5. Streamlit 18-section exploration (six mode-aware views across Historical -> Live -> Combined) + Live Monitoring audit.",
         "Technical Q&A Defense Ready:",
         "  • Spark vs MapReduce trade-offs (disk streaming vs DAG).",
         "  • LDA k=6 engineering/interpretability choice & Online Variational Bayes (k sweep figure embedded).",

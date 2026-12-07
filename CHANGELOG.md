@@ -7,6 +7,16 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **18-section workspace consolidation and submission refresh (2026-12-07):**
+  the Streamlit workspace now exposes **18 sections = 6 mode-aware views**
+  (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model
+  Performance and Live Monitoring) **+ 12 batch deep-dives**, replacing the
+  former "six-section" wording across the report/DOCX, README, execution
+  guide, manifest, team roles, landing page, Command Center and 17-slide
+  deck. The 38-cell notebook records the live-layer evidence, and the
+  submission set reconciles to the 3,110-row sample Command Center, 3,631
+  sample + live rows, 521 live articles (19 `term-overlap` + 502
+  `feed-category`, 0 `Unassigned`) and a 36.65 MB repository.
 - **Transparent live topic fallback and source profiles (2026-12-06):** the
   streaming inference now excludes the synthetic placeholder topic, scores
   title + cleaned content with stemming and IDF weighting, and accepts a
