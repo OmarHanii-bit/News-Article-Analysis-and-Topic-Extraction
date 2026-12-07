@@ -150,7 +150,7 @@ Safari/Chrome.
 
 ## Verification checklist
 
-- [ ] `python tests/run_tests.py` passes locally (152 tests).
+- [ ] `python tests/run_tests.py` passes locally (178 tests).
 - [ ] `python src/build_command_center.py` rewrites the dashboard without error.
 - [ ] The Pages workflow is green under **Actions**.
 - [ ] All four public pages return HTTP 200: landing, `command_center.html`,

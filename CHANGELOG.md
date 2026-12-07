@@ -7,6 +7,24 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **Phase 0/1 dataset audit, normalization, deduplication and cap validation (2026-12-07):**
+  new `src/build_unified_corpus.py` audits only the corpora actually present, normalizes
+  them into one transparent schema, removes exact duplicates, verifies cross-source
+  overlap and enforces `0 < N_final <= 500,000`. Verified result: **17,233 raw rows →
+  17,058 unique** (175 exact duplicates removed: 53 synthetic + 122 Reuters; zero
+  cross-source overlap), of which **11,111 are genuine** (10,590 Reuters + 521 live).
+  Cap utilization is **3.4116%**; no records were added or fabricated. Evidence:
+  `data/unified/corpus_manifest.json`, `data/unified/dataset_audit.json`,
+  `data/unified/DATA_QUALITY_REPORT.md` and `docs/DATASET_AUDIT.md`.
+- **Phase 0 claim corrections:** removed the unsupported “2.7M-document target”, clarified
+  that Kaggle *All the News* 1.0/2.0 are **not present locally** and contribute no metric,
+  distinguished raw committed rows (17,233) from verified unique rows (17,058), and
+  labelled the 9/9, 100/100 and Level 5/5 ratings as **internal self-assessment**, not an
+  official grade.
+- **New tests:** `tests/test_unified_corpus.py` covers schema normalization, text cleaning,
+  hashing, URL normalization, deduplication policy, cross-source overlap, cap enforcement
+  (including deterministic over-cap selection), empty-corpus rejection, provenance and
+  All-the-News discovery.
 - **18-section workspace consolidation and submission refresh (2026-12-07):**
   the Streamlit workspace now exposes **18 sections = 6 mode-aware views**
   (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model

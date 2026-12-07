@@ -9,10 +9,10 @@
 | Synthetic demo (`data/raw_news_articles.csv`) | 6,000 | ~5.7 MB | Shipped, used by all baseline runs |
 | Reuters-21578 via NLTK (`data/real_news/raw_news_articles_real.csv`) | 10,712 | 10.7 MB (10,665,206 bytes) | Shipped, genuinely external corpus |
 | **Benchmark corpus (`src/scale_benchmark.py`, default)** | **50,000** | **45.06 MiB (47,245,451 bytes)** | Generated locally, measured, then deleted |
-| Kaggle *All the News* (143k edition) | 143,000 | Not downloaded | Target scale; adapter supports it |
-| Kaggle *All the News 2.0* (2.7M edition) | 2,700,000 | Not downloaded | Target scale; adapter supports it |
+| Kaggle *All the News* (143k edition) | 143,000 | Not present locally | **Published reference volume only**; never downloaded or measured here |
+| Kaggle *All the News 2.0* (2.7M edition) | ~2,690,000 | Not present locally | **Published reference volume only**; never downloaded or measured here |
 
-The two shipped corpora are intentionally small **proof-of-concept** artifacts: they exercise the full PySpark → MapReduce → MongoDB → Parquet pipeline end to end and stay small enough for a repository/grading environment. The **target production scale** is the Kaggle archive, roughly 29×–270× the shipped Reuters corpus. The benchmark below demonstrates that the ingestion/cleaning/storage path was designed for that volume rather than for a spreadsheet.
+The two shipped corpora are intentionally small **proof-of-concept** artifacts: they exercise the full PySpark → MapReduce → MongoDB → Parquet pipeline end to end and stay small enough for a repository/grading environment. The Kaggle figures above are **third-party published volumes shown for context**, not project data and not a delivery target. The project enforces a strict **500,000-record ceiling** on the verified analytical corpus, which currently holds 17,058 unique rows (11,111 genuine). The benchmark below demonstrates that the ingestion/cleaning/storage path is designed for larger volumes rather than for a spreadsheet.
 
 ## 2. What was actually measured
 

@@ -13,14 +13,20 @@
 
 | Dimension | Result |
 |---|---|
-| **Requirement groups met** | **9 / 9** |
-| **Weighted requirement score** | **100 / 100** |
+| **Requirement groups evidenced (self-assessed)** | **9 / 9** |
+| **Internal weighted score (self-assessed)** | **100 / 100** |
 | **Project scale** | **Large — hybrid batch + live capstone** |
-| **Maturity level** | **Level 5 / 5 — Capstone / Portfolio-grade** |
-| **Committed records** | **17,233** (6,000 synthetic + 10,712 Reuters + 521 live RSS) |
+| **Internal maturity rating (self-assessed)** | **Level 5 / 5 — Capstone / Portfolio-grade** |
+| **Committed raw rows** | **17,233** (6,000 synthetic + 10,712 Reuters + 521 live RSS) |
+| **Verified unique corpus after dedup** | **17,058** rows, of which **11,111 genuine** (3.41% of the 500,000 ceiling) |
 | **Command Center embedded feed** | **3,110** posterior-joined rows (2,750 synthetic + 360 Reuters) |
 | **Scale benchmark** | **50,000** synthetic rows at **10,108 rows/s** |
-| **Engineering evidence** | **152 tests / 18 modules**, CI green, 4 public URLs, 17-slide deck |
+| **Engineering evidence** | **178 tests / 19 modules**, CI green, 4 public URLs, 17-slide deck |
+
+> **Scope note.** No Kaggle *All the News* 1.0/2.0 file exists in this repository or its history.
+> The published reference volumes (~204k and ~2.69M rows) are third-party figures, not local
+> counts. No 2.7M-record target is claimed or required. Verified local counts and cap evidence
+> are in [`DATASET_AUDIT.md`](DATASET_AUDIT.md).
 
 ---
 
@@ -58,7 +64,7 @@ Level 5 is supported by four independent signals:
 1. **Architectural scale:** batch Hadoop/MapReduce + PySpark + Spark SQL + MLlib + Spark Structured Streaming + Parquet + MongoDB + Streamlit/static dashboards.
 2. **Data scale:** 17,233 committed records across three corpora, a 3,110-row posterior-joined Command Center sample, and a measured 50,000-row benchmark.
 3. **Evaluation depth:** supervised and unsupervised cross-validation, held-out forecast evaluation, topic-drift monitoring, VADER confidence intervals and a 12-scenario hybrid verification matrix.
-4. **Delivery maturity:** 152 automated tests, green CI, GitHub Pages deployment, four live URLs (including two legacy redirects), a 17-slide deck and a DOCX report generated from the same source.
+4. **Delivery maturity:** 178 automated tests, green CI, GitHub Pages deployment, four live URLs (including two legacy redirects), a 17-slide deck and a DOCX report generated from the same source.
 
 ---
 
@@ -69,13 +75,18 @@ Level 5 is supported by four independent signals:
 | Synthetic benchmark | 6,000 articles | `data/raw_news_articles.csv` |
 | Reuters-21578 | 10,712 articles | `data/real_news/raw_news_articles_real.csv` |
 | Live RSS snapshot | 521 articles | `data/real_news/live_rss_articles.csv` |
-| Total committed records | 17,233 | sum of the three corpora |
+| Total committed records (raw) | 17,233 | sum of the three source CSVs |
+| Verified unique records after dedup | 17,058 | `data/unified/corpus_manifest.json` |
+| Genuine unique records | 11,111 | 10,590 Reuters + 521 live RSS |
+| Duplicate rows removed | 175 | 53 synthetic + 122 Reuters; 0 cross-source |
+| Cap utilization | 3.4116% | 17,058 / 500,000 |
+| Genuine cap utilization | 2.2222% | 11,111 / 500,000 |
 | Command Center posterior-joined feed | 3,110 | `dashboard/command_center.html` payload |
 | Streamlit Historical mode | 10,712 Reuters / 6,000 synthetic | full selected Parquet lakehouse |
 | Streamlit Live mode | 521 | `data/live/processed_parquet/` |
 | Streamlit Combined mode | 11,233 Reuters / 6,521 synthetic | selected historical lakehouse + 521 live |
 | Scale benchmark | 50,000 rows / 10,108 rows/s | `data/scale_benchmark.json` |
-| Automated tests | 152 across 18 modules | `tests/run_tests.py` |
+| Automated tests | 178 across 19 modules | `tests/run_tests.py` |
 | Notebook / deck / report | 38 cells / 17 slides / 10 DOCX tables | committed artifacts |
 | Public URLs | 4 (landing, Command Center, 2 redirects) | §5 |
 
@@ -98,7 +109,7 @@ Level 5 is supported by four independent signals:
 # Requirement audit document
 Get-Content docs/REQUIREMENTS_COMPLIANCE.md -TotalCount 30
 
-# Full pipeline, artifacts and 152-test suite
+# Full pipeline, artifacts and 178-test suite
 python run_all.py
 
 # Interactive dashboard
@@ -108,7 +119,7 @@ streamlit run src/dashboard.py
 python tests/run_tests.py
 ```
 
-Expected: the audit shows **9/9 groups, 100/100, Level 5/5**; `run_all.py` ends with **152 passed**; Streamlit opens at `http://localhost:8501`; all four public URLs return **200**.
+Expected: the self-assessment shows **9/9 groups, 100/100, Level 5/5**; `run_all.py` ends with **178 passed**; Streamlit opens at `http://localhost:8501`; all four public URLs return **200**. These ratings are internal, not an official grade.
 
 ---
 
@@ -119,3 +130,4 @@ Expected: the audit shows **9/9 groups, 100/100, Level 5/5**; `run_all.py` ends 
 - Reuters-21578 is genuine wire text but single-publisher; live RSS has no ground truth and uses fitted-LDA `term-overlap` when the overlap is specific, otherwise the publisher's own feed section as `feed-category`.
 - The Hadoop cluster is a local simulation; a 10-container Docker topology is provided for physical-cluster replication.
 - The instructor's final grade may weight dimensions differently; this document is a transparent self-assessment, not a substitute for the official rubric.
+- No Kaggle *All the News* file is present locally; the ~204k/~2.7M figures are published reference volumes, not measured project data. The verified corpus is 17,058 unique rows (11,111 genuine) and uses 3.41% of the 500,000 ceiling.

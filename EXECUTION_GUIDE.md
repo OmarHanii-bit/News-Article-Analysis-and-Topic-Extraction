@@ -5,7 +5,7 @@ component in execution order: synthetic and real corpora, Hadoop MapReduce and
 the 9-module Hadoop ecosystem stack, both Spark MLlib workflows (including the
 Stage-4b unsupervised LDA cross-validation), MongoDB, charts, analytics
 intelligence, the Streamlit app, all static dashboards, the notebook, Docker,
-the 152-test suite, report/deck export, artifacts and troubleshooting.
+the 178-test suite, report/deck export, artifacts and troubleshooting.
 
 > **Fast path:** `python run_all.py --non-interactive --force`. The rest of this
 > guide explains what that command does and how to run or verify each piece
@@ -110,7 +110,7 @@ from the repository root; `cd` to the folder that contains `run_all.py`.
 > Command Center are committed. Historical Parquet lakehouses, MongoDB offline
 > exports, simulated HDFS blocks, Hadoop staging state and Spark checkpoints are
 > git-ignored as regenerable. Tests that need an absent artifact skip; the
-> runner enforces the 152-test execution floor.
+> runner enforces the 178-test execution floor.
 
 ---
 
@@ -150,7 +150,7 @@ The orchestrator runs these stages in order:
 | 12 | Offline Command Center | `dashboard/command_center.html` (+ legacy redirect pages) |
 | 13 | PowerPoint deck | `presentation/News_Article_Analysis_Presentation.pptx` |
 | 14 | Word report | `PROJECT_REPORT.docx` |
-| 15 | 152-test suite | console pass/fail summary |
+| 15 | 178-test suite | console pass/fail summary |
 | 16 | Optional LDA k sweep | `data/lda_k_sweep.json`, `visualizations/lda_k_sweep.png` |
 
 > A full run is deliberately heavier than the pre-CV baseline because Stage 4b
@@ -577,22 +577,23 @@ python src/build_command_center.py
 
 Documentation map: `README.md` (quick start/evidence), `PROJECT_REPORT.md`
 (submission report), `SUBMISSION_MANIFEST.md` (deliverable map/checklist),
-`docs/REQUIREMENTS_COMPLIANCE.md` (9/9 PDF groups, 100/100, Level 5/5),
+`docs/REQUIREMENTS_COMPLIANCE.md` (self-assessed 9/9 PDF groups, 100/100, Level 5/5 — not an official grade),
+`docs/DATASET_AUDIT.md` (verified local counts, dedup and 500k cap),
 `docs/DASHBOARD_VERIFICATION.md` (view/filter evidence),
 `EXECUTION_GUIDE.md` (this file), `docs/README.md` (index), `docs/SHARING.md`
 (deployment), `CHANGELOG.md` (history).
 
 ---
 
-## 7. Test suite (152 tests, 18 modules)
+## 7. Test suite (178 tests, 19 modules)
 
 ```bash
 python tests/run_tests.py
 ```
 
-Expected final line: **152/152 tests passed** in roughly 3–5 minutes on this
+Expected final line: **178/178 tests passed** in roughly 3–5 minutes on this
 host (the real Spark streaming test dominates). The runner fails if fewer than
-the 152-test execution floor actually runs, so skipped artifact-dependent tests
+the 178-test execution floor actually runs, so skipped artifact-dependent tests
 cannot silently shrink coverage.
 
 Run one module directly:
@@ -711,7 +712,7 @@ python -c "from pathlib import Path; t=Path('docs/REQUIREMENTS_COMPLIANCE.md').r
 
 Expected: Stage-4b means `4.9332` / `7.2349`; Reuters accuracy `0.9257`; Command
 Center coverage 100%; live evidence `521 521 521 521`; requirements audit
-`True True True`; **152/152 tests passed**.
+`True True True`; **178/178 tests passed**.
 
 Optional public-site check:
 
@@ -743,7 +744,7 @@ All four should return `200`.
 | `PROJECT_REPORT_Updated.docx` appears | Word has the canonical DOCX locked | Close Word; re-run `python src/export_report_docx.py` |
 | PowerPoint writes `_Updated.pptx` | Deck open in PowerPoint | Close PowerPoint and re-run the generator |
 | `git push` returns nonzero on PowerShell | Native command stderr handling | Verify `git rev-parse HEAD` equals `git ls-remote origin refs/heads/main` before assuming failure |
-| Tests skip artifact-dependent cases | Missing regenerable lakehouse/export | Run the relevant stage first; the runner fails below the 152-test floor |
+| Tests skip artifact-dependent cases | Missing regenerable lakehouse/export | Run the relevant stage first; the runner fails below the 178-test floor |
 | RSS feed returns 429 / timeout | Publisher rate limit or outage | The collector retries with backoff and records `rate_limited`/`error`; the committed CSV is untouched |
 | Streaming job re-reads old files | Checkpoint deleted or moved | Keep `data/live/checkpoint/`; a fresh checkpoint intentionally replays, and the idempotent sink still prevents double counting |
 | Live mode shows the empty state | `data/live/processed_parquet/` or status missing | Run `python src/streaming_news_pipeline.py`; the UI prints the exact command |

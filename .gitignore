@@ -17,6 +17,9 @@ notebooks/*.html
 # only large regenerable intermediates and simulation block files are ignored.
 data/processed_parquet/
 data/real_news/processed_parquet/
+# Phase 1 unified corpus Parquet is regenerable; only the small audit
+# manifest and quality report are committed as evidence.
+data/unified/corpus.parquet
 data/streaming_parquet/
 data/streaming_input/
 # Live hybrid runtime: checkpoints and collector drop files are rebuildable.

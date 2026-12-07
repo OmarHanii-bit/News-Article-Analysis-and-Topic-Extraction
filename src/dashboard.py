@@ -3352,7 +3352,7 @@ elif view_mode == "Architecture & 7-Member Team":
         {"Member": "Member 4", "Name": "Shehab Osama", "Role": "NLP, Sentiment & Machine Learning Scientist", "Primary Responsibility": "Distributed TF-IDF, PySpark MLlib LDA tuning + k-sweep/3-fold unsupervised CV, VADER sentiment scoring, and Spark MLlib logistic regression with 3-fold supervised CV."},
         {"Member": "Member 5", "Name": "Mohamed Ibrahim", "Role": "NoSQL & MongoDB Database Specialist", "Primary Responsibility": "MongoDB polymorphic document modeling, BSON ingestion, compound indexing, aggregation pipelines."},
         {"Member": "Member 6", "Name": "Mohamed Magdi", "Role": "Visualization & Dashboards Lead", "Primary Responsibility": "14-chart Matplotlib/Seaborn suite, 18-section Historical/Live/Combined workspace (six mode-aware + twelve batch deep-dives) with configurable auto-refresh, consolidated Command Center, mobile-responsive GitHub Pages and word clouds."},
-        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "152-test automated suite covering all 12 hybrid scenarios, checkpoint/restart verification, cluster benchmarking, 17-slide deck and technical Q&A defense preparation."}
+        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "178-test automated suite covering all 12 hybrid scenarios, checkpoint/restart verification, cluster benchmarking, 17-slide deck and technical Q&A defense preparation."}
     ]
     st.table(pd.DataFrame(team_data))
 

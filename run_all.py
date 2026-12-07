@@ -332,7 +332,7 @@ def main():
     if not success: return
 
     # Step 15: Automated Tests (Final verification gate after all artifacts exist)
-    print_step(15, "Automated Test Suite Verification (152 Tests Across 18 Modules)")
+    print_step(15, "Automated Test Suite Verification (178 Tests Across 19 Modules)")
     if os.path.exists("tests/run_tests.py"):
         success = run_command([sys.executable, "tests/run_tests.py"], "Test Suite")
         if not success: return

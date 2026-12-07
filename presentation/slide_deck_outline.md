@@ -16,7 +16,7 @@
 | **Member 4** | Shehab Osama | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Slides 8, 9 | LDA, Sentiment, Supervised + Unsupervised CV |
 | **Member 5** | Mohamed Ibrahim | **692300381** | **NoSQL & MongoDB Database Specialist** | Slides 11, 12 | MongoDB Aggregation Queries |
 | **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | 18-section (six mode-aware + 12 batch deep-dives) Historical/Live/Combined Streamlit + posterior-joined HTML Dashboards |
-| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | 152-test suite, streaming restart evidence, Performance & Q&A Defense |
+| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | 178-test suite, streaming restart evidence, Performance & Q&A Defense |
 
 ---
 
@@ -191,10 +191,10 @@
 - **Speaker:** Omar Hani (Project Lead)
 - **Core Headings:**
   - Summary of accomplishments: full rubric coverage (10/10 self-assessed target; instructor final).
-  - **Requirements PDF audit:** **9/9 requirement groups**, **100/100 weighted coverage**, **Level 5/5 — Capstone/Portfolio**; full matrix in `docs/REQUIREMENTS_COMPLIANCE.md`.
+  - **Requirements PDF audit (internal self-assessment, not an official grade):** **9/9 requirement groups**, **100/100 weighted coverage**, **Level 5/5 — Capstone/Portfolio**; full matrix in `docs/REQUIREMENTS_COMPLIANCE.md`. Verified local data: 17,233 raw rows → 17,058 unique (11,111 genuine), 3.41% of the 500,000 ceiling (`docs/DATASET_AUDIT.md`).
   - Verified integration across the 9-module Hadoop ecosystem stack (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), PySpark, MongoDB, and Streamlit.
   - Dual-corpus validation: 6,000-article synthetic benchmark + 10,712-article real Reuters wire corpus.
-  - Evidence depth: **152 passing tests**, held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the required Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage, and a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**.
+  - Evidence depth: **178 passing tests**, held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the required Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage, and a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**.
   - Seamless handoff to Live Interactive Demonstration and technical Q&A session.
 
 ---

@@ -189,7 +189,7 @@ def build_diagram():
     )
 
     ax.text(50, 1.4,
-            "Verified hybrid stack: 152 tests · 521 genuine live rows · 0 duplicates on restart · "
+            "Verified hybrid stack: 178 tests · 521 genuine live rows · 0 duplicates on restart · "
             "9/9 Hadoop services executed · HDFS invariant: logical × 3 = physical",
             ha="center", va="center", fontsize=8.2, color="#505F6E")
 

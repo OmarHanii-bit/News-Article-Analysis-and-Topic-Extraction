@@ -230,7 +230,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Core Objective: Build a horizontally scalable, automated pipeline discovering latent topics, quantifying sentiment, and tracking temporal trajectories."
     ])
     add_card(s2, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "The 5Vs Framework Applied to News", [
-        "Volume: Ingests 6,000 full-text articles (500K+ tokens) with cluster capability scaling to 2.7M Kaggle articles.",
+        "Volume: 17,233 raw committed rows (6,000 synthetic + 10,712 Reuters + 521 live); 17,058 unique after dedup. No Kaggle file is bundled.",
         "Velocity: Accommodates high-frequency wire bursts (sub-minute breaking news).",
         "Variety: Heterogeneous mix of raw prose, semi-structured author metadata, HTML markup, and dense ML probability vectors.",
         "Veracity: Filters web-scraping noise (HTML tags, entities, URLs) and imputes missing author bylines.",
@@ -420,7 +420,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Spark MLlib Chain: StringIndexer -> RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF -> StringIndexer -> OneHotEncoder -> VectorAssembler -> StandardScaler -> VectorAssembler -> LogisticRegression.",
         "Live RSS Feed: 521 deduplicated RSS articles - BBC 165, NYT 272, NPR 54, CBS 30 (retained seed) - with RFC-822 timestamps and append-only provenance (src/ingest_live_rss.py).",
         "Structured Streaming: genuine Spark availableNow file source, 7-day watermark, dropDuplicates, reused VADER + fitted-LDA terms; 521 rows, 0 duplicate IDs, 172 alerts, restart adds 0. Live labels: 19 term-overlap + 502 feed-category, 0 Unassigned.",
-        "Validation: 152 automated tests pass; historical SHA-256 unchanged; both historical lakehouses and the live sink verified coherent."
+        "Validation: 178 automated tests pass; historical SHA-256 unchanged; both historical lakehouses and the live sink verified coherent."
     ], highlight=True, font_size=8.0)
 
     # =========================================================================
@@ -526,7 +526,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "PySpark Pipeline (10,712 real Reuters articles + Stage 4b CV): 228.39 s.",
         "Parquet: 5.72 MB CSV -> 424.6 KB Parquet (92.58% reduction).",
         "MongoDB ingestion: 5,000 article documents + 40 publisher rollups (offline BSON export).",
-        "Reproducibility: 152 automated tests; supervised 3-fold CV 39.32 s synthetic / 35.94 s Reuters (92.57% Acc / 0.8411 Macro-F1); unsupervised LDA CV 4.9332±0.0058 / 7.2349±0.0306.",
+        "Reproducibility: 178 automated tests; supervised 3-fold CV 39.32 s synthetic / 35.94 s Reuters (92.57% Acc / 0.8411 Macro-F1); unsupervised LDA CV 4.9332±0.0058 / 7.2349±0.0306.",
         "Live Structured Streaming: first batch 521 rows + 172 alerts; restart adds 0 rows; checkpoint retained; CI regenerates artifacts."
     ])
     add_card(s13, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Horizontal Cluster Scaling", [
@@ -575,8 +575,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
         "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, Spark MLlib Pipeline + supervised 3-fold CV (92.57% Reuters Acc), 4 analytics layers and stats.",
         "6. Visualization (1/1): 14 unique 300-DPI charts, 18-section Historical/Live/Combined Streamlit workspace (six mode-aware + 12 batch deep-dives; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
-        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 152 passing tests.",
-        "PDF audit: 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
+        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 178 passing tests.",
+        "Internal self-assessment (not an official grade): 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
     ], font_size=9)
     add_card(s15, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Live Demo & Technical Defense Ready", [
         "Live Demo Order (5 min):",

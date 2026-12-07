@@ -21,7 +21,7 @@
 | 6 | Mohamed Magdi | 692400704 | Visualization & Dashboards | 13, 14 |
 | 7 | Mazen Salem | 692400708 | QA, Benchmarking & Defense | 15, 16 |
 
-The read-only ownership map in [`TEAM_ROLES.md`](TEAM_ROLES.md) assigns each member a precise hybrid slice: the lead owns the history/live boundary and submission consistency; the Hadoop specialist owns the unchanged batch HDFS/MapReduce evidence; the PySpark engineer owns the Structured Streaming query, checkpoints and idempotent sink; the NLP/ML scientist owns reused VADER and `term-overlap` LDA inference; the NoSQL specialist owns the historical MongoDB layer; the visualization lead owns the 18-section workspace (six mode-aware + twelve batch deep-dives) and consolidated Command Center; the QA lead owns the 152-test suite, 12-scenario matrix, CI/Pages and size gate.
+The read-only ownership map in [`TEAM_ROLES.md`](TEAM_ROLES.md) assigns each member a precise hybrid slice: the lead owns the history/live boundary and submission consistency; the Hadoop specialist owns the unchanged batch HDFS/MapReduce evidence; the PySpark engineer owns the Structured Streaming query, checkpoints and idempotent sink; the NLP/ML scientist owns reused VADER and `term-overlap` LDA inference; the NoSQL specialist owns the historical MongoDB layer; the visualization lead owns the 18-section workspace (six mode-aware + twelve batch deep-dives) and consolidated Command Center; the QA lead owns the 178-test suite, 12-scenario matrix, CI/Pages and size gate.
 
 ## Executive Summary
 
@@ -31,7 +31,7 @@ Two corpora answer two questions. A **6,000-article synthetic benchmark** provid
 
 The stack combines Hadoop-style batch processing, a seven-stage PySpark workflow, Spark MLlib LDA and logistic regression, distributed VADER sentiment, a Snappy Parquet lakehouse, MongoDB and an 18-section Streamlit workspace (six mode-aware + twelve batch deep-dives) with Historical / Live / Combined modes. A genuine RSS collector feeds a separate PySpark Structured Streaming path; the historical results remain authoritative and are never overwritten. Both model-selection tracks run in production: a supervised 3-fold `CrossValidator` and a Stage-4b unsupervised 3-fold LDA cross-validation.
 
-On Reuters the supervised pipeline reaches **0.9257** accuracy and **0.8411** macro-F1 after cross-validation selects `regParam=0.01` (**0.9265** validation F1); the synthetic **1.0000** is a correctness check. LDA held-out log perplexity is **4.9332 ± 0.0058** (synthetic) and **7.2349 ± 0.0306** (Reuters). VADER averages **+0.4543** and **+0.2553** (95% CI **+0.2453 to +0.2665**). Full runtime including Stage 4b is **174.25 s** and **228.39 s**. The hybrid layer adds **521 genuine BBC / NYT / NPR / CBS RSS articles**, processed by Spark Structured Streaming into a separate live Parquet sink with **0 duplicate IDs** and **172** negative-sentiment alerts. The deliverable ships **152 passing tests**, a 38-cell notebook, a 17-slide deck and a 3,110-row Command Center with **100%** LDA-posterior coverage. Against the requirements PDF, the project is rated **100/100** and **Level 5/5 — Capstone/Portfolio** (Appendix B).
+On Reuters the supervised pipeline reaches **0.9257** accuracy and **0.8411** macro-F1 after cross-validation selects `regParam=0.01` (**0.9265** validation F1); the synthetic **1.0000** is a correctness check. LDA held-out log perplexity is **4.9332 ± 0.0058** (synthetic) and **7.2349 ± 0.0306** (Reuters). VADER averages **+0.4543** and **+0.2553** (95% CI **+0.2453 to +0.2665**). Full runtime including Stage 4b is **174.25 s** and **228.39 s**. The hybrid layer adds **521 genuine BBC / NYT / NPR / CBS RSS articles**, processed by Spark Structured Streaming into a separate live Parquet sink with **0 duplicate IDs** and **172** negative-sentiment alerts. The deliverable ships **178 passing tests**, a 38-cell notebook, a 17-slide deck and a 3,110-row Command Center with **100%** LDA-posterior coverage. Against the requirements PDF, the project carries an internal self-assessment of **100/100** and **Level 5/5 — Capstone/Portfolio** (Appendix B), not an official grade.
 
 ## 1. Problem Definition & Scope
 
@@ -42,9 +42,9 @@ Portfolio managers need early warning of regulatory acceleration; compliance off
 3. Can supervised classification and sentiment be evaluated honestly on synthetic and genuine text?
 4. Can non-technical stakeholders filter and trust the results?
 
-The **5Vs** frame the scope: **Volume** (millions of articles; a 2.7M-document target versus 6,000 and 10,712 delivered, plus a 50,000-article scale test); **Velocity** (batch ingestion plus genuine RSS collection and Spark Structured Streaming micro-batches); **Variety** (text, bylines, timestamps, HTML, URLs; an explicit 12-column historical schema and a 16-column live schema); **Veracity** (missing authors, broken markup, duplicate copy, malformed RSS records; null policies, deduplication and deterministic imputation); **Value** (trading, regulatory and editorial decisions).
+The **5Vs** frame the scope: **Volume** (17,233 raw committed rows / 17,058 after deduplication, of which 11,111 are genuine, against a strict 500,000-record ceiling and a measured 50,000-article scale test — the Kaggle All the News reference volumes are not local data); **Velocity** (batch ingestion plus genuine RSS collection and Spark Structured Streaming micro-batches); **Variety** (text, bylines, timestamps, HTML, URLs; an explicit 12-column historical schema and a 16-column live schema); **Veracity** (missing authors, broken markup, duplicate copy, malformed RSS records; null policies, deduplication and deterministic imputation); **Value** (trading, regulatory and editorial decisions).
 
-Excel stops at **1,048,576 rows** and **16,384 columns**, cannot store multi-paragraph text at scale, and has no iterative Bayesian solver. A 5,000-term TF-IDF matrix is sparse and high-dimensional; LDA requires repeated passes over a document-term matrix. The architecture is therefore distributed. Success criteria: a complete raw-to-dashboard run, both CV tracks in production, a genuine live path that cannot corrupt history, artifact-backed reproducibility, a 152-test floor and a filterable Historical / Live / Combined dashboard.
+Excel stops at **1,048,576 rows** and **16,384 columns**, cannot store multi-paragraph text at scale, and has no iterative Bayesian solver. A 5,000-term TF-IDF matrix is sparse and high-dimensional; LDA requires repeated passes over a document-term matrix. The architecture is therefore distributed. Success criteria: a complete raw-to-dashboard run, both CV tracks in production, a genuine live path that cannot corrupt history, artifact-backed reproducibility, a 178-test floor and a filterable Historical / Live / Combined dashboard.
 
 ## 2. Dataset, Provenance & Authenticity
 
@@ -68,6 +68,8 @@ Excel stops at **1,048,576 rows** and **16,384 columns**, cannot store multi-par
 SHA-256 values are the Windows CRLF working-tree hashes; the committed LF-normalized hashes are `14c516c4…34f9f6d1` (Reuters), `6a7ca120…badebe74a` (synthetic) and `9d917d27…e5c29739` (live RSS). The automated guard pins both historical variants and the live snapshot's shape, unique IDs, provenance and publisher coverage, so Windows and Linux checkouts verify identical content.
 
 > **Authenticity.** Only Reuters-21578 and the 521-article live RSS snapshot contain genuine news text. The 6,000-article benchmark and the 50,000-article scale test are synthetic and labelled as such everywhere. No Kaggle file is redistributed.
+
+**Verified Phase 1 counts.** `src/build_unified_corpus.py` audits the three committed CSVs, normalizes them into one schema and removes exact duplicates. Raw rows: **17,233**. Duplicates removed: **175** (53 synthetic + 122 Reuters). Verified unique corpus: **17,058** rows, of which **11,111 are genuine** (10,590 Reuters + 521 live). Cross-source overlap is **zero** for title, URL and content hash. Cap utilization is **3.4116%** of 500,000. No records were added, and no Kaggle/HuffPost data was ingested. Full evidence: `docs/DATASET_AUDIT.md`.
 
 The canonical schema has twelve attributes: `article_id`, `title`, `url`, `author`, `date`, `year`, `month`, `publication`, `category`, `sub_topic`, `content`, `word_count`.
 
@@ -138,7 +140,7 @@ cannot double-count. Full design: `docs/HYBRID_ARCHITECTURE.md`.
 
 ## 4. Pipeline & Spark Usage
 
-The pipeline runs 16 stages: environment check; synthetic generation; MapReduce tokenization (`data/mapreduce_term_counts.tsv`); Spark cleaning, VADER, LDA and Stage 4b CV (`data/processed_parquet/`, `data/pipeline_analytics_summary.json`); the nine-module Hadoop stack (`data/hadoop_ecosystem/`); Reuters ingestion and an identical Spark run (`data/real_news/`); live RSS collection (offline seed by default, `--live` to refresh); Spark Structured Streaming into `data/live/processed_parquet/`; supervised benchmarks (`data/spark_ml_pipeline_metrics.json`); JSD/PSI drift monitoring; MongoDB collections; 14 charts and analytics intelligence; the consolidated Command Center; the 17-slide deck; the DOCX report; and the 152-test suite.
+The pipeline runs 16 stages: environment check; synthetic generation; MapReduce tokenization (`data/mapreduce_term_counts.tsv`); Spark cleaning, VADER, LDA and Stage 4b CV (`data/processed_parquet/`, `data/pipeline_analytics_summary.json`); the nine-module Hadoop stack (`data/hadoop_ecosystem/`); Reuters ingestion and an identical Spark run (`data/real_news/`); live RSS collection (offline seed by default, `--live` to refresh); Spark Structured Streaming into `data/live/processed_parquet/`; supervised benchmarks (`data/spark_ml_pipeline_metrics.json`); JSD/PSI drift monitoring; MongoDB collections; 14 charts and analytics intelligence; the consolidated Command Center; the 17-slide deck; the DOCX report; and the 178-test suite.
 
 Spark applies an explicit `StructType` rather than inferring schema. Cleaning strips HTML, XML entities, URLs and boilerplate; normalizes whitespace; removes English stopwords plus journalistic tokens (“said”, “reuters”, “bloomberg”); imputes missing authors; and derives `year`/`month` partitions. The same code path runs for both corpora, parameterized only by input path and label mode.
 
@@ -209,7 +211,7 @@ Both raw corpora are committed, so grading needs no download. To re-fetch Reuter
 
 | Check | Result | Evidence |
 |---|---|---|
-| Automated tests | **152 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
+| Automated tests | **178 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
 | Hybrid sections | 6 sections × 3 modes, 0 exceptions | `tests/test_hybrid_dashboard.py` |
 | Legacy Streamlit views | 12 views × 2 corpora, 0 exceptions | `docs/DASHBOARD_VERIFICATION.md` |
 | Filters | 12 interactions (including corpus isolation), 0 exceptions | same |
@@ -243,7 +245,7 @@ Both raw corpora are committed, so grading needs no download. To re-fetch Reuter
 
 ## 10. Conclusion
 
-The project delivers a reproducible hybrid big-data news pipeline: genuine Reuters text plus a disclosed synthetic benchmark, a genuine RSS → Spark Structured Streaming live path, Hadoop-style batch and storage, a seven-stage PySpark workflow with LDA and VADER, supervised and unsupervised 3-fold CV in production, Parquet/MongoDB serving, an 18-section Historical / Live / Combined Streamlit workspace (six mode-aware + twelve batch deep-dives) and one consolidated Command Center. Reuters reaches **0.9257** accuracy and **0.8411** macro-F1; LDA log perplexity is **4.9332 ± 0.0058** and **7.2349 ± 0.0306**; sentiment averages **+0.4543** and **+0.2553**. The live path adds **521 genuine articles, 0 duplicate IDs and 172 alerts**, with historical SHA-256 hashes unchanged. The 152-test suite, committed artifacts, 38-cell notebook, 17-slide deck and public dashboards make the work inspectable and defensible. Limitations — synthetic templates, a single-publisher Reuters corpus, a simulated cluster, periodic RSS polling and term-overlap/feed-category live topics — are disclosed with mitigations. The project meets the assignment's team-size, technical, dashboard and deliverable requirements; an evidence-based audit of the requirements PDF rates coverage at **100/100** and maturity at **Level 5/5 — Capstone/Portfolio** (Appendix B).
+The project delivers a reproducible hybrid big-data news pipeline: genuine Reuters text plus a disclosed synthetic benchmark, a genuine RSS → Spark Structured Streaming live path, Hadoop-style batch and storage, a seven-stage PySpark workflow with LDA and VADER, supervised and unsupervised 3-fold CV in production, Parquet/MongoDB serving, an 18-section Historical / Live / Combined Streamlit workspace (six mode-aware + twelve batch deep-dives) and one consolidated Command Center. Reuters reaches **0.9257** accuracy and **0.8411** macro-F1; LDA log perplexity is **4.9332 ± 0.0058** and **7.2349 ± 0.0306**; sentiment averages **+0.4543** and **+0.2553**. The live path adds **521 genuine articles, 0 duplicate IDs and 172 alerts**, with historical SHA-256 hashes unchanged. The 178-test suite, committed artifacts, 38-cell notebook, 17-slide deck and public dashboards make the work inspectable and defensible. Limitations — synthetic templates, a single-publisher Reuters corpus, a simulated cluster, periodic RSS polling and term-overlap/feed-category live topics — are disclosed with mitigations. The project meets the assignment's team-size, technical, dashboard and deliverable requirements; an internal self-assessment against the requirements PDF scores coverage at **100/100** and maturity at **Level 5/5 — Capstone/Portfolio** (Appendix B). These ratings are not an official grade.
 
 ## References
 
@@ -283,8 +285,8 @@ The PDF lists required components but does not define a numeric scale. The weigh
 | Interactive dashboard | 10 | 10/10 | 6 sections × 3 modes + 12 legacy views, filters, KPIs |
 | Dashboard quality checklist | 5 | 5/5 | Title/description, KPIs, filters, findings, model results, mobile |
 | Final deliverables | 15 | 15/15 | Code/notebook, data/attribution, dashboard, report, deck, README |
-| **Total** | **100** | **100/100** | **Level 5/5 — Capstone/Portfolio; 9/9 groups** |
+| **Total** | **100** | **100/100** | **Level 5/5 — Capstone/Portfolio; 9/9 groups (self-assessed)** |
 
-**Scale metrics.** 17,233 committed records (6,000 synthetic + 10,712 Reuters + 521 live), a 3,110-row posterior-joined analytical feed, a measured 50,000-row benchmark at 10,108 rows/s, 152 tests across 18 modules, a 38-cell notebook, a 17-slide deck and four public URLs. Full evidence matrix: `docs/REQUIREMENTS_COMPLIANCE.md`.
+**Scale metrics.** 17,233 committed records (6,000 synthetic + 10,712 Reuters + 521 live), a 3,110-row posterior-joined analytical feed, a measured 50,000-row benchmark at 10,108 rows/s, 178 tests across 19 modules, a 38-cell notebook, a 17-slide deck and four public URLs. Full evidence matrix: `docs/REQUIREMENTS_COMPLIANCE.md`.
 
 *Authored collaboratively by Omar Hani, Mohammed Hossam, Yasmine Mohamed, Shehab Osama, Mohamed Ibrahim, Mohamed Magdi and Mazen Salem — Capstone Fall 2026.*

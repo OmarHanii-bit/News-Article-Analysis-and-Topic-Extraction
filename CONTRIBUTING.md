@@ -24,7 +24,7 @@ blocks). Materialize them first:
 ```bash
 python run_all.py            # full pipeline (idempotent; skips existing stages)
 python run_all.py --force    # force full regeneration
-python tests/run_tests.py    # 152 tests; exits non-zero on any failure
+python tests/run_tests.py    # 178 tests; exits non-zero on any failure
 ```
 
 `tests/run_tests.py` fails if fewer than the historical floor of tests actually

@@ -56,7 +56,7 @@ git clone https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extra
 cd "News-Article-Analysis-and-Topic-Extraction"
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python run_all.py                  # full pipeline, artifacts, dashboards, report, deck, 152 tests
+python run_all.py                  # full pipeline, artifacts, dashboards, report, deck, 178 tests
 streamlit run src/dashboard.py     # interactive dashboard at http://localhost:8501
 ```
 
@@ -112,7 +112,7 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Runtime incl. Stage 4b CV | **174.25 s** synthetic / **228.39 s** Reuters | analytics summaries |
 | Hybrid live sink | **521 rows**, **0 duplicate IDs**, **172 alerts**, restart idempotent at 521 | `data/live/processed_parquet/`, `data/live/live_status.json`, `data/live/alerts.jsonl` |
 | Live topic labels | **521/521 labelled**: 19 `term-overlap` + 502 `feed-category`; **0** `Unassigned`, **0** `Unused topic` | `data/live/processed_parquet/`, `src/streaming_news_pipeline.py` |
-| Automated tests | **152 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
+| Automated tests | **178 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
 | Streamlit verification | 18/18 section × mode (6 sections × 3 modes), 24/24 legacy view × corpus, 12/12 filter interactions, 0 exceptions | `docs/DASHBOARD_VERIFICATION.md` |
 | Deck / notebook | 17 slides, 7 student IDs / 38 cells | `presentation/`, `notebooks/` |
 
@@ -123,7 +123,9 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Check | Status | Evidence |
 |---|:---:|---|
 | Team size 5–7 | ✅ 7 | §1 roster; report; deck |
-| Project Requirements PDF — six technical requirements + dashboard checklist + final deliverables | ✅ 9/9 groups, 100/100, Level 5/5 | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) |
+| Project Requirements PDF — six technical requirements + dashboard checklist + final deliverables | ✅ Self-assessed 9/9 groups, 100/100, Level 5/5 (not an official grade) | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) |
+| Verified dataset counts and 500k cap | ✅ 17,233 raw → 17,058 unique, 11,111 genuine, 3.41% of cap | [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md); `data/unified/corpus_manifest.json` |
+| Kaggle All the News 1.0/2.0 | ✅ Not present locally; no Kaggle data used in any metric | §2; `docs/DATASET_AUDIT.md` §2 |
 | Dataset authenticity and attribution | ✅ | §2 register; provenance JSON; SHA-256 |
 | No Kaggle data redistributed or used in metrics | ✅ | Report §2; optional adapter only |
 | Runnable code / notebook | ✅ | `run_all.py`; 38-cell notebook |
@@ -135,10 +137,10 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Execution Guide | ✅ | `EXECUTION_GUIDE.md` |
 | Changelog | ✅ | `CHANGELOG.md` |
 | GitHub link | ✅ | Repository URL above |
-| Test floor | ✅ 152 | `tests/run_tests.py` (`MIN_EXPECTED_TESTS = 152`) |
+| Test floor | ✅ 178 | `tests/run_tests.py` (`MIN_EXPECTED_TESTS = 178`) |
 | Command Center accuracy (no fake live/streaming, no hard-coded MoM, exact entity counts) | ✅ | Committed snapshot badge; artifact-derived delta; exact `positive`/`neutral`/`negative` counts |
 | Corpus filter on both dashboards | ✅ | Streamlit `🗂️ Corpus`; static `#corpusFilter`; regression test |
-| Folder size under 50 MB | ✅ | **36.65 MB measured** (27.50 MB working tree + 9.15 MB Git object store); no new large binaries |
+| Folder size under 50 MB | ✅ | **38.8 MB measured** (26.1 MB working tree + 12.6 MB Git object store); no new large binaries |
 
 ---
 
@@ -150,7 +152,8 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 4. `docs/DASHBOARD_VERIFICATION.md` — 18 section × mode runs, 24 legacy-view runs, 12 interaction checks and screenshots.
 5. `EXECUTION_GUIDE.md` — every command, artifact and troubleshooting note.
 6. `TEAM_ROLES.md` — read-only ownership map for all seven members.
-7. `docs/REQUIREMENTS_COMPLIANCE.md` — 9/9 requirement groups, 100/100 weighted coverage and the Level 5/5 scale rating.
-7. `dashboard/command_center.html` — the flagship offline dashboard.
+7. `docs/REQUIREMENTS_COMPLIANCE.md` — self-assessed 9/9 requirement groups, 100/100 weighted coverage and the Level 5/5 scale rating (not an official grade).
+8. `docs/DATASET_AUDIT.md` — verified local dataset inventory, deduplication, provenance and 500,000-record cap evidence.
+9. `dashboard/command_center.html` — the flagship offline dashboard.
 
 *Prepared by Omar Hani, Mohammed Hossam, Yasmine Mohamed, Shehab Osama, Mohamed Ibrahim, Mohamed Magdi and Mazen Salem — Capstone Fall 2026.*
