@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T10:20:20+00:00",
+  "generated_at": "2026-12-07T10:25:50+00:00",
   "project": "News Article Analysis and Topic Extraction",
   "phase": "Phase 1 — dataset audit, normalization, deduplication and cap validation",
   "max_records": 500000,
@@ -429,5 +429,10 @@
     "provenance",
     "source_file",
     "original_article_id"
-  ]
+  ],
+  "performance": {
+    "wall_seconds": 23.102,
+    "rows_per_second": 738.4,
+    "measurement": "Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1."
+  }
 }

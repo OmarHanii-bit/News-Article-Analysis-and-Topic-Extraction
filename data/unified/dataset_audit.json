@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T10:20:20+00:00",
+  "generated_at": "2026-12-07T10:25:50+00:00",
   "sources": {
     "synthetic": {
       "source_name": "synthetic",
@@ -382,6 +382,11 @@
       "."
     ],
     "note": "No Kaggle All the News 1.0/2.0 file was found in the repository. Published reference volumes are not local record counts."
+  },
+  "performance": {
+    "wall_seconds": 23.102,
+    "rows_per_second": 738.4,
+    "measurement": "Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1."
   },
   "limitations": [
     "Kaggle All the News 1.0/2.0 are not present in the repository; the published ~204k/~2.69M volumes are reference figures, not local counts.",

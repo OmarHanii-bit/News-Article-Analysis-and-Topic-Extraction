@@ -51,6 +51,7 @@ import json
 import math
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -776,6 +777,12 @@ def write_quality_report(
         "The 500,000 limit is a strict ceiling, not a target. No records were added "
         "to approach it.",
         "",
+        "## Performance",
+        "",
+        f"- Wall time: **{manifest['performance']['wall_seconds']} s**",
+        f"- Throughput: **{manifest['performance']['rows_per_second']:,} rows/s**",
+        f"- Measurement note: {manifest['performance']['measurement']}",
+        "",
         "## All the News discovery",
         "",
         f"- Available locally: **{manifest['all_the_news_discovery']['available']}**",
@@ -809,6 +816,7 @@ def build(
     aggressive_content: bool = False,
 ) -> dict[str, Any]:
     """Run the Phase 1 audit and write the manifest/report/Parquet."""
+    started = time.perf_counter()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -859,6 +867,18 @@ def build(
     manifest["missing_sources"] = missing_sources
     manifest["unified_columns"] = UNIFIED_COLUMNS
 
+    elapsed = time.perf_counter() - started
+    manifest["performance"] = {
+        "wall_seconds": round(elapsed, 3),
+        "rows_per_second": round(len(capped) / elapsed, 1) if elapsed > 0 else None,
+        "measurement": (
+            "Single-process pandas run on the committed CSVs, including CSV read, "
+            "normalization, deduplication, cap validation and Parquet write. Peak "
+            "working set is measured externally and recorded in "
+            "docs/DATASET_AUDIT.md; Spark is not used in Phase 1."
+        ),
+    }
+
     (output_dir / "corpus_manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -872,6 +892,7 @@ def build(
                 "unified": manifest["unified"],
                 "cap": cap_report,
                 "all_the_news_discovery": all_the_news,
+                "performance": manifest["performance"],
                 "limitations": manifest["limitations"],
             },
             indent=2,

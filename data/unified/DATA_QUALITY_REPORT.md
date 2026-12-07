@@ -1,6 +1,6 @@
 # Dataset Audit & Data Quality Report
 
-Generated: 2026-12-07T10:20:20+00:00
+Generated: 2026-12-07T10:25:50+00:00
 
 This report is produced by `src/build_unified_corpus.py`. It describes only the datasets actually present in the repository. Kaggle All the News 1.0/2.0 were **not** found locally, and no external corpus was downloaded for this phase.
 
@@ -53,6 +53,12 @@ This report is produced by `src/build_unified_corpus.py`. It describes only the 
 - Selection method: none (corpus already within cap)
 
 The 500,000 limit is a strict ceiling, not a target. No records were added to approach it.
+
+## Performance
+
+- Wall time: **23.102 s**
+- Throughput: **738.4 rows/s**
+- Measurement note: Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1.
 
 ## All the News discovery
 
