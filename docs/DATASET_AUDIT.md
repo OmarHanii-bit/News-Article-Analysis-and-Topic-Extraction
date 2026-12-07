@@ -134,8 +134,8 @@ Measured on the project host (Windows, Python 3.13, pandas 2.3, single process, 
 
 | Metric | Value | Method |
 |---|---:|---|
-| Wall time | **23.2 s** internal / **26.7 s** external | `time.perf_counter()` in the manifest; stopwatch around the process |
-| Throughput | **735.4 rows/s** | 17,058 rows / internal wall time |
+| Wall time | **23.1 s** internal / **26.7 s** external | `time.perf_counter()` in the manifest; stopwatch around the process |
+| Throughput | **738.4 rows/s** | 17,058 rows / internal wall time |
 | Peak working set | **~305 MB** | Process RSS sampled every 100 ms |
 
 This phase uses pandas deliberately: it audits and normalizes 17k records, where a Spark
