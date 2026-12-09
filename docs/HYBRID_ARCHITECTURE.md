@@ -174,7 +174,7 @@ Run the complete gate with:
 python tests/run_tests.py
 ```
 
-Expected: **178/178 tests**, 0 failures, 0 errors, 0 skipped.
+Expected: **228/228 tests**, 0 failures, 0 errors, 0 skipped.
 
 ## 10. Attribution and limitations
 

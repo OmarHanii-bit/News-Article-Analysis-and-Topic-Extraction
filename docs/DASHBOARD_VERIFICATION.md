@@ -9,62 +9,76 @@ used.
 `http://localhost:8505`.
 
 This document records the dashboard demonstration requested in the compliance
-review. It covers the six hybrid sections, all three data modes, the twelve
-retained batch deep-dives, the main filters, the live monitoring controls and
-the one real bug the exercise found.
+review. It covers the ten main sections, all three data modes, the eighteen
+preserved views, the main filters, the live monitoring controls and the one
+real bug the exercise found.
 
 ---
 
-## 1. Hybrid section × data-mode matrix
+## 1. Main-section × data-mode matrix
 
-Each cell is a fresh `AppTest` run: set the sidebar **Data Mode**, set the
-sidebar navigation section, then assert that the script produced no exception.
-**18 / 18 combinations passed with 0 exceptions.**
+Each cell is a fresh `AppTest` run: set the sidebar **Data Mode**, select the
+main **Workspace Section**, then assert that the script produced no exception.
+Sections with more than one view also expose a **Section View** selector.
+**30 / 30 combinations passed with 0 exceptions.**
 
-| Primary section | Historical | Live | Combined |
+| Main section | Historical | Live | Combined |
 |---|:---:|:---:|:---:|
 | Overview | ✅ | ✅ | ✅ |
 | News Explorer | ✅ | ✅ | ✅ |
-| Topic Analysis | ✅ | ✅ | ✅ |
+| Topic Intelligence | ✅ | ✅ | ✅ |
 | Sentiment Analysis | ✅ | ✅ | ✅ |
+| News Trends | ✅ | ✅ | ✅ |
+| Source Intelligence | ✅ | ✅ | ✅ |
+| Dataset & Growth | ✅ | ✅ | ✅ |
 | Model Performance | ✅ | ✅ | ✅ |
+| Data Quality | ✅ | ✅ | ✅ |
 | Live Monitoring | ✅ | ✅ | ✅ |
 
 The committed regression tests are
-`tests/test_hybrid_dashboard.py::TestSixSections` and
-`TestDataModes`. They also assert the authoritative default-corpus counts:
-Historical = **10,712 Reuters**, Live = **521**, Combined = **11,233**, with
-disjoint `article_id` sets and no double counting. The synthetic corpus gives
-**6,000 / 521 / 6,521**. The 3,110-row Command Center sample is a separate
-static artifact, not the Historical mode.
+`tests/test_hybrid_dashboard.py::TestSixSections`,
+`TestDatasetSections` and `TestDataModes`. They also assert the authoritative
+default-corpus counts: Historical = **10,712 Reuters**, Live = **521**,
+Combined = **11,233**, with disjoint `article_id` sets and no double counting.
+The synthetic corpus gives **6,000 / 521 / 6,521**. The 3,110-row Command
+Center sample is a separate static artifact, not the Historical mode.
 
 ---
 
-## 2. Legacy batch deep-dive × corpus matrix
+## 2. Preserved-view matrix
 
-Each cell is a fresh `AppTest` run: set the sidebar corpus, set the navigation
-view, then assert that the script produced no exception.
-**24 / 24 combinations passed with 0 exceptions.**
+The 18 previous views remain reachable through the main sections and their
+**Section View** selectors, alongside the two new sections. Each view is
+rendered fresh and checked for exceptions. **20 / 20 views passed with 0
+exceptions.**
 
-| Batch deep-dive | Real Reuters-21578 (10,712) | Synthetic benchmark (6,000) |
-|---|:---:|:---:|
-| Intelligence Command Center | ✅ | ✅ |
-| Executive Overview | ✅ | ✅ |
-| Topic Modeling & Keywords | ✅ | ✅ |
-| Publisher Editorial Analysis | ✅ | ✅ |
-| Temporal Trajectory | ✅ | ✅ |
-| Analytics Intelligence | ✅ | ✅ |
-| Article Explorer | ✅ | ✅ |
-| Hadoop Ecosystem Stack | ✅ | ✅ |
-| Architecture & 7-Member Team | ✅ | ✅ |
-| Supervised ML & Drift Monitoring | ✅ | ✅ |
-| Cross-Corpus Benchmark | ✅ | ✅ |
-| Insights & What Next | ✅ | ✅ |
+| Main section | Preserved view |
+|---|---|
+| Overview | Overview |
+| Overview | Executive Overview |
+| Overview | Architecture & 7-Member Team |
+| Overview | Insights & What Next |
+| News Explorer | News Explorer |
+| News Explorer | Article Explorer |
+| Topic Intelligence | Topic Analysis |
+| Topic Intelligence | Topic Modeling & Keywords |
+| Topic Intelligence | Intelligence Command Center |
+| Sentiment Analysis | Sentiment Analysis |
+| News Trends | Temporal Trajectory |
+| News Trends | Analytics Intelligence |
+| Source Intelligence | Publisher Editorial Analysis |
+| Source Intelligence | Cross-Corpus Benchmark |
+| Dataset & Growth | Dataset & Growth |
+| Dataset & Growth | Hadoop Ecosystem Stack |
+| Model Performance | Model Performance |
+| Model Performance | Supervised ML & Drift Monitoring |
+| Data Quality | Data Quality |
+| Live Monitoring | Live Monitoring |
 
 The committed regression test
 `tests/test_dashboard.py::TestStreamlitApplication::test_app_renders_all_views_and_filters_without_exception`
-renders the six sections plus all twelve deep-dives and exercises the topic
-selector and Article Explorer filters.
+renders every main section and preserved view, and exercises the topic selector
+and Article Explorer filters.
 
 ---
 
@@ -156,7 +170,7 @@ dashboard test.
 ## 7. How to reproduce
 
 ```bash
-# 1) Committed regression tests: hybrid matrix + legacy views + filters
+# 1) Committed regression tests: main-section matrix + preserved views + filters
 python -m unittest tests.test_hybrid_dashboard -v
 python -m unittest tests.test_dashboard.TestStreamlitApplication -v
 
@@ -182,8 +196,10 @@ redirect to the consolidated Command Center.
   not rasterize Plotly canvases. The browser screenshots cover visual rendering.
 - The live browser check was run against the local app, not Streamlit Community
   Cloud. The public GitHub Pages pages are static and were checked separately.
-- The synthetic corpus is used for the fastest full legacy-matrix run; both
-  corpora are covered in the 24-combination matrix.
+- The synthetic corpus is used for the fastest full preserved-view run; both
+  corpora remain available under Historical mode.
+- The 30 main-section × mode combinations are the committed regression floor;
+  the preserved-view pass is a separate 20-view check (18 legacy + 2 new).
 - Live RSS is periodically collected, not a continuous event stream. Dashboard
   auto-refresh is a display feature, not an ingestion trigger.
 - Mobile responsiveness is verified structurally (viewport + 900/640 px

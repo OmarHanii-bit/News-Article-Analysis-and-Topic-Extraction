@@ -288,12 +288,24 @@ def main():
     ], "Structured Streaming Pipeline")
     if not success: return
 
+    # Step 7b: Unified 3-Layer Corpus Audit & Parquet Build
+    print_step("7b", "Unified Three-Layer Corpus Audit, Deduplication & Cap Check")
+    success = run_command(
+        [sys.executable, "src/build_unified_corpus.py", "--output-dir", "data/unified"],
+        "Unified Corpus Audit")
+    if not success: return
+
     # Step 8: Supervised benchmarks (Reuters scikit-learn + Spark MLlib Pipeline)
     print_step(8, "Supervised Benchmarks (Reuters-21578 | Spark MLlib Pipeline)")
     success = run_command(
         [sys.executable, "src/supervised_classifier.py", "--all"],
         "Supervised & Spark MLlib Benchmarks")
     if not success: return
+    if "--run-phase2" in sys.argv or not os.path.exists("data/phase2_evaluation.json"):
+        success = run_command(
+            [sys.executable, "src/phase2_leakage_eval.py"],
+            "Phase 2 Leakage-Safe Evaluation & Model Evidence SHAP")
+        if not success: return
 
     # Step 9: Automated Topic Drift & Concept Drift Monitoring (MLOps)
     print_step(9, "Automated MLOps Topic Drift & Statistical Stability Monitoring")
@@ -332,7 +344,7 @@ def main():
     if not success: return
 
     # Step 15: Automated Tests (Final verification gate after all artifacts exist)
-    print_step(15, "Automated Test Suite Verification (178 Tests Across 19 Modules)")
+    print_step(15, "Automated Test Suite Verification (228 Tests Across 22 Modules)")
     if os.path.exists("tests/run_tests.py"):
         success = run_command([sys.executable, "tests/run_tests.py"], "Test Suite")
         if not success: return

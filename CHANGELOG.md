@@ -7,6 +7,36 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **Model Evidence, Exact Spark Linear SHAP, Three-Layer Dataset Audit & Cloudflare Tunnel (2026-12-09):**
+  - Extended `src/phase2_leakage_eval.py` with `compute_model_evidence()` generating **Validation Comparison** (5 models on identical `StratifiedGroupKFold` CV + untouched Reuters test: Spark MLlib LR, Scikit-learn LR, SGD Modified Huber, Multinomial NB, Majority Baseline), **Final Test Performance** (`0.9765` OvR ROC-AUC, `0.3186` Log-Loss, `1,749` correct / `138` misclassified), **Global Feature Importance** via exact Interventional Linear SHAP (`max additivity error = 2.13e-14`; **99.51%** Lexical Tokens TF-IDF vs **0.39%** Derived Date Control), **Length & Vocabulary Signal** (`Q1–Q4` word-count quartiles), **6 Local SHAP article tornado examples**, **Calibration Buckets**, and **Selected Hyperparameters + Time-Shift / Derived-Year Non-Leakage Checks**.
+  - Updated `src/dashboard.py` (`Model Performance`, `Dataset & Growth`), fixed all 53 deprecated `use_container_width=True` calls to `width="stretch"`, and updated Cell 24/25/37 of the executed Jupyter notebook (`notebooks/News_Article_Analysis_Pipeline.ipynb`).
+  - Added Three-Layer (`Layer A` raw / `Layer B` cleaned / `Layer C` analytical, plus `--no-cap`) tracking to `src/build_unified_corpus.py`.
+  - Added `scripts/start_cloudflare_tunnel.py` (`--check`, loopback Quick HTTPS Tunnel `trycloudflare.com`, or Named Tunnel via `CLOUDFLARE_TUNNEL_TOKEN`) + 6 unit tests in `tests/test_cloudflare_tunnel.py` and 1 Model Evidence / SHAP test in `tests/test_phase2_evaluation.py` (raising the automated test floor to **228 tests across 22 modules**).
+
+### Earlier Additions
+- **Phase 2 leakage-safe evaluation, 10-section dashboard and verified growth analytics
+  (2026-12-07):** new `src/phase2_leakage_eval.py` builds leak groups from content hash,
+  normalized title and canonical URL, splits whole groups with `StratifiedGroupKFold`
+  (seed 42), fits the Spark pipeline and `regParam` CV on the training split only, and
+  scores the untouched test split once. Reuters-21578 reaches **0.9269 accuracy /
+  0.8356 macro-F1 / 0.9262 weighted-F1** on **1,887** test rows (7,547 train, 17 classes,
+  0 groups crossing, zero overlap on all four channels). The synthetic benchmark is
+  recorded as **`not_evaluable`** because 5,947 template rows collapse to 610 groups and
+  Business/Politics are absent from test; no synthetic score is published. Evidence:
+  `data/phase2_evaluation.json`, `data/phase2_split_manifest.json`,
+  `docs/PHASE2_EVALUATION.md` and 25 tests in `tests/test_phase2_evaluation.py`.
+- **Dataset & Growth and Data Quality sections:** the Streamlit workspace now exposes
+  exactly **10 main sections** (Overview, News Explorer, Topic Intelligence, Sentiment
+  Analysis, News Trends, Source Intelligence, Dataset & Growth, Model Performance, Data
+  Quality, Live Monitoring). A **Section View** selector preserves all **18 legacy views**
+  (20 views total). Growth uses genuine live publication vs ingestion clocks, month-over-
+  month change, trailing Z-scores on counts only, source activity and publication→ingestion
+  lag; no Z-score is applied to raw text or categories. Data Quality exposes missing-value,
+  deduplication, cross-source overlap, text-integrity, SHA-256 and reproduction evidence.
+  `src/growth_analytics.py` carries the reusable calculations; 17 tests cover them.
+- **Submission refresh:** README, report/DOCX, 17-slide deck, notebook appendix and
+  compliance/verification docs now state the Phase 2 headline metrics, the 10-section
+  navigation, the verified 17,058-record corpus and the **228-test** floor.
 - **Phase 0/1 dataset audit, normalization, deduplication and cap validation (2026-12-07):**
   new `src/build_unified_corpus.py` audits only the corpora actually present, normalizes
   them into one transparent schema, removes exact duplicates, verifies cross-source

@@ -31,13 +31,13 @@ Student IDs appear only in this manifest, `README.md`, `PROJECT_REPORT.md/.docx`
 |---|---|---|---|
 | 1 | Runnable source code or Jupyter Notebook | `src/` (pipeline, Hadoop stack, Spark ML, MongoDB, live collector, Structured Streaming, dashboards); `run_all.py`; `notebooks/News_Article_Analysis_Pipeline.ipynb` | `python run_all.py`; open the executed **38-cell** notebook (16 code, 22 Markdown) |
 | 2 | Dataset or working link with attribution | `data/raw_news_articles.csv` (synthetic, 6,000); `data/real_news/raw_news_articles_real.csv` (genuine Reuters-21578, 10,712); `data/real_news/provenance.json`; `data/real_news/live_rss_articles.csv` (521 genuine RSS); `data/real_news/live_rss_provenance.json`; README dataset register | SHA-256 hashes and NLTK/UCI/Kaggle links in report §2 and README |
-| 3 | Working interactive dashboard | `src/dashboard.py` (six mode-aware sections × Historical/Live/Combined, plus 12 legacy deep-dives); `dashboard/command_center.html`; `dashboard/interactive_dashboard.html` and `interactive_dashboard_real.html` (redirects) | `streamlit run src/dashboard.py`; four public URLs in §4 |
+| 3 | Working interactive dashboard | `src/dashboard.py` (10 main sections × Historical/Live/Combined, 18 legacy views preserved, 20 total); `dashboard/command_center.html`; `dashboard/interactive_dashboard.html` and `interactive_dashboard_real.html` (redirects) | `streamlit run src/dashboard.py`; four public URLs in §4 |
 | 4 | Concise report (problem, dataset, methodology, Spark, results, dashboard, conclusion) | `PROJECT_REPORT.md` / `PROJECT_REPORT.docx` | Ten sections, ~3,000 words, ten DOCX tables, three figures; every metric cites an artifact |
 | 5 | Presentation/demo + README + runbook + changelog + GitHub link | `presentation/News_Article_Analysis_Presentation.pptx`; `README.md`; `EXECUTION_GUIDE.md`; `CHANGELOG.md`; repository URL | **17 slides**, 7 student IDs, speaker notes and Q&A; copy-paste runbook |
 
 ### Dataset authenticity statement
 
-Only the **Reuters-21578** corpus and the **521-article live RSS snapshot** contain genuine news text. The 6,000-article benchmark and the 50,000-article scale test are **synthetic** and labelled as such in every chart, dashboard, slide and table. No Kaggle file is redistributed; Kaggle's *All the News* is cited only as the 12-column schema reference. Reuters-21578 is copyright Reuters Ltd. and used for research purposes only. RSS rows retain publisher copyright and link to the original article.
+Only the **Reuters-21578** corpus and the **521-article live RSS snapshot** contain genuine news text. The synthetic benchmark (6,000 raw rows, 5,947 unique) and the 50,000-article scale test are **synthetic** and labelled as such in every chart, dashboard, slide and table. No Kaggle file is redistributed; Kaggle's *All the News* is cited only as the 12-column schema reference. Reuters-21578 is copyright Reuters Ltd. and used for research purposes only. RSS rows retain publisher copyright and link to the original article.
 
 | Corpus | Records | SHA-256 | Attribution |
 |---|---:|---|---|
@@ -56,7 +56,8 @@ git clone https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extra
 cd "News-Article-Analysis-and-Topic-Extraction"
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python run_all.py                  # full pipeline, artifacts, dashboards, report, deck, 178 tests
+python run_all.py                  # full pipeline, artifacts, dashboards, report, deck, 228 tests
+python scripts/start_cloudflare_tunnel.py  # expose live Streamlit over public HTTPS (Cloudflare Tunnel)
 streamlit run src/dashboard.py     # interactive dashboard at http://localhost:8501
 ```
 
@@ -105,15 +106,17 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 
 | Claim | Value | Artifact |
 |---|---|---|
-| Supervised CV, Reuters | validation F1 **0.9265** (`regParam=0.01`); hold-out accuracy **0.9257**, macro-F1 **0.8411**, weighted-F1 **0.9250** | `data/spark_ml_pipeline_metrics.json` |
+| Supervised CV, Reuters (historical row-level harness) | validation F1 **0.9265** (`regParam=0.01`); hold-out accuracy **0.9257**, macro-F1 **0.8411**, weighted-F1 **0.9250** | `data/spark_ml_pipeline_metrics.json` |
+| **Phase 2 leakage-safe Reuters (authoritative) + Model Evidence** | **0.9269 accuracy**, **0.8356 macro-F1**, **0.9262 weighted-F1**, **0.9765 OvR ROC-AUC**, **0.3186 log-loss** on **1,887** group-disjoint test rows; exact Linear SHAP (**99.51%** lexical tokens, max additivity error **2.13e-14**); 5-model validation comparison; length & time-shift checks | `data/phase2_evaluation.json`, `data/phase2_split_manifest.json`, `docs/PHASE2_EVALUATION.md` |
+| Phase 2 synthetic | **`not_evaluable`** (610 template groups; Business/Politics absent from test) | same |
 | Supervised CV, synthetic | **1.0000** (pipeline-correctness check, not generalization) | same |
 | LDA held-out log perplexity | synthetic **4.9332 ± 0.0058**; Reuters **7.2349 ± 0.0306** | `data/pipeline_analytics_summary.json`, `data/real_news/pipeline_analytics_summary.json` |
 | VADER mean sentiment | synthetic **+0.4543**; Reuters **+0.2553** (95% CI **+0.2453 to +0.2665**); live RSS **−0.1058** (95% CI **−0.1528 to −0.0573**) | analytics summaries, `data/real_news/live_rss_sentiment.json` |
 | Runtime incl. Stage 4b CV | **174.25 s** synthetic / **228.39 s** Reuters | analytics summaries |
 | Hybrid live sink | **521 rows**, **0 duplicate IDs**, **172 alerts**, restart idempotent at 521 | `data/live/processed_parquet/`, `data/live/live_status.json`, `data/live/alerts.jsonl` |
 | Live topic labels | **521/521 labelled**: 19 `term-overlap` + 502 `feed-category`; **0** `Unassigned`, **0** `Unused topic` | `data/live/processed_parquet/`, `src/streaming_news_pipeline.py` |
-| Automated tests | **178 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
-| Streamlit verification | 18/18 section × mode (6 sections × 3 modes), 24/24 legacy view × corpus, 12/12 filter interactions, 0 exceptions | `docs/DASHBOARD_VERIFICATION.md` |
+| Automated tests | **228 passed**, 0 skipped/failures/errors | `tests/run_tests.py` |
+| Streamlit verification | 30/30 main-section × mode (10 sections × 3 modes), 20/20 views, 12/12 filter interactions, 0 exceptions | `docs/DASHBOARD_VERIFICATION.md` |
 | Deck / notebook | 17 slides, 7 student IDs / 38 cells | `presentation/`, `notebooks/` |
 
 ---
@@ -124,12 +127,12 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 |---|:---:|---|
 | Team size 5–7 | ✅ 7 | §1 roster; report; deck |
 | Project Requirements PDF — six technical requirements + dashboard checklist + final deliverables | ✅ Self-assessed 9/9 groups, 100/100, Level 5/5 (not an official grade) | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) |
-| Verified dataset counts and 500k cap | ✅ 17,233 raw → 17,058 unique, 11,111 genuine, 3.41% of cap | [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md); `data/unified/corpus_manifest.json` |
+| Verified dataset counts (Three-Layer) and 500k cap | ✅ Layer A 17,233 raw → Layer B 17,058 unique (`--no-cap` supported) → Layer C 3.41% of 500k cap | [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md); `data/unified/corpus_manifest.json` |
 | Kaggle All the News 1.0/2.0 | ✅ Not present locally; no Kaggle data used in any metric | §2; `docs/DATASET_AUDIT.md` §2 |
 | Dataset authenticity and attribution | ✅ | §2 register; provenance JSON; SHA-256 |
 | No Kaggle data redistributed or used in metrics | ✅ | Report §2; optional adapter only |
 | Runnable code / notebook | ✅ | `run_all.py`; 38-cell notebook |
-| Working interactive dashboard | ✅ | 18-section Streamlit workspace (6 mode-aware + 12 batch deep-dives) + one consolidated offline HTML page + two redirects; §4 URLs |
+| Working interactive dashboard | ✅ | 10-section Streamlit workspace (18 legacy views preserved, 20 total) + one consolidated offline HTML page + two redirects; §4 URLs |
 | Genuine live path, additive only | ✅ | 521-row RSS → JSONL → Spark Structured Streaming → separate live Parquet; historical SHA-256 unchanged; 0 duplicate IDs |
 | Concise report covers all required sections | ✅ | `PROJECT_REPORT.md` / `.docx` (Sections 1–10) |
 | Presentation and demo | ✅ | 17-slide deck; 5-minute demo script in report §7 |
@@ -137,7 +140,7 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 | Execution Guide | ✅ | `EXECUTION_GUIDE.md` |
 | Changelog | ✅ | `CHANGELOG.md` |
 | GitHub link | ✅ | Repository URL above |
-| Test floor | ✅ 178 | `tests/run_tests.py` (`MIN_EXPECTED_TESTS = 178`) |
+| Test floor | ✅ 228 | `tests/run_tests.py` (`MIN_EXPECTED_TESTS = 228`) |
 | Command Center accuracy (no fake live/streaming, no hard-coded MoM, exact entity counts) | ✅ | Committed snapshot badge; artifact-derived delta; exact `positive`/`neutral`/`negative` counts |
 | Corpus filter on both dashboards | ✅ | Streamlit `🗂️ Corpus`; static `#corpusFilter`; regression test |
 | Folder size under 50 MB | ✅ | **38.8 MB measured** (26.1 MB working tree + 12.6 MB Git object store); no new large binaries |
@@ -149,7 +152,7 @@ The live snapshot produces **19 `term-overlap`** and **502 `feed-category`** lab
 1. `README.md` — quick start, repository map, evidence summary.
 2. `PROJECT_REPORT.md` — the concise graded report.
 3. `docs/HYBRID_ARCHITECTURE.md` — historical + live design, dedup/checkpoint contract, 12-scenario verification matrix.
-4. `docs/DASHBOARD_VERIFICATION.md` — 18 section × mode runs, 24 legacy-view runs, 12 interaction checks and screenshots.
+4. `docs/DASHBOARD_VERIFICATION.md` — 30 main-section × mode runs, 20-view checks, 12 interaction checks and screenshots.
 5. `EXECUTION_GUIDE.md` — every command, artifact and troubleshooting note.
 6. `TEAM_ROLES.md` — read-only ownership map for all seven members.
 7. `docs/REQUIREMENTS_COMPLIANCE.md` — self-assessed 9/9 requirement groups, 100/100 weighted coverage and the Level 5/5 scale rating (not an official grade).

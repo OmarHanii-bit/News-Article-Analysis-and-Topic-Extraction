@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-09T15:35:40+00:00",
+  "seed": 42,
+  "test_size": 0.2,
+  "corpora": {
+    "reuters": {
+      "corpus": "reuters",
+      "evaluation_status": "evaluated",
+      "seed": 42,
+      "test_size": 0.2,
+      "train_rows": 7547,
+      "test_rows": 1887,
+      "group_count": 9044,
+      "groups_crossing_split": 0,
+      "train_id_sha256": "d710adf7d91b8f8c6c9231523038b81bf00fd904c96732e525714ad658b89404",
+      "test_id_sha256": "ddea2322a84ae3ad377f7235a8bf47c61281df7a6bc454810f5cc2f8c9123d7f",
+      "leakage": {
+        "article_id_overlap": 0,
+        "content_hash_overlap": 0,
+        "normalized_title_overlap": 0,
+        "canonical_url_overlap": 0,
+        "train_rows": 7547,
+        "test_rows": 1887,
+        "assertion": "zero overlap required on all four channels"
+      }
+    },
+    "synthetic": {
+      "corpus": "synthetic",
+      "evaluation_status": "not_evaluable",
+      "seed": 42,
+      "test_size": 0.2,
+      "train_rows": 4658,
+      "test_rows": 1289,
+      "group_count": 610,
+      "groups_crossing_split": 0,
+      "classes_absent_from_test": [
+        "Business",
+        "Politics"
+      ],
+      "classes_absent_from_train": [],
+      "train_id_sha256": "f264dec10fd75097014c449c93c5d4bee2bb7670e0fdaed4416add585ec6bd9c",
+      "test_id_sha256": "dbcac746c34837f8334980d078f8ce1418b7deded9560e8ca06ac625e211df1b",
+      "leakage": {
+        "article_id_overlap": 0,
+        "content_hash_overlap": 0,
+        "normalized_title_overlap": 0,
+        "canonical_url_overlap": 0,
+        "train_rows": 4658,
+        "test_rows": 1289,
+        "assertion": "zero overlap required on all four channels"
+      }
+    }
+  }
+}

@@ -38,6 +38,25 @@ except ImportError:  # pragma: no cover - Streamlit does not add src/ to sys.pat
     )
 
 try:
+    from src.growth_analytics import (
+        dataset_kpis,
+        growth_table,
+        latest_momentum,
+        monthly_counts,
+        publication_ingestion_lag,
+        source_activity,
+    )
+except ImportError:  # pragma: no cover
+    from growth_analytics import (
+        dataset_kpis,
+        growth_table,
+        latest_momentum,
+        monthly_counts,
+        publication_ingestion_lag,
+        source_activity,
+    )
+
+try:
     from src.build_command_center import (
         build_payload as build_cc_payload,
         brief_summary,
@@ -1843,7 +1862,7 @@ def render_mode_overview(summary, frame, mode, corpus_label):
                 labels={"month_period": "Month", "articles": "Articles",
                         "data_source": "Source"},
             )
-            st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+            st.plotly_chart(style_plotly(fig, height=340), width="stretch")
     with right:
         st.subheader("Topic mix")
         topic_counts = frame["topic_label"].value_counts().head(10).reset_index()
@@ -1854,7 +1873,7 @@ def render_mode_overview(summary, frame, mode, corpus_label):
             labels={"articles": "Articles", "topic_label": ""},
         )
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=340), width="stretch")
 
     left, right = st.columns(2)
     with left:
@@ -1866,7 +1885,7 @@ def render_mode_overview(summary, frame, mode, corpus_label):
             labels={"sentiment_polarity": "VADER compound", "sentiment_label": "Sentiment"},
         )
         fig.update_layout(barmode="overlay", legend_title_text="")
-        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=320), width="stretch")
     with right:
         st.subheader("Publisher mix")
         pub_counts = frame["publication"].value_counts().head(12).reset_index()
@@ -1877,14 +1896,14 @@ def render_mode_overview(summary, frame, mode, corpus_label):
             labels={"articles": "Articles", "publication": ""},
         )
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=320), width="stretch")
 
     st.subheader("Latest articles")
     latest = frame.sort_values("date_dt", ascending=False).head(12)
     display = latest[["title", "date", "publication", "topic_label",
                       "sentiment_label", "data_source"]].copy()
     display.columns = ["Title", "Date", "Publisher", "Topic", "Sentiment", "Source"]
-    st.dataframe(display, use_container_width=True, hide_index=True)
+    st.dataframe(display, width="stretch", hide_index=True)
 
 
 def render_news_explorer(frame, mode):
@@ -1983,7 +2002,7 @@ def render_news_explorer(frame, mode):
                      "sentiment_label", "topic_confidence", "data_source"]].copy()
     table.columns = ["Title", "Date", "Publisher", "Topic", "Sentiment",
                      "Topic confidence", "Source"]
-    st.dataframe(table, use_container_width=True, hide_index=True)
+    st.dataframe(table, width="stretch", hide_index=True)
 
     st.subheader("Article inspector")
     choices = filtered.sort_values("date_dt", ascending=False).head(250)
@@ -2062,7 +2081,7 @@ def render_topic_analysis(summary, frame, mode):
                      orientation="h", color="articles", color_continuous_scale="Teal",
                      labels={"articles": "Articles", "topic_label": ""})
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=380), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
     with right:
         st.subheader("Share of corpus")
         share = counts.head(8).reset_index()
@@ -2070,7 +2089,7 @@ def render_topic_analysis(summary, frame, mode):
         fig = px.pie(share, names="topic_label", values="articles", hole=0.48,
                      color_discrete_sequence=TOPIC_PALETTE)
         fig.update_traces(textposition="inside", textinfo="percent+label")
-        st.plotly_chart(style_plotly(fig, height=380), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
 
     left, right = st.columns(2)
     with left:
@@ -2081,7 +2100,7 @@ def render_topic_analysis(summary, frame, mode):
                      color_continuous_scale="RdYlGn", range_color=[-1, 1],
                      labels={"sentiment_polarity": "Mean compound", "topic_label": ""})
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=360), width="stretch")
     with right:
         st.subheader("Mean confidence by topic")
         conf = frame.groupby("topic_label")["topic_confidence"].mean().sort_values()
@@ -2090,7 +2109,7 @@ def render_topic_analysis(summary, frame, mode):
                      color_continuous_scale="Bluyl",
                      labels={"topic_confidence": "Mean confidence", "topic_label": ""})
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=360), width="stretch")
 
     st.subheader("Topic trajectory")
     trend = (
@@ -2105,7 +2124,7 @@ def render_topic_analysis(summary, frame, mode):
                       color_discrete_sequence=TOPIC_PALETTE,
                       labels={"month_period": "Month", "articles": "Articles",
                               "topic_label": ""})
-        st.plotly_chart(style_plotly(fig, height=360), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=360), width="stretch")
 
     st.subheader("Publisher × topic heatmap")
     pivot = frame.pivot_table(index="publication", columns="topic_label",
@@ -2116,7 +2135,7 @@ def render_topic_analysis(summary, frame, mode):
         fig = px.imshow(pivot, aspect="auto", color_continuous_scale="Teal",
                         labels={"x": "Topic", "y": "Publisher", "color": "Articles"})
         st.plotly_chart(style_plotly(fig, height=max(300, 26 * len(pivot))),
-                        use_container_width=True)
+                        width="stretch")
 
     st.subheader("Fitted LDA terms (reused by live inference)")
     topics = summary.get("topics", {})
@@ -2130,7 +2149,7 @@ def render_topic_analysis(summary, frame, mode):
             "Weight sum": round(sum(topic.get("weights", [])), 4),
         })
     if term_rows:
-        st.dataframe(pd.DataFrame(term_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(term_rows), width="stretch", hide_index=True)
     st.markdown(
         '<div class="method-note"><b>Method note.</b> Historical rows carry a true '
         'LDA posterior from the PySpark batch model. Live rows reuse those fitted '
@@ -2176,7 +2195,7 @@ def render_sentiment_analysis(frame, mode):
                                          "negative": "#F43F5E"},
                      labels={"sentiment_label": "", "articles": "Articles"})
         fig.update_layout(showlegend=False)
-        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=320), width="stretch")
     with right:
         st.subheader("Compound distribution")
         fig = px.histogram(frame, x="sentiment_polarity", nbins=48,
@@ -2187,7 +2206,7 @@ def render_sentiment_analysis(frame, mode):
                            labels={"sentiment_polarity": "VADER compound",
                                    "sentiment_label": ""})
         fig.update_layout(barmode="overlay", showlegend=False)
-        st.plotly_chart(style_plotly(fig, height=320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=320), width="stretch")
 
     left, right = st.columns(2)
     with left:
@@ -2198,7 +2217,7 @@ def render_sentiment_analysis(frame, mode):
                      color_continuous_scale="RdYlGn", range_color=[-1, 1],
                      labels={"sentiment_polarity": "Mean compound", "topic_label": ""})
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=340), width="stretch")
     with right:
         st.subheader("Mean sentiment by publisher")
         sent = frame.groupby("publication")["sentiment_polarity"].mean().sort_values()
@@ -2207,7 +2226,7 @@ def render_sentiment_analysis(frame, mode):
                      color_continuous_scale="RdYlGn", range_color=[-1, 1],
                      labels={"sentiment_polarity": "Mean compound", "publication": ""})
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=340), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=340), width="stretch")
 
     st.subheader("Sentiment trajectory")
     monthly = (
@@ -2227,7 +2246,7 @@ def render_sentiment_analysis(frame, mode):
                               "mean_sentiment": "Mean compound",
                               "data_source": "Source"})
         fig.add_hline(y=0, line_dash="dot", line_color="#64748B")
-        st.plotly_chart(style_plotly(fig, height=330), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, height=330), width="stretch")
 
     st.subheader("Most negative and most positive articles")
     left, right = st.columns(2)
@@ -2236,12 +2255,12 @@ def render_sentiment_analysis(frame, mode):
         st.caption("Most negative")
         neg = frame.nsmallest(10, "sentiment_polarity")[cols].copy()
         neg.columns = ["Title", "Publisher", "Date", "Compound", "Topic"]
-        st.dataframe(neg, use_container_width=True, hide_index=True)
+        st.dataframe(neg, width="stretch", hide_index=True)
     with right:
         st.caption("Most positive")
         pos = frame.nlargest(10, "sentiment_polarity")[cols].copy()
         pos.columns = ["Title", "Publisher", "Date", "Compound", "Topic"]
-        st.dataframe(pos, use_container_width=True, hide_index=True)
+        st.dataframe(pos, width="stretch", hide_index=True)
 
     if mode in ("Live", "Combined"):
         st.subheader("Live negative-spike alerts")
@@ -2253,7 +2272,7 @@ def render_sentiment_analysis(frame, mode):
             keep = [column for column in ("severity", "publication", "title",
                                           "compound_score", "timestamp")
                     if column in alert_df.columns]
-            st.dataframe(alert_df[keep], use_container_width=True, hide_index=True)
+            st.dataframe(alert_df[keep], width="stretch", hide_index=True)
 
     st.markdown(
         '<div class="method-note"><b>Method note.</b> Sentiment is VADER compound, '
@@ -2344,7 +2363,7 @@ def _render_live_monitoring_body(mode):
                                       "accepted", "duplicates", "malformed",
                                       "attempts", "http_status", "error")
                 if column in feed_df.columns]
-        st.dataframe(feed_df[keep], use_container_width=True, hide_index=True)
+        st.dataframe(feed_df[keep], width="stretch", hide_index=True)
         totals = collection.get("totals", {})
         st.caption(
             f"Run {collection.get('run_id', '—')} · fetched {totals.get('fetched', 0)} · "
@@ -2358,7 +2377,7 @@ def _render_live_monitoring_body(mode):
     batches = status.get("recent_batches", []) if isinstance(status, dict) else []
     if batches:
         batch_df = pd.DataFrame(batches)
-        st.dataframe(batch_df, use_container_width=True, hide_index=True)
+        st.dataframe(batch_df, width="stretch", hide_index=True)
         st.caption(
             f"Sink: `{status.get('sink', '—')}` · checkpoint: "
             f"`{status.get('checkpoint', '—')}` · last batch: "
@@ -2395,7 +2414,7 @@ def _render_live_monitoring_body(mode):
                           "sentiment_label", "collected_at"]].copy()
         display.columns = ["Title", "Published", "Publisher", "Topic",
                            "Sentiment", "Collected at"]
-        st.dataframe(display, use_container_width=True, hide_index=True)
+        st.dataframe(display, width="stretch", hide_index=True)
 
     st.subheader("Recent negative-spike alerts")
     if alerts:
@@ -2403,7 +2422,7 @@ def _render_live_monitoring_body(mode):
         keep = [column for column in ("severity", "publication", "title",
                                       "compound_score", "timestamp")
                 if column in alert_df.columns]
-        st.dataframe(alert_df[keep], use_container_width=True, hide_index=True)
+        st.dataframe(alert_df[keep], width="stretch", hide_index=True)
     else:
         st.caption("No alerts recorded.")
 
@@ -2416,11 +2435,264 @@ def _render_live_monitoring_body(mode):
                   " → ".join(provenance.get("date_range", [])) or "—")
         runs = provenance.get("collection_runs", [])[-5:]
         if runs:
-            st.dataframe(pd.DataFrame(runs), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(runs), width="stretch", hide_index=True)
         st.caption(
             f"Publishers: {provenance.get('publishers_represented', {})} · "
             f"categories: {provenance.get('categories_represented', {})}"
         )
+
+def _render_model_evidence_block(reuters: dict):
+    """Render Model Evidence: validation comparison, SHAP explainability, and reliability."""
+    evidence = reuters.get("model_evidence") or {}
+    if not evidence:
+        return
+
+    st.divider()
+    st.subheader("MODEL EVIDENCE — A model you can inspect")
+    st.caption(
+        "Validation comparison, untouched-test performance, length & slice robustness, "
+        "global feature importance, and exact linear SHAP explanations generated directly by "
+        "`src/phase2_leakage_eval.py` and verified in the project notebook. "
+        "Zero numbers on this page are invented."
+    )
+
+    val_rows = evidence.get("validation_comparison") or []
+    if val_rows:
+        st.markdown("#### VALIDATION COMPARISON")
+        val_df = pd.DataFrame(val_rows)
+        val_display = val_df[[
+            "model", "family", "cv_weighted_f1", "test_accuracy",
+            "test_macro_f1", "test_weighted_f1", "test_roc_auc_ovr",
+            "test_log_loss", "fit_seconds",
+        ]].copy()
+        val_display.columns = [
+            "Candidate Model", "Family", "3-Fold CV w-F1", "Test Accuracy",
+            "Test Macro-F1", "Test Weighted-F1", "Test OvR ROC-AUC",
+            "Test Log-Loss", "Fit Time (s)",
+        ]
+        st.dataframe(
+            val_display.style.format({
+                "3-Fold CV w-F1": lambda v: f"{v:.4f}" if pd.notna(v) else "—",
+                "Test Accuracy": "{:.4f}",
+                "Test Macro-F1": "{:.4f}",
+                "Test Weighted-F1": "{:.4f}",
+                "Test OvR ROC-AUC": "{:.4f}",
+                "Test Log-Loss": "{:.4f}",
+                "Fit Time (s)": "{:.2f}",
+            }),
+            width="stretch", hide_index=True,
+        )
+        melt_df = val_df.melt(
+            id_vars="model",
+            value_vars=["test_accuracy", "test_macro_f1", "test_roc_auc_ovr"],
+            var_name="Metric",
+            value_name="Score",
+        )
+        melt_df["Metric"] = melt_df["Metric"].map({
+            "test_accuracy": "Untouched Test Accuracy",
+            "test_macro_f1": "Untouched Macro-F1",
+            "test_roc_auc_ovr": "OvR Macro ROC-AUC",
+        })
+        fig_val = px.bar(
+            melt_df, x="Score", y="model", color="Metric", barmode="group",
+            orientation="h",
+            color_discrete_sequence=["#06B6D4", "#8B5CF6", "#10B981"],
+            labels={"model": "", "Score": "Score (0–1)"},
+        )
+        fig_val.update_xaxes(range=[0, 1.05])
+        st.plotly_chart(style_plotly(fig_val, height=340), width="stretch")
+
+    final = evidence.get("final_test_performance") or {}
+    if final:
+        st.markdown("#### FINAL TEST PERFORMANCE")
+        f1_col, f2_col, f3_col, f4_col, f5_col = st.columns(5)
+        f1_col.metric("Untouched Test Acc", f"{final['accuracy']:.4f}")
+        f2_col.metric("Macro-F1", f"{final['f1_macro']:.4f}")
+        f3_col.metric("OvR ROC-AUC", f"{final['roc_auc_ovr_macro']:.4f}")
+        f4_col.metric("Log-Loss", f"{final['log_loss']:.4f}")
+        f5_col.metric(
+            "Correct / Errors",
+            f"{final['correct_count']:,} / {final['misclassified_count']:,}",
+            help=f"Mean predicted confidence: {final.get('mean_confidence', 0):.4f}",
+        )
+        left_cls, right_cls = st.columns(2)
+        with left_cls:
+            st.caption("Strongest categories (held-out F1)")
+            st.dataframe(
+                pd.DataFrame(final.get("strongest_classes", [])),
+                width="stretch", hide_index=True,
+            )
+        with right_cls:
+            st.caption("Hardest categories (lowest held-out F1 / rare support)")
+            st.dataframe(
+                pd.DataFrame(final.get("hardest_classes", [])),
+                width="stretch", hide_index=True,
+            )
+
+    gfi = evidence.get("global_feature_importance") or {}
+    exp = evidence.get("explainability_evidence") or {}
+    if gfi.get("top_features"):
+        st.markdown("#### GLOBAL FEATURE IMPORTANCE — What the model relies on most")
+        top_df = pd.DataFrame(gfi["top_features"][:15]).sort_values("mean_abs_shap", ascending=True)
+        fam_df = pd.DataFrame(gfi.get("family_share", []))
+        g_left, g_right = st.columns([1.55, 1.0])
+        with g_left:
+            fig_glob = px.bar(
+                top_df, x="mean_abs_shap", y="display_name", color="strongest_positive_class",
+                orientation="h",
+                hover_data=["family", "mean_abs_coef", "strongest_class_weight"],
+                labels={
+                    "mean_abs_shap": "Mean |SHAP| toward predicted class logit",
+                    "display_name": "Feature",
+                    "strongest_positive_class": "Top Class",
+                },
+            )
+            st.plotly_chart(style_plotly(fig_glob, height=430), width="stretch")
+        with g_right:
+            if not fam_df.empty:
+                fig_fam = px.pie(
+                    fam_df, names="family", values="share_pct", hole=0.55,
+                    color_discrete_sequence=["#06B6D4", "#F59E0B", "#8B5CF6", "#10B981"],
+                )
+                fig_fam.update_traces(
+                    textinfo="percent+label",
+                    hovertemplate="%{label}: %{value:.2f}% share<extra></extra>",
+                )
+                st.plotly_chart(style_plotly(fig_fam, height=300), width="stretch")
+                st.dataframe(fam_df, width="stretch", hide_index=True)
+
+    if exp:
+        st.markdown("#### EXPLAINABILITY EVIDENCE")
+        st.caption(
+            f"{exp.get('shap_explainer', '')} · Verified zero-surrogate additivity max error: "
+            f"`{exp.get('max_shap_additivity_error', 0):.2e}`."
+        )
+        exp_tabs = st.tabs([
+            "Global SHAP",
+            "Length & Vocabulary Signal",
+            "Local SHAP",
+            "Test Evidence",
+        ])
+        with exp_tabs[0]:
+            st.dataframe(
+                pd.DataFrame(exp.get("global_shap", []))[[
+                    "display_name", "family", "mean_abs_shap", "mean_abs_coef",
+                    "strongest_positive_class", "strongest_class_weight",
+                ]],
+                width="stretch", hide_index=True,
+            )
+        with exp_tabs[1]:
+            len_df = pd.DataFrame(exp.get("length_signal", []))
+            if not len_df.empty:
+                fig_len = go.Figure()
+                fig_len.add_trace(go.Bar(
+                    x=len_df["quartile"], y=len_df["accuracy"],
+                    name="Held-out Accuracy", marker_color="#06B6D4",
+                ))
+                fig_len.add_trace(go.Scatter(
+                    x=len_df["quartile"], y=len_df["mean_confidence"],
+                    name="Mean Confidence", mode="lines+markers",
+                    line=dict(color="#10B981", width=3),
+                ))
+                fig_len.add_trace(go.Scatter(
+                    x=len_df["quartile"], y=len_df["macro_f1"],
+                    name="Macro-F1", mode="lines+markers",
+                    line=dict(color="#F59E0B", width=2, dash="dot"),
+                ))
+                fig_len.update_yaxes(range=[0.6, 1.02], title="Score")
+                st.plotly_chart(style_plotly(fig_len, height=340), width="stretch")
+                st.dataframe(len_df, width="stretch", hide_index=True)
+                st.caption(
+                    "News equivalent of feature-effect stratification: short single-topic wires "
+                    "(Q1–Q2, 14–80 words) achieve higher single-label accuracy than multi-paragraph "
+                    "Q4 dispatches (157–849 words) where secondary topics lower accuracy despite higher mean |SHAP| mass."
+                )
+        with exp_tabs[2]:
+            local_items = exp.get("local_shap") or []
+            if local_items:
+                chosen_idx = st.selectbox(
+                    "Inspect untouched test article",
+                    range(len(local_items)),
+                    format_func=lambda idx: (
+                        f"[{local_items[idx]['article_id']}] True: {local_items[idx]['true_category']} "
+                        f"→ Pred: {local_items[idx]['predicted_category']} "
+                        f"({local_items[idx]['confidence']:.1%}) — "
+                        f"{local_items[idx]['title'][:60]}"
+                    ),
+                )
+                item = local_items[chosen_idx]
+                l1, l2, l3, l4 = st.columns(4)
+                l1.metric("True / Predicted", f"{item['true_category']} → {item['predicted_category']}")
+                l2.metric("Confidence", f"{item['confidence']:.2%}")
+                l3.metric("Base → Final Logit", f"{item['base_value']:.2f} → {item['predicted_logit']:.2f}")
+                l4.metric("Word Count", _fmt_int(item["word_count"]))
+
+                contrib_rows = [
+                    {**c, "direction": "Pushes toward predicted class (+)"}
+                    for c in item.get("top_positive", [])
+                ] + [
+                    {**c, "direction": "Pushes against predicted class (-)"}
+                    for c in item.get("top_negative", [])
+                ]
+                if contrib_rows:
+                    cdf = pd.DataFrame(contrib_rows).sort_values("shap_value", ascending=True)
+                    fig_loc = px.bar(
+                        cdf, x="shap_value", y="feature", color="direction",
+                        orientation="h",
+                        color_discrete_map={
+                            "Pushes toward predicted class (+)": "#10B981",
+                            "Pushes against predicted class (-)": "#F43F5E",
+                        },
+                        hover_data=["family", "feature_value"],
+                        labels={"shap_value": "Exact Linear SHAP (logit contribution)", "feature": "Feature"},
+                    )
+                    fig_loc.update_layout(legend_title_text="")
+                    st.plotly_chart(style_plotly(fig_loc, height=380), width="stretch")
+                st.caption(
+                    f"Exact Shapley sum check error on {item['article_id']}: `{item['shap_sum_error']:.2e}`."
+                )
+        with exp_tabs[3]:
+            te = exp.get("test_evidence") or {}
+            cal_df = pd.DataFrame(te.get("calibration_buckets", []))
+            if not cal_df.empty:
+                st.dataframe(cal_df, width="stretch", hide_index=True)
+                st.caption(
+                    f"Calibration audited across all {te.get('test_rows', 0):,} untouched Reuters test articles "
+                    "comparing mean predicted probability against empirical accuracy per bucket."
+                )
+
+    tuning = evidence.get("tuning_and_reliability") or {}
+    if tuning:
+        st.markdown("#### TUNING AND RELIABILITY")
+        t_left, t_right = st.columns(2)
+        with t_left:
+            st.caption("Selected hyperparameters (3-fold group-disjoint CV)")
+            hp = tuning.get("selected_hyperparameters") or {}
+            grid_df = pd.DataFrame(hp.get("param_grid_scores", []))
+            if not grid_df.empty:
+                fig_grid = px.line(
+                    grid_df, x="reg_param", y="cv_weighted_f1", markers=True,
+                    labels={"reg_param": "L2 Regularization (regParam)", "cv_weighted_f1": "3-Fold CV Weighted-F1"},
+                )
+                fig_grid.update_xaxes(type="log")
+                st.plotly_chart(style_plotly(fig_grid, height=250), width="stretch")
+                st.dataframe(grid_df, width="stretch", hide_index=True)
+        with t_right:
+            st.caption("Time-shift & length regime robustness")
+            ts = tuning.get("time_shift_check") or {}
+            slices_df = pd.DataFrame(ts.get("frozen_model_slices", []))
+            if not slices_df.empty:
+                st.dataframe(slices_df, width="stretch", hide_index=True)
+            fwd = ts.get("forward_derived_year_holdout") or {}
+            if fwd.get("executed"):
+                st.caption(
+                    f"Forward derived-year sanity check ({fwd['train_rows']:,} train 2024 → "
+                    f"{fwd['test_rows']:,} test 2025): Accuracy **{fwd['accuracy']:.4f}**, "
+                    f"Macro-F1 **{fwd['macro_f1']:.4f}**."
+                )
+            if ts.get("caveat"):
+                st.caption(ts["caveat"])
+
 
 def render_model_performance(mode):
     st.title("Model Performance")
@@ -2434,6 +2706,120 @@ def render_model_performance(mode):
          "<b>3-fold</b> CV"],
     )
 
+    st.subheader("Phase 2 — leakage-safe held-out evaluation (authoritative)")
+    phase2_path = "data/phase2_evaluation.json"
+    if os.path.exists(phase2_path):
+        phase2 = _read_json(phase2_path, {})
+        reuters = phase2.get("corpora", {}).get("reuters", {})
+        synthetic = phase2.get("corpora", {}).get("synthetic", {})
+        if reuters.get("evaluation_status") == "evaluated":
+            metrics = reuters["metrics"]
+            split = reuters["split"]
+            p1, p2, p3, p4, p5 = st.columns(5)
+            p1.metric("Test accuracy", f"{metrics['accuracy']:.4f}")
+            p2.metric("Macro-F1", f"{metrics['f1_macro']:.4f}")
+            p3.metric("Weighted-F1", f"{metrics['f1_weighted']:.4f}")
+            p4.metric("Test rows", _fmt_int(split["test_rows"]))
+            p5.metric("Best CV weighted-F1",
+                      f"{reuters['cross_validation']['best_validation_f1']:.4f}")
+            st.caption(
+                f"Reuters-21578 · {reuters['num_classes']} classes · "
+                f"{split['train_rows']:,} train / {split['test_rows']:,} test · "
+                f"seed {split['seed']} · {split['method']} · "
+                f"{split['groups_crossing_split']} groups crossing the split."
+            )
+
+            phase_tabs = st.tabs(["Per-class F1", "Confusion matrix", "Split & leakage",
+                                  "Cross-validation"])
+            per_class = pd.DataFrame(
+                [{"Class": name, **values}
+                 for name, values in reuters["per_class"].items()]
+            ).sort_values("f1", ascending=True)
+            with phase_tabs[0]:
+                fig = px.bar(
+                    per_class, x="f1", y="Class", orientation="h",
+                    color="f1", color_continuous_scale="Teal",
+                    hover_data=["precision", "recall", "support"],
+                    labels={"f1": "Held-out F1", "Class": ""},
+                )
+                fig.update_layout(coloraxis_showscale=False)
+                st.plotly_chart(style_plotly(fig, height=430), width="stretch")
+                st.dataframe(
+                    per_class.sort_values("f1", ascending=False),
+                    width="stretch", hide_index=True,
+                )
+            with phase_tabs[1]:
+                labels = reuters["confusion_matrix"]["labels"]
+                matrix = reuters["confusion_matrix"]["matrix"]
+                heatmap = go.Figure(go.Heatmap(
+                    z=matrix, x=labels, y=labels, colorscale="Blues",
+                    hovertemplate="Actual: %{y}<br>Predicted: %{x}<br>Rows: %{z}<extra></extra>",
+                ))
+                heatmap.update_xaxes(title="Predicted", tickangle=-35)
+                heatmap.update_yaxes(title="Actual", autorange="reversed")
+                st.plotly_chart(style_plotly(heatmap, height=520), width="stretch")
+                st.caption(
+                    "Rows are actual classes, columns are predictions. Diagonal "
+                    "cells are correct classifications."
+                )
+            with phase_tabs[2]:
+                leakage = reuters["leakage"]
+                s1, s2, s3, s4 = st.columns(4)
+                s1.metric("Train rows", _fmt_int(split["train_rows"]))
+                s2.metric("Test rows", _fmt_int(split["test_rows"]))
+                s3.metric("Leak groups", _fmt_int(split["group_count"]))
+                s4.metric("Groups crossing", _fmt_int(split["groups_crossing_split"]))
+                st.dataframe(
+                    pd.DataFrame([
+                        {"Channel": "article_id", "Overlap": leakage["article_id_overlap"]},
+                        {"Channel": "content hash", "Overlap": leakage["content_hash_overlap"]},
+                        {"Channel": "normalized title", "Overlap": leakage["normalized_title_overlap"]},
+                        {"Channel": "canonical URL", "Overlap": leakage["canonical_url_overlap"]},
+                    ]),
+                    width="stretch", hide_index=True,
+                )
+                st.caption(
+                    f"Split hashes — train `{split['train_id_sha256'][:16]}…` · "
+                    f"test `{split['test_id_sha256'][:16]}…`. The assertion raises "
+                    "if any channel has non-zero overlap."
+                )
+            with phase_tabs[3]:
+                cv = reuters["cross_validation"]
+                cv_frame = pd.DataFrame(cv["param_grid"])
+                cv_frame["Mean validation weighted-F1"] = cv["avg_validation_f1"]
+                st.dataframe(cv_frame, width="stretch", hide_index=True)
+                st.caption(
+                    f"{cv['num_folds']}-fold CV fitted on the training split only; "
+                    f"selected regParam **{cv['best_reg_param']}** with weighted-F1 "
+                    f"**{cv['best_validation_f1']:.4f}**. The test split was "
+                    "transformed once, after model selection."
+                )
+
+            if synthetic.get("evaluation_status") == "not_evaluable":
+                st.info(
+                    "Synthetic benchmark: **not evaluable under a group-disjoint "
+                    "split**. Its generator repeats headline templates, so 5,947 rows "
+                    f"collapse into {synthetic['split']['group_count']} groups and "
+                    f"{', '.join(synthetic['split']['classes_absent_from_test'])} "
+                    "would be absent from the test split. No inflated synthetic score "
+                    "is reported here."
+                )
+            _render_model_evidence_block(reuters)
+            st.markdown(
+                '<div class="method-note"><b>Phase 2 is the headline result.</b> '
+                'Preprocessing, vectorization and the classifier are fitted inside '
+                'one Spark MLlib pipeline on the training split only. Hyperparameters '
+                'are selected by cross-validation inside that split, and the untouched '
+                'test split is scored once. The benchmark below is retained for '
+                'continuity and uses a different evaluation harness.</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.caption("Run `python src/phase2_leakage_eval.py` to rebuild Phase 2 evidence.")
+    else:
+        st.caption("Run `python src/phase2_leakage_eval.py` to generate the leakage-safe evaluation.")
+
+    st.divider()
     st.subheader("Supervised ground-truth benchmark")
     sup_path = "data/supervised_classification_metrics.json"
     if not os.path.exists(sup_path):
@@ -2470,7 +2856,7 @@ def render_model_performance(mode):
                 "Accuracy": "{:.4f}", "Macro-F1": "{:.4f}",
                 "Weighted-F1": "{:.4f}", "CV macro-F1": "{:.4f}",
             }),
-            use_container_width=True, hide_index=True,
+            width="stretch", hide_index=True,
         )
 
     st.subheader("Required Spark MLlib pipeline — dual corpus")
@@ -2512,7 +2898,7 @@ def render_model_performance(mode):
             keep = [column for column in ("quarter", "article_count", "jsd_vs_baseline",
                                           "psi_vs_baseline", "drift_status")
                     if column in history.columns]
-            st.dataframe(history[keep], use_container_width=True, hide_index=True)
+            st.dataframe(history[keep], width="stretch", hide_index=True)
     else:
         st.caption("Run `python src/topic_drift_monitor.py` to rebuild drift evidence.")
 
@@ -2527,6 +2913,565 @@ def render_model_performance(mode):
         'authoritative.</div>',
         unsafe_allow_html=True,
     )
+
+
+def _dataset_source_rows(manifest):
+    """Build a display table from the Phase 1 source audit."""
+    rows = []
+    for key, source in (manifest.get("sources") or {}).items():
+        rows.append({
+            "Source": source.get("display_name", key),
+            "Rows": int(source.get("rows", 0)),
+            "Publishers": int(source.get("publisher_count", 0)),
+            "Date range": f"{source.get('date_min', '—')} → {source.get('date_max', '—')}",
+            "Dates derived?": "Yes" if source.get("date_is_derived") else "No",
+            "Content": source.get("content_type", "—"),
+            "Licence": source.get("licence", "—"),
+        })
+    return pd.DataFrame(rows)
+
+
+def render_dataset_growth(mode):
+    st.title("Dataset & Growth")
+    render_workspace_hero(
+        "Dataset & Growth",
+        "Verified corpus inventory, genuine-versus-synthetic composition, "
+        "month-over-month growth, trailing Z-scores, source activity and strict "
+        "500,000-record cap compliance. Growth claims use the genuine live window; "
+        "historical Reuters dates are derived and are labelled as such.",
+        mode,
+        ["<b>17,058</b> unique records", "<b>11,111</b> genuine",
+         "<b>3.41%</b> of cap"],
+    )
+
+    manifest = _read_json("data/unified/corpus_manifest.json", {})
+    audit = _read_json("data/unified/dataset_audit.json", {})
+    if not manifest:
+        render_empty_state(
+            "Dataset evidence not found",
+            "Run the Phase 1 audit to rebuild the manifest and quality report.",
+            "python src/build_unified_corpus.py",
+        )
+        return
+
+    kpis = dataset_kpis(manifest)
+    live_base, live_raw = load_live_data(LIVE_PARQUET)
+    live = harmonize_articles(live_raw, "Live", "Live RSS wire")
+
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Unique articles", _fmt_int(kpis["rows"]))
+    k2.metric("Genuine articles", _fmt_int(kpis["genuine_rows"]),
+              help="Reuters wire text plus the live RSS snapshot.")
+    k3.metric("Synthetic benchmark", _fmt_int(kpis["synthetic_rows"]),
+              help="Template-generated; not counted as genuine news.")
+    k4.metric("Publishers in corpus", _fmt_int(kpis["publishers"]))
+    k5.metric("Cap utilisation", f"{kpis['cap_utilization_pct']:.2f}%",
+              help=f"Strict ceiling {kpis['max_records']:,}; this is not a target.")
+
+    k6, k7, k8, k9, k10 = st.columns(5)
+    k6.metric("Raw rows audited", _fmt_int(kpis["rows_in"]))
+    k7.metric("Duplicates removed", _fmt_int(kpis["duplicates_removed"]))
+    k8.metric("Category labels", _fmt_int(kpis["categories"]))
+    k9.metric("Mean article length", f"{kpis['mean_words']:.1f} words")
+    k10.metric("Rebuild wall time",
+               f"{kpis['wall_seconds']:.1f} s" if kpis["wall_seconds"] else "—")
+
+    tabs = st.tabs(["Composition", "Growth & Momentum", "Source Activity",
+                    "Cap & Provenance"])
+
+    with tabs[0]:
+        left, right = st.columns([1, 1.35])
+        with left:
+            st.subheader("Genuine vs synthetic")
+            composition = pd.DataFrame({
+                "Segment": ["Genuine", "Synthetic benchmark"],
+                "Articles": [kpis["genuine_rows"], kpis["synthetic_rows"]],
+            })
+            fig = px.pie(
+                composition, names="Segment", values="Articles", hole=0.58,
+                color_discrete_sequence=["#10B981", "#8B5CF6"],
+            )
+            fig.update_traces(
+                textinfo="percent+label",
+                hovertemplate="%{label}: %{value:,} articles (%{percent})<extra></extra>",
+            )
+            st.plotly_chart(style_plotly(fig, height=330), width="stretch")
+            st.caption(
+                f"Genuine share: **{kpis['genuine_rows'] / kpis['rows'] * 100:.1f}%** "
+                f"of {kpis['rows']:,} unique records. The synthetic benchmark is a "
+                "published correctness check, never counted as real news."
+            )
+        with right:
+            st.subheader("Publisher mix")
+            publishers = pd.DataFrame(
+                list((manifest.get("unified", {}).get("publishers") or {}).items()),
+                columns=["Publisher", "Articles"],
+            ).sort_values("Articles", ascending=True)
+            fig = px.bar(
+                publishers, x="Articles", y="Publisher", orientation="h",
+                color="Articles", color_continuous_scale="Teal",
+            )
+            fig.update_layout(coloraxis_showscale=False)
+            st.plotly_chart(style_plotly(fig, height=330), width="stretch")
+            st.caption(
+                "Publisher labels are shared across sources; the synthetic "
+                "generator reuses real mastheads. Use the source table below to "
+                "separate genuine from generated rows."
+            )
+
+        st.subheader("Verified source inventory")
+        sources = _dataset_source_rows(manifest)
+        if not sources.empty:
+            st.dataframe(sources, width="stretch", hide_index=True)
+
+        st.subheader("Top category labels")
+        categories = pd.DataFrame(
+            list((manifest.get("unified", {}).get("categories") or {}).items())[:15],
+            columns=["Category", "Articles"],
+        ).sort_values("Articles", ascending=True)
+        if not categories.empty:
+            fig = px.bar(
+                categories, x="Articles", y="Category", orientation="h",
+                color="Articles", color_continuous_scale="Bluyl",
+            )
+            fig.update_layout(coloraxis_showscale=False)
+            st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+
+        st.markdown(
+            '<div class="method-note"><b>What counts as genuine.</b> The Reuters '
+            'wire corpus and the live RSS snapshot are genuine text. The 5,947-row '
+            'synthetic benchmark is template-generated and is excluded from every '
+            'genuine-volume claim. No Kaggle or HuffPost data was added to inflate '
+            'the count.</div>',
+            unsafe_allow_html=True,
+        )
+
+    with tabs[1]:
+        if live.empty:
+            st.info("The live snapshot is unavailable, so genuine growth metrics cannot be computed.")
+        else:
+            publication = monthly_counts(live, "date")
+            ingestion = monthly_counts(live, "collected_at")
+            months = sorted(set(publication.index) | set(ingestion.index))
+            growth_frame = pd.DataFrame({"Month": months})
+            growth_frame["Published"] = growth_frame["Month"].map(publication).fillna(0)
+            growth_frame["Ingested"] = growth_frame["Month"].map(ingestion).fillna(0)
+
+            st.subheader("Publication time vs ingestion time")
+            fig = px.line(
+                growth_frame, x="Month", y=["Published", "Ingested"],
+                markers=True,
+                color_discrete_sequence=["#06B6D4", "#F59E0B"],
+                labels={"value": "Articles", "variable": "Timestamp"},
+            )
+            st.plotly_chart(style_plotly(fig, height=340), width="stretch")
+            st.caption(
+                "Published = the article's stated publication date. Ingested = the "
+                "collector timestamp. They are different clocks; the gap is shown "
+                "below rather than hidden inside one date column."
+            )
+
+            momentum = latest_momentum(publication)
+            lag = publication_ingestion_lag(live)
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Latest publication month", momentum["latest_month"] or "—",
+                      help=f"{momentum['latest_articles']:,} articles")
+            growth_value = momentum["mom_growth_pct"]
+            m2.metric("Month-over-month growth",
+                      f"{growth_value:+.2f}%" if growth_value is not None else "n/a")
+            z_value = momentum["zscore"]
+            m3.metric("Latest trailing Z-score",
+                      f"{z_value:+.2f}σ" if z_value is not None else "n/a",
+                      help="Z-scores apply to monthly counts only, never to raw text.")
+            m4.metric("Median publication→ingestion lag",
+                      f"{lag['median_lag_days']:.1f} days"
+                      if lag["median_lag_days"] is not None else "n/a")
+
+            l1, l2, l3 = st.columns(3)
+            l1.metric("Same-day collection",
+                      f"{lag['same_day_pct']:.1f}%" if lag["same_day_pct"] is not None else "n/a")
+            l2.metric("90th-percentile lag",
+                      f"{lag['p90_lag_days']:.1f} days" if lag["p90_lag_days"] is not None else "n/a")
+            l3.metric("Collected before publication",
+                      _fmt_int(lag["negative_lag_rows"]),
+                      help="Negative gaps are reported, not clipped.")
+
+            growth = growth_table(publication)
+            g1, g2 = st.columns(2)
+            with g1:
+                st.subheader("Month-over-month growth")
+                fig = px.bar(
+                    growth, x="month", y="mom_growth_pct",
+                    color="mom_growth_pct", color_continuous_scale="RdYlGn",
+                    labels={"month": "Month", "mom_growth_pct": "Growth (%)"},
+                )
+                fig.update_layout(coloraxis_showscale=False)
+                st.plotly_chart(style_plotly(fig, height=320), width="stretch")
+            with g2:
+                st.subheader("Trailing Z-score of volume")
+                fig = px.bar(
+                    growth, x="month", y="zscore",
+                    color="zscore", color_continuous_scale="RdBu",
+                    labels={"month": "Month", "zscore": "Z-score (σ)"},
+                )
+                fig.update_layout(coloraxis_showscale=False)
+                st.plotly_chart(style_plotly(fig, height=320), width="stretch")
+                st.caption(
+                    f"Baseline requires 3 prior "
+                    "months; early months therefore show no Z-score. The statistic "
+                    "is computed on counts, not on article text."
+                )
+
+            st.markdown(
+                '<div class="method-note"><b>Why historical growth is excluded.</b> '
+                'Reuters-21578 carries no wire timestamps; its 2024–2025 dates are '
+                'deterministically derived for partitioning practice. Plotting those '
+                'as real publication growth would be misleading, so the trend above '
+                'uses only the genuine live window.</div>',
+                unsafe_allow_html=True,
+            )
+
+    with tabs[2]:
+        st.subheader("Corpus source activity")
+        source_rows = []
+        for key, source in (manifest.get("sources") or {}).items():
+            rows = int(source.get("rows", 0))
+            source_rows.append({
+                "Source": source.get("display_name", key),
+                "Articles": rows,
+                "Share": f"{rows / kpis['rows'] * 100:.2f}%" if kpis["rows"] else "—",
+                "Publishers": int(source.get("publisher_count", 0)),
+                "Columns": len(source.get("columns", [])),
+                "Missing author rows": int(source.get("missing_author_rows", 0)),
+                "Invalid dates": int(source.get("invalid_date_rows", 0)),
+                "Dates derived": "Yes" if source.get("date_is_derived") else "No",
+            })
+        st.dataframe(pd.DataFrame(source_rows), width="stretch", hide_index=True)
+        activity = (
+            source_activity(live, source_column="publication")
+            if not live.empty else pd.DataFrame()
+        )
+        if not activity.empty:
+            st.subheader("Live publisher activity and momentum")
+            st.dataframe(
+                activity.rename(columns={"source": "Publisher"}),
+                width="stretch", hide_index=True,
+            )
+            st.caption(
+                "Publication clock only. Momentum compares each publisher's latest "
+                "month with its previous month; an empty value means no prior month."
+            )
+
+        if not live.empty:
+            st.subheader("Daily collection activity")
+            collected = pd.to_datetime(live["collected_at"], errors="coerce", utc=True)
+            daily = (
+                collected.dt.tz_localize(None).dt.date.value_counts()
+                .sort_index().rename("articles").reset_index()
+            )
+            daily.columns = ["Date", "Articles"]
+            fig = px.area(
+                daily, x="Date", y="Articles", markers=True,
+                color_discrete_sequence=["#8B5CF6"],
+            )
+            st.plotly_chart(style_plotly(fig, height=300), width="stretch")
+            st.caption(
+                f"{live['publication'].nunique()} live publishers, "
+                f"{live['article_id'].nunique():,} unique ids, "
+                f"{int(live['article_id'].duplicated().sum())} duplicate ids."
+            )
+        else:
+            st.caption("No live rows available for source-activity detail.")
+
+    with tabs[3]:
+        st.subheader("500,000-record cap compliance")
+        gauge = go.Figure(go.Indicator(
+            mode="gauge+number",
+            value=kpis["cap_utilization_pct"],
+            number={"suffix": "%", "valueformat": ".2f"},
+            title={"text": "Cap utilisation (ceiling, not target)"},
+            gauge={
+                "axis": {"range": [0, 100]},
+                "bar": {"color": "#06B6D4"},
+                "steps": [
+                    {"range": [0, 80], "color": "#132033"},
+                    {"range": [80, 100], "color": "#3B1D2B"},
+                ],
+                "threshold": {
+                    "line": {"color": "#F43F5E", "width": 3},
+                    "thickness": 0.8,
+                    "value": 100,
+                },
+            },
+        ))
+        st.plotly_chart(style_plotly(gauge, height=300), width="stretch")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Unique records", _fmt_int(kpis["rows"]))
+        c2.metric("Ceiling", _fmt_int(kpis["max_records"]))
+        c3.metric("Genuine utilisation", f"{kpis['genuine_cap_utilization_pct']:.2f}%")
+        c4.metric("Within cap", "Yes" if kpis["within_cap"] else "No")
+        st.progress(min(1.0, kpis["cap_utilization_pct"] / 100))
+        st.caption(
+            "The cap is enforced as a hard limit with deterministic proportional "
+            "quotas. Because the verified corpus is far below 500,000, no record was "
+            "excluded and no row was fabricated to approach the ceiling."
+        )
+
+        st.subheader("Three-layer corpus architecture")
+        layers = manifest.get("layers") or {}
+        if layers:
+            layer_rows = []
+            for key, label in [
+                ("layer_a_raw", "Layer A — Raw Archive (Unmodified CSVs)"),
+                ("layer_b_cleaned", "Layer B — Cleaned & Deduplicated Full Corpus"),
+                ("layer_c_analytical", "Layer C — Final Analytical Parquet"),
+            ]:
+                entry = layers.get(key) or {}
+                layer_rows.append({
+                    "Layer": label,
+                    "Rows": int(entry.get("rows", 0)),
+                    "Capped": "Yes" if entry.get("capped", entry.get("cap_limit") is not None) else "No",
+                    "Purpose": entry.get("description", ""),
+                })
+            st.dataframe(pd.DataFrame(layer_rows), width="stretch", hide_index=True)
+
+        st.subheader("Provenance and reproducibility")
+        provenance = []
+        for key, source in (manifest.get("sources") or {}).items():
+            provenance.append({
+                "Source": source.get("display_name", key),
+                "Rows": int(source.get("rows", 0)),
+                "SHA-256": source.get("sha256", "—"),
+                "Licence": source.get("licence", "—"),
+                "Dates derived": "Yes" if source.get("date_is_derived") else "No",
+            })
+        st.dataframe(pd.DataFrame(provenance), width="stretch", hide_index=True)
+        st.code(
+            "python src/build_unified_corpus.py --output-dir data/unified\n"
+            "python src/data_quality_audit.py\n"
+            "python src/phase2_leakage_eval.py",
+            language="powershell",
+        )
+        st.caption(
+            f"Manifest generated at {manifest.get('generated_at', '—')} · "
+            f"audit at {audit.get('generated_at', '—')} · "
+            f"rebuild throughput {kpis['rows_per_second'] or '—'} rows/s."
+        )
+
+        st.subheader("Findings")
+        st.markdown(
+            f"- The verified corpus has **{kpis['rows']:,} unique records** from "
+            f"**{kpis['rows_in']:,} raw rows**; **{kpis['duplicates_removed']}** "
+            "duplicates were removed.\n"
+            f"- **{kpis['genuine_rows']:,}** records are genuine and "
+            f"**{kpis['synthetic_rows']:,}** are synthetic benchmark rows.\n"
+            f"- Cap utilisation is **{kpis['cap_utilization_pct']:.4f}%** of "
+            f"{kpis['max_records']:,}; the corpus is **not** padded to the ceiling.\n"
+            "- Live growth uses genuine publication and ingestion timestamps; "
+            "historical Reuters dates are derived and excluded from trend claims."
+        )
+
+
+def render_data_quality():
+    st.title("Data Quality")
+    st.markdown(
+        "Audit evidence for the verified corpus: missing values, duplicate policy, "
+        "cross-source overlap, text integrity, provenance hashes and the exact "
+        "commands required to reproduce every number."
+    )
+
+    manifest = _read_json("data/unified/corpus_manifest.json", {})
+    audit = _read_json("data/unified/dataset_audit.json", {})
+    if not manifest:
+        render_empty_state(
+            "Quality evidence not found",
+            "Run the Phase 1 audit to rebuild the manifest, audit JSON and report.",
+            "python src/build_unified_corpus.py",
+        )
+        return
+
+    sources = audit.get("sources", {}) or manifest.get("sources", {})
+    unified = manifest.get("unified", {})
+    dedup = manifest.get("deduplication", {})
+    overlap = manifest.get("overlap", {})
+
+    total_missing_author = sum(
+        int(source.get("missing_author_rows", 0)) for source in sources.values()
+    )
+    total_invalid_dates = sum(
+        int(source.get("invalid_date_rows", 0)) for source in sources.values()
+    )
+    overlap_total = sum(
+        int(value)
+        for pair in overlap.values()
+        for value in pair.values()
+    )
+
+    q1, q2, q3, q4, q5 = st.columns(5)
+    q1.metric("Raw rows", _fmt_int(dedup.get("rows_in", 0)))
+    q2.metric("Unique rows", _fmt_int(unified.get("rows", 0)))
+    q3.metric("Duplicates removed", _fmt_int(dedup.get("total_dropped", 0)))
+    q4.metric("Cross-source overlaps", _fmt_int(overlap_total))
+    q5.metric("Invalid dates", _fmt_int(total_invalid_dates))
+
+    tabs = st.tabs(["Missing values", "Duplicates & overlap", "Text integrity",
+                    "Reproducibility"])
+
+    with tabs[0]:
+        st.subheader("Missing-value matrix by source")
+        fields = ["article_id", "title", "author", "date", "publication",
+                  "category", "content", "url"]
+        matrix = []
+        labels = []
+        for key, source in sources.items():
+            labels.append(source.get("display_name", key))
+            missing = source.get("missing_values", {})
+            matrix.append([int(missing.get(field, 0)) for field in fields])
+        if matrix:
+            heatmap = go.Figure(go.Heatmap(
+                z=matrix, x=fields, y=labels,
+                colorscale="Reds",
+                text=[[f"{value:,}" for value in row] for row in matrix],
+                texttemplate="%{text}",
+                hovertemplate="Source: %{y}<br>Field: %{x}<br>Missing: %{z}<extra></extra>",
+            ))
+            st.plotly_chart(style_plotly(heatmap, height=300), width="stretch")
+            st.caption(
+                f"Total missing author cells: **{_fmt_int(total_missing_author)}** "
+                f"(all in the synthetic benchmark). No title, content, date or URL "
+                "is empty after normalization."
+            )
+
+            st.subheader("Missing percentage")
+            percent_rows = []
+            for key, source in sources.items():
+                missing_pct = source.get("missing_pct", {})
+                percent_rows.append({
+                    "Source": source.get("display_name", key),
+                    **{field: f"{float(missing_pct.get(field, 0)):.1f}%"
+                       for field in fields},
+                })
+            st.dataframe(pd.DataFrame(percent_rows), width="stretch", hide_index=True)
+        else:
+            st.caption("No per-source audit found.")
+
+    with tabs[1]:
+        st.subheader("Deduplication policy and outcome")
+        st.markdown(
+            "Deduplication is conservative: rows are removed only when they share a "
+            "canonical URL **or** both a normalized title and a normalized content "
+            "hash. Title alone is never used, because repeated headlines are normal "
+            "in wire copy. Aggressive content-only dedup is opt-in."
+        )
+        duplicate_rows = []
+        for key, source in sources.items():
+            duplicate_rows.append({
+                "Source": source.get("display_name", key),
+                "Raw rows": int(source.get("rows", 0)),
+                "Duplicate URLs": int(source.get("duplicate_url_rows", 0)),
+                "Duplicate title+content": int(source.get("duplicate_title_content_rows", 0)),
+                "Residual content-only": int(source.get("duplicate_content_rows", 0)),
+                "Repeated titles (retained)": int(source.get("repeated_title_rows", 0)),
+            })
+        if duplicate_rows:
+            st.dataframe(pd.DataFrame(duplicate_rows), width="stretch", hide_index=True)
+            fig = px.bar(
+                pd.DataFrame(duplicate_rows),
+                x="Source", y="Duplicate title+content",
+                color="Source", color_discrete_sequence=["#06B6D4", "#8B5CF6", "#10B981"],
+            )
+            fig.update_layout(showlegend=False)
+            st.plotly_chart(style_plotly(fig, height=300), width="stretch")
+
+        d1, d2, d3, d4 = st.columns(4)
+        d1.metric("Removed duplicate URLs", _fmt_int(dedup.get("dropped_duplicate_url", 0)))
+        d2.metric("Removed title+content",
+                  _fmt_int(dedup.get("dropped_duplicate_title_content", 0)))
+        d3.metric("Removed content-only",
+                  _fmt_int(dedup.get("dropped_duplicate_content_hash", 0)))
+        d4.metric("Total removed", _fmt_int(dedup.get("total_dropped", 0)))
+
+        st.subheader("Cross-source overlap")
+        overlap_rows = []
+        for pair, channels in overlap.items():
+            overlap_rows.append({
+                "Source pair": pair.replace("__", " ↔ "),
+                "Title overlap": int(channels.get("title_overlap", 0)),
+                "URL overlap": int(channels.get("url_overlap", 0)),
+                "Content-hash overlap": int(channels.get("content_hash_overlap", 0)),
+            })
+        if overlap_rows:
+            st.dataframe(pd.DataFrame(overlap_rows), width="stretch", hide_index=True)
+        st.caption(
+            "Zero overlap across every source pair means the combined corpus does "
+            "not double-count the same article under two provenance labels."
+        )
+
+    with tabs[2]:
+        st.subheader("Text integrity by source")
+        integrity = []
+        for key, source in sources.items():
+            integrity.append({
+                "Source": source.get("display_name", key),
+                "Rows": int(source.get("rows", 0)),
+                "Empty titles": int(source.get("empty_title_rows", 0)),
+                "Empty content": int(source.get("empty_content_rows", 0)),
+                "Below min words": int(source.get("below_min_words_rows", 0)),
+                "Min words": int(source.get("min_words", 0)),
+                "Mean words": float(source.get("mean_words", 0)),
+                "Median words": float(source.get("median_words", 0)),
+                "Max words": int(source.get("max_words", 0)),
+            })
+        if integrity:
+            st.dataframe(pd.DataFrame(integrity), width="stretch", hide_index=True)
+            fig = px.bar(
+                pd.DataFrame(integrity), x="Source",
+                y=["Mean words", "Median words"],
+                barmode="group", color_discrete_sequence=["#06B6D4", "#8B5CF6"],
+                labels={"value": "Words", "variable": "Statistic"},
+            )
+            st.plotly_chart(style_plotly(fig, height=300), width="stretch")
+        st.markdown(
+            '<div class="method-note"><b>No silent truncation.</b> Articles are not '
+            'cut to a fixed length; the word-count spread above is the actual text '
+            'distribution. The 5-word floor only rejects empty or malformed rows, '
+            'and the audit reports zero such rows.</div>',
+            unsafe_allow_html=True,
+        )
+
+    with tabs[3]:
+        st.subheader("Source hashes")
+        hashes = []
+        for key, source in sources.items():
+            hashes.append({
+                "Source": source.get("display_name", key),
+                "Path": source.get("path", "—"),
+                "Bytes": int(source.get("bytes", 0)),
+                "SHA-256": source.get("sha256", "—"),
+            })
+        if hashes:
+            st.dataframe(pd.DataFrame(hashes), width="stretch", hide_index=True)
+
+        st.subheader("Reproduce the audit")
+        st.code(
+            "python src/build_unified_corpus.py --output-dir data/unified\n"
+            "python -m unittest tests.test_unified_corpus\n"
+            "python tests/run_tests.py",
+            language="powershell",
+        )
+        performance = manifest.get("performance", {})
+        p1, p2, p3 = st.columns(3)
+        p1.metric("Manifest generated", str(manifest.get("generated_at", "—"))[:19])
+        p2.metric("Wall time", f"{performance.get('wall_seconds', 0):.1f} s")
+        p3.metric("Throughput", f"{performance.get('rows_per_second', 0):,.0f} rows/s")
+
+        st.subheader("Known limitations")
+        for limitation in manifest.get("limitations", []):
+            st.markdown(f"- {limitation}")
+        st.caption(
+            "Full human-readable evidence: `data/unified/DATA_QUALITY_REPORT.md` "
+            "and `docs/DATASET_AUDIT.md`."
+        )
 
 
 STATUS_ICON = {"green": "🟢", "amber": "🟡", "red": "🔴"}
@@ -2593,15 +3538,33 @@ st.sidebar.caption(
     "always use the selected historical corpus."
 )
 
-view_mode = st.sidebar.radio(
-    "Workspace Section",
-    ["Overview", "News Explorer", "Topic Analysis", "Sentiment Analysis",
-     "Model Performance", "Live Monitoring",
-     "Intelligence Command Center", "Executive Overview", "Topic Modeling & Keywords",
-     "Publisher Editorial Analysis", "Temporal Trajectory", "Analytics Intelligence",
-     "Article Explorer", "Hadoop Ecosystem Stack", "Architecture & 7-Member Team",
-     "Supervised ML & Drift Monitoring", "Cross-Corpus Benchmark", "Insights & What Next"]
-)
+SECTION_VIEWS = {
+    "Overview": ["Overview", "Executive Overview", "Insights & What Next",
+                 "Architecture & 7-Member Team"],
+    "News Explorer": ["News Explorer", "Article Explorer"],
+    "Topic Intelligence": [
+        "Topic Analysis", "Topic Modeling & Keywords",
+        "Intelligence Command Center",
+    ],
+    "Sentiment Analysis": ["Sentiment Analysis"],
+    "News Trends": ["Temporal Trajectory", "Analytics Intelligence"],
+    "Source Intelligence": ["Publisher Editorial Analysis", "Cross-Corpus Benchmark"],
+    "Dataset & Growth": ["Dataset & Growth", "Hadoop Ecosystem Stack"],
+    "Model Performance": ["Model Performance", "Supervised ML & Drift Monitoring"],
+    "Data Quality": ["Data Quality"],
+    "Live Monitoring": ["Live Monitoring"],
+}
+
+main_section = st.sidebar.radio("Workspace Section", list(SECTION_VIEWS))
+section_views = SECTION_VIEWS[main_section]
+if len(section_views) == 1:
+    view_mode = section_views[0]
+else:
+    view_mode = st.sidebar.radio(
+        "Section View",
+        section_views,
+        key="section_view_" + main_section.replace(" & ", "_").replace(" ", "_"),
+    )
 
 # Offline (server-less) dashboard handoff — one consolidated Command Center
 # serves both corpora through its own corpus filter.
@@ -2639,6 +3602,12 @@ elif view_mode == "Model Performance":
 
 elif view_mode == "Live Monitoring":
     render_live_monitoring(data_mode)
+
+elif view_mode == "Dataset & Growth":
+    render_dataset_growth(data_mode)
+
+elif view_mode == "Data Quality":
+    render_data_quality()
 
 # -----------------------------------------------------------------------------
 # VIEW 0: INTELLIGENCE COMMAND CENTER (batch deep-dive)

@@ -24,6 +24,43 @@ INTELLIGENCE = {
     "reuters": os.path.join(ROOT, "data", "real_news", "analytics_intelligence.json"),
 }
 
+# The 10 main sections map onto the 18 preserved views. Each tuple is
+# (main section, section view); a one-view section needs no second selector.
+VIEWS = [
+    ("Overview", "Overview"),
+    ("News Explorer", "News Explorer"),
+    ("Topic Intelligence", "Topic Analysis"),
+    ("Sentiment Analysis", None),
+    ("Model Performance", None),
+    ("Live Monitoring", None),
+    ("Topic Intelligence", "Intelligence Command Center"),
+    ("Overview", "Executive Overview"),
+    ("Topic Intelligence", "Topic Modeling & Keywords"),
+    ("Source Intelligence", "Publisher Editorial Analysis"),
+    ("News Trends", "Temporal Trajectory"),
+    ("News Trends", "Analytics Intelligence"),
+    ("News Explorer", "Article Explorer"),
+    ("Dataset & Growth", "Hadoop Ecosystem Stack"),
+    ("Overview", "Architecture & 7-Member Team"),
+    ("Model Performance", "Supervised ML & Drift Monitoring"),
+    ("Source Intelligence", "Cross-Corpus Benchmark"),
+    ("Overview", "Insights & What Next"),
+]
+
+
+def select_view(app, main, sub=None):
+    """Select a main section, then its section view when one exists."""
+    app.sidebar.radio[0].set_value(main).run()
+    if sub is not None:
+        widget = next(
+            (candidate for candidate in app.sidebar.radio
+             if candidate.label == "Section View"),
+            None,
+        )
+        if widget is not None:
+            widget.set_value(sub).run()
+    return app
+
 
 class TestAnalyticsIntelligence(unittest.TestCase):
     """Contracts of the computed analytics-intelligence payloads."""
@@ -149,7 +186,7 @@ class TestStreamlitApplication(unittest.TestCase):
 
         # The hybrid workspace lands on the mode-aware Overview; the Command
         # Center remains the batch deep-dive with the real brief summaries.
-        app.sidebar.radio[0].set_value("Intelligence Command Center").run()
+        select_view(app, "Topic Intelligence", "Intelligence Command Center")
         self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
         summaries = [m.value for m in app.markdown if "Brief Summary" in m.value]
         self.assertGreaterEqual(len(summaries), 12)
@@ -157,27 +194,19 @@ class TestStreamlitApplication(unittest.TestCase):
             self.assertNotIn("No summary available", block)
             self.assertNotIn("Click here for full terms", block)
 
-        # The synthetic corpus is the fastest fixture; render the six primary
-        # sections plus every retained batch deep-dive view.
+        # The synthetic corpus is the fastest fixture; render the ten main
+        # sections and every retained batch deep-dive view.
         app.sidebar.selectbox[0].set_value("Synthetic Benchmark (6,000 articles)").run()
-        views = [
-            "Overview", "News Explorer", "Topic Analysis", "Sentiment Analysis",
-            "Model Performance", "Live Monitoring",
-            "Intelligence Command Center", "Executive Overview", "Topic Modeling & Keywords",
-            "Publisher Editorial Analysis", "Temporal Trajectory", "Analytics Intelligence",
-            "Article Explorer", "Hadoop Ecosystem Stack", "Architecture & 7-Member Team",
-            "Supervised ML & Drift Monitoring", "Cross-Corpus Benchmark", "Insights & What Next",
-        ]
-        for view in views:
-            app.sidebar.radio[0].set_value(view).run()
+        for main, sub in VIEWS:
+            select_view(app, main, sub)
             self.assertEqual(
                 len(app.exception), 0,
-                msg=f"{view}: {[str(e.value) for e in app.exception]}",
+                msg=f"{main}/{sub}: {[str(e.value) for e in app.exception]}",
             )
 
         # Regression for the topic selector: the formatter must accept the
         # formatted label that AppTest can echo back, not only the raw key.
-        app.sidebar.radio[0].set_value("Topic Modeling & Keywords").run()
+        select_view(app, "Topic Intelligence", "Topic Modeling & Keywords")
         self.assertGreaterEqual(len(app.selectbox), 1)
         topic_selector = next(w for w in app.selectbox
                               if w.label == "Select Discovered Topic to Inspect:")
@@ -186,7 +215,7 @@ class TestStreamlitApplication(unittest.TestCase):
         self.assertGreaterEqual(len(app.dataframe), 1)
 
         # Article Explorer: exercise the topic multi-select.
-        app.sidebar.radio[0].set_value("Article Explorer").run()
+        select_view(app, "News Explorer", "Article Explorer")
         for widget in app.multiselect:
             if widget.label == "Filter Topic" and len(list(widget.options)) > 1:
                 widget.set_value(list(widget.options)[:2]).run()
@@ -202,7 +231,7 @@ class TestStreamlitApplication(unittest.TestCase):
 
         app = AppTest.from_file(os.path.join(ROOT, "src", "dashboard.py"), default_timeout=300)
         app.run()
-        app.sidebar.radio[0].set_value("Intelligence Command Center").run()
+        select_view(app, "Topic Intelligence", "Intelligence Command Center")
         self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
 
         corpus = next(w for w in app.selectbox if w.label == "🗂️ Corpus")

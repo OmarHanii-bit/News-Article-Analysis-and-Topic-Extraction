@@ -641,16 +641,64 @@ def build_manifest(
     max_records: int,
     aggressive_content: bool,
 ) -> dict[str, Any]:
-    stats = _frame_stats(unified)
+    cleaned_stats = _frame_stats(unified)
+    raw_rows_total = sum(int(audit.get("rows", 0)) for audit in source_audits.values())
+    raw_bytes_total = sum(int(audit.get("bytes", 0)) for audit in source_audits.values())
+    raw_genuine_rows = sum(
+        int(audit.get("rows", 0))
+        for audit in source_audits.values()
+        if not audit.get("is_synthetic", False)
+    )
+    raw_synthetic_rows = sum(
+        int(audit.get("rows", 0))
+        for audit in source_audits.values()
+        if audit.get("is_synthetic", False)
+    )
     manifest: dict[str, Any] = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "project": "News Article Analysis and Topic Extraction",
         "phase": "Phase 1 — dataset audit, normalization, deduplication and cap validation",
         "max_records": int(max_records),
         "cap_policy": (
-            "500,000 is a strict ceiling, not a target. The current corpus is not "
-            "inflated with synthetic or duplicate records."
+            "Three-layer policy: Layer A preserves complete raw source archives without truncation; "
+            "Layer B holds all cleaned and deduplicated records; Layer C applies the optional "
+            "500,000-record analytical ceiling when --max-records is active (use --no-cap to keep Layer B uncapped). "
+            "500,000 is never padded with synthetic or duplicate records."
         ),
+        "layers": {
+            "layer_a_raw": {
+                "description": "Unmodified original CSV source archives on disk with SHA-256 provenance.",
+                "rows": raw_rows_total,
+                "genuine_rows": raw_genuine_rows,
+                "synthetic_rows": raw_synthetic_rows,
+                "bytes": raw_bytes_total,
+                "sources": len(source_audits),
+                "capped": False,
+            },
+            "layer_b_cleaned": {
+                "description": "Normalized, quality-filtered, and conservatively deduplicated full corpus.",
+                "rows": int(dedup_stats.get("rows_out", cleaned_stats["rows"])),
+                "dropped_empty_rows": int(dedup_stats.get("dropped_empty_rows", 0)),
+                "dropped_short_rows": int(dedup_stats.get("dropped_short_rows", 0)),
+                "dropped_duplicate_url": int(dedup_stats.get("dropped_duplicate_url", 0)),
+                "dropped_duplicate_title_content": int(dedup_stats.get("dropped_duplicate_title_content", 0)),
+                "overlap_cross_source_title_or_url": sum(
+                    int(v.get("title_overlap", 0)) + int(v.get("url_overlap", 0))
+                    for v in overlap.values()
+                ),
+                "capped": False,
+            },
+            "layer_c_analytical": {
+                "description": "Final analytical & ML training layer written to data/unified/corpus.parquet.",
+                "rows": int(cleaned_stats["rows"]),
+                "genuine_rows": int(cleaned_stats["genuine_rows"]),
+                "synthetic_rows": int(cleaned_stats["synthetic_rows"]),
+                "publisher_count": int(cleaned_stats["publisher_count"]),
+                "category_count": int(cleaned_stats["category_count"]),
+                "cap_limit": int(max_records) if max_records > 0 else None,
+                "cap_utilization_pct": cap_report.get("cap_utilization_pct"),
+            },
+        },
         "dedup_policy": {
             "drop_empty_records": True,
             "min_words": MIN_WORDS,
@@ -667,7 +715,7 @@ def build_manifest(
         "all_the_news_discovery": all_the_news,
         "overlap": overlap,
         "deduplication": dedup_stats,
-        "unified": stats,
+        "unified": cleaned_stats,
         "cap": cap_report,
         "files": {
             "parquet": (
@@ -729,6 +777,30 @@ def write_quality_report(
             f"{audit['licence']} |"
         )
     lines += [
+        "",
+        "## Three-Layer Architecture Summary",
+        "",
+        "| Layer | Purpose | Rows | Genuine | Synthetic | Capped? |",
+        "|---|---|---:|---:|---:|---|",
+        (
+            f"| Layer A — Raw Archive | Original unmodified source CSVs | "
+            f"{manifest['layers']['layer_a_raw']['rows']:,} | "
+            f"{manifest['layers']['layer_a_raw']['genuine_rows']:,} | "
+            f"{manifest['layers']['layer_a_raw']['synthetic_rows']:,} | No |"
+        ),
+        (
+            f"| Layer B — Cleaned & Unified | Normalized, filtered, deduplicated | "
+            f"{manifest['layers']['layer_b_cleaned']['rows']:,} | "
+            f"{manifest['layers']['layer_c_analytical']['genuine_rows']:,} | "
+            f"{manifest['layers']['layer_c_analytical']['synthetic_rows']:,} | No |"
+        ),
+        (
+            f"| Layer C — Final Analytical | Written to `corpus.parquet` | "
+            f"{manifest['layers']['layer_c_analytical']['rows']:,} | "
+            f"{manifest['layers']['layer_c_analytical']['genuine_rows']:,} | "
+            f"{manifest['layers']['layer_c_analytical']['synthetic_rows']:,} | "
+            f"{'Yes (<= 500k)' if cap.get('max_records', 0) > 0 else 'No (--no-cap)'} |"
+        ),
         "",
         "## Unified corpus",
         "",
@@ -814,6 +886,7 @@ def build(
     include_synthetic: bool = True,
     write_parquet: bool = True,
     aggressive_content: bool = False,
+    uncapped: bool = False,
 ) -> dict[str, Any]:
     """Run the Phase 1 audit and write the manifest/report/Parquet."""
     started = time.perf_counter()
@@ -844,7 +917,24 @@ def build(
     overlap = detect_overlaps(frames)
     combined = pd.concat(frames.values(), ignore_index=True)
     deduped, dedup_stats = deduplicate_unified(combined, aggressive_content=aggressive_content)
-    capped, cap_report = enforce_cap(deduped, max_records=max_records)
+    if uncapped:
+        capped = deduped.copy()
+        cap_report = {
+            "max_records": 0,
+            "input_rows": int(len(deduped)),
+            "input_genuine_rows": int((~deduped["is_synthetic"]).sum()),
+            "within_cap": True,
+            "selection_method": "uncapped (--no-cap): full Layer B corpus retained",
+            "seed": "uncapped",
+            "kept_rows": int(len(deduped)),
+            "dropped_rows": 0,
+            "kept_genuine_rows": int((~deduped["is_synthetic"]).sum()),
+            "kept_synthetic_rows": int(deduped["is_synthetic"].sum()),
+            "cap_utilization_pct": 0.0,
+            "genuine_cap_utilization_pct": 0.0,
+        }
+    else:
+        capped, cap_report = enforce_cap(deduped, max_records=max_records)
     capped = capped.drop(columns=["_title_norm", "_url_norm", "_word_count", "_dedup_key"])
 
     parquet_path = output_dir / "corpus.parquet" if write_parquet else None
@@ -886,6 +976,7 @@ def build(
         json.dumps(
             {
                 "generated_at": manifest["generated_at"],
+                "layers": manifest["layers"],
                 "sources": source_audits,
                 "overlap": overlap,
                 "deduplication": dedup_stats,
@@ -935,14 +1026,20 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also drop duplicate normalized content hashes (opt-in).",
     )
+    parser.add_argument(
+        "--no-cap",
+        action="store_true",
+        help="Retain the full deduplicated Layer B corpus without applying the 500,000 Layer C cap.",
+    )
     args = parser.parse_args(argv)
 
     manifest = build(
         output_dir=args.output_dir,
-        max_records=args.max_records,
+        max_records=0 if args.no_cap else args.max_records,
         include_synthetic=not args.exclude_synthetic,
         write_parquet=not args.no_write_parquet,
         aggressive_content=args.aggressive_content_dedup,
+        uncapped=args.no_cap,
     )
     unified = manifest["unified"]
     cap = manifest["cap"]

@@ -5,7 +5,7 @@ component in execution order: synthetic and real corpora, Hadoop MapReduce and
 the 9-module Hadoop ecosystem stack, both Spark MLlib workflows (including the
 Stage-4b unsupervised LDA cross-validation), MongoDB, charts, analytics
 intelligence, the Streamlit app, all static dashboards, the notebook, Docker,
-the 178-test suite, report/deck export, artifacts and troubleshooting.
+the 228-test suite, Cloudflare Tunnel launcher, report/deck export, artifacts and troubleshooting.
 
 > **Fast path:** `python run_all.py --non-interactive --force`. The rest of this
 > guide explains what that command does and how to run or verify each piece
@@ -110,7 +110,7 @@ from the repository root; `cd` to the folder that contains `run_all.py`.
 > Command Center are committed. Historical Parquet lakehouses, MongoDB offline
 > exports, simulated HDFS blocks, Hadoop staging state and Spark checkpoints are
 > git-ignored as regenerable. Tests that need an absent artifact skip; the
-> runner enforces the 178-test execution floor.
+> runner enforces the 228-test execution floor.
 
 ---
 
@@ -150,7 +150,7 @@ The orchestrator runs these stages in order:
 | 12 | Offline Command Center | `dashboard/command_center.html` (+ legacy redirect pages) |
 | 13 | PowerPoint deck | `presentation/News_Article_Analysis_Presentation.pptx` |
 | 14 | Word report | `PROJECT_REPORT.docx` |
-| 15 | 178-test suite | console pass/fail summary |
+| 15 | 228-test suite | console pass/fail summary |
 | 16 | Optional LDA k sweep | `data/lda_k_sweep.json`, `visualizations/lda_k_sweep.png` |
 
 > A full run is deliberately heavier than the pre-CV baseline because Stage 4b
@@ -412,31 +412,37 @@ streamlit run src/dashboard.py
 
 Open <http://localhost:8501>. The sidebar **Data Mode** selects Historical
 (full selected lakehouse: 6,000 synthetic or 10,712 Reuters), Live (521) or
-Combined (6,521 or 11,233). The **18-section workspace** renders six
-mode-aware sections in all three modes:
+Combined (6,521 or 11,233). The **10-section workspace** renders in all three
+modes:
 
 1. Overview
 2. News Explorer
-3. Topic Analysis
+3. Topic Intelligence
 4. Sentiment Analysis
-5. Model Performance
-6. Live Monitoring
+5. News Trends
+6. Source Intelligence
+7. Dataset & Growth
+8. Model Performance
+9. Data Quality
+10. Live Monitoring
 
-The twelve original views remain in the same navigation radio as batch
-deep-dives:
+Sections with more than one view expose a **Section View** selector. It
+preserves all 18 legacy views and adds the two new sections for 20 views total:
 
-1. Intelligence Command Center
-2. Executive Overview
-3. Topic Modeling & Keywords
-4. Publisher Editorial Analysis
-5. Temporal Trajectory
-6. Analytics Intelligence
-7. Article Explorer
-8. Hadoop Ecosystem Stack
-9. Architecture & 7-Member Team
-10. Supervised ML & Drift Monitoring
-11. Cross-Corpus Benchmark
-12. Insights & What Next
+1. Intelligence Command Center (Topic Intelligence)
+2. Executive Overview (Overview)
+3. Topic Modeling & Keywords (Topic Intelligence)
+4. Publisher Editorial Analysis (Source Intelligence)
+5. Temporal Trajectory (News Trends)
+6. Analytics Intelligence (News Trends)
+7. Article Explorer (News Explorer)
+8. Hadoop Ecosystem Stack (Dataset & Growth)
+9. Architecture & 7-Member Team (Overview)
+10. Supervised ML & Drift Monitoring (Model Performance)
+11. Cross-Corpus Benchmark (Source Intelligence)
+12. Insights & What Next (Overview)
+13. Dataset & Growth (new)
+14. Data Quality (new)
 
 The **Cross-Corpus Benchmark** view shows both the supervised 3-fold
 `CrossValidator` and the Stage-4b unsupervised LDA CV table. The **Command
@@ -585,15 +591,15 @@ Documentation map: `README.md` (quick start/evidence), `PROJECT_REPORT.md`
 
 ---
 
-## 7. Test suite (178 tests, 19 modules)
+## 7. Test suite (228 tests, 22 modules)
 
 ```bash
 python tests/run_tests.py
 ```
 
-Expected final line: **178/178 tests passed** in roughly 3–5 minutes on this
+Expected final line: **228/228 tests passed** in roughly 3–5 minutes on this
 host (the real Spark streaming test dominates). The runner fails if fewer than
-the 178-test execution floor actually runs, so skipped artifact-dependent tests
+the 228-test execution floor actually runs, so skipped artifact-dependent tests
 cannot silently shrink coverage.
 
 Run one module directly:
@@ -712,7 +718,7 @@ python -c "from pathlib import Path; t=Path('docs/REQUIREMENTS_COMPLIANCE.md').r
 
 Expected: Stage-4b means `4.9332` / `7.2349`; Reuters accuracy `0.9257`; Command
 Center coverage 100%; live evidence `521 521 521 521`; requirements audit
-`True True True`; **178/178 tests passed**.
+`True True True`; **228/228 tests passed**.
 
 Optional public-site check:
 
@@ -744,7 +750,7 @@ All four should return `200`.
 | `PROJECT_REPORT_Updated.docx` appears | Word has the canonical DOCX locked | Close Word; re-run `python src/export_report_docx.py` |
 | PowerPoint writes `_Updated.pptx` | Deck open in PowerPoint | Close PowerPoint and re-run the generator |
 | `git push` returns nonzero on PowerShell | Native command stderr handling | Verify `git rev-parse HEAD` equals `git ls-remote origin refs/heads/main` before assuming failure |
-| Tests skip artifact-dependent cases | Missing regenerable lakehouse/export | Run the relevant stage first; the runner fails below the 178-test floor |
+| Tests skip artifact-dependent cases | Missing regenerable lakehouse/export | Run the relevant stage first; the runner fails below the 228-test floor |
 | RSS feed returns 429 / timeout | Publisher rate limit or outage | The collector retries with backoff and records `rate_limited`/`error`; the committed CSV is untouched |
 | Streaming job re-reads old files | Checkpoint deleted or moved | Keep `data/live/checkpoint/`; a fresh checkpoint intentionally replays, and the idempotent sink still prevents double counting |
 | Live mode shows the empty state | `data/live/processed_parquet/` or status missing | Run `python src/streaming_news_pipeline.py`; the UI prints the exact command |

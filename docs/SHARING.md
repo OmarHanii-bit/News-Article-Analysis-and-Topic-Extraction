@@ -134,6 +134,34 @@ Safari/Chrome.
 
 ---
 
+## 6. Instant Public HTTPS via Cloudflare Tunnel (`cloudflared`)
+
+For live Streamlit presentations (including real-time RSS refresh, the 10-section
+workspace, and interactive Model Evidence / Local SHAP article inspection), expose
+the loopback Streamlit app over TLS without opening firewall ports:
+
+```powershell
+# 1. Verify cloudflared and dashboard entrypoint
+python scripts/start_cloudflare_tunnel.py --check
+
+# 2. Launch loopback Streamlit (127.0.0.1:8501) + Quick TryCloudflare HTTPS Tunnel
+python scripts/start_cloudflare_tunnel.py
+
+# 3. (Optional) Attach to an already-running Streamlit instance
+python scripts/start_cloudflare_tunnel.py --tunnel-only --port 8501
+
+# 4. (Optional) Named Cloudflare Zero Trust tunnel using an env-stored token
+$env:CLOUDFLARE_TUNNEL_TOKEN = "<your-tunnel-token>"
+python scripts/start_cloudflare_tunnel.py
+```
+
+When started in Quick Tunnel mode, the launcher polls `http://127.0.0.1:8501/_stcore/health`,
+starts `cloudflared tunnel --url http://127.0.0.1:8501`, and prints the temporary
+`https://<random>.trycloudflare.com` URL. Pressing `Ctrl+C` shuts down both
+child processes cleanly. Never commit tunnel tokens into repository files.
+
+---
+
 ## What is safe to publish
 
 - The repository contains **no credentials**. `MONGODB_URI`, `KAGGLE_USERNAME`
@@ -150,7 +178,7 @@ Safari/Chrome.
 
 ## Verification checklist
 
-- [ ] `python tests/run_tests.py` passes locally (178 tests).
+- [ ] `python tests/run_tests.py` passes locally (228 tests).
 - [ ] `python src/build_command_center.py` rewrites the dashboard without error.
 - [ ] The Pages workflow is green under **Actions**.
 - [ ] All four public pages return HTTP 200: landing, `command_center.html`,

@@ -1,9 +1,40 @@
 {
-  "generated_at": "2026-12-07T10:25:50+00:00",
+  "generated_at": "2026-12-09T15:26:01+00:00",
   "project": "News Article Analysis and Topic Extraction",
   "phase": "Phase 1 — dataset audit, normalization, deduplication and cap validation",
   "max_records": 500000,
-  "cap_policy": "500,000 is a strict ceiling, not a target. The current corpus is not inflated with synthetic or duplicate records.",
+  "cap_policy": "Three-layer policy: Layer A preserves complete raw source archives without truncation; Layer B holds all cleaned and deduplicated records; Layer C applies the optional 500,000-record analytical ceiling when --max-records is active (use --no-cap to keep Layer B uncapped). 500,000 is never padded with synthetic or duplicate records.",
+  "layers": {
+    "layer_a_raw": {
+      "description": "Unmodified original CSV source archives on disk with SHA-256 provenance.",
+      "rows": 17233,
+      "genuine_rows": 11233,
+      "synthetic_rows": 6000,
+      "bytes": 16673826,
+      "sources": 3,
+      "capped": false
+    },
+    "layer_b_cleaned": {
+      "description": "Normalized, quality-filtered, and conservatively deduplicated full corpus.",
+      "rows": 17058,
+      "dropped_empty_rows": 0,
+      "dropped_short_rows": 0,
+      "dropped_duplicate_url": 0,
+      "dropped_duplicate_title_content": 175,
+      "overlap_cross_source_title_or_url": 0,
+      "capped": false
+    },
+    "layer_c_analytical": {
+      "description": "Final analytical & ML training layer written to data/unified/corpus.parquet.",
+      "rows": 17058,
+      "genuine_rows": 11111,
+      "synthetic_rows": 5947,
+      "publisher_count": 10,
+      "category_count": 86,
+      "cap_limit": 500000,
+      "cap_utilization_pct": 3.4116
+    }
+  },
   "dedup_policy": {
     "drop_empty_records": true,
     "min_words": 5,
@@ -431,8 +462,8 @@
     "original_article_id"
   ],
   "performance": {
-    "wall_seconds": 23.102,
-    "rows_per_second": 738.4,
+    "wall_seconds": 12.458,
+    "rows_per_second": 1369.2,
     "measurement": "Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1."
   }
 }

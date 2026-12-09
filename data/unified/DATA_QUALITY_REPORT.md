@@ -1,6 +1,6 @@
 # Dataset Audit & Data Quality Report
 
-Generated: 2026-12-07T10:25:50+00:00
+Generated: 2026-12-09T15:26:01+00:00
 
 This report is produced by `src/build_unified_corpus.py`. It describes only the datasets actually present in the repository. Kaggle All the News 1.0/2.0 were **not** found locally, and no external corpus was downloaded for this phase.
 
@@ -11,6 +11,14 @@ This report is produced by `src/build_unified_corpus.py`. It describes only the 
 | Synthetic benchmark (template-generated) | 6,000 | 5,947 | 2024-01-01 → 2025-12-31 | Yes | template-generated full text | Project code MIT; generated text, no third-party article text |
 | Reuters-21578 via NLTK | 10,712 | 10,590 | 2024-01-01 → 2025-12-30 | Yes | wire full text (no timestamps) | Reuters Ltd.; free distribution for research use only |
 | Live RSS snapshot (BBC / NYT / NPR / CBS) | 521 | 521 | 2026-06-30 → 2026-12-05 | No | RSS headline + summary | Publisher copyright; RSS syndication; descriptive research use |
+
+## Three-Layer Architecture Summary
+
+| Layer | Purpose | Rows | Genuine | Synthetic | Capped? |
+|---|---|---:|---:|---:|---|
+| Layer A — Raw Archive | Original unmodified source CSVs | 17,233 | 11,233 | 6,000 | No |
+| Layer B — Cleaned & Unified | Normalized, filtered, deduplicated | 17,058 | 11,111 | 5,947 | No |
+| Layer C — Final Analytical | Written to `corpus.parquet` | 17,058 | 11,111 | 5,947 | Yes (<= 500k) |
 
 ## Unified corpus
 
@@ -56,8 +64,8 @@ The 500,000 limit is a strict ceiling, not a target. No records were added to ap
 
 ## Performance
 
-- Wall time: **23.102 s**
-- Throughput: **738.4 rows/s**
+- Wall time: **12.458 s**
+- Throughput: **1,369.2 rows/s**
 - Measurement note: Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1.
 
 ## All the News discovery

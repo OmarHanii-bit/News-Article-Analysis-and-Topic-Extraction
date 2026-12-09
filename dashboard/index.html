@@ -111,11 +111,12 @@
   </header>
 
   <div class="hero">
-    <h2>One command center for a <em>3,110-row</em> historical sample.</h2>
-    <p>3,110 posterior-joined historical rows (2,750 synthetic + 360 Reuters), drawn from
-       <strong>17,233 committed records</strong>. The Command Center is a single self-contained HTML file
-       with a synthetic/Reuters corpus filter. The Streamlit workspace adds 521 genuine live RSS rows
-       (3,631 sample + live, not the Combined mode) across 18 sections.</p>
+    <h2>One command center for a <em>17,058-record</em> verified corpus.</h2>
+    <p>10,590 genuine Reuters wire articles, 521 genuine live RSS articles and a 5,947-row synthetic
+       benchmark: <strong>11,111 genuine records</strong> audited, deduplicated and capped. The Streamlit
+       workspace organises the evidence into <strong>10 main sections</strong> (18 preserved views) across
+       Historical, Live and Combined modes. Phase 2 reports <strong>0.9269 accuracy</strong> and
+       <strong>0.8356 macro-F1</strong> on 1,887 leakage-checked held-out Reuters rows.</p>
   </div>
 
   <div class="grid">
@@ -128,7 +129,7 @@
       <div class="metrics">
         <div class="metric"><b>11</b><span>topics</span></div>
         <div class="metric"><b>3,110</b><span>historical rows</span></div>
-        <div class="metric"><b>3,631</b><span>sample + live</span></div>
+        <div class="metric"><b>17,058</b><span>unique records</span></div>
         <div class="metric"><b>16</b><span>entities</span></div>
       </div>
       <span class="open">Open Command Center &rarr;</span>
@@ -138,13 +139,13 @@
       <span class="tag">Live RSS + Streamlit</span>
       <h3>Historical, Live and Combined workspace</h3>
       <p>Genuine BBC / NYT / NPR RSS collection feeds a checkpointed Spark Structured Streaming path.
-         The Streamlit app serves 18 sections: six mode-aware analytical views across historical, live
-         and combined data modes, plus twelve batch deep-dives.</p>
+         The Streamlit app serves 10 main sections — from Overview, News Explorer and Topic Intelligence
+         through Dataset &amp; Growth, Model Performance and Data Quality — with 18 preserved views.</p>
       <div class="metrics">
         <div class="metric"><b>521</b><span>genuine RSS articles</span></div>
-        <div class="metric"><b>19</b><span>term-overlap labels</span></div>
-        <div class="metric"><b>502</b><span>feed-category labels</span></div>
-        <div class="metric"><b>18</b><span>dashboard sections</span></div>
+        <div class="metric"><b>0.9269</b><span>held-out accuracy</span></div>
+        <div class="metric"><b>0.8356</b><span>macro-F1</span></div>
+        <div class="metric"><b>10</b><span>main sections</span></div>
       </div>
       <span class="open">Open the run guide &rarr;</span>
     </a>

@@ -1,9 +1,8 @@
 """
 Verification Tests: Hybrid Historical / Live / Combined Dashboard
 =================================================================
-Component: 18-section (six mode-aware + 12 batch deep-dives) Streamlit
-           workspace, mode-aware merges, live status, auto-refresh controls
-           and empty/error states.
+Component: 10-section Streamlit workspace (18 preserved views), mode-aware
+           merges, live status, auto-refresh controls and empty/error states.
 
 The tests use Streamlit's headless AppTest. They never mutate committed data;
 the empty-state test points the dashboard at a temporary directory through the
@@ -24,8 +23,11 @@ except ImportError:  # pragma: no cover - optional test dependency
     AppTest = None
 
 DASHBOARD = os.path.join(ROOT, "src", "dashboard.py")
-SECTIONS = ["Overview", "News Explorer", "Topic Analysis", "Sentiment Analysis",
-            "Model Performance", "Live Monitoring"]
+MAIN_SECTIONS = [
+    "Overview", "News Explorer", "Topic Intelligence", "Sentiment Analysis",
+    "News Trends", "Source Intelligence", "Dataset & Growth",
+    "Model Performance", "Data Quality", "Live Monitoring",
+]
 
 
 def _metric(app, label):
@@ -65,19 +67,28 @@ class HybridDashboardTestCase(unittest.TestCase):
         next(w for w in app.sidebar.selectbox if w.label == "Data Mode").set_value(mode).run()
         return app
 
-    def _select_section(self, app, section):
+    def _select_section(self, app, section, view=None):
         app.sidebar.radio[0].set_value(section).run()
+        if view is not None:
+            sub = next(
+                (widget for widget in app.sidebar.radio
+                 if widget.label == "Section View"),
+                None,
+            )
+            if sub is not None:
+                sub.set_value(view).run()
         return app
 
 
 class TestSixSections(HybridDashboardTestCase):
-    def test_all_six_sections_render_in_each_data_mode(self):
+    def test_all_ten_main_sections_render_in_each_data_mode(self):
         app = self._app()
+        self.assertEqual(list(app.sidebar.radio[0].options), MAIN_SECTIONS)
         for mode in ("Historical", "Live", "Combined"):
             self._select_mode(app, mode)
             self.assertEqual(len(app.exception), 0,
                              msg=f"{mode} mode: {[str(e.value) for e in app.exception]}")
-            for section in SECTIONS:
+            for section in MAIN_SECTIONS:
                 self._select_section(app, section)
                 self.assertEqual(
                     len(app.exception), 0,
@@ -99,6 +110,12 @@ class TestSixSections(HybridDashboardTestCase):
                          msg=[str(e.value) for e in app.exception])
         self.assertEqual(_metric(app, "Reuters macro-F1"), "0.8411")
         self.assertEqual(_metric(app, "Reuters accuracy"), "0.9257")
+        markdowns = "\n".join(m.value for m in app.markdown)
+        self.assertIn("VALIDATION COMPARISON", markdowns)
+        self.assertIn("FINAL TEST PERFORMANCE", markdowns)
+        self.assertIn("GLOBAL FEATURE IMPORTANCE", markdowns)
+        self.assertIn("EXPLAINABILITY EVIDENCE", markdowns)
+        self.assertIn("TUNING AND RELIABILITY", markdowns)
 
     def test_news_explorer_empty_filter_state(self):
         app = self._app()
@@ -108,6 +125,29 @@ class TestSixSections(HybridDashboardTestCase):
                          msg=[str(e.value) for e in app.exception])
         self.assertTrue(any("No articles match these filters" in markdown.value
                             for markdown in app.markdown))
+
+
+class TestDatasetSections(HybridDashboardTestCase):
+    def test_dataset_growth_reports_verified_counts(self):
+        app = self._app()
+        self._select_section(app, "Dataset & Growth")
+        self.assertEqual(len(app.exception), 0,
+                         msg=[str(e.value) for e in app.exception])
+        self.assertEqual(_metric(app, "Unique articles"), "17,058")
+        self.assertEqual(_metric(app, "Genuine articles"), "11,111")
+        self.assertEqual(_metric(app, "Synthetic benchmark"), "5,947")
+        self.assertEqual(_metric(app, "Cap utilisation"), "3.41%")
+        self.assertEqual(_metric(app, "Duplicates removed"), "175")
+
+    def test_data_quality_reports_verification(self):
+        app = self._app()
+        self._select_section(app, "Data Quality")
+        self.assertEqual(len(app.exception), 0,
+                         msg=[str(e.value) for e in app.exception])
+        self.assertEqual(_metric(app, "Unique rows"), "17,058")
+        self.assertEqual(_metric(app, "Duplicates removed"), "175")
+        self.assertEqual(_metric(app, "Cross-source overlaps"), "0")
+        self.assertEqual(_metric(app, "Invalid dates"), "0")
 
 
 class TestDataModes(HybridDashboardTestCase):

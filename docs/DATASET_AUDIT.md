@@ -97,6 +97,14 @@ counted in the manifest, and removable with the opt-in aggressive flag.
 The cap is a strict **ceiling**, not a target. The corpus is far below it and was not padded
 with synthetic or duplicate records to approach it.
 
+### Three-layer corpus separation
+
+`src/build_unified_corpus.py` records explicit provenance across three distinct layers in `data/unified/corpus_manifest.json` (`layers`):
+
+- **Layer A — Raw Archive (`17,233` rows):** unmodified source CSVs with SHA-256 hashes preserved intact without truncation.
+- **Layer B — Cleaned & Deduplicated Full Corpus (`17,058` unique rows):** schema-normalized, filtered (`>= 15` words), and deduplicated corpus; pass `--no-cap` to retain full Layer B unfiltered by Layer C when processing larger external archives.
+- **Layer C — Final Analytical Parquet (`data/unified/corpus.parquet`):** defaults to the 500,000-record cap (`3.4116%` total, `2.2222%` genuine) for downstream Spark ML workflows.
+
 Over-cap behaviour is implemented and unit-tested: deterministic proportional quotas by
 `collection_source + publisher`, SHA-256 ordering inside each stratum, explicit retained/excluded
 counts, and publisher/date diversity preservation. It is inactive only because the corpus is
@@ -147,6 +155,7 @@ not in this dataset-integrity step.
 
 ```powershell
 python src/build_unified_corpus.py --output-dir data/unified
+python src/build_unified_corpus.py --output-dir data/unified --no-cap   # retain full Layer B without cap
 python tests/run_tests.py
 ```
 

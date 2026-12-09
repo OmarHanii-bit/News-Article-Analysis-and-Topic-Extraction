@@ -1,0 +1,2022 @@
+{
+  "generated_at": "2026-12-09T15:35:40+00:00",
+  "phase": "Phase 2 — leakage-safe unified-corpus evaluation",
+  "unified_corpus": "data/unified/corpus.parquet",
+  "seed": 42,
+  "test_size": 0.2,
+  "min_category_support": 80,
+  "label_spaces_not_merged": "Synthetic and Reuters categories are different taxonomies, so each corpus is evaluated separately. Live RSS has no ground truth and is not included in accuracy claims.",
+  "total_runtime_seconds": 175.26,
+  "headline_corpus": "reuters",
+  "corpora": {
+    "reuters": {
+      "corpus": "reuters",
+      "dataset_label": "Reuters-21578 (genuine wire text)",
+      "role": "Generalisation benchmark",
+      "provenance": "NLTK Reuters-21578 genuine wire text",
+      "evaluation_status": "evaluated",
+      "total_rows": 9434,
+      "num_classes": 17,
+      "classes": [
+        "Earn",
+        "Acq",
+        "Crude",
+        "Interest",
+        "Money-Fx",
+        "Trade",
+        "Grain",
+        "Corn",
+        "Dlr",
+        "Ship",
+        "Money-Supply",
+        "Coffee",
+        "Sugar",
+        "Bop",
+        "Gold",
+        "Gnp",
+        "Cpi"
+      ],
+      "class_support": {
+        "Earn": 3889,
+        "Acq": 2355,
+        "Crude": 534,
+        "Interest": 423,
+        "Money-Fx": 336,
+        "Trade": 313,
+        "Grain": 288,
+        "Corn": 202,
+        "Dlr": 154,
+        "Ship": 147,
+        "Money-Supply": 146,
+        "Coffee": 126,
+        "Sugar": 123,
+        "Bop": 104,
+        "Gold": 103,
+        "Gnp": 101,
+        "Cpi": 90
+      },
+      "split": {
+        "method": "StratifiedGroupKFold (group = connected content/title/URL component)",
+        "test_size": 0.2,
+        "seed": 42,
+        "train_rows": 7547,
+        "test_rows": 1887,
+        "group_count": 9044,
+        "largest_group_rows": 52,
+        "groups_crossing_split": 0,
+        "train_class_counts": {
+          "Earn": 3111,
+          "Acq": 1884,
+          "Crude": 427,
+          "Interest": 338,
+          "Money-Fx": 269,
+          "Trade": 250,
+          "Grain": 230,
+          "Corn": 162,
+          "Dlr": 124,
+          "Ship": 118,
+          "Money-Supply": 116,
+          "Coffee": 101,
+          "Sugar": 98,
+          "Bop": 83,
+          "Gold": 83,
+          "Gnp": 81,
+          "Cpi": 72
+        },
+        "test_class_counts": {
+          "Earn": 778,
+          "Acq": 471,
+          "Crude": 107,
+          "Interest": 85,
+          "Money-Fx": 67,
+          "Trade": 63,
+          "Grain": 58,
+          "Corn": 40,
+          "Dlr": 30,
+          "Money-Supply": 30,
+          "Ship": 29,
+          "Sugar": 25,
+          "Coffee": 25,
+          "Bop": 21,
+          "Gnp": 20,
+          "Gold": 20,
+          "Cpi": 18
+        },
+        "classes_absent_from_test": [],
+        "classes_absent_from_train": [],
+        "train_id_sha256": "d710adf7d91b8f8c6c9231523038b81bf00fd904c96732e525714ad658b89404",
+        "test_id_sha256": "ddea2322a84ae3ad377f7235a8bf47c61281df7a6bc454810f5cc2f8c9123d7f"
+      },
+      "leakage": {
+        "article_id_overlap": 0,
+        "content_hash_overlap": 0,
+        "normalized_title_overlap": 0,
+        "canonical_url_overlap": 0,
+        "train_rows": 7547,
+        "test_rows": 1887,
+        "assertion": "zero overlap required on all four channels"
+      },
+      "leakage_assertion_passed": true,
+      "cross_validation": {
+        "enabled": true,
+        "num_folds": 3,
+        "fit_on": "training split only",
+        "selection_metric": "weighted F1 (Spark MLlib 'f1')",
+        "param_grid": [
+          {
+            "regParam": 0.01
+          },
+          {
+            "regParam": 0.05
+          },
+          {
+            "regParam": 0.1
+          },
+          {
+            "regParam": 0.5
+          }
+        ],
+        "avg_validation_f1": [
+          0.9236,
+          0.9157,
+          0.9021,
+          0.8253
+        ],
+        "best_reg_param": 0.01,
+        "best_validation_f1": 0.9236
+      },
+      "model": {
+        "type": "Spark MLlib LogisticRegression",
+        "pipeline": [
+          "StringIndexer(category)",
+          "RegexTokenizer",
+          "StopWordsRemover",
+          "CountVectorizer(minDF=3, vocabSize=3000)",
+          "IDF",
+          "StringIndexer(publication) + OneHotEncoder",
+          "VectorAssembler + StandardScaler(numeric)",
+          "LogisticRegression"
+        ],
+        "fit_on": "training split only; test split transformed once",
+        "reg_param": 0.01
+      },
+      "metrics": {
+        "accuracy": 0.9269,
+        "precision_macro": 0.8617,
+        "recall_macro": 0.8171,
+        "f1_macro": 0.8356,
+        "precision_weighted": 0.9278,
+        "recall_weighted": 0.9269,
+        "f1_weighted": 0.9262
+      },
+      "per_class": {
+        "Earn": {
+          "precision": 0.9808,
+          "recall": 0.9859,
+          "f1": 0.9833,
+          "support": 778
+        },
+        "Acq": {
+          "precision": 0.9582,
+          "recall": 0.9745,
+          "f1": 0.9663,
+          "support": 471
+        },
+        "Crude": {
+          "precision": 0.9159,
+          "recall": 0.9159,
+          "f1": 0.9159,
+          "support": 107
+        },
+        "Interest": {
+          "precision": 0.875,
+          "recall": 0.8235,
+          "f1": 0.8485,
+          "support": 85
+        },
+        "Money-Fx": {
+          "precision": 0.6494,
+          "recall": 0.7463,
+          "f1": 0.6944,
+          "support": 67
+        },
+        "Trade": {
+          "precision": 0.7887,
+          "recall": 0.8889,
+          "f1": 0.8358,
+          "support": 63
+        },
+        "Grain": {
+          "precision": 0.8448,
+          "recall": 0.8448,
+          "f1": 0.8448,
+          "support": 58
+        },
+        "Corn": {
+          "precision": 0.8372,
+          "recall": 0.9,
+          "f1": 0.8675,
+          "support": 40
+        },
+        "Dlr": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 30
+        },
+        "Ship": {
+          "precision": 0.75,
+          "recall": 0.6207,
+          "f1": 0.6792,
+          "support": 29
+        },
+        "Money-Supply": {
+          "precision": 0.8438,
+          "recall": 0.9,
+          "f1": 0.871,
+          "support": 30
+        },
+        "Coffee": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 25
+        },
+        "Sugar": {
+          "precision": 0.913,
+          "recall": 0.84,
+          "f1": 0.875,
+          "support": 25
+        },
+        "Bop": {
+          "precision": 0.7778,
+          "recall": 0.6667,
+          "f1": 0.7179,
+          "support": 21
+        },
+        "Gold": {
+          "precision": 0.9412,
+          "recall": 0.8,
+          "f1": 0.8649,
+          "support": 20
+        },
+        "Gnp": {
+          "precision": 0.8333,
+          "recall": 0.75,
+          "f1": 0.7895,
+          "support": 20
+        },
+        "Cpi": {
+          "precision": 0.8824,
+          "recall": 0.8333,
+          "f1": 0.8571,
+          "support": 18
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Earn",
+          "Acq",
+          "Crude",
+          "Interest",
+          "Money-Fx",
+          "Trade",
+          "Grain",
+          "Corn",
+          "Dlr",
+          "Ship",
+          "Money-Supply",
+          "Coffee",
+          "Sugar",
+          "Bop",
+          "Gold",
+          "Gnp",
+          "Cpi"
+        ],
+        "matrix": [
+          [
+            767,
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            10,
+            459,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            98,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            70,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            4,
+            50,
+            6,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2,
+            56,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            49,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            36,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0,
+            0,
+            18,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            5,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            18,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            27,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            21,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            15,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            15
+          ]
+        ]
+      },
+      "model_evidence": {
+        "generated_by": "src/phase2_leakage_eval.py",
+        "method": "Exact interventional Linear SHAP on fitted Spark MLlib PipelineModel (zero surrogate mismatch) + group-disjoint multi-model CV.",
+        "validation_comparison": [
+          {
+            "model": "Spark MLlib LogisticRegression (Pipeline + CV)",
+            "family": "Distributed Linear (Spark MLlib)",
+            "cv_weighted_f1": 0.9236,
+            "cv_macro_f1": null,
+            "cv_accuracy": null,
+            "test_accuracy": 0.9269,
+            "test_macro_f1": 0.8356,
+            "test_weighted_f1": 0.9262,
+            "test_roc_auc_ovr": 0.9765,
+            "test_log_loss": 0.3186,
+            "fit_seconds": 109.98,
+            "is_primary": true,
+            "notes": "Selected via 3-fold Spark CrossValidator (best regParam=0.01)."
+          },
+          {
+            "model": "Scikit-learn LogisticRegression (L2, C=3.0)",
+            "family": "Linear",
+            "cv_weighted_f1": 0.9318,
+            "cv_macro_f1": 0.8568,
+            "cv_accuracy": 0.9334,
+            "test_accuracy": 0.9348,
+            "test_macro_f1": 0.8467,
+            "test_weighted_f1": 0.9336,
+            "test_roc_auc_ovr": 0.997,
+            "test_log_loss": 0.252,
+            "fit_seconds": 19.24,
+            "is_primary": false,
+            "notes": "3-fold group CV inside train split + single evaluation on untouched test split."
+          },
+          {
+            "model": "SGD Linear Classifier (Modified Huber)",
+            "family": "Linear",
+            "cv_weighted_f1": 0.9158,
+            "cv_macro_f1": 0.8254,
+            "cv_accuracy": 0.9181,
+            "test_accuracy": 0.9311,
+            "test_macro_f1": 0.8433,
+            "test_weighted_f1": 0.9298,
+            "test_roc_auc_ovr": 0.9636,
+            "test_log_loss": 0.9962,
+            "fit_seconds": 12.44,
+            "is_primary": false,
+            "notes": "3-fold group CV inside train split + single evaluation on untouched test split."
+          },
+          {
+            "model": "Multinomial Naive Bayes (alpha=0.2)",
+            "family": "Generative",
+            "cv_weighted_f1": 0.8816,
+            "cv_macro_f1": 0.7796,
+            "cv_accuracy": 0.8811,
+            "test_accuracy": 0.8718,
+            "test_macro_f1": 0.7486,
+            "test_weighted_f1": 0.8729,
+            "test_roc_auc_ovr": 0.9912,
+            "test_log_loss": 0.4184,
+            "fit_seconds": 9.79,
+            "is_primary": false,
+            "notes": "3-fold group CV inside train split + single evaluation on untouched test split."
+          },
+          {
+            "model": "Majority Class Baseline (Dummy)",
+            "family": "Baseline",
+            "cv_weighted_f1": 0.2406,
+            "cv_macro_f1": 0.0343,
+            "cv_accuracy": 0.4122,
+            "test_accuracy": 0.4123,
+            "test_macro_f1": 0.0343,
+            "test_weighted_f1": 0.2407,
+            "test_roc_auc_ovr": 0.5,
+            "test_log_loss": 20.2986,
+            "fit_seconds": 9.1,
+            "is_primary": false,
+            "notes": "Lower-bound most-frequent baseline."
+          }
+        ],
+        "final_test_performance": {
+          "accuracy": 0.9269,
+          "precision_macro": 0.8617,
+          "recall_macro": 0.8171,
+          "f1_macro": 0.8356,
+          "precision_weighted": 0.9278,
+          "recall_weighted": 0.9269,
+          "f1_weighted": 0.9262,
+          "roc_auc_ovr_macro": 0.9765,
+          "log_loss": 0.3186,
+          "mean_confidence": 0.9167,
+          "correct_count": 1749,
+          "misclassified_count": 138,
+          "test_rows": 1887,
+          "strongest_classes": [
+            {
+              "category": "Earn",
+              "precision": 0.9808,
+              "recall": 0.9859,
+              "f1": 0.9833,
+              "support": 778
+            },
+            {
+              "category": "Acq",
+              "precision": 0.9582,
+              "recall": 0.9745,
+              "f1": 0.9663,
+              "support": 471
+            },
+            {
+              "category": "Crude",
+              "precision": 0.9159,
+              "recall": 0.9159,
+              "f1": 0.9159,
+              "support": 107
+            },
+            {
+              "category": "Coffee",
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "support": 25
+            },
+            {
+              "category": "Sugar",
+              "precision": 0.913,
+              "recall": 0.84,
+              "f1": 0.875,
+              "support": 25
+            }
+          ],
+          "hardest_classes": [
+            {
+              "category": "Ship",
+              "precision": 0.75,
+              "recall": 0.6207,
+              "f1": 0.6792,
+              "support": 29
+            },
+            {
+              "category": "Money-Fx",
+              "precision": 0.6494,
+              "recall": 0.7463,
+              "f1": 0.6944,
+              "support": 67
+            },
+            {
+              "category": "Dlr",
+              "precision": 0.8571,
+              "recall": 0.6,
+              "f1": 0.7059,
+              "support": 30
+            },
+            {
+              "category": "Bop",
+              "precision": 0.7778,
+              "recall": 0.6667,
+              "f1": 0.7179,
+              "support": 21
+            },
+            {
+              "category": "Gnp",
+              "precision": 0.8333,
+              "recall": 0.75,
+              "f1": 0.7895,
+              "support": 20
+            }
+          ]
+        },
+        "global_feature_importance": {
+          "num_features": 3007,
+          "top_features": [
+            {
+              "feature": "token:net",
+              "display_name": "net",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.33514,
+              "mean_abs_coef": 0.0474,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.402
+            },
+            {
+              "feature": "token:cts",
+              "display_name": "cts",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.32041,
+              "mean_abs_coef": 0.0424,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.359
+            },
+            {
+              "feature": "token:oil",
+              "display_name": "oil",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.21487,
+              "mean_abs_coef": 0.0403,
+              "strongest_positive_class": "Crude",
+              "strongest_class_weight": 0.3398
+            },
+            {
+              "feature": "token:shr",
+              "display_name": "shr",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.21472,
+              "mean_abs_coef": 0.0384,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.3249
+            },
+            {
+              "feature": "token:loss",
+              "display_name": "loss",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.20113,
+              "mean_abs_coef": 0.0183,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1552
+            },
+            {
+              "feature": "token:profit",
+              "display_name": "profit",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.1566,
+              "mean_abs_coef": 0.0222,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1885
+            },
+            {
+              "feature": "token:trade",
+              "display_name": "trade",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.15319,
+              "mean_abs_coef": 0.041,
+              "strongest_positive_class": "Trade",
+              "strongest_class_weight": 0.2896
+            },
+            {
+              "feature": "token:mln",
+              "display_name": "mln",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.12463,
+              "mean_abs_coef": 0.022,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1375
+            },
+            {
+              "feature": "token:dividend",
+              "display_name": "dividend",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.12183,
+              "mean_abs_coef": 0.0346,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.2945
+            },
+            {
+              "feature": "token:corn",
+              "display_name": "corn",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.11927,
+              "mean_abs_coef": 0.0497,
+              "strongest_positive_class": "Corn",
+              "strongest_class_weight": 0.4223
+            },
+            {
+              "feature": "token:revs",
+              "display_name": "revs",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.10741,
+              "mean_abs_coef": 0.0223,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1843
+            },
+            {
+              "feature": "token:wheat",
+              "display_name": "wheat",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.10036,
+              "mean_abs_coef": 0.0465,
+              "strongest_positive_class": "Grain",
+              "strongest_class_weight": 0.3318
+            },
+            {
+              "feature": "token:rate",
+              "display_name": "rate",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.09563,
+              "mean_abs_coef": 0.054,
+              "strongest_positive_class": "Interest",
+              "strongest_class_weight": 0.2866
+            },
+            {
+              "feature": "token:acquisition",
+              "display_name": "acquisition",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.09527,
+              "mean_abs_coef": 0.0345,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.2934
+            },
+            {
+              "feature": "token:stake",
+              "display_name": "stake",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.0937,
+              "mean_abs_coef": 0.0335,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.285
+            },
+            {
+              "feature": "token:qtr",
+              "display_name": "qtr",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08803,
+              "mean_abs_coef": 0.0278,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1793
+            },
+            {
+              "feature": "token:offer",
+              "display_name": "offer",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08375,
+              "mean_abs_coef": 0.0223,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.172
+            },
+            {
+              "feature": "token:u.s.",
+              "display_name": "u.s.",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08334,
+              "mean_abs_coef": 0.0288,
+              "strongest_positive_class": "Corn",
+              "strongest_class_weight": 0.0945
+            },
+            {
+              "feature": "token:crude",
+              "display_name": "crude",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.0817,
+              "mean_abs_coef": 0.0376,
+              "strongest_positive_class": "Crude",
+              "strongest_class_weight": 0.3159
+            },
+            {
+              "feature": "token:earnings",
+              "display_name": "earnings",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08099,
+              "mean_abs_coef": 0.0281,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.222
+            }
+          ],
+          "family_share": [
+            {
+              "family": "Lexical Tokens (TF-IDF)",
+              "total_mean_abs_shap": 12.55635,
+              "share_pct": 99.51
+            },
+            {
+              "family": "Derived Date Control",
+              "total_mean_abs_shap": 0.049,
+              "share_pct": 0.39
+            },
+            {
+              "family": "Article Length & Size",
+              "total_mean_abs_shap": 0.01283,
+              "share_pct": 0.1
+            },
+            {
+              "family": "Publisher Identity (OHE)",
+              "total_mean_abs_shap": 0.0,
+              "share_pct": 0.0
+            }
+          ]
+        },
+        "explainability_evidence": {
+          "shap_explainer": "Exact Linear SHAP: phi_{c,j} = W_{c,j} * (x_j - E_train[x_j])",
+          "max_shap_additivity_error": 2.1316282072803006e-14,
+          "global_shap": [
+            {
+              "feature": "token:net",
+              "display_name": "net",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.33514,
+              "mean_abs_coef": 0.0474,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.402
+            },
+            {
+              "feature": "token:cts",
+              "display_name": "cts",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.32041,
+              "mean_abs_coef": 0.0424,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.359
+            },
+            {
+              "feature": "token:oil",
+              "display_name": "oil",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.21487,
+              "mean_abs_coef": 0.0403,
+              "strongest_positive_class": "Crude",
+              "strongest_class_weight": 0.3398
+            },
+            {
+              "feature": "token:shr",
+              "display_name": "shr",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.21472,
+              "mean_abs_coef": 0.0384,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.3249
+            },
+            {
+              "feature": "token:loss",
+              "display_name": "loss",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.20113,
+              "mean_abs_coef": 0.0183,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1552
+            },
+            {
+              "feature": "token:profit",
+              "display_name": "profit",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.1566,
+              "mean_abs_coef": 0.0222,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1885
+            },
+            {
+              "feature": "token:trade",
+              "display_name": "trade",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.15319,
+              "mean_abs_coef": 0.041,
+              "strongest_positive_class": "Trade",
+              "strongest_class_weight": 0.2896
+            },
+            {
+              "feature": "token:mln",
+              "display_name": "mln",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.12463,
+              "mean_abs_coef": 0.022,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1375
+            },
+            {
+              "feature": "token:dividend",
+              "display_name": "dividend",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.12183,
+              "mean_abs_coef": 0.0346,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.2945
+            },
+            {
+              "feature": "token:corn",
+              "display_name": "corn",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.11927,
+              "mean_abs_coef": 0.0497,
+              "strongest_positive_class": "Corn",
+              "strongest_class_weight": 0.4223
+            },
+            {
+              "feature": "token:revs",
+              "display_name": "revs",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.10741,
+              "mean_abs_coef": 0.0223,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1843
+            },
+            {
+              "feature": "token:wheat",
+              "display_name": "wheat",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.10036,
+              "mean_abs_coef": 0.0465,
+              "strongest_positive_class": "Grain",
+              "strongest_class_weight": 0.3318
+            },
+            {
+              "feature": "token:rate",
+              "display_name": "rate",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.09563,
+              "mean_abs_coef": 0.054,
+              "strongest_positive_class": "Interest",
+              "strongest_class_weight": 0.2866
+            },
+            {
+              "feature": "token:acquisition",
+              "display_name": "acquisition",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.09527,
+              "mean_abs_coef": 0.0345,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.2934
+            },
+            {
+              "feature": "token:stake",
+              "display_name": "stake",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.0937,
+              "mean_abs_coef": 0.0335,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.285
+            },
+            {
+              "feature": "token:qtr",
+              "display_name": "qtr",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08803,
+              "mean_abs_coef": 0.0278,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.1793
+            },
+            {
+              "feature": "token:offer",
+              "display_name": "offer",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08375,
+              "mean_abs_coef": 0.0223,
+              "strongest_positive_class": "Acq",
+              "strongest_class_weight": 0.172
+            },
+            {
+              "feature": "token:u.s.",
+              "display_name": "u.s.",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08334,
+              "mean_abs_coef": 0.0288,
+              "strongest_positive_class": "Corn",
+              "strongest_class_weight": 0.0945
+            },
+            {
+              "feature": "token:crude",
+              "display_name": "crude",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.0817,
+              "mean_abs_coef": 0.0376,
+              "strongest_positive_class": "Crude",
+              "strongest_class_weight": 0.3159
+            },
+            {
+              "feature": "token:earnings",
+              "display_name": "earnings",
+              "family": "Lexical Tokens (TF-IDF)",
+              "mean_abs_shap": 0.08099,
+              "mean_abs_coef": 0.0281,
+              "strongest_positive_class": "Earn",
+              "strongest_class_weight": 0.222
+            }
+          ],
+          "family_share": [
+            {
+              "family": "Lexical Tokens (TF-IDF)",
+              "total_mean_abs_shap": 12.55635,
+              "share_pct": 99.51
+            },
+            {
+              "family": "Derived Date Control",
+              "total_mean_abs_shap": 0.049,
+              "share_pct": 0.39
+            },
+            {
+              "family": "Article Length & Size",
+              "total_mean_abs_shap": 0.01283,
+              "share_pct": 0.1
+            },
+            {
+              "family": "Publisher Identity (OHE)",
+              "total_mean_abs_shap": 0.0,
+              "share_pct": 0.0
+            }
+          ],
+          "length_signal": [
+            {
+              "quartile": "Q1 (Short Wire)",
+              "articles": 477,
+              "min_words": 14,
+              "median_words": 26,
+              "max_words": 40,
+              "mean_confidence": 0.9027,
+              "accuracy": 0.9623,
+              "macro_f1": 0.8398,
+              "mean_token_shap": 8.7937,
+              "mean_length_shap": 0.0201
+            },
+            {
+              "quartile": "Q2 (Medium-Short)",
+              "articles": 477,
+              "min_words": 41,
+              "median_words": 59,
+              "max_words": 80,
+              "mean_confidence": 0.9413,
+              "accuracy": 0.9706,
+              "macro_f1": 0.9013,
+              "mean_token_shap": 10.7392,
+              "mean_length_shap": 0.011
+            },
+            {
+              "quartile": "Q3 (Medium-Long)",
+              "articles": 462,
+              "min_words": 81,
+              "median_words": 102,
+              "max_words": 156,
+              "mean_confidence": 0.8943,
+              "accuracy": 0.9242,
+              "macro_f1": 0.8777,
+              "mean_token_shap": 11.8967,
+              "mean_length_shap": 0.0028
+            },
+            {
+              "quartile": "Q4 (Long Dispatch)",
+              "articles": 471,
+              "min_words": 157,
+              "median_words": 249,
+              "max_words": 849,
+              "mean_confidence": 0.9281,
+              "accuracy": 0.8493,
+              "macro_f1": 0.7715,
+              "mean_token_shap": 18.8543,
+              "mean_length_shap": 0.0171
+            }
+          ],
+          "local_shap": [
+            {
+              "article_id": "RTR_007550",
+              "title": "NUMEROUS FACTORS SAID POINT TO USSR CORN BUYING",
+              "true_category": "Corn",
+              "predicted_category": "Corn",
+              "correct": true,
+              "confidence": 1.0,
+              "word_count": 437,
+              "base_value": -0.281,
+              "predicted_logit": 44.5463,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "corn",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 65.7401,
+                  "shap_value": 27.679
+                },
+                {
+                  "feature": "soviet",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 46.6146,
+                  "shap_value": 2.1576
+                },
+                {
+                  "feature": "tonnes",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 12.5441,
+                  "shap_value": 1.8376
+                },
+                {
+                  "feature": "usda",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 16.533,
+                  "shap_value": 1.5063
+                },
+                {
+                  "feature": "crop",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 21.4232,
+                  "shap_value": 1.4033
+                },
+                {
+                  "feature": "argentine",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 23.352,
+                  "shap_value": 1.3071
+                },
+                {
+                  "feature": "u.s.",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 12.5201,
+                  "shap_value": 1.1103
+                },
+                {
+                  "feature": "corn,",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.9901,
+                  "shap_value": 1.0962
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "said,",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 6.2358,
+                  "shap_value": -0.081
+                },
+                {
+                  "feature": "year's",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.4282,
+                  "shap_value": -0.0752
+                },
+                {
+                  "feature": "government",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 5.2786,
+                  "shap_value": -0.0608
+                },
+                {
+                  "feature": "greater",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.7715,
+                  "shap_value": -0.056
+                },
+                {
+                  "feature": "markets",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.3839,
+                  "shap_value": -0.0555
+                }
+              ]
+            },
+            {
+              "article_id": "RTR_000986",
+              "title": "U.S. BANKS LIKELY TO LIFT PRIME RATES AGAIN SOON",
+              "true_category": "Interest",
+              "predicted_category": "Interest",
+              "correct": true,
+              "confidence": 1.0,
+              "word_count": 747,
+              "base_value": 0.3887,
+              "predicted_logit": 54.6904,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "prime",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 57.4376,
+                  "shap_value": 12.5935
+                },
+                {
+                  "feature": "rate",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 44.2491,
+                  "shap_value": 12.5696
+                },
+                {
+                  "feature": "fed",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 67.3068,
+                  "shap_value": 7.8958
+                },
+                {
+                  "feature": "rates",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 28.3904,
+                  "shap_value": 5.6703
+                },
+                {
+                  "feature": "interest",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.2365,
+                  "shap_value": 2.5188
+                },
+                {
+                  "feature": "discount",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 16.371,
+                  "shap_value": 1.7526
+                },
+                {
+                  "feature": "market",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 11.02,
+                  "shap_value": 1.4289
+                },
+                {
+                  "feature": "funds",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 19.1764,
+                  "shap_value": 1.3299
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "policy",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 17.326,
+                  "shap_value": -0.6217
+                },
+                {
+                  "feature": "dollar,",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.6881,
+                  "shap_value": -0.5313
+                },
+                {
+                  "feature": "dollar",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 6.1826,
+                  "shap_value": -0.3429
+                },
+                {
+                  "feature": "pressures",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 15.7964,
+                  "shap_value": -0.2939
+                },
+                {
+                  "feature": "dollars",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 4.5346,
+                  "shap_value": -0.2516
+                }
+              ]
+            },
+            {
+              "article_id": "RTR_005438",
+              "title": "ENERGY/CALIFORNIA OIL PRODUCTION",
+              "true_category": "Crude",
+              "predicted_category": "Crude",
+              "correct": true,
+              "confidence": 1.0,
+              "word_count": 548,
+              "base_value": 0.6402,
+              "predicted_logit": 32.8805,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "oil",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 38.7243,
+                  "shap_value": 12.9368
+                },
+                {
+                  "feature": "crude",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 20.4695,
+                  "shap_value": 6.3906
+                },
+                {
+                  "feature": "drilling",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 38.6775,
+                  "shap_value": 3.5659
+                },
+                {
+                  "feature": "wells",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 37.8187,
+                  "shap_value": 2.0237
+                },
+                {
+                  "feature": "prices",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 16.3469,
+                  "shap_value": 1.3799
+                },
+                {
+                  "feature": "production",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 15.5448,
+                  "shap_value": 1.1735
+                },
+                {
+                  "feature": "barrels",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.7584,
+                  "shap_value": 0.9358
+                },
+                {
+                  "feature": "energy",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.1926,
+                  "shap_value": 0.8061
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "much",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.1166,
+                  "shap_value": -0.4474
+                },
+                {
+                  "feature": "half",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.3455,
+                  "shap_value": -0.2176
+                },
+                {
+                  "feature": "bill",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.1077,
+                  "shap_value": -0.1915
+                },
+                {
+                  "feature": "analysts",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.2956,
+                  "shap_value": -0.1909
+                },
+                {
+                  "feature": "rest",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 4.5723,
+                  "shap_value": -0.1331
+                }
+              ]
+            },
+            {
+              "article_id": "RTR_006742",
+              "title": "PUROLATOR IN BUYOUT WITH HUTTON",
+              "true_category": "Acq",
+              "predicted_category": "Acq",
+              "correct": true,
+              "confidence": 1.0,
+              "word_count": 519,
+              "base_value": 2.2026,
+              "predicted_logit": 29.0028,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "acquisition",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.3739,
+                  "shap_value": 2.387
+                },
+                {
+                  "feature": "offer",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 13.7451,
+                  "shap_value": 2.2966
+                },
+                {
+                  "feature": "hutton",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 61.9652,
+                  "shap_value": 2.0881
+                },
+                {
+                  "feature": "purolator",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 42.6708,
+                  "shap_value": 1.8253
+                },
+                {
+                  "feature": "buy",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.2039,
+                  "shap_value": 1.7665
+                },
+                {
+                  "feature": "courier",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 63.729,
+                  "shap_value": 1.2224
+                },
+                {
+                  "feature": "subsidiary",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 9.6658,
+                  "shap_value": 1.1214
+                },
+                {
+                  "feature": "stock",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.6891,
+                  "shap_value": 0.9833
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "u.s.",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.7315,
+                  "shap_value": -0.707
+                },
+                {
+                  "feature": "funds",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.8353,
+                  "shap_value": -0.2288
+                },
+                {
+                  "feature": "chief",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.4282,
+                  "shap_value": -0.2183
+                },
+                {
+                  "feature": "well",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.3645,
+                  "shap_value": -0.1836
+                },
+                {
+                  "feature": "time.",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 4.9217,
+                  "shap_value": -0.1526
+                }
+              ]
+            },
+            {
+              "article_id": "RTR_006631",
+              "title": "BRAZIL'S GROS TO MEET BANKS ON TRADE LINE ISSUE",
+              "true_category": "Interest",
+              "predicted_category": "Interest",
+              "correct": true,
+              "confidence": 0.7161,
+              "word_count": 292,
+              "base_value": 0.3887,
+              "predicted_logit": 6.2152,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "bankers",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 21.9822,
+                  "shap_value": 1.641
+                },
+                {
+                  "feature": "bank",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 12.6541,
+                  "shap_value": 1.5068
+                },
+                {
+                  "feature": "banks",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 20.0507,
+                  "shap_value": 0.8344
+                },
+                {
+                  "feature": "interest",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 2.5591,
+                  "shap_value": 0.5679
+                },
+                {
+                  "feature": "central",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 12.3536,
+                  "shap_value": 0.4314
+                },
+                {
+                  "feature": "deposit",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 4.6115,
+                  "shap_value": 0.3337
+                },
+                {
+                  "feature": "today",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 2.8699,
+                  "shap_value": 0.3178
+                },
+                {
+                  "feature": "brazil's",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 33.9605,
+                  "shap_value": 0.3059
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "meet",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 11.7552,
+                  "shap_value": -0.3321
+                },
+                {
+                  "feature": "trade",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.3059,
+                  "shap_value": -0.2858
+                },
+                {
+                  "feature": "commercial",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.8235,
+                  "shap_value": -0.2672
+                },
+                {
+                  "feature": "brazilian",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 9.4487,
+                  "shap_value": -0.1625
+                },
+                {
+                  "feature": "morgan",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 5.3181,
+                  "shap_value": -0.136
+                }
+              ]
+            },
+            {
+              "article_id": "RTR_001425",
+              "title": "JAPAN OIL INDUSTRY DECONTROL MAY LEAD TO MERGERS",
+              "true_category": "Acq",
+              "predicted_category": "Crude",
+              "correct": false,
+              "confidence": 1.0,
+              "word_count": 433,
+              "base_value": 0.6402,
+              "predicted_logit": 16.8346,
+              "shap_sum_error": 0.0,
+              "top_positive": [
+                {
+                  "feature": "oil",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 29.0432,
+                  "shap_value": 9.6469
+                },
+                {
+                  "feature": "industry",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 19.8736,
+                  "shap_value": 1.1642
+                },
+                {
+                  "feature": "refining",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 21.6107,
+                  "shap_value": 1.0512
+                },
+                {
+                  "feature": "crude",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.4116,
+                  "shap_value": 1.0024
+                },
+                {
+                  "feature": "petroleum",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 7.0799,
+                  "shap_value": 0.9317
+                },
+                {
+                  "feature": "gasoline",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 5.1678,
+                  "shap_value": 0.5933
+                },
+                {
+                  "feature": "spokesman",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 8.7755,
+                  "shap_value": 0.5714
+                },
+                {
+                  "feature": "barrels",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 3.8792,
+                  "shap_value": 0.4581
+                }
+              ],
+              "top_negative": [
+                {
+                  "feature": "capacity",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 9.1447,
+                  "shap_value": -0.1595
+                },
+                {
+                  "feature": "japanese",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 10.3079,
+                  "shap_value": -0.1585
+                },
+                {
+                  "feature": "firms",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 4.1584,
+                  "shap_value": -0.136
+                },
+                {
+                  "feature": "companies",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 9.7059,
+                  "shap_value": -0.1125
+                },
+                {
+                  "feature": "1984",
+                  "family": "Lexical Tokens (TF-IDF)",
+                  "feature_value": 5.4951,
+                  "shap_value": -0.1122
+                }
+              ]
+            }
+          ],
+          "test_evidence": {
+            "test_rows": 1887,
+            "calibration_buckets": [
+              {
+                "bucket": "< 0.70",
+                "count": 194,
+                "share_pct": 10.28,
+                "mean_confidence": 0.5164,
+                "empirical_accuracy": 0.6495
+              },
+              {
+                "bucket": "0.70 - 0.85",
+                "count": 128,
+                "share_pct": 6.78,
+                "mean_confidence": 0.7872,
+                "empirical_accuracy": 0.8438
+              },
+              {
+                "bucket": "0.85 - 0.95",
+                "count": 258,
+                "share_pct": 13.67,
+                "mean_confidence": 0.9098,
+                "empirical_accuracy": 0.9031
+              },
+              {
+                "bucket": "0.95 - 1.00",
+                "count": 1307,
+                "share_pct": 69.26,
+                "mean_confidence": 0.9902,
+                "empirical_accuracy": 0.9809
+              }
+            ]
+          }
+        },
+        "tuning_and_reliability": {
+          "selected_hyperparameters": {
+            "estimator": "Spark MLlib LogisticRegression",
+            "cv_folds": 3,
+            "selection_metric": "weighted F1 (Spark MLlib 'f1')",
+            "best_reg_param": 0.01,
+            "best_validation_f1": 0.9236,
+            "param_grid_scores": [
+              {
+                "reg_param": 0.01,
+                "cv_weighted_f1": 0.9236,
+                "selected": true
+              },
+              {
+                "reg_param": 0.05,
+                "cv_weighted_f1": 0.9157,
+                "selected": false
+              },
+              {
+                "reg_param": 0.1,
+                "cv_weighted_f1": 0.9021,
+                "selected": false
+              },
+              {
+                "reg_param": 0.5,
+                "cv_weighted_f1": 0.8253,
+                "selected": false
+              }
+            ],
+            "elastic_net_param": 0.0,
+            "max_iter": 30,
+            "vocab_size": 3000,
+            "min_df": 3,
+            "min_category_support": 80
+          },
+          "time_shift_check": {
+            "caveat": "Reuters-21578 carries deterministically derived 2024-2025 dates (all wire articles date from 1987); near-equal performance across derived 2024 vs 2025 slices verifies zero synthetic-date leakage. Chronological collection spans May-Dec 2026 in the unlabelled Live RSS stream (521 articles).",
+            "median_test_word_count": 80,
+            "frozen_model_slices": [
+              {
+                "slice": "Derived Year 2024 Slice",
+                "rows": 908,
+                "accuracy": 0.9229,
+                "macro_f1": 0.8294,
+                "mean_confidence": 0.9105,
+                "note": "Frozen Spark model on test rows assigned derived year 2024."
+              },
+              {
+                "slice": "Derived Year 2025 Slice",
+                "rows": 979,
+                "accuracy": 0.9305,
+                "macro_f1": 0.8381,
+                "mean_confidence": 0.9226,
+                "note": "Frozen Spark model on test rows assigned derived year 2025."
+              },
+              {
+                "slice": "Short Wires (<= 80 words)",
+                "rows": 954,
+                "accuracy": 0.9665,
+                "macro_f1": 0.8762,
+                "mean_confidence": 0.922,
+                "note": "Tests terse wire-flash vocabulary regime."
+              },
+              {
+                "slice": "Long Articles (> 80 words)",
+                "rows": 933,
+                "accuracy": 0.8864,
+                "macro_f1": 0.8184,
+                "mean_confidence": 0.9113,
+                "note": "Tests multi-paragraph dispatch regime."
+              }
+            ],
+            "forward_derived_year_holdout": {
+              "executed": true,
+              "train_partition": "Train split derived-2024",
+              "test_partition": "Group-disjoint test split derived-2025",
+              "train_rows": 3788,
+              "test_rows": 979,
+              "classes_evaluated": 17,
+              "accuracy": 0.9326,
+              "macro_f1": 0.8387
+            },
+            "topic_drift_jsd": {
+              "quarters_evaluated": 8,
+              "max_jsd_vs_baseline": 0.0375,
+              "latest_jsd_vs_baseline": 0.0281,
+              "total_alerts_fired": 0,
+              "latest_status": "STABLE"
+            }
+          }
+        }
+      },
+      "runtime_seconds": 166.16,
+      "spark_version": "4.2.0"
+    },
+    "synthetic": {
+      "corpus": "synthetic",
+      "dataset_label": "Synthetic benchmark (template-generated)",
+      "role": "Pipeline-correctness check; not a generalisation claim",
+      "provenance": "Template-generated synthetic benchmark; not real news",
+      "evaluation_status": "not_evaluable",
+      "reason": "Group-disjoint splitting unions rows that share a content hash, normalized title or canonical URL. This corpus collapses into 610 groups, and the split leaves these classes absent from one side: ['Business', 'Politics']. A held-out score would not be a valid estimate, so no model was fitted or scored.",
+      "total_rows": 5947,
+      "num_classes": 6,
+      "classes": [
+        "Business",
+        "Climate",
+        "Healthcare",
+        "Politics",
+        "Science",
+        "Technology"
+      ],
+      "split": {
+        "method": "StratifiedGroupKFold (group = connected content/title/URL component)",
+        "test_size": 0.2,
+        "seed": 42,
+        "train_rows": 4658,
+        "test_rows": 1289,
+        "group_count": 610,
+        "largest_group_rows": 1254,
+        "groups_crossing_split": 0,
+        "train_class_counts": {
+          "Business": 1330,
+          "Politics": 1034,
+          "Healthcare": 942,
+          "Climate": 712,
+          "Science": 440,
+          "Technology": 200
+        },
+        "test_class_counts": {
+          "Technology": 1254,
+          "Science": 26,
+          "Climate": 7,
+          "Healthcare": 2
+        },
+        "classes_absent_from_test": [
+          "Business",
+          "Politics"
+        ],
+        "classes_absent_from_train": [],
+        "train_id_sha256": "f264dec10fd75097014c449c93c5d4bee2bb7670e0fdaed4416add585ec6bd9c",
+        "test_id_sha256": "dbcac746c34837f8334980d078f8ce1418b7deded9560e8ca06ac625e211df1b"
+      },
+      "leakage": {
+        "article_id_overlap": 0,
+        "content_hash_overlap": 0,
+        "normalized_title_overlap": 0,
+        "canonical_url_overlap": 0,
+        "train_rows": 4658,
+        "test_rows": 1289,
+        "assertion": "zero overlap required on all four channels"
+      },
+      "leakage_assertion_passed": true,
+      "metrics": null,
+      "per_class": null,
+      "confusion_matrix": null,
+      "runtime_seconds": 0.55,
+      "spark_version": "4.2.0"
+    }
+  },
+  "notes": [
+    "All preprocessing is fitted inside the Spark Pipeline on the training split only.",
+    "Cross-validation runs inside the training split; the test split is untouched until final evaluation.",
+    "Splits are group-disjoint on content hash, normalized title and canonical URL; zero overlap is asserted on all channels plus article_id.",
+    "Reuters is the only leakage-safe headline evaluation. Its dates are derived, so this evaluation makes no temporal claim.",
+    "The synthetic benchmark collapses into a small number of title-template groups; a group-disjoint split cannot populate every class, so this module reports it as not evaluable instead of publishing an inflated score."
+  ]
+}

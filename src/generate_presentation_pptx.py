@@ -411,16 +411,14 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Honest Provenance: Reuters-21578 carries no timestamps, so dates are derived deterministically across 2024-2025 for year/month partitioning.",
         "Schema-Faithful: Mapped to the identical 12-column canonical contract, so zero pipeline code changes were required."
     ], font_size=9)
-    add_card(s_real, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Same Pipeline, Real News Validated", [
-        "Synthetic Benchmark: 6,000 articles, majority-category labels (post-hoc naming; clustering remains unsupervised).",
-        "Real Corpus: 10,712 articles, auto-derived labels from learned top terms (Mln/Tonnes, Pct/Bank/Rate, Trade/Japan/Market).",
-        "Supervised Metrics: scikit-learn 92.57% Acc / 0.8423 Macro-F1; required Spark MLlib Pipeline 92.57% Acc / 0.8411 Macro-F1 across 17 categories (80/20 split).",
-        "Supervised CV: 3-fold Spark CrossValidator over regParam {0.01, 0.05, 0.1, 0.5} selects 0.01 for Reuters (mean val F1 0.9265 vs 0.9117 at 0.1) and refits before test; synthetic F1 1.0000.",
+    add_card(s_real, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Leakage-Safe Validation (Phase 2 Authoritative)", [
+        "Phase 2 Headline: 92.69% accuracy / 0.8356 macro-F1 / 0.9262 weighted-F1 on 1,887 group-disjoint Reuters test rows (7,547 train); 0 groups cross the split.",
+        "Leakage Controls: content-hash + normalized-title + canonical-URL union-find groups, StratifiedGroupKFold (seed 42), and every preprocessing stage plus regParam CV fitted on the training split only.",
+        "Synthetic Benchmark: recorded not_evaluable - 5,947 rows collapse to 610 template groups and Business/Politics are absent from test, so no synthetic score is published.",
+        "Historical Row-Level Harness (retained): scikit-learn 92.57% / 0.8423 macro-F1; Spark MLlib 92.57% / 0.8411 across 17 categories (80/20 split).",
         "Unsupervised CV: Stage 4b 3-fold LDA at k=6 gives held-out log perplexity 4.9332±0.0058 synthetic / 7.2349±0.0306 Reuters, emitted with every pipeline run.",
-        "Spark MLlib Chain: StringIndexer -> RegexTokenizer -> StopWordsRemover -> CountVectorizer -> IDF -> StringIndexer -> OneHotEncoder -> VectorAssembler -> StandardScaler -> VectorAssembler -> LogisticRegression.",
-        "Live RSS Feed: 521 deduplicated RSS articles - BBC 165, NYT 272, NPR 54, CBS 30 (retained seed) - with RFC-822 timestamps and append-only provenance (src/ingest_live_rss.py).",
-        "Structured Streaming: genuine Spark availableNow file source, 7-day watermark, dropDuplicates, reused VADER + fitted-LDA terms; 521 rows, 0 duplicate IDs, 172 alerts, restart adds 0. Live labels: 19 term-overlap + 502 feed-category, 0 Unassigned.",
-        "Validation: 178 automated tests pass; historical SHA-256 unchanged; both historical lakehouses and the live sink verified coherent."
+        "Live RSS Feed: 521 deduplicated articles - BBC 165, NYT 272, NPR 54, CBS 30 - through genuine Spark Structured Streaming (7-day watermark, dropDuplicates, reused VADER + fitted-LDA terms): 0 duplicate IDs, 172 alerts, restart adds 0. Labels: 19 term-overlap + 502 feed-category, 0 Unassigned.",
+        "Validation: 228 automated tests pass; exact Spark Linear SHAP verified (99.51% lexical, err 2.13e-14); historical SHA-256 unchanged."
     ], highlight=True, font_size=8.0)
 
     # =========================================================================
@@ -503,6 +501,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Temporal Trajectories: stable at ~250 articles/month by construction; no synthetic event-spike claim is made.",
         "Held-Out Forecast (2024->2025): naive persistence beat the linear trend (macro MAE 10.03 vs 10.72) - an honest negative result on 24 monthly points.",
         "Dashboard modes: Historical = full selected lakehouse (6,000 synthetic or 10,712 Reuters) with stored LDA posteriors; Live = 521 RSS only; Combined = 6,521 or 11,233 with disjoint ART_/RSS_ IDs.",
+        "10-section workspace: Overview, News Explorer, Topic Intelligence, Sentiment, Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality, Live Monitoring; 18 legacy views preserved, 20 views total via Section View.",
         "Live label contract: term-overlap only when >=2 distinctive LDA terms score >=0.07; otherwise the publisher's World/Business/Technology section is kept as feed-category. 19 term-overlap + 502 feed-category, 0 Unassigned.",
         "Command Center: separate 3,110-row posterior-joined sample (2,750 synthetic + 360 Reuters), 100% LDA coverage; 3,631 is that sample + 521, not the Combined mode."
     ], font_size=8)
@@ -526,7 +525,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "PySpark Pipeline (10,712 real Reuters articles + Stage 4b CV): 228.39 s.",
         "Parquet: 5.72 MB CSV -> 424.6 KB Parquet (92.58% reduction).",
         "MongoDB ingestion: 5,000 article documents + 40 publisher rollups (offline BSON export).",
-        "Reproducibility: 178 automated tests; supervised 3-fold CV 39.32 s synthetic / 35.94 s Reuters (92.57% Acc / 0.8411 Macro-F1); unsupervised LDA CV 4.9332±0.0058 / 7.2349±0.0306.",
+        "Reproducibility: 228 tests (22 modules); Phase 2 Reuters 92.69% Acc / 0.8356 Macro-F1 / 0.9765 AUC + 5-model validation comparison + SHAP; historical 3-fold CV 92.57% Acc / 0.8411 Macro-F1; LDA CV 4.9332 / 7.2349.",
         "Live Structured Streaming: first batch 521 rows + 172 alerts; restart adds 0 rows; checkpoint retained; CI regenerates artifacts."
     ])
     add_card(s13, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Horizontal Cluster Scaling", [
@@ -573,9 +572,9 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "2. Dataset & Data Sources (1/1): 6K synthetic + 10.7K real Reuters full-text articles, 12 attributes.",
         "3. System Architecture (2/2): End-to-end HDFS -> YARN -> MapReduce/Spark -> Hive/HBase -> MongoDB/Parquet -> Streamlit.",
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
-        "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, Spark MLlib Pipeline + supervised 3-fold CV (92.57% Reuters Acc), 4 analytics layers and stats.",
-        "6. Visualization (1/1): 14 unique 300-DPI charts, 18-section Historical/Live/Combined Streamlit workspace (six mode-aware + 12 batch deep-dives; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
-        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage (lead presents opening/closing), 17 slides, live demo runbook, 16 Q&A answers, 178 passing tests.",
+        "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, leakage-safe Phase 2 evaluation (92.69% Reuters Acc / 0.8356 Macro-F1 on 1,887 untouched rows), historical Spark MLlib Pipeline + supervised 3-fold CV, 4 analytics layers and stats.",
+        "6. Visualization (1/1): 14 unique 300-DPI charts, 10-section Historical/Live/Combined Streamlit workspace (18 legacy views preserved, 20 total; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
+        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage, 17 slides, live demo + Cloudflare HTTPS tunnel (`scripts/start_cloudflare_tunnel.py`), 16 Q&A answers, 228 passing tests.",
         "Internal self-assessment (not an official grade): 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
     ], font_size=9)
     add_card(s15, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Live Demo & Technical Defense Ready", [
@@ -584,7 +583,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "  2. MapReduce streaming execution (mapper/reducer).",
         "  3. PySpark distributed pipeline execution & Parquet write.",
         "  4. MongoDB collection query & aggregation pipeline.",
-        "  5. Streamlit 18-section exploration (six mode-aware views across Historical -> Live -> Combined) + Live Monitoring audit.",
+        "  5. Streamlit 10-section exploration (18 legacy views preserved, 20 total, across Historical -> Live -> Combined) + Dataset & Growth, Data Quality and Live Monitoring audit.",
         "Technical Q&A Defense Ready:",
         "  • Spark vs MapReduce trade-offs (disk streaming vs DAG).",
         "  • LDA k=6 engineering/interpretability choice & Online Variational Bayes (k sweep figure embedded).",

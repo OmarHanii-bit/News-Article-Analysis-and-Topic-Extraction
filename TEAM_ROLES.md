@@ -15,8 +15,8 @@
 | 3 | Yasmine Mohamed | PySpark Distributed Computing | Genuine Spark Structured Streaming, schema, watermark, dedup, checkpoint, idempotent sink | `src/streaming_news_pipeline.py`, `src/spark_pipeline.py` | Restart 521 → 521, 0 duplicate IDs, historical pipeline unchanged |
 | 4 | Shehab Osama | NLP, Sentiment & Machine Learning | Reused VADER + fitted-LDA `term-overlap`/`feed-category`; no live retraining; live sentiment artifact | `src/supervised_classifier.py`, `src/lda_topic_selection.py`, `src/ingest_live_rss.py` (scoring), `data/real_news/live_rss_sentiment.json` | Method label, 245/196/80 counts, model metrics unchanged |
 | 5 | Mohamed Ibrahim | NoSQL & MongoDB | MongoDB remains the historical serving layer; live rows are Parquet-only by design | `src/mongo_loader.py`, `data/mongodb_offline_collections/` | No claim that live data is in MongoDB; historical collections intact |
-| 6 | Mohamed Magdi | Visualization & Dashboards | 18-section Historical/Live/Combined workspace (6 mode-aware + 12 batch deep-dives), auto-refresh, mobile, consolidated Command Center | `src/dashboard.py`, `src/build_command_center.py`, `dashboard/` | 18/18 section × mode, 24/24 legacy views, 12/12 filters, mobile |
-| 7 | Mazen Salem | QA, Benchmarking & Defense | 178-test suite, 12-scenario matrix, restart/idempotence evidence, CI/Pages, deck/report export | `tests/`, `run_all.py`, `.github/workflows/ci.yml`, `presentation/` | 178/178 pass, 36.65 MB, CI green, Pages live |
+| 6 | Mohamed Magdi | Visualization & Dashboards | 10-section Historical/Live/Combined workspace (18 legacy views preserved, 20 total), auto-refresh, mobile, consolidated Command Center | `src/dashboard.py`, `src/build_command_center.py`, `dashboard/` | 30/30 section × mode, 20/20 views, 12/12 filters, mobile |
+| 7 | Mazen Salem | QA, Benchmarking & Defense | 228-test suite (22 modules), Cloudflare Tunnel launcher, 12-scenario matrix, restart/idempotence evidence, CI/Pages, deck/report export | `tests/`, `scripts/start_cloudflare_tunnel.py`, `run_all.py`, `.github/workflows/ci.yml`, `presentation/` | 228/228 pass, <50 MB, CI green, Pages + HTTPS live |
 
 ---
 
@@ -27,7 +27,7 @@
 **Owns the contract between the two worlds.** The historical 3,110-row posterior-joined dataset (2,750 synthetic + 360 Reuters) is authoritative and must never be rewritten by the live path. The live layer is additive: `RSS_...` IDs, a separate Parquet sink, and a separate provenance chain. The dashboard exposes Historical, Live and Combined modes precisely so the boundary is visible.
 
 **Must do / revise**
-- Keep the 18-section navigation (6 mode-aware + 12 batch deep-dives) and the mode-aware labels consistent across README, report, deck and manifest.
+- Keep the 10-section navigation (18 legacy views preserved, 20 total) and the mode-aware labels consistent across README, report, deck and manifest.
 - Confirm the four public URLs: landing, `command_center.html`, and the two legacy redirects.
 - Re-check the two historical SHA-256 guards and the live CSV hash after any data touch.
 - Ensure no student IDs appear in Streamlit or static dashboards.
@@ -87,7 +87,7 @@
 
 ### Member 6 — Mohamed Magdi · Visualization & Dashboards
 
-**Owns the user-facing hybrid workspace.** `src/dashboard.py` renders six mode-aware sections — Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model Performance, Live Monitoring — in Historical, Live and Combined modes. The twelve original views remain in the same navigation radio as batch deep-dives. Live Monitoring shows per-feed status, last successful collection, checkpoint/batch audit, duplicate integrity and alerts, with 15/30/60/120 s auto-refresh. The consolidated `dashboard/command_center.html` carries the 3,110-row historical feed; the two old Plotly URLs are now redirects.
+**Owns the user-facing hybrid workspace.** `src/dashboard.py` renders ten main sections — Overview, News Explorer, Topic Intelligence, Sentiment Analysis, News Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality and Live Monitoring — in Historical, Live and Combined modes. Sections with more than one view expose a Section View selector that preserves the 18 legacy views (20 views total). Live Monitoring shows per-feed status, last successful collection, checkpoint/batch audit, duplicate integrity and alerts, with 15/30/60/120 s auto-refresh. Dataset & Growth adds composition, MoM growth, trailing Z-scores, publication→ingestion lag and cap evidence; Data Quality adds missing-value, dedup, overlap, text-integrity and provenance evidence. The consolidated `dashboard/command_center.html` carries the 3,110-row historical feed; the two old Plotly URLs are now redirects.
 
 **Must do / revise**
 - Re-run the 18 section × mode checks and 24 legacy view × corpus checks; confirm 0 exceptions.
@@ -100,10 +100,10 @@
 
 ### Member 7 — Mazen Salem · QA, Benchmarking & Defense
 
-**Owns the evidence that the hybrid claim is true.** The suite is **178 tests across 19 modules**, including 12 collector tests, 4 real-Spark streaming tests, 7 hybrid dashboard tests, 6 portability tests and 3 committed-evidence tests. The runner fails below `MIN_EXPECTED_TESTS = 178`.
+**Owns the evidence that the hybrid claim is true.** The suite is **228 tests across 22 modules**, including 12 collector tests, 4 real-Spark streaming tests, 18 dashboard/hybrid tests, 25 Phase 2 evaluation + exact SHAP tests, 6 Cloudflare Tunnel tests, growth-analytics tests, portability tests and committed-evidence checks. The runner fails below `MIN_EXPECTED_TESTS = 228`.
 
 **Must do / revise**
-- Run `python tests/run_tests.py` and confirm **178/178**, 0 skipped/failures/errors.
+- Run `python tests/run_tests.py` and confirm **228/228**, 0 skipped/failures/errors.
 - Re-run the 12-scenario matrix in `docs/HYBRID_ARCHITECTURE.md`; record any environment-specific deviation.
 - Verify restart idempotence, 0 duplicate IDs, 172 alerts, and that historical hashes are unchanged.
 - Verify CI and GitHub Pages, all four URLs (including redirects), and the 38.8 MB repository size (under the 50 MB limit).
@@ -135,7 +135,7 @@
 | 3 | Member 6 | Dashboard matrix | 18/18 + 24/24 + 12/12, 0 exceptions |
 | 4 | Member 2 | Hadoop/MapReduce | 9/9 modules, 0 failures; batch claims simulation-scoped |
 | 5 | Member 5 | MongoDB | Historical collections load; live-Parquet boundary stated |
-| 6 | Mazen Salem | Full suite + CI/Pages | 178/178, green CI, 4 URLs HTTP 200, 38.8 MB |
+| 6 | Mazen Salem | Full suite + CI/Pages | 228/228, green CI, 4 URLs HTTP 200, Cloudflare HTTPS, <50 MB |
 | 7 | Member 1 | Submission review | README/report/deck/manifest consistent; IDs policy respected |
 
 *This document is read-only for the team: update it only through Member 1 and re-verify through Member 7.*
