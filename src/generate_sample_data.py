@@ -221,7 +221,7 @@ def generate_realistic_news_dataset(
 
     df = pd.DataFrame(records)
     os.makedirs(os.path.dirname(output_csv_path) or ".", exist_ok=True)
-    df.to_csv(output_csv_path, index=False, encoding="utf-8")
+    df.to_csv(output_csv_path, index=False, encoding="utf-8", lineterminator="\n")
     
     print(f"[+] Dataset successfully created at: {output_csv_path}")
     print(f"[+] Total records: {len(df):,}")

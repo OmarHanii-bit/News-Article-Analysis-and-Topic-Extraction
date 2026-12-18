@@ -21,10 +21,11 @@ and the project uses semantic versioning.
     ATN and synthetic, regenerated `PROJECT_REPORT.docx` (129 paragraphs,
     10 tables), and updated the component register, dashboard verification,
     sharing guide, README and submission checklist with the fresh evidence.
-  - Rebuilt the portable submission ZIP: **322 members** (321 files +
-    manifest), **~71.2 MB (67.9 MiB)** archive, **~94.9 MB (90.5 MiB)**
-    uncompressed, `zip.testzip()` clean; includes the live HTTPS screenshots
-    and `src/spark_env.py` loopback fix.
+  - Rebuilt the portable submission ZIP after the ATN CI provisioning fix:
+    **324 members** (323 files + manifest), **~71.2 MB (67.9 MiB)** archive,
+    **~94.8 MB (90.4 MiB)** uncompressed, `zip.testzip()` clean; includes the
+    live HTTPS screenshots, `src/spark_env.py` loopback fix and
+    `scripts/fetch_atn_analytical.py`.
   - Committed and pushed the final tree to `origin/main` (rebased over the
     remote `.devcontainer/devcontainer.json` commit `619b4f7`) and verified
     GitHub Pages serves the final ATN build.
@@ -74,6 +75,31 @@ and the project uses semantic versioning.
     topic weights on the Command Center feed.
 
 ### Fixed
+- **CI clean-checkout All the News 2.1 provisioning (2026-12-18):**
+  - Root cause of failed Big Data Pipeline CI run `50365161178` on `f97aa4d`:
+    `.github/workflows/ci.yml` regenerated artifacts on a clean checkout
+    without the git-ignored `data/analytical/*.parquet` layer, so
+    `src/build_command_center.py` rebuilt the HTML without ATN rows/topics
+    (24 months, 11 topics) and the Streamlit tests raised
+    `FileNotFoundError: data/analytical/atn_sample.parquet` (7 failures +
+    2 errors across `test_command_center.py`, `test_dashboard.py` and
+    `test_hybrid_dashboard.py`).
+  - Published the exact measured 53.3 MB analytical layer (sample, VADER
+    sentiment, NMF topics, untouched-test predictions, fitted section model)
+    as the pinned public GitHub Release asset `atn-analytical-v1`
+    (`atn_analytical_parquet_v1.zip`, archive SHA-256 `fa887a309379faef...`).
+  - Added `scripts/fetch_atn_analytical.py`: stdlib-only downloader that
+    verifies archive and every member SHA-256, reuses matching local files,
+    refuses to overwrite mismatched local files without `--force`, and touches
+    no raw ATN data. `.github/workflows/ci.yml` runs it before artifact
+    regeneration, and `run_all.py` invokes it automatically when the layer is
+    missing on a fresh checkout.
+  - Clean-checkout Windows validation also exposed mixed CRLF/LF row endings
+    from `src/generate_sample_data.py` after `run_all.py --force`, failing the
+    pinned synthetic-corpus digest test; `df.to_csv(..., lineterminator="\n")`
+    now emits the canonical LF file (SHA-256 `6a7ca120…`) deterministically on
+    every OS, and the regenerated Command Center reconciles 3,510 rows /
+    21 topics / 75 months.
 - **Windows Spark local-mode reliability (2026-12-18):**
   - Pinned `SPARK_LOCAL_IP` to `127.0.0.1` (default, externally overridable)
     in `src/spark_env.py` and in the streaming helper when `os.name == "nt"`.

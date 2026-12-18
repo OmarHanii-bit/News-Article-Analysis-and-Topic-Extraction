@@ -58,6 +58,7 @@ REQUIRED_MEMBERS = [
     "TEAM_ROLES.md",
     "CHANGELOG.md",
     "run_all.py",
+    "scripts/fetch_atn_analytical.py",
     "notebooks/News_Article_Analysis_Pipeline.ipynb",
     "presentation/News_Article_Analysis_Presentation.pptx",
     "dashboard/command_center.html",

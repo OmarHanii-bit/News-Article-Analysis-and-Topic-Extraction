@@ -3,13 +3,18 @@
 # ============================================================================
 # Verifies every push / pull request by:
 #   1. Statically compiling all pipeline source and test modules.
-#   2. Regenerating the full pipeline artifacts (Hadoop ecosystem, PySpark
+#   2. Provisioning the git-ignored All the News 2.1 analytical Parquet layer
+#      from the pinned GitHub Release asset (SHA-256 verified).
+#   3. Regenerating the full pipeline artifacts (Hadoop ecosystem, PySpark
 #      lakehouse, MongoDB collections, visualizations, offline dashboards).
-#   3. Running the authoritative full test suite (250 tests) and failing the build on error.
+#   4. Running the authoritative full test suite (250 tests) and failing the build on error.
 #
 # Note: the integration tests read generated lakehouse artifacts (raw CSV,
 # Snappy Parquet, offline MongoDB collections) which are intentionally
-# .gitignore'd, so the pipeline is regenerated inside the runner first.
+# .gitignore'd, so the pipeline is regenerated inside the runner first. The
+# 53 MB ATN analytical Parquet layer is also git-ignored; the fetch script
+# materializes the measured files so ATN views and Command Center tests run
+# against genuine artifacts instead of silently degrading.
 # ============================================================================
 
 name: Big Data Pipeline CI
@@ -64,6 +69,9 @@ jobs:
 
       - name: Static compile check (all source & tests)
         run: python -m compileall -q src tests scripts run_all.py
+
+      - name: Provision All the News 2.1 analytical layer (pinned Release asset)
+        run: python scripts/fetch_atn_analytical.py
 
       - name: Generate pipeline artifacts (Hadoop, PySpark, MongoDB, viz)
         # --force guarantees the synthetic CSV, PySpark summary AND the

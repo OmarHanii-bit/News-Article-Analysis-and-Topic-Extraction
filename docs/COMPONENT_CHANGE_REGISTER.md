@@ -51,10 +51,18 @@ modules** (`python tests/run_tests.py`). Dashboard: 10 workspace sections,
   dedup/quality decisions are auditable at row level.
 - **Changed / added / removed:** replaced duplicated interim/processed text
   copies and a 298 MB SQLite index with a compact audit + metadata index;
-  removed only derived duplicates, never raw rows.
-- **Benefits:** ~3.24 GB saved, one full-text copy, faster joins.
+  removed only derived duplicates, never raw rows. Added
+  `scripts/fetch_atn_analytical.py`, which materializes the git-ignored
+  53.3 MB measured analytical layer from the pinned `atn-analytical-v1`
+  GitHub Release asset after verifying archive + per-file SHA-256 digests
+  (idempotent; refuses to overwrite mismatched local files without `--force`).
+- **Benefits:** ~3.24 GB saved, one full-text copy, faster joins, and a clean
+  checkout/CI can reproduce the ATN sample and 250-test suite without the
+  5.30 GB raw download and without storing 53 MB of Parquet in Git history.
 - **Limitations:** text-dependent analysis must join back to raw; the sample
-  is capped per section and is not the full corpus.
+  is capped per section and is not the full corpus; first-time provisioning
+  of the analytical layer needs network access to the pinned Release asset
+  (offline users can extract it from the portable submission ZIP).
 
 ## 3. Spark processing
 

@@ -207,6 +207,7 @@ c:\News Article Analysis and Topic Extraction\
 ├── scripts/
 │   ├── reexecute_notebook.py          # Re-execute the notebook in place (nbconvert --execute --inplace)
 │   ├── build_submission_zip.py        # Portable submission ZIP with required-member checks
+│   ├── fetch_atn_analytical.py        # Provision verified ATN analytical Parquet from pinned GitHub Release
 │   └── start_cloudflare_tunnel.py     # Instant HTTPS sharing for the Streamlit workspace
 │
 ├── docs/
@@ -456,6 +457,7 @@ unbalanced and has no live ground truth.
 | Required Spark MLlib stages were missing | Rubric required `StringIndexer`, `OneHotEncoder`, `StandardScaler`, `VectorAssembler`, `Pipeline`, `LogisticRegression`, predictions | Added explicit `build_spark_ml_pipeline()` + `run_spark_ml_pipeline()` and `--spark-ml`/`--all` CLI; dual-corpus metrics, prediction CSV, and 3-fold `CrossValidator` | `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`, 5 tests |
 | Analytics stopped at description | No specificity, trend, pattern, statistical or prescriptive evidence | Added `src/analytics_intelligence.py` computing all layers from the committed Parquet/summaries; new Streamlit view and three static figures | `data/analytics_intelligence.json`, `data/real_news/analytics_intelligence.json`, 5 tests |
 | Windows Spark path/Java & streaming CI test timing issues | `ModuleNotFoundError: src` on direct runs; streaming test skipped before generator step in CI | Added project-root `sys.path` bootstrap, `SPARK_LOCAL_IP=127.0.0.1`, `PYSPARK_PYTHON=sys.executable`; bundled a Windows-only `winutils` shim gated by `os.name == "nt"`; reordered `run_all.py` so tests run last | CI green; `python tests/run_tests.py` passes 250/250 |
+| Clean CI checkout rebuilt Command Center without ATN rows and failed Streamlit ATN AppTests | `run_all.py --force` regenerated `dashboard/command_center.html` with 11 topics / 24 months, and tests raised `FileNotFoundError: data/analytical/atn_sample.parquet` because the 53.3 MB measured analytical Parquet/model layer is git-ignored | Published the measured layer as the pinned public GitHub Release asset `atn-analytical-v1`; added `scripts/fetch_atn_analytical.py` (archive + per-file SHA-256 verification, no-clobber default, `--force` opt-in); `ci.yml` runs it before `run_all.py` and `run_all.py` invokes it automatically when the layer is missing. Also pinned `src/generate_sample_data.py` to LF line endings (`lineterminator="\n"`) so `--force` regeneration matches the committed SHA-256 on every OS | Clean-checkout provisioning (`--force` regression included) and `python tests/run_tests.py` pass 250/250 with 3,510 rows / 21 topics / 75 months |
 
 ---
 
@@ -500,7 +502,7 @@ unbalanced and has no live ground truth.
   ```
   For byte-for-byte reproducibility, install the pinned lock file instead: `pip install -r requirements.lock.txt`. Optional environment overrides (Mongo URI, Spark master/memory, Kaggle credentials) are documented in `.env.example`; every variable has a safe default.
 
-> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the live RSS snapshot (`data/real_news/live_rss_articles.csv`), the live Parquet sink (`data/live/processed_parquet/`), the Word report, the consolidated offline Command Center and the light ATN JSON evidence are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the historical Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, Hadoop staging/spool files, Spark checkpoints, the 5.30 GB raw ATN mirror and the git-ignored ATN `data/analytical/*.parquet` sample/section-model files - are intentionally excluded from Git; the complete analytical Parquet files are included in the portable submission ZIP (`scripts/build_submission_zip.py`) and the ATN ones are rebuilt from the Hugging Face mirror with `python src/atn_integration.py` then `python src/atn_analytics.py --rebuild-sample` (see `docs/ALL_THE_NEWS_INTEGRATION.md`). Materialize remaining lakehouses with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 250-test floor actually *execute* (the suite currently contains 250 tests across 24 modules).
+> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the live RSS snapshot (`data/real_news/live_rss_articles.csv`), the live Parquet sink (`data/live/processed_parquet/`), the Word report, the consolidated offline Command Center and the light ATN JSON evidence are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the historical Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, Hadoop staging/spool files, Spark checkpoints, the 5.30 GB raw ATN mirror and the git-ignored ATN `data/analytical/*.parquet` sample/section-model files - are intentionally excluded from Git. The measured 53.3 MB ATN analytical layer is published as a pinned GitHub Release asset (`atn-analytical-v1`, <https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/releases/tag/atn-analytical-v1>): run `python scripts/fetch_atn_analytical.py` (also invoked automatically by `run_all.py` when missing) to download and SHA-256-verify it into `data/analytical/`, or extract it from the portable submission ZIP (`scripts/build_submission_zip.py`). It can also be regenerated from the Hugging Face mirror with `python src/atn_integration.py` then `python src/atn_analytics.py --rebuild-sample` (see `docs/ALL_THE_NEWS_INTEGRATION.md`). Materialize remaining lakehouses with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 250-test floor actually *execute* (the suite currently contains 250 tests across 24 modules).
 
 ---
 
@@ -515,6 +517,8 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 
 # 1) Reproduce every artifact (synthetic + Reuters + live seed + dashboards + report/deck + 250 tests)
+#    The missing ATN analytical Parquet layer is fetched automatically from
+#    the pinned GitHub Release asset (checksum verified) before generation.
 python run_all.py
 
 # 2) Launch the interactive dashboard (or expose live HTTPS via Cloudflare Tunnel)
@@ -528,7 +532,7 @@ Expected: `run_all.py` prints 16 step banners (0–15) and ends with a **250 pas
 
 - **Synthetic (6,000):** `python src/generate_sample_data.py` regenerates `data/raw_news_articles.csv` with seed 42.
 - **Reuters (10,712):** `python -c "import nltk; nltk.download('reuters')"` then `python src/ingest_real_news.py --source reuters --output data/real_news/raw_news_articles_real.csv` re-fetches the genuine NLTK corpus. The committed CSV is used by default.
-- **All the News 2.1 (2,688,878):** `python src/profile_all_the_news_hf.py --download` fetches the 36 Parquet files into `data/raw/all_the_news_hf/`. Then run `python src/atn_integration.py` to build the compact five layers, and `python src/atn_analytics.py --rebuild-sample` to resolve sample text and regenerate model evidence. Raw files are never committed.
+- **All the News 2.1 (2,688,878):** `python scripts/fetch_atn_analytical.py` materializes the git-ignored measured 53.3 MB analytical layer (55,872-row sample, VADER scores, NMF topics, test predictions, section model) from the pinned GitHub Release asset with archive + per-file SHA-256 verification. To rebuild from source instead, `python src/profile_all_the_news_hf.py --download` fetches the 36 raw Parquet files into `data/raw/all_the_news_hf/`, then `python src/atn_integration.py` builds the compact five layers and `python src/atn_analytics.py --rebuild-sample` resolves sample text and regenerates model evidence. Raw files are never committed.
 - **Optional Kaggle adapter:** `python src/ingest_kaggle_real.py --input <all-the-news.csv> --output data/real_news/kaggle_news.csv --limit 50000` normalizes a user-supplied Kaggle CSV; no Kaggle file is committed or used for reported metrics.
 
 ### Method 1: One-Click Master Pipeline Orchestrator (Recommended)

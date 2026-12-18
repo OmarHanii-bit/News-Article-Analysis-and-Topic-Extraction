@@ -68,7 +68,10 @@ Notes:
   rebuilding the 3,510-article feed (the previous ~73 s first load). The
   `.streamlit/config.toml` file pins the Obsidian-dark theme and headless mode.
 - The analytics tabs read the committed JSON summaries, so they work from a
-  fresh clone.
+  fresh clone, and the ATN sample views use the git-ignored analytical Parquet
+  layer materialized by `python scripts/fetch_atn_analytical.py` from the
+  pinned `atn-analytical-v1` GitHub Release asset (or extracted from the
+  portable submission ZIP).
 - The **article search** tab reads the Parquet lakehouse
   (`data/processed_parquet`, `data/real_news/processed_parquet`), which is
   git-ignored as regenerable. The **live** evidence

@@ -187,6 +187,32 @@ def main():
     # Step 0: Preflight
     preflight_check()
 
+    # Ensure the git-ignored measured ATN analytical Parquet layer exists.
+    # The fetch helper is a no-op when all six files already match their
+    # pinned digests; on a fresh clone it downloads the SHA-256-verified
+    # GitHub Release asset (~51 MiB) so the ATN-default dashboard and 250-test
+    # suite run against genuine measured artifacts, not a degraded fallback.
+    atn_analytical_files = (
+        "data/analytical/atn_sample.parquet",
+        "data/analytical/atn_sentiment.parquet",
+        "data/analytical/atn_topics.parquet",
+        "data/analytical/atn_section_predictions.parquet",
+        "data/analytical/atn_section_model/model.joblib",
+        "data/analytical/atn_section_model/vectorizer.joblib",
+    )
+    if not all(os.path.exists(path) for path in atn_analytical_files):
+        print("\n[*] All the News 2.1 analytical Parquet layer is missing; provisioning pinned measured files...")
+        success = run_command(
+            [sys.executable, "scripts/fetch_atn_analytical.py"],
+            "All the News 2.1 Analytical Layer Provisioning",
+        )
+        if not success:
+            print("[!] ERROR: Could not provision the ATN analytical Parquet layer "
+                  "(see fetch helper output for the verified archive/file digest failure). "
+                  "Check network access, or if a local file differs from the pinned asset, "
+                  "re-run scripts/fetch_atn_analytical.py --force or restore it, then retry.")
+            raise SystemExit(1)
+
     # Step 1: Synthesize Data
     print_step(1, "Data Generation & Profiling (6,000 Full-Text Articles)")
     data_csv = "data/raw_news_articles.csv"

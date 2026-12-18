@@ -7,7 +7,8 @@
 full-text copy (`data/evidence/atn_integration_manifest.json`)  
 **Verification:** **250 tests / 24 modules** (`python tests/run_tests.py`),
 21/21 configured dashboard views, 30/30 section × mode checks, fresh live
-public-HTTPS Chromium verification on 2026-12-18
+public-HTTPS Chromium verification on 2026-12-18, and clean-checkout CI/test
+provisioning of the pinned ATN analytical Parquet layer
 
 > Every number in this checklist is read from a committed artifact. The
 > per-component what/why/output/interpretation/change/benefit/limitation
@@ -80,15 +81,22 @@ public-HTTPS Chromium verification on 2026-12-18
 - [x] 250 tests / 24 modules pass on 2026-12-18 after the Windows loopback
   fix: **250 discovered / 250 executed / 0 skipped / 0 failures / 0 errors**
   in **347.62 s** (unittest 344.748 s; floor in `tests/run_tests.py`).
+- [x] Clean-checkout provisioning: `scripts/fetch_atn_analytical.py`
+  materializes the git-ignored 53.3 MB measured ATN analytical Parquet/model
+  layer from the pinned `atn-analytical-v1` GitHub Release asset after
+  verifying the archive SHA-256 (`fa887a30…`) and all six per-file digests.
+  `.github/workflows/ci.yml` and `run_all.py` invoke it before artifacts/tests;
+  it reuses matching local files and never overwrites mismatched files without
+  `--force`.
 - [x] Live HTTPS tunnel verified in Chromium (2026-12-17) and re-verified on a
   fresh tunnel (2026-12-18): 10 sections / 21 views, 13 technology cards,
   volume-bar + clickable Share legend + breakdown row + both Clear controls,
   0 console errors; fresh pass confirmed ATN default, PySpark telemetry card,
   Topic Analysis and `Game / Season / Team` legend selection (4,836 articles).
 - [x] Report DOCX, 18-slide deck and notebook regenerated from final sources.
-- [x] Submission ZIP rebuilt with **322 members** (321 files + manifest),
-  **67.9 MiB** archive, `zip.testzip()` clean; includes new screenshots and
-  the Windows loopback fix.
+- [x] Submission ZIP rebuilt with **324 members** (323 files + manifest),
+  **67.9 MiB** archive, `zip.testzip()` clean; includes new screenshots,
+  the Windows loopback fix and `scripts/fetch_atn_analytical.py`.
 - [x] Repository footprint **~41.7 MB** (30.4 MB working tree + 11.3 MB
   reachable packed Git history) — under the 50 MB limit; see §4.1.
 - [x] **Public hyperlinks verified live** — final ATN build pushed to `main`;
@@ -141,7 +149,7 @@ confirmation.
 | `TEAM_ROLES.md` | Updated | ATN ownership, 21 views, 250-test floor |
 | `CHANGELOG.md` | Updated | ATN release + live HTTPS interaction fixes and test-count reconciliation |
 | `CONTRIBUTING.md` | Updated | Test counts and validation commands |
-| `run_all.py` | Updated | ATN-aware validation path |
+| `run_all.py` | Updated | ATN-aware validation path; auto-provisions the missing pinned ATN analytical Parquet layer before Step 1 |
 | `requirements.txt` | Updated | ATN analytics dependencies |
 | `.gitignore` | Updated | Raw ATN mirror, derived layers and the local submission ZIP excluded from Git |
 | `LICENSE` | Unchanged | No change required |
@@ -168,6 +176,7 @@ confirmation.
 | `docs/screenshots/live_https_atn_overview.png`, `docs/screenshots/live_https_atn_topic_analysis.png` | Updated (new) | Live public-HTTPS Chromium captures of the fixed ATN-default build and Topic Analysis selected state |
 | Other `docs/screenshots/*.png` | Unchanged | Existing browser screenshots unchanged |
 | `scripts/build_submission_zip.py` | Updated (new) | Portable ZIP builder with required-member checks |
+| `scripts/fetch_atn_analytical.py` | Updated (new) | Downloads pinned `atn-analytical-v1` Release asset; verifies archive + per-file SHA-256; no-op when local digests match; `--force` required to replace mismatched files |
 
 ### 3.3 `src/`
 
@@ -223,20 +232,20 @@ confirmation.
 | `data/raw/` (ATN mirror) | Unchanged | 36 Parquet files, 2,688,878 rows, 5,297,634,585 B, SHA-256 manifest; **excluded from Git and ZIP** |
 | `data/interim/atn_audit/` | Updated | Compact all-row audit, 181,068,670 B; **excluded from ZIP** |
 | `data/processed/atn_corpus/` | Updated | Deduplicated metadata index, 164,414,200 B; **excluded from ZIP** |
-| `data/analytical/` | Updated | Sample, sentiment, topics, predictions, EDA, intelligence, trending; **included** |
+| `data/analytical/` | Updated | Sample, sentiment, topics, predictions, EDA, intelligence, trending; **included**; the 6 git-ignored binary/model files are provisioned by `scripts/fetch_atn_analytical.py` from the pinned `atn-analytical-v1` Release asset |
 | `data/evidence/` | Updated | Integration manifest, Spark aggregates, model/pattern/sentiment/topic evidence; **included** |
 | `data/all_the_news_2_1_profile.json` | Updated | 2,077,263 B aggregate profile; **included** |
 | `data/unified/corpus_manifest.json`, `dataset_audit.json`, `DATA_QUALITY_REPORT.md` | Updated | ATN-aware unified evidence |
 | `data/pipeline_analytics_summary.json`, `data/real_news/`, `data/live/`, `data/hadoop_ecosystem/`, `data/processed_parquet/`, `data/mongodb_offline_collections/`, `data/visualization_manifest.json` | Unchanged | Baseline artifacts unchanged |
 | `.streamlit/config.toml` | Updated | Obsidian Black theme (`#060709` / `#0B0D10` / `#F4F6F8`) |
-| `.github/workflows/ci.yml` | Updated | 250-test / 24-module CI labels and step |
+| `.github/workflows/ci.yml` | Updated | Provisions pinned ATN analytical Parquet before `run_all.py --force`; 250-test / 24-module CI labels and step |
 | `.github/workflows/pages.yml` | Updated | Publishes `dashboard/` to Pages |
 
 ### 3.6 Blocked / not applicable
 
 | Item | Status | Reason / mitigation |
 |---|---|---|
-| Streamlit Community Cloud deployment | **Blocked (external credentials)** | Not deployed: requires a Streamlit Community Cloud account login/authorization and GitHub repository access. The local Streamlit app and the public Cloudflare quick tunnel serve the complete workspace; static GitHub Pages needs no account. Note that `data/analytical/*.parquet` and the section model remain excluded from Git to keep the repository under 50 MB, so a Cloud-hosted clone would need the portable ZIP artifacts or the documented regeneration step. |
+| Streamlit Community Cloud deployment | **Blocked (external credentials)** | Not deployed: requires a Streamlit Community Cloud account login/authorization and GitHub repository access. The local Streamlit app and the public Cloudflare quick tunnel serve the complete workspace; static GitHub Pages needs no account. Note that `data/analytical/*.parquet` and the section model remain excluded from Git to keep the repository under 50 MB, so a Cloud-hosted clone needs the pinned Release asset via `python scripts/fetch_atn_analytical.py` (or the portable ZIP artifacts / regeneration step). |
 | 5.30 GB raw ATN mirror in ZIP | **N/A** | Hugging Face hosts the dataset; the ZIP must stay portable. SHA-256 digests and the link preserve reproducibility. |
 | Kaggle raw redistribution | **N/A** | License does not permit redistribution; attribution and ingestion script are provided. |
 
@@ -265,13 +274,14 @@ report (MD + DOCX), manifest, execution guide, team roles, changelog,
 **Excluded:** `.git/`, `data/raw/` (5.30 GB), `data/interim/` (181 MB),
 `data/processed/` (164 MB), `__pycache__/`, virtual environments, OS caches.
 
-**Integrity check (2026-12-18 build):** **322 members** (321 files +
-`SUBMISSION_ZIP_MANIFEST.txt`), **~94.9 MB (90.5 MiB)** uncompressed across
+**Integrity check (2026-12-18 build):** **324 members** (323 files +
+`SUBMISSION_ZIP_MANIFEST.txt`), **~94.8 MB (90.4 MiB)** uncompressed across
 the files, **~71.2 MB (67.9 MiB)** archive, about 25% compression,
 `zip.testzip() is None`. Confirmed `README.md`, `dashboard/command_center.html`,
 `notebooks/News_Article_Analysis_Pipeline.ipynb`,
 `presentation/News_Article_Analysis_Presentation.pptx`,
-`PROJECT_REPORT.docx`, `src/spark_env.py`, `docs/screenshots/live_https_atn_overview.png`,
+`PROJECT_REPORT.docx`, `src/spark_env.py`, `scripts/fetch_atn_analytical.py`,
+`docs/screenshots/live_https_atn_overview.png`,
 `docs/screenshots/live_https_atn_topic_analysis.png`,
 `data/evidence/atn_integration_manifest.json`,
 `data/analytical/atn_intelligence.json` and the analytical Parquet files are

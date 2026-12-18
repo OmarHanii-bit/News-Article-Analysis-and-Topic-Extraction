@@ -78,7 +78,13 @@ python src/ingest_real_news.py --source reuters --output data/real_news/raw_news
 
 The optional Kaggle adapter (`src/ingest_kaggle_real.py`) accepts a user-supplied CSV and is excluded from every reported metric.
 
-The complete All the News 2.1 corpus is multi-gigabyte and is **not** committed. When the mirror is available:
+The complete All the News 2.1 corpus is multi-gigabyte and is **not** committed. On a clean checkout, provision the git-ignored 53.3 MB measured analytical Parquet/model layer from the pinned `atn-analytical-v1` GitHub Release asset (verified archive + per-file SHA-256; `run_all.py` does this automatically when missing):
+
+```powershell
+python scripts/fetch_atn_analytical.py
+```
+
+To rebuild the analytical layer from the raw Hugging Face mirror instead:
 
 ```powershell
 python src/profile_all_the_news_hf.py --download
@@ -88,7 +94,7 @@ python src/spark_pipeline.py --integrated-corpus
 python src/atn_analytics.py --rebuild-sample
 ```
 
-The Streamlit All the News page and the Dataset & Growth inventory read the resulting manifest, profile and evidence JSON; they show an empty state when those files are absent.
+The Streamlit All the News page and the Dataset & Growth inventory read the resulting manifest, profile and evidence JSON; they show an empty state when those files are absent. The 53.3 MB measured ATN analytical Parquet/model layer itself is git-ignored and provisioned on demand by `python scripts/fetch_atn_analytical.py` from the pinned `atn-analytical-v1` GitHub Release asset (verified archive + per-file SHA-256); `run_all.py` invokes it automatically when missing.
 
 ---
 

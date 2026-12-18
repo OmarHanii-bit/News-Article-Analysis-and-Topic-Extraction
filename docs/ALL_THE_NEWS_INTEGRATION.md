@@ -73,6 +73,10 @@ values and per-file hashes.
 ## 3. Commands
 
 ```powershell
+# 0. Clean checkout: provision the git-ignored measured analytical Parquet layer
+#    (~51 MiB; pinned archive + per-file SHA-256 verified; no-op when present)
+python scripts/fetch_atn_analytical.py
+
 # 1. Download the 36-file Parquet mirror (idempotent; resumes partial downloads)
 python src/profile_all_the_news_hf.py --download
 
@@ -93,6 +97,8 @@ python src/atn_analytics.py --rebuild-sample
 # 6. Re-run the dashboard
 streamlit run src/dashboard.py
 ```
+
+- **Selected analytical layer (clean checkout):** the 53.3 MB measured ATN analytical Parquet/model files are git-ignored to keep the repository under 50 MB. `python scripts/fetch_atn_analytical.py` downloads the pinned `atn-analytical-v1` GitHub Release asset (`atn_analytical_parquet_v1.zip`, 53,323,752 B, SHA-256 `fa887a309379faef318ff54143b092aec4fc2c581cc1406cbafa388d2edf5d64`), verifies the archive and every file's SHA-256, and writes them under `data/analytical/`; matching local files are reused, and mismatched local files are never overwritten unless `--force` is passed. `run_all.py` invokes it automatically when the layer is missing. Release page: <https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/releases/tag/atn-analytical-v1>.
 
 The integration is a single bounded-memory Spark pass. It normalizes and hashes
 each row, flags URL/title-content/content duplicates with window functions, then
