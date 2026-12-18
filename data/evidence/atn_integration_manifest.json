@@ -1,0 +1,920 @@
+{
+  "generated_at": "2026-12-10T16:39:07+00:00",
+  "dataset": "All the News 2.1",
+  "dataset_id": "Tooaaan/all-the-news-2-1-Component-one",
+  "dataset_url": "https://huggingface.co/datasets/Tooaaan/all-the-news-2-1-Component-one",
+  "dataset_revision": "76fb9dd75fec97f5fe90175c1496996c86e79b19",
+  "expected_rows_reference": 2688878,
+  "complete_corpus": true,
+  "files_processed": 36,
+  "raw_verification": {
+    "dataset": "All the News 2.1",
+    "dataset_id": "Tooaaan/all-the-news-2-1-Component-one",
+    "dataset_url": "https://huggingface.co/datasets/Tooaaan/all-the-news-2-1-Component-one",
+    "revision": "76fb9dd75fec97f5fe90175c1496996c86e79b19",
+    "raw_dir": "data/raw/all_the_news_hf",
+    "files": [
+      {
+        "file": "train-00000-of-00036-44ab9c81d9134716.parquet",
+        "rows": 74692,
+        "bytes": 193041056,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00001-of-00036-f36e9ee23e3bf9b5.parquet",
+        "rows": 74692,
+        "bytes": 192080142,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00002-of-00036-c0ea38dcfe02535f.parquet",
+        "rows": 74691,
+        "bytes": 156286574,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00003-of-00036-7caf126bb260acdc.parquet",
+        "rows": 74691,
+        "bytes": 150043610,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00004-of-00036-9eb935cffca9f23b.parquet",
+        "rows": 74691,
+        "bytes": 123753516,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00005-of-00036-0996ab3bf2ae5582.parquet",
+        "rows": 74691,
+        "bytes": 132544425,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00006-of-00036-cc1025af919f2e1d.parquet",
+        "rows": 74691,
+        "bytes": 136860858,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00007-of-00036-f4520d6332b95d0b.parquet",
+        "rows": 74691,
+        "bytes": 132489129,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00008-of-00036-ab8ebf54718ca5e9.parquet",
+        "rows": 74691,
+        "bytes": 135035479,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00009-of-00036-97d6ee7daf701bb8.parquet",
+        "rows": 74691,
+        "bytes": 129516819,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00010-of-00036-05d6e7faa69f27d6.parquet",
+        "rows": 74691,
+        "bytes": 115802969,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00011-of-00036-f081b2f0269c6441.parquet",
+        "rows": 74691,
+        "bytes": 133789031,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00012-of-00036-dac3a0ea6ba05872.parquet",
+        "rows": 74691,
+        "bytes": 150346493,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00013-of-00036-b2bb7a62558c08b8.parquet",
+        "rows": 74691,
+        "bytes": 141105302,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00014-of-00036-26e1d691069e228a.parquet",
+        "rows": 74691,
+        "bytes": 110421088,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00015-of-00036-49315ade07f086ad.parquet",
+        "rows": 74691,
+        "bytes": 106950950,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00016-of-00036-f9c45a1e4a2da822.parquet",
+        "rows": 74691,
+        "bytes": 114405779,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00017-of-00036-93931767e1b902d5.parquet",
+        "rows": 74691,
+        "bytes": 86884623,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00018-of-00036-ce0fa6258d04f696.parquet",
+        "rows": 74691,
+        "bytes": 113435845,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00019-of-00036-7f2bb34b69be444e.parquet",
+        "rows": 74691,
+        "bytes": 140993151,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00020-of-00036-ada08580966a55ad.parquet",
+        "rows": 74691,
+        "bytes": 124544307,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00021-of-00036-647a4d7e483970ee.parquet",
+        "rows": 74691,
+        "bytes": 117337743,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00022-of-00036-0881d38482605ce3.parquet",
+        "rows": 74691,
+        "bytes": 147782037,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00023-of-00036-15bfc3b59829a3a7.parquet",
+        "rows": 74691,
+        "bytes": 149934967,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00024-of-00036-11e54a45bc00f97c.parquet",
+        "rows": 74691,
+        "bytes": 166845009,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00025-of-00036-5e2b6ed5b204a38f.parquet",
+        "rows": 74691,
+        "bytes": 197181652,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00026-of-00036-2cfc49886b1fe5a9.parquet",
+        "rows": 74691,
+        "bytes": 214502161,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00027-of-00036-23f2989f3c8502c7.parquet",
+        "rows": 74691,
+        "bytes": 255028827,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00028-of-00036-f6d9cdf4c05ea9a5.parquet",
+        "rows": 74691,
+        "bytes": 266643866,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00029-of-00036-5947d5ec4997db52.parquet",
+        "rows": 74691,
+        "bytes": 131242533,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00030-of-00036-ce7f85135ddf444f.parquet",
+        "rows": 74691,
+        "bytes": 165310772,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00031-of-00036-7ef33723d73e7fce.parquet",
+        "rows": 74691,
+        "bytes": 159038213,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00032-of-00036-ee0645b473ff3c4b.parquet",
+        "rows": 74691,
+        "bytes": 131352272,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00033-of-00036-5df217a26c2a9435.parquet",
+        "rows": 74691,
+        "bytes": 126728423,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00034-of-00036-5afd8a909cd67764.parquet",
+        "rows": 74691,
+        "bytes": 123356641,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      },
+      {
+        "file": "train-00035-of-00036-a2f21c2111e3bf04.parquet",
+        "rows": 74691,
+        "bytes": 125018323,
+        "schema": [
+          "idx",
+          "article_idx",
+          "date",
+          "year",
+          "month",
+          "day",
+          "author",
+          "title",
+          "article",
+          "url",
+          "section",
+          "publication"
+        ]
+      }
+    ],
+    "file_count": 36,
+    "rows": 2688878,
+    "bytes": 5297634585,
+    "expected_rows": 2688878,
+    "matches_expected_rows": true,
+    "sha256": {
+      "train-00000-of-00036-44ab9c81d9134716.parquet": "2360635c7a9febba40b1e199a306b77613b01b7b5248f40ef77bb1f928498b91",
+      "train-00001-of-00036-f36e9ee23e3bf9b5.parquet": "89fe5d5f3673e072980904919a2723f687e2e4c759867ac33d98f7e5ea4d0973",
+      "train-00002-of-00036-c0ea38dcfe02535f.parquet": "47daea19f580b4bf9a4aaa19bc1256fca7938a0aab71a95a491a21616eabc3d9",
+      "train-00003-of-00036-7caf126bb260acdc.parquet": "9c6e307911378f7c025d46a2e3e7e730e9892cc3f295a7a940d69a66d2e71248",
+      "train-00004-of-00036-9eb935cffca9f23b.parquet": "b39045bbd75a03bb785c60fc260fb5f1106d3d16da38c1c90cc0537705d1a8e5",
+      "train-00005-of-00036-0996ab3bf2ae5582.parquet": "be90dfeced116d8ddc8216fc02fd5d341439bced8aff860d916342043eaf7337",
+      "train-00006-of-00036-cc1025af919f2e1d.parquet": "e932242cf11bd23e1363eb383bab1f3d9bd43cd5fa7eb9ca09bc97ef783e8ef8",
+      "train-00007-of-00036-f4520d6332b95d0b.parquet": "198813278e32a3b049e9f46a9c8ff7caa3a788b886ab351e52400567f6498167",
+      "train-00008-of-00036-ab8ebf54718ca5e9.parquet": "4b2563a618ada673dd66f4a0f778d0e5de31aef053cc6ed3d099dffbb4a2d987",
+      "train-00009-of-00036-97d6ee7daf701bb8.parquet": "6a30303ce659ec8281adc2146c3e61b2940fc7799a768d47b6d76e7ed93cc836",
+      "train-00010-of-00036-05d6e7faa69f27d6.parquet": "997c2ad8061a809a6f8bf878e8bc96b9f2c48f484252b90905f60400bdbd524b",
+      "train-00011-of-00036-f081b2f0269c6441.parquet": "3ec0d060b495eac0374e9e81781d04d7a42bc9ada7e88d15307de0822b83a096",
+      "train-00012-of-00036-dac3a0ea6ba05872.parquet": "1bb9967367af332857d7856ae07b0f52450091ccead067255eefcb9577bbd34c",
+      "train-00013-of-00036-b2bb7a62558c08b8.parquet": "51e44b318e8c49958c5127a5e3c529e0dfc212bdb84ac236212f908897fbfc7f",
+      "train-00014-of-00036-26e1d691069e228a.parquet": "7ce43cef0b42f86ef99686d2e2563a1169f5b2f54320deef95f4ad03694d1afc",
+      "train-00015-of-00036-49315ade07f086ad.parquet": "78827d9234df0bece3690f01b38c4ec6f2bd236de3b2172e5a63ffde9a4bdda0",
+      "train-00016-of-00036-f9c45a1e4a2da822.parquet": "036bb3a45c27fcedd10d41911285117498fed46bd5dc465c74b80148487e01bb",
+      "train-00017-of-00036-93931767e1b902d5.parquet": "bc258b07e7bec3742ca5587cb38e926dc603bb19992bcaf6dff66f8667a919d1",
+      "train-00018-of-00036-ce0fa6258d04f696.parquet": "afd389425ef28ad568b9635c54be1c21095d294c00ab1e40c354b3aa5cadc01c",
+      "train-00019-of-00036-7f2bb34b69be444e.parquet": "67e24ebeded8e89145361d6cf050bb13ca2037028b99b02bd98438dc2c5b84ab",
+      "train-00020-of-00036-ada08580966a55ad.parquet": "d7d1ed4b9f56d16508ed5633d2a21d17ea47aa8567033c43a2eeb60d1c02a65d",
+      "train-00021-of-00036-647a4d7e483970ee.parquet": "062e989bdacd8ed585c67732f1bcf75aaeed2a6c8034fd86989958c1e68bdbfc",
+      "train-00022-of-00036-0881d38482605ce3.parquet": "d6a9536d192df59185353147a3f8f7b780f569ea4b142b50aca688a5d7586f25",
+      "train-00023-of-00036-15bfc3b59829a3a7.parquet": "91fe06a1b60b7b127636864d4a0aabdc7b45d1220ccd99809bdb24ebd2c60649",
+      "train-00024-of-00036-11e54a45bc00f97c.parquet": "165c002db8d68beba0f1578eb29182cba08df9f3314a6e07c04531107e42d8e8",
+      "train-00025-of-00036-5e2b6ed5b204a38f.parquet": "e2e3f351c1acf72a12bd7cb7f222334f3f5fef71ab9229c78ea5fb9fecdc9b1f",
+      "train-00026-of-00036-2cfc49886b1fe5a9.parquet": "a44c287beb34e26052073c649dc55251fe8763e935b07a235cdca4acbc254488",
+      "train-00027-of-00036-23f2989f3c8502c7.parquet": "441b5589e717726b34ec693a25a2e7bb50ce0856c9286c959aeaf3137b65dbf9",
+      "train-00028-of-00036-f6d9cdf4c05ea9a5.parquet": "2d974d54dfac2ba4b2d791a687f87d37b1588493820066a264bde8ff873364f6",
+      "train-00029-of-00036-5947d5ec4997db52.parquet": "8e69c1facd86e46cd959f55926380afc7ea48d8e6c75b139459002da23a58a1d",
+      "train-00030-of-00036-ce7f85135ddf444f.parquet": "c255781a5bdb7c2750382e90c4efe11e44cc8234f243f13ee994980ec5e56a93",
+      "train-00031-of-00036-7ef33723d73e7fce.parquet": "a7c6aa4768a071e163c289cd56d9a71c2cb3e46c94637a4c9a5c7faea472134b",
+      "train-00032-of-00036-ee0645b473ff3c4b.parquet": "5dd840f3047aa7c5875cf422257d0563477ebdd6f12cf224ae551f539470b152",
+      "train-00033-of-00036-5df217a26c2a9435.parquet": "a75c6649271c7bb949a1c9793014a8282cc8fc88418fdf905c05a2677a6fc8f0",
+      "train-00034-of-00036-5afd8a909cd67764.parquet": "169be87079670dd94fbaf05d0f52e09318beb852950748d1a4acdb7e3ad5a6e0",
+      "train-00035-of-00036-a2f21c2111e3bf04.parquet": "77a1c0b070cc9f393f474fe1230cb00cc1340796095730d51ef3daf2edba545d"
+    },
+    "columns": [
+      "idx",
+      "article_idx",
+      "date",
+      "year",
+      "month",
+      "day",
+      "author",
+      "title",
+      "article",
+      "url",
+      "section",
+      "publication"
+    ],
+    "verified_at": "2026-12-10T16:29:41+00:00",
+    "article_text_modified": false
+  },
+  "storage_design": {
+    "principle": "One immutable text lake; text-lean metadata layers; sample text only for modelling.",
+    "raw_text_copies": 1,
+    "full_text_duplicated_in_interim_or_processed": false,
+    "interim_layer": "All-row dedup/quality audit (hashes, flags, lightweight dimensions).",
+    "processed_layer": "Deduplicated metadata index; article text/title/URL resolved from raw on demand.",
+    "analytical_layer": "Deterministic stratified sample with capped article text for VADER/NMF/classifier.",
+    "estimated_full_text_copies_avoided": 2
+  },
+  "layers": {
+    "raw": {
+      "description": "Unmodified All the News parquet files exactly as acquired.",
+      "path": "data/raw/all_the_news_hf",
+      "rows": 2688878,
+      "bytes": 5297634585,
+      "files": 36,
+      "article_text_modified": false
+    },
+    "interim": {
+      "description": "All-row dedup/quality audit; duplicates retained; no article text.",
+      "path": "data/interim/atn_audit",
+      "rows": 2688878,
+      "bytes": 181068670,
+      "files": 8,
+      "columns": [
+        "article_id",
+        "source_file",
+        "url_hash",
+        "content_hash",
+        "title_content_hash",
+        "is_duplicate",
+        "duplicate_reason",
+        "content_duplicate",
+        "publisher",
+        "section",
+        "publication_year",
+        "word_count"
+      ]
+    },
+    "processed": {
+      "description": "Deduplicated analytical metadata index; article text resolved from raw.",
+      "path": "data/processed/atn_corpus",
+      "rows": 2567468,
+      "bytes": 164414200,
+      "all_the_news_rows": 2550235,
+      "all_the_news_bytes": 157399491,
+      "columns": [
+        "article_id",
+        "source_record_id",
+        "publisher",
+        "publication_date",
+        "publication_year",
+        "publication_month",
+        "section",
+        "section_raw",
+        "word_count",
+        "title_content_hash",
+        "dedup_key",
+        "source_file",
+        "collection_source",
+        "is_synthetic",
+        "source_dataset",
+        "source_revision"
+      ],
+      "other_sources": {
+        "reuters": {
+          "available": true,
+          "path": "data/real_news/raw_news_articles_real.csv",
+          "raw_rows": 10712,
+          "kept_rows": 10712,
+          "dropped_duplicates": 0,
+          "is_synthetic": false,
+          "bytes": 5590005
+        },
+        "live_rss": {
+          "available": true,
+          "path": "data/real_news/live_rss_articles.csv",
+          "raw_rows": 521,
+          "kept_rows": 521,
+          "dropped_duplicates": 0,
+          "is_synthetic": false,
+          "bytes": 205455
+        },
+        "synthetic": {
+          "available": true,
+          "path": "data/raw_news_articles.csv",
+          "raw_rows": 6000,
+          "kept_rows": 6000,
+          "dropped_duplicates": 0,
+          "is_synthetic": true,
+          "bytes": 1219249
+        }
+      },
+      "other_sources_path": "data/processed/integrated_corpus"
+    },
+    "analytical": {
+      "description": "Model-ready sample, EDA tables and analytical outputs.",
+      "path": "data/analytical",
+      "bytes": 53810959
+    },
+    "evidence": {
+      "description": "Actual model metrics, explainability, temporal robustness and validation artifacts.",
+      "path": "data/evidence",
+      "bytes": 127737
+    }
+  },
+  "normalization": {
+    "text": "HTML tags/common entities removed, whitespace collapsed for hashing and word counts; raw text untouched.",
+    "dates": "ISO date parsed from source date; year/month/day fallback; derived flag stored.",
+    "publishers": "Original publication retained; blanks mapped to Unknown Publisher; EDA merges labels differing only by case.",
+    "sections": "Raw section retained in section_raw; deterministic canonical mapping in section."
+  },
+  "deduplication": {
+    "policy": "Drop a row when its canonical URL or its normalized-title + cleaned-content hash was already seen in source-file order; exact cleaned-content duplicates are counted separately.",
+    "rows_in": 2688878,
+    "duplicate_rows": 138643,
+    "duplicate_url_rows": 17,
+    "duplicate_title_content_rows": 138643,
+    "duplicate_both_rows": 17,
+    "content_duplicate_rows": 223475,
+    "kept_rows": 2550235,
+    "cross_source_dropped": {
+      "reuters": 0,
+      "live_rss": 0,
+      "synthetic": 0
+    },
+    "index": "data/interim/atn_audit"
+  },
+  "performance": {
+    "wall_seconds": 570.35,
+    "rows_per_second": 4714.4,
+    "batch_size": null,
+    "engine": "PySpark local cluster",
+    "spark_master": "local[6]",
+    "writer": "Spark Parquet, zstd, coalesced compact files"
+  },
+  "genuine_vs_synthetic": {
+    "all_the_news": "genuine",
+    "reuters": "genuine",
+    "live_rss": "genuine",
+    "synthetic": "synthetic"
+  },
+  "storage": {
+    "raw_bytes": 5297634585,
+    "interim_bytes": 181068670,
+    "processed_bytes": 164414200,
+    "analytical_bytes": 53810959,
+    "evidence_bytes": 127737,
+    "project_data_bytes": 5727466893,
+    "full_text_copies": 1,
+    "measured_at": "2026-12-15T14:19:49+00:00"
+  },
+  "limitations": [
+    "All the News is a Hugging Face redistribution of the All the News 2.1 release; original publisher copyright remains with each outlet.",
+    "Raw files are kept unchanged and excluded from Git because the corpus is multi-gigabyte.",
+    "The processed layer intentionally stores metadata and hashes only; article text/title/URL are resolved from the raw Parquet layer on demand.",
+    "Sentiment, topic models and the supervised section classifier use a documented deterministic stratified sample; full-corpus EDA covers every audited raw row, with kept/deduplicated counts reported separately."
+  ]
+}

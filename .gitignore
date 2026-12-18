@@ -17,6 +17,21 @@ notebooks/*.html
 # only large regenerable intermediates and simulation block files are ignored.
 data/processed_parquet/
 data/real_news/processed_parquet/
+# All the News 2.1 full corpus: 36 Parquet files, 2.69M rows, ~5.3 GB.
+# Fetch with `python src/profile_all_the_news_hf.py --download`; never committed.
+data/raw/all_the_news_hf/
+# Five-layer integration: normalized interim rows and deduplicated processed
+# Parquet are regenerable. Small JSON aggregates/manifests under data/evidence
+# and data/analytical are committed as evidence.
+data/interim/
+data/processed/atn_corpus/
+data/processed/integrated_corpus/
+data/analytical/*.parquet
+data/analytical/atn_section_model/
+# Spark runtime state
+spark-warehouse/
+metastore_db/
+derby.log
 # Phase 1 unified corpus Parquet is regenerable; only the small audit
 # manifest and quality report are committed as evidence.
 data/unified/corpus.parquet
@@ -40,6 +55,9 @@ data/hadoop_ecosystem/sqoop/publishers.csv
 data/hadoop_ecosystem/sqoop/publishers.json
 data/hadoop_ecosystem/*.log
 *.log
+
+# Local submission archive (regenerate with scripts/build_submission_zip.py)
+submission/
 
 # OS / editor
 .DS_Store

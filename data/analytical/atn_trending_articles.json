@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-10T16:55:57+00:00",
+  "method": "Transparent trending proxy: 0.50 * recency percentile + 0.30 * |VADER compound| + 0.20 * article-length percentile. No engagement data exists in the corpus.",
+  "one_per_section": [
+    {
+      "section": "Health",
+      "article_id": "ATN-2e8d0fd4150c6c97f012",
+      "title": "Domestic violence victims, stuck at home, are at risk during coronavirus pandemic",
+      "publisher": "CNN",
+      "publication_date": "2020-03-27",
+      "article_url": "https://www.cnn.com/2020/03/27/health/domestic-violence-coronavirus-wellness-trnd/index.html",
+      "word_count": 1688,
+      "sentiment_compound": -0.9982,
+      "topic_label": "Health / Coronavirus / Study",
+      "trend_score": 0.9927
+    },
+    {
+      "section": "Science",
+      "article_id": "ATN-2d41d6b527ff264f8ce7",
+      "title": "Car on a Trampoline: More Kicks With Kinetic Energy",
+      "publisher": "Wired",
+      "publication_date": "2020-03-21",
+      "article_url": "https://www.wired.com/story/car-on-a-trampoline-more-fun-with-physics",
+      "word_count": 2618,
+      "sentiment_compound": 0.9883,
+      "topic_label": "Like / Just / New",
+      "trend_score": 0.9899
+    },
+    {
+      "section": "World",
+      "article_id": "ATN-67ebcfd46063e63f47f4",
+      "title": "China Created a Fail-Safe System to Track Contagions. It Failed.",
+      "publisher": "The New York Times",
+      "publication_date": "2020-03-29",
+      "article_url": "https://www.nytimes.com/2020/03/29/world/asia/coronavirus-china.html",
+      "word_count": 2627,
+      "sentiment_compound": -0.9718,
+      "topic_label": "Health / Coronavirus / Study",
+      "trend_score": 0.9898
+    },
+    {
+      "section": "Politics",
+      "article_id": "ATN-d06f5b5412bd383ace0d",
+      "title": "The pandemic is dividing blue cities from their red states",
+      "publisher": "CNN",
+      "publication_date": "2020-03-31",
+      "article_url": "https://www.cnn.com/2020/03/31/politics/red-states-blue-cities-coronavirus/index.html",
+      "word_count": 2095,
+      "sentiment_compound": -0.9578,
+      "topic_label": "Health / Coronavirus / Study",
+      "trend_score": 0.9844
+    },
+    {
+      "section": "Lifestyle",
+      "article_id": "ATN-22da194c2933b074acdd",
+      "title": "Voices From Travel’s Frontlines: ‘Fasten Your Seatbelts’",
+      "publisher": "The New York Times",
+      "publication_date": "2020-03-25",
+      "article_url": "https://www.nytimes.com/2020/03/25/travel/coronavirus-travel-hospitality-workers.html",
+      "word_count": 1835,
+      "sentiment_compound": -0.9657,
+      "topic_label": "Health / Coronavirus / Study",
+      "trend_score": 0.9826
+    },
+    {
+      "section": "Entertainment",
+      "article_id": "ATN-7688299478e4eabf550a",
+      "title": "How Grimes, the Ultimate D.I.Y. Pop Star, Made ‘Delete Forever’",
+      "publisher": "The New York Times",
+      "publication_date": "2020-03-20",
+      "article_url": "https://www.nytimes.com/2020/03/20/arts/music/grimes-delete-forever.html",
+      "word_count": 1722,
+      "sentiment_compound": 0.9697,
+      "topic_label": "Like / Just / New",
+      "trend_score": 0.9798
+    },
+    {
+      "section": "Sports",
+      "article_id": "ATN-8fd34706fecfac1fad89",
+      "title": "Olympians Have Another Year to Prepare for Tokyo. It’s a Blessing and a Curse.",
+      "publisher": "The New York Times",
+      "publication_date": "2020-03-24",
+      "article_url": "https://www.nytimes.com/2020/03/24/sports/olympics/coronavirus-olympics-athletes-reaction.html",
+      "word_count": 1710,
+      "sentiment_compound": 0.945,
+      "topic_label": "Like / Just / New",
+      "trend_score": 0.9744
+    },
+    {
+      "section": "Technology",
+      "article_id": "ATN-c3662501cf3a210f06d4",
+      "title": "Coronavirus and weddings: How to negotiate refunds and conduct Zoom ceremonies",
+      "publisher": "CNBC",
+      "publication_date": "2020-03-28",
+      "article_url": "https://www.cnbc.com/2020/03/27/coronavirus-and-weddings.html",
+      "word_count": 1544,
+      "sentiment_compound": 0.9396,
+      "topic_label": "Like / Just / New",
+      "trend_score": 0.9737
+    },
+    {
+      "section": "Business",
+      "article_id": "ATN-c4bd920b67f08334344d",
+      "title": "RPT-COLUMN-Saudi Arabia should call a truce in oil price war: Kemp",
+      "publisher": "Reuters",
+      "publication_date": "2020-03-20",
+      "article_url": "https://www.reuters.com/article/oil-prices-kemp/rpt-column-saudi-arabia-should-call-a-truce-in-oil-price-war-kemp-idUSL8N2BC6A5",
+      "word_count": 1253,
+      "sentiment_compound": -0.969,
+      "topic_label": "Percent / Stocks / Market",
+      "trend_score": 0.9695
+    }
+  ]
+}

@@ -38,6 +38,7 @@ import csv
 import datetime as dt
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -60,6 +61,18 @@ REAL_PARQUET = os.path.join(PROJECT_ROOT, "data", "real_news",
                             "processed_parquet")
 LIVE_CSV = os.path.join(PROJECT_ROOT, "data", "real_news",
                         "live_rss_articles.csv")
+ATN_SAMPLE = os.path.join(PROJECT_ROOT, "data", "analytical",
+                          "atn_sample.parquet")
+ATN_SENTIMENT = os.path.join(PROJECT_ROOT, "data", "analytical",
+                             "atn_sentiment.parquet")
+ATN_TOPICS_PARQUET = os.path.join(PROJECT_ROOT, "data", "analytical",
+                                  "atn_topics.parquet")
+ATN_TOPICS_SUMMARY = os.path.join(PROJECT_ROOT, "data", "evidence",
+                                  "atn_topics_summary.json")
+ATN_INTELLIGENCE = os.path.join(PROJECT_ROOT, "data", "analytical",
+                                "atn_intelligence.json")
+ATN_FEED_PER_TOPIC = 40
+_ATN_CACHE = {}
 TEMPLATE = os.path.join(PROJECT_ROOT, "dashboard", "command_center.template.html")
 OUTPUT = os.path.join(PROJECT_ROOT, "dashboard", "command_center.html")
 PAYLOAD_PATTERN = re.compile(
@@ -104,6 +117,88 @@ SENT_NEG = -0.05
 def load_json(path):
     with open(path, "r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def load_atn_frame():
+    """Load the 55,872-row All the News 2.1 stratified analytical sample.
+
+    The frame joins the compact analytical Parquet files only (sample, VADER
+    sentiment and MiniBatchNMF dominant topics). The raw 5.30 GB / 2.69M-row
+    Parquet archive is never read or copied into the Command Center. Returns
+    ``None`` when optional Parquet dependencies or the analytical layer are
+    absent so the builder can still document a checkout without the sample.
+    """
+    if "frame" in _ATN_CACHE:
+        return _ATN_CACHE["frame"]
+    frame = None
+    try:
+        import pandas as pd
+
+        paths = (ATN_SAMPLE, ATN_SENTIMENT, ATN_TOPICS_PARQUET)
+        if all(os.path.exists(path) for path in paths):
+            sample = pd.read_parquet(ATN_SAMPLE, columns=[
+                "article_id", "title", "article_text", "author", "publisher",
+                "publication_date", "article_url", "word_count",
+            ])
+            sentiment = pd.read_parquet(ATN_SENTIMENT, columns=[
+                "article_id", "sentiment_compound",
+            ])
+            topics = pd.read_parquet(ATN_TOPICS_PARQUET, columns=[
+                "article_id", "topic_id", "topic_label", "topic_prob",
+            ])
+            merged = sample.merge(sentiment, on="article_id", how="inner")
+            merged = merged.merge(topics, on="article_id", how="inner")
+            dates = pd.to_datetime(merged["publication_date"], errors="coerce")
+            merged["date"] = dates.dt.strftime("%Y-%m-%d")
+            merged["month"] = merged["date"].str[:7]
+            merged = merged.dropna(subset=["date"]).copy()
+            frame = merged
+    except Exception:
+        frame = None
+    _ATN_CACHE["frame"] = frame
+    return frame
+
+
+def build_atn_topics(frame):
+    """Build the 10 All the News 2.1 NMF topic rows from the sample frame."""
+    summary = load_json(ATN_TOPICS_SUMMARY) if os.path.exists(ATN_TOPICS_SUMMARY) else {}
+    intelligence = (load_json(ATN_INTELLIGENCE)
+                    if os.path.exists(ATN_INTELLIGENCE) else {})
+    spec_by_label = {
+        row.get("topic"): row
+        for row in intelligence.get("topic_specificity", [])
+    }
+    terms_by_label = {
+        row.get("label"): row.get("top_terms", [])
+        for row in summary.get("topics", [])
+    }
+    grouped = frame.groupby("topic_label", dropna=False)
+    ordered = [
+        row.get("label") for row in summary.get("topics", [])
+        if row.get("label") in grouped.groups
+    ]
+    for label in grouped.groups:
+        if label not in ordered:
+            ordered.append(label)
+
+    topics = []
+    for label in ordered:
+        group = grouped.get_group(label)
+        label = str(label)
+        spec = spec_by_label.get(label, {})
+        terms = terms_by_label.get(label) or list(spec.get("top_terms", []))
+        topics.append({
+            "id": slug(f"atn-{label}"),
+            "label": label,
+            "raw_label": label,
+            "corpus": "atn",
+            "volume": int(len(group)),
+            "sentiment": round(float(group["sentiment_compound"].mean()), 4),
+            "confidence": round(float(group["topic_prob"].mean()), 4),
+            "mean_length": round(float(group["word_count"].mean()), 1),
+            "terms": [str(term) for term in terms[:12]],
+        })
+    return topics
 
 
 def load_lda_posteriors(parquet_dir):
@@ -267,6 +362,9 @@ def build_topics():
                 "mean_length": round(float(row["mean_length"]), 1),
                 "terms": [t for t in best_terms[:12]],
             })
+    atn_frame = load_atn_frame()
+    if atn_frame is not None and len(atn_frame):
+        topics.extend(build_atn_topics(atn_frame))
     return topics
 
 
@@ -281,15 +379,16 @@ def topic_id_for_label(topics, corpus, raw_label):
 # Monthly timeline
 # ---------------------------------------------------------------------------
 def build_timeline(topics):
-    months = []
+    core_months = []
     year, month = 2024, 1
     while (year, month) <= (2025, 12):
-        months.append(f"{year}-{month:02d}")
+        core_months.append(f"{year}-{month:02d}")
         month += 1
         if month == 13:
             year, month = year + 1, 1
 
-    timeline = {ym: {"total": 0, "sentiment": 0.0, "by_topic": {}} for ym in months}
+    timeline = {ym: {"total": 0, "sentiment": 0.0, "by_topic": {}}
+                for ym in core_months}
 
     for corpus, path in (("synthetic", SYNTH_SUMMARY), ("reuters", REAL_SUMMARY)):
         summary = load_json(path)
@@ -312,6 +411,44 @@ def build_timeline(topics):
     for ym, bucket in timeline.items():
         bucket["sentiment"] = (round(bucket["sentiment"] / bucket["total"], 4)
                                if bucket["total"] else 0.0)
+
+    # All the News 2.1 (2016-01 -> 2020-03 analytical sample): the monthly
+    # topic series and sentiment come from the same 55,872 rows as the ATN
+    # topic volumes, so the combined timeline reconciles to kpis.total_articles.
+    atn_frame = load_atn_frame()
+    if atn_frame is not None and len(atn_frame):
+        atn_months = sorted({
+            str(value) for value in atn_frame["month"].dropna().unique() if value
+        })
+        atn_timeline = {
+            ym: {"total": 0, "sentiment": 0.0, "by_topic": {}}
+            for ym in atn_months
+        }
+        grouped = atn_frame.groupby(["month", "topic_label"], dropna=False)
+        for (ym, label), group in grouped:
+            ym = str(ym)
+            if ym not in atn_timeline:
+                continue
+            tid = topic_id_for_label(topics, "atn", str(label))
+            if tid is None:
+                continue
+            count = int(len(group))
+            sentiment = float(group["sentiment_compound"].mean())
+            atn_timeline[ym]["by_topic"][tid] = {
+                "count": count,
+                "sentiment": round(sentiment, 4),
+            }
+            atn_timeline[ym]["total"] += count
+            atn_timeline[ym]["sentiment"] += sentiment * count
+        for ym, bucket in atn_timeline.items():
+            bucket["sentiment"] = (
+                round(bucket["sentiment"] / bucket["total"], 4)
+                if bucket["total"] else 0.0
+            )
+            timeline[ym] = bucket
+        months = sorted(set(core_months) | set(atn_months))
+    else:
+        months = core_months
     return months, timeline
 
 
@@ -534,6 +671,64 @@ def load_real_articles(topics, per_topic=50, extra=60):
     return articles
 
 
+def load_atn_articles(topics, per_topic=ATN_FEED_PER_TOPIC):
+    """Embed a bounded, deterministic All the News 2.1 feed sample.
+
+    Up to 40 rows per NMF topic (400 total) are spread evenly across the full
+    date span, so the browser feed, search and source filters exercise genuine
+    ATN headlines without embedding the 55,872-row sample. Topic volume and
+    monthly series remain exact sample aggregates.
+    """
+    frame = load_atn_frame()
+    if frame is None or frame.empty:
+        return []
+    atn_topics = [topic for topic in topics if topic["corpus"] == "atn"]
+    articles = []
+    for topic in atn_topics:
+        group = frame[frame["topic_label"].astype(str) == topic["raw_label"]].copy()
+        group = group[
+            group["title"].fillna("").astype(str).str.strip().astype(bool)
+            & group["article_text"].fillna("").astype(str).str.strip().astype(bool)
+        ]
+        if group.empty:
+            continue
+        group = group.sort_values(["date", "article_id"])
+        if len(group) > per_topic:
+            last = len(group) - 1
+            indices = sorted({
+                round(i * last / (per_topic - 1))
+                for i in range(per_topic)
+            })
+            group = group.iloc[indices]
+        for row in group.itertuples(index=False):
+            confidence = (float(row.topic_prob)
+                          if row.topic_prob is not None else None)
+            if confidence is not None and math.isnan(confidence):
+                confidence = None
+            sentiment = (float(row.sentiment_compound)
+                         if row.sentiment_compound is not None else 0.0)
+            if math.isnan(sentiment):
+                sentiment = 0.0
+            author = str(row.author or "")
+            if author.strip().lower() in {"", "unknown author", "nan"}:
+                author = ""
+            articles.append({
+                "id": str(row.article_id),
+                "title": clean_text(row.title, 180),
+                "source": str(row.publisher or ""),
+                "author": author,
+                "date": str(row.date),
+                "topic": topic["id"],
+                "confidence": round(confidence, 4) if confidence is not None else None,
+                "sentiment": round(sentiment, 4),
+                "corpus": "atn",
+                "label_method": "nmf-dominant",
+                "snippet": clean_text(row.article_text, 230),
+                "url": str(row.article_url or ""),
+            })
+    return articles
+
+
 # ---------------------------------------------------------------------------
 # Entities
 # ---------------------------------------------------------------------------
@@ -733,7 +928,10 @@ def build_kpis(topics, months, timeline, entities, articles):
 def build_payload():
     topics = build_topics()
     months, timeline = build_timeline(topics)
-    articles = load_synth_articles(topics) + load_real_articles(topics)
+    atn_articles = load_atn_articles(topics)
+    articles = (load_synth_articles(topics)
+                + load_real_articles(topics)
+                + atn_articles)
     articles.sort(key=lambda a: a["date"], reverse=True)
     entities = extract_entities(articles, topics)
     kpis = build_kpis(topics, months, timeline, entities, articles)
@@ -743,18 +941,27 @@ def build_payload():
         topic["share"] = round(topic["volume"] / kpis["total_articles"] * 100, 1)
         topic["bucket"] = sentiment_bucket(topic["sentiment"])
 
-    posterior_count = sum(
+    lda_count = sum(
         1 for article in articles
         if article.get("label_method") == "lda" and article.get("confidence") is not None
     )
+    nmf_count = sum(
+        1 for article in articles
+        if article.get("label_method") == "nmf-dominant"
+        and article.get("confidence") is not None
+    )
+    model_labelled = lda_count + nmf_count
     posterior_stats = {
         "embedded_articles": len(articles),
-        "lda_posterior": posterior_count,
-        "keyword_fallback": len(articles) - posterior_count,
-        "coverage_pct": round(posterior_count / len(articles) * 100, 1) if articles else 0.0,
+        "lda_posterior": lda_count,
+        "nmf_dominant": nmf_count,
+        "keyword_fallback": len(articles) - model_labelled,
+        "coverage_pct": round(model_labelled / len(articles) * 100, 1) if articles else 0.0,
     }
 
     live = load_live_summary()
+    atn_frame = load_atn_frame()
+    atn_sample_rows = int(len(atn_frame)) if atn_frame is not None else 0
     hybrid = {
         "historical_feed": len(articles),
         "live_articles": live["articles"],
@@ -764,6 +971,10 @@ def build_payload():
         "live_publications": live["publications"],
         "live_collected_at_min": live["collected_at_min"],
         "live_collected_at_max": live["collected_at_max"],
+        "atn_feed_rows": len(atn_articles),
+        "atn_sample_rows": atn_sample_rows,
+        "atn_corpus_rows": 2550235,
+        "atn_raw_rows": 2688878,
     }
 
     payload = {
@@ -789,6 +1000,11 @@ def build_payload():
                     "file": "data/real_news/pipeline_analytics_summary.json",
                 },
                 {
+                    "name": "All the News 2.1 (analytical sample)",
+                    "records": atn_sample_rows,
+                    "file": "data/analytical/atn_sample.parquet",
+                },
+                {
                     "name": "Live RSS snapshot",
                     "records": live["articles"],
                     "file": "data/real_news/live_rss_articles.csv",
@@ -796,18 +1012,25 @@ def build_payload():
             ],
             "article_source": "data/hadoop_ecosystem/hbase/news_articles.json "
                               "+ sampled rows from the two raw CSV corpora, "
-                              "joined to the Parquet lakehouses for LDA posteriors",
+                              "joined to the Parquet lakehouses for LDA posteriors "
+                              "+ a deterministic 400-row sample of the All the News "
+                              "2.1 analytical Parquet (NMF dominant-topic weight)",
             "article_posteriors": posterior_stats,
             "notes": [
                 "Topic volume, sentiment, confidence and monthly series are "
-                "measured PySpark LDA outputs; no values are hand-typed.",
-                "Article topic assignments use the Stage-5 LDA dominant-topic "
-                "posterior stored in the Parquet lakehouse; the keyword path is "
-                "only a fallback when the lakehouse is unavailable.",
+                "measured PySpark / NMF outputs; no values are hand-typed.",
+                "Synthetic and Reuters article topic assignments use the Stage-5 "
+                "LDA dominant-topic posterior stored in the Parquet lakehouse; "
+                "the keyword path is only a fallback when the lakehouse is unavailable.",
+                "All the News 2.1 rows use the MiniBatchNMF dominant-topic weight "
+                "from the 55,872-row stratified analytical sample; the full "
+                "2,550,235-row deduplicated corpus (2,688,878 raw rows) is preserved "
+                "in the raw Parquet layer and is not copied into this HTML.",
                 "Named entities come from a transparent gazetteer over titles, "
                 "publications, bylines and places; no spaCy model is bundled.",
                 "Reuters article sentiment is VADER compound; synthetic rows use "
-                "the pipeline's stored sentiment polarity.",
+                "the pipeline's stored sentiment polarity; ATN rows use VADER "
+                "scores computed on the analytical sample.",
             ],
         },
     }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="Hybrid Intelligence Command Center for the News Article Analysis and Topic Extraction Big Data capstone: 3,110 historical rows plus 521 live RSS articles."/>
+<meta name="description" content="Hybrid Intelligence Command Center for the News Article Analysis and Topic Extraction Big Data capstone: 3,510 historical rows (synthetic, Reuters, All the News 2.1 sample) plus 521 live RSS articles."/>
 <title>Intelligence Command Center · Hybrid News Topic Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -449,7 +449,7 @@
 
     <div class="live-badge" title="Hybrid snapshot regenerated from the committed historical artifacts and the live RSS evidence">
       <span class="snapshot-dot"></span>
-      <span id="liveBadge">Hybrid snapshot · 3,110 historical + 521 live RSS</span>
+      <span id="liveBadge">Hybrid snapshot · 3,510 historical + 521 live RSS</span>
     </div>
 
     <div class="bar-controls">
@@ -460,11 +460,16 @@
 
       <div class="select-wrap">
         <select id="dateRange" class="control" aria-label="Date range">
-          <option value="all">All time · 2024–2025</option>
+          <option value="all">All time · 2016–2025</option>
           <option value="2025">Year 2025</option>
           <option value="2024">Year 2024</option>
           <option value="h2-2025">H2 2025</option>
           <option value="h1-2025">H1 2025</option>
+          <option value="2020">Year 2020</option>
+          <option value="2019">Year 2019</option>
+          <option value="2018">Year 2018</option>
+          <option value="2017">Year 2017</option>
+          <option value="2016">Year 2016</option>
           <option value="last-90">Last 90 days of data</option>
           <option value="custom" hidden>Custom brush</option>
         </select>
@@ -473,6 +478,7 @@
       <div class="select-wrap">
         <select id="corpusFilter" class="control" aria-label="Corpus">
           <option value="all">All corpora</option>
+          <option value="atn">All the News 2.1 (sample)</option>
           <option value="synthetic">Synthetic benchmark</option>
           <option value="reuters">Reuters wire</option>
         </select>
@@ -501,18 +507,21 @@
 <main class="shell">
   <div id="chips" class="chips" aria-live="polite"></div>
   <p class="scope-note">
-    <b>Scope.</b> This page renders the committed <b>3,110-row posterior-joined historical feed</b>
-    (2,750 synthetic + 360 Reuters) as a deterministic snapshot. The live RSS layer is additive:
-    the Streamlit workspace serves Historical, Live and Combined modes, while this page keeps the
-    historical model posteriors and corpus filters stable. Publisher names are shared across
-    corpora, so use <b>Corpus</b> to isolate the genuine Reuters wire.
+    <b>Scope.</b> This page renders the committed <b>3,510-row model-labelled historical feed</b>
+    (2,750 synthetic + 360 Reuters + a 400-row All the News 2.1 feed sample) as a deterministic
+    snapshot. All the News 2.1 topic volumes and 2016–2020 monthly series come from the full
+    55,872-row stratified analytical sample (2,550,235-row deduplicated corpus; 2,688,878 raw
+    rows preserved untouched). The live RSS layer is additive: the Streamlit workspace serves
+    Historical, Live and Combined modes, while this page keeps the historical model evidence and
+    corpus filters stable. Publisher names are shared across corpora, so use <b>Corpus</b> to
+    isolate the genuine Reuters wire or the All the News 2.1 sample.
   </p>
   <p class="scope-note hybrid-note">
     <b>Hybrid release.</b>
-    <span><b id="hybridHistorical">3,110</b> historical</span><span class="sep">+</span>
+    <span><b id="hybridHistorical">3,510</b> historical</span><span class="sep">+</span>
     <span><b id="hybridLive">521</b> live RSS</span><span class="sep">=</span>
-    <span><b id="hybridCombined">3,631</b> sample + live</span><span class="sep">·</span>
-    <span><b id="hybridTotal">17,233</b> committed records</span>
+    <span><b id="hybridCombined">4,031</b> sample + live</span><span class="sep">·</span>
+    <span><b id="hybridTotal">73,105</b> committed records &amp; ATN sample</span>
   </p>
 
   <!-- KPI row -->
@@ -524,10 +533,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
         </span>
       </div>
-      <div id="kpiTotal" class="kpi-value mono">3,110</div>
+      <div id="kpiTotal" class="kpi-value mono">3,510</div>
       <div class="kpi-sub">
         <span id="kpiDelta" class="delta up">+0.0%</span>
-        <span id="kpiTotalSub">historical sample · 3,631 including 521 live RSS</span>
+        <span id="kpiTotalSub">historical sample · 4,031 including 521 live RSS</span>
       </div>
       <svg id="sparkTotal" class="spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"></svg>
     </article>
@@ -539,7 +548,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="7" r="2.4"/><circle cx="12" cy="17" r="3.2"/><path d="M9.5 9.6l1.8 4.6M15.2 9l-1.9 4.8"/></svg>
         </span>
       </div>
-      <div id="kpiTopics" class="kpi-value mono">11</div>
+      <div id="kpiTopics" class="kpi-value mono">21</div>
       <div class="kpi-sub">
         <span>trending</span>
         <span id="kpiTrending" class="tag violet">—</span>
@@ -669,7 +678,7 @@
       <div>
         <h3>Provenance</h3>
         <p id="footGenerated">Generated —</p>
-        <p>Topic volume, sentiment, confidence and monthly series are measured PySpark LDA outputs. No dashboard values are hand-typed.</p>
+        <p>Topic volume, sentiment, confidence and monthly series are measured PySpark LDA and MiniBatchNMF outputs. No dashboard values are hand-typed.</p>
         <p><a href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction" target="_blank" rel="noopener">Repository</a> ·
            <a href="https://github.com/OmarHanii-bit/News-Article-Analysis-and-Topic-Extraction/blob/main/PROJECT_REPORT.md" target="_blank" rel="noopener">Report</a> ·
            <a href="index.html">Dashboard index</a></p>
@@ -901,7 +910,16 @@
     };
     if(state.topic && TOPIC[state.topic]) add("Topic · " + TOPIC[state.topic].label, () => state.topic = null);
     if(state.sentiment !== "all") add("Sentiment · " + SENT_LABEL[state.sentiment], () => state.sentiment = "all");
-    if(state.corpus !== "all") add("Corpus · " + (state.corpus === "reuters" ? "Reuters wire" : "Synthetic benchmark"), () => { state.corpus = "all"; $("#corpusFilter").value = "all"; });
+    if(state.corpus !== "all"){
+      const corpusNames = {
+        atn: "All the News 2.1 sample",
+        reuters: "Reuters wire",
+        synthetic: "Synthetic benchmark",
+      };
+      add("Corpus · " + (corpusNames[state.corpus] || state.corpus), () => {
+        state.corpus = "all"; $("#corpusFilter").value = "all";
+      });
+    }
     if(state.entity) add("Entity · " + state.entity, () => state.entity = null);
     if(state.sources.size) add(state.sources.size + " source" + (state.sources.size>1?"s":""), () => state.sources.clear());
     if(state.dateFrom || state.dateTo){
@@ -1003,8 +1021,10 @@
     if(active){
       trendInfo = null;
       if(arts.length){
-        const recent = MONTHS.slice(-6);
-        const prior = MONTHS.slice(-12, -6);
+        const present = Array.from(new Set(arts.map(a => (a.date || "").slice(0,7))))
+          .filter(m => TL[m]).sort();
+        const recent = present.slice(-6);
+        const prior = present.slice(-12, -6);
         DATA.topics.forEach(t => {
           const last = recent.reduce((sum, m) => sum + ((TL[m].by_topic[t.id] || {}).count || 0), 0);
           const before = prior.reduce((sum, m) => sum + ((TL[m].by_topic[t.id] || {}).count || 0), 0);
@@ -1019,7 +1039,7 @@
       : "No matching rows";
     trend.title = active
       ? "Largest 6-month volume growth in the filtered feed"
-      : "Largest 6-month volume growth in the 3,110-row feed";
+      : "Largest 6-month volume growth in the 3,510-row feed";
 
     const net = arts.length
       ? arts.reduce((s,a) => s + Number(a.sentiment || 0), 0) / arts.length
@@ -1176,9 +1196,14 @@
     const terms = topic.terms.slice(0,6).map(x => esc(x)).join(" · ");
     const volume = filtersActive() ? matched : (FEED_COUNTS[topic.id] || 0);
     const share = DATA.kpis.embedded_articles ? (volume / DATA.kpis.embedded_articles * 100) : 0;
+    const topicSub = topic.corpus === "reuters"
+      ? "Reuters wire · auto-derived: " + topic.raw_label
+      : (topic.corpus === "atn"
+        ? "All the News 2.1 sample · MiniBatchNMF label"
+        : "Synthetic benchmark · majority-category label");
     tip.innerHTML =
       '<div class="tt-title">' + esc(topic.label) + '</div>' +
-      '<div class="tt-sub">' + esc(topic.corpus === "reuters" ? "Reuters wire · auto-derived: " + topic.raw_label : "Synthetic benchmark · majority-category label") + '</div>' +
+      '<div class="tt-sub">' + esc(topicSub) + '</div>' +
       '<div class="tt-row"><span>' + (filtersActive() ? "Matching rows" : "Feed rows") + '</span><b>' + fmt(volume) + '</b></div>' +
       '<div class="tt-row"><span>Share of feed</span><b>' + share.toFixed(1) + '%</b></div>' +
       '<div class="tt-row"><span>Mean sentiment</span><b style="color:' + SENT_COLOR[topic.bucket] + '">' + (topic.sentiment>=0?"+":"") + topic.sentiment.toFixed(3) + '</b></div>' +
@@ -1261,11 +1286,21 @@
   // Timeline
   // ------------------------------------------------------------------
   function timelineSeries(){
-    const ranked = [...DATA.topics].sort((a,b) => (FEED_COUNTS[b.id]||0) - (FEED_COUNTS[a.id]||0));
+    const TL = timelineData();
+    const totals = {};
+    MONTHS.forEach(m => Object.entries(TL[m].by_topic || {}).forEach(([id, entry]) => {
+      totals[id] = (totals[id] || 0) + (entry.count || 0);
+    }));
+    const ranked = [...DATA.topics]
+      .filter(t => totals[t.id])
+      .sort((a,b) => (totals[b.id]||0) - (totals[a.id]||0));
     const chosen = ranked.slice(0,6);
     if(state.topic && !chosen.find(t => t.id === state.topic)){
       const selected = DATA.topics.find(t => t.id === state.topic);
       if(selected) chosen[chosen.length-1] = selected;
+    }
+    if(!chosen.length){
+      DATA.topics.slice(0,6).forEach(t => chosen.push(t));
     }
     return chosen;
   }
@@ -1495,7 +1530,7 @@
       row.setAttribute("role","button");
       row.tabIndex = 0;
       const topic = TOPIC[a.topic];
-      const conf = a.confidence == null ? "posterior n/a" : (a.confidence*100).toFixed(1) + "%";
+      const conf = a.confidence == null ? "confidence n/a" : (a.confidence*100).toFixed(1) + "%";
       row.innerHTML =
         '<span class="stripe"></span>' +
         '<div><div class="row-title">' + esc(a.title) + '</div>' +
@@ -1528,8 +1563,13 @@
     state.drawerArticle = a;
     const topic = TOPIC[a.topic];
     const b = bucket(a.sentiment);
+    const corpusTag = a.corpus === "reuters"
+      ? '<span class="tag violet">REUTERS WIRE</span>'
+      : (a.corpus === "atn"
+        ? '<span class="tag emerald">ALL THE NEWS 2.1</span>'
+        : '<span class="tag cyan">SYNTHETIC BENCHMARK</span>');
     $("#drawerKicker").innerHTML =
-      '<span class="tag ' + (a.corpus === "reuters" ? "violet" : "cyan") + '">' + (a.corpus === "reuters" ? "REUTERS WIRE" : "SYNTHETIC BENCHMARK") + '</span>' +
+      corpusTag +
       (topic ? '<span class="tag slate">' + esc(topic.label) + '</span>' : '') +
       '<span class="tag ' + (b === "positive" ? "emerald" : b === "negative" ? "rose" : "amber") + '">' + SENT_LABEL[b] + '</span>';
     $("#drawerTitle").textContent = a.title || "Untitled article";
@@ -1543,7 +1583,7 @@
     fill.style.width = sentPct + "%";
     fill.style.background = SENT_COLOR[b];
     const conf = a.confidence == null ? null : a.confidence;
-    $("#drawerConfVal").textContent = conf == null ? "posterior n/a" : (conf*100).toFixed(1) + "%";
+    $("#drawerConfVal").textContent = conf == null ? "confidence n/a" : (conf*100).toFixed(1) + "%";
     $("#drawerConfFill").style.width = conf == null ? "100%" : (conf*100).toFixed(1) + "%";
     $("#drawerConfFill").style.opacity = conf == null ? ".35" : "1";
     $("#drawerSummary").innerHTML = highlightEntities(a.snippet || "No summary available.", a.entities);
@@ -1635,6 +1675,7 @@
       if(v === "all"){ state.dateFrom = null; state.dateTo = null; }
       else if(v === "2025"){ state.dateFrom = "2025-01-01"; state.dateTo = "2025-12-31"; }
       else if(v === "2024"){ state.dateFrom = "2024-01-01"; state.dateTo = "2024-12-31"; }
+      else if(/^20(1[6-9]|20)$/.test(v)){ state.dateFrom = v + "-01-01"; state.dateTo = v + "-12-31"; }
       else if(v === "h2-2025"){ state.dateFrom = "2025-07-01"; state.dateTo = "2025-12-31"; }
       else if(v === "h1-2025"){ state.dateFrom = "2025-01-01"; state.dateTo = "2025-06-30"; }
       else if(v === "last-90"){

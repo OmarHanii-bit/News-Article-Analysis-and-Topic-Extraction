@@ -1,0 +1,2366 @@
+{
+  "generated_at": "2026-12-10T16:55:55+00:00",
+  "generated_by": "src/atn_analytics.py",
+  "dataset": "All the News 2.1",
+  "task": "Canonical section classification",
+  "corpus_rows_eda": 2550235,
+  "labels": [
+    "Politics",
+    "Business",
+    "World",
+    "Technology",
+    "Sports",
+    "Entertainment",
+    "Health",
+    "Science",
+    "Lifestyle"
+  ],
+  "model_card": {
+    "final_model": "SGD logistic (log-loss)",
+    "feature_space": "TF-IDF word unigrams+bigrams",
+    "max_features": 40000,
+    "train_rows": 44697,
+    "fit_rows": 35757,
+    "validation_rows": 8940,
+    "test_rows": 11175,
+    "train_groups": 44697,
+    "fit_groups": 35757,
+    "validation_groups": 8940,
+    "test_groups": 11175,
+    "group_overlap": 0,
+    "validation_group_overlap": 0,
+    "selection_metric": "validation macro-F1 (tie-break: validation accuracy)",
+    "split": "GroupShuffleSplit on dedup_key. Candidate models are fitted on a fit slice and compared on a group-disjoint validation slice; the test split stays untouched until the single final evaluation.",
+    "text_used": "Title + first 1,500 characters of article body.",
+    "sampling_note": "The classifier is trained and tested on a deterministic stratified sample of 55,872 rows (cap per section). The complete 2,550,235-row deduplicated corpus is used for EDA/aggregation and remains on disk.",
+    "runtime_seconds": 348.01
+  },
+  "validation_comparison": [
+    {
+      "model": "SGD logistic (log-loss)",
+      "fit_seconds": 5.73,
+      "validation_accuracy": 0.8187,
+      "validation_macro_f1": 0.8142,
+      "validation_weighted_f1": 0.8183,
+      "validation_rows": 8940
+    },
+    {
+      "model": "Linear SVM",
+      "fit_seconds": 4.57,
+      "validation_accuracy": 0.8161,
+      "validation_macro_f1": 0.8121,
+      "validation_weighted_f1": 0.8159,
+      "validation_rows": 8940
+    },
+    {
+      "model": "Complement Naive Bayes",
+      "fit_seconds": 0.31,
+      "validation_accuracy": 0.767,
+      "validation_macro_f1": 0.756,
+      "validation_weighted_f1": 0.7626,
+      "validation_rows": 8940
+    }
+  ],
+  "cross_validation": [
+    {
+      "model": "SGD logistic (log-loss)",
+      "cv_folds": 3,
+      "cv_weighted_f1_mean": 0.8126,
+      "cv_weighted_f1_std": 0.0025
+    },
+    {
+      "model": "Linear SVM",
+      "cv_folds": 3,
+      "cv_weighted_f1_mean": 0.8112,
+      "cv_weighted_f1_std": 0.0026
+    }
+  ],
+  "final_test_performance": {
+    "accuracy": 0.8196,
+    "macro_precision": 0.8143,
+    "macro_recall": 0.8122,
+    "macro_f1": 0.8131,
+    "weighted_precision": 0.8191,
+    "weighted_recall": 0.8196,
+    "weighted_f1": 0.8192,
+    "test_rows": 11175,
+    "per_class": {
+      "Politics": {
+        "precision": 0.8619,
+        "recall": 0.8712,
+        "f1": 0.8666,
+        "support": 1297
+      },
+      "Business": {
+        "precision": 0.829,
+        "recall": 0.8522,
+        "f1": 0.8404,
+        "support": 1894
+      },
+      "World": {
+        "precision": 0.8267,
+        "recall": 0.8317,
+        "f1": 0.8292,
+        "support": 1319
+      },
+      "Technology": {
+        "precision": 0.7559,
+        "recall": 0.7102,
+        "f1": 0.7324,
+        "support": 1125
+      },
+      "Sports": {
+        "precision": 0.9213,
+        "recall": 0.905,
+        "f1": 0.9131,
+        "support": 1190
+      },
+      "Entertainment": {
+        "precision": 0.8351,
+        "recall": 0.8519,
+        "f1": 0.8434,
+        "support": 1296
+      },
+      "Health": {
+        "precision": 0.7432,
+        "recall": 0.7233,
+        "f1": 0.7331,
+        "support": 900
+      },
+      "Science": {
+        "precision": 0.766,
+        "recall": 0.7706,
+        "f1": 0.7683,
+        "support": 981
+      },
+      "Lifestyle": {
+        "precision": 0.7897,
+        "recall": 0.7937,
+        "f1": 0.7917,
+        "support": 1173
+      }
+    },
+    "log_loss": 0.5897,
+    "mean_confidence": 0.7221
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Politics",
+      "Business",
+      "World",
+      "Technology",
+      "Sports",
+      "Entertainment",
+      "Health",
+      "Science",
+      "Lifestyle"
+    ],
+    "matrix": [
+      [
+        1130,
+        30,
+        60,
+        17,
+        7,
+        16,
+        13,
+        11,
+        13
+      ],
+      [
+        23,
+        1614,
+        59,
+        97,
+        7,
+        13,
+        42,
+        29,
+        10
+      ],
+      [
+        38,
+        56,
+        1097,
+        18,
+        8,
+        16,
+        26,
+        44,
+        16
+      ],
+      [
+        12,
+        82,
+        15,
+        799,
+        21,
+        28,
+        37,
+        87,
+        44
+      ],
+      [
+        2,
+        6,
+        10,
+        25,
+        1077,
+        26,
+        7,
+        11,
+        26
+      ],
+      [
+        28,
+        17,
+        16,
+        24,
+        12,
+        1104,
+        15,
+        5,
+        75
+      ],
+      [
+        25,
+        90,
+        26,
+        11,
+        9,
+        25,
+        651,
+        19,
+        44
+      ],
+      [
+        21,
+        40,
+        31,
+        38,
+        12,
+        10,
+        53,
+        756,
+        20
+      ],
+      [
+        32,
+        12,
+        13,
+        28,
+        16,
+        84,
+        32,
+        25,
+        931
+      ]
+    ]
+  },
+  "top_confusions": [
+    {
+      "true": "Business",
+      "predicted": "Technology",
+      "count": 97
+    },
+    {
+      "true": "Health",
+      "predicted": "Business",
+      "count": 90
+    },
+    {
+      "true": "Technology",
+      "predicted": "Science",
+      "count": 87
+    },
+    {
+      "true": "Lifestyle",
+      "predicted": "Entertainment",
+      "count": 84
+    },
+    {
+      "true": "Technology",
+      "predicted": "Business",
+      "count": 82
+    },
+    {
+      "true": "Entertainment",
+      "predicted": "Lifestyle",
+      "count": 75
+    },
+    {
+      "true": "Politics",
+      "predicted": "World",
+      "count": 60
+    },
+    {
+      "true": "Business",
+      "predicted": "World",
+      "count": 59
+    },
+    {
+      "true": "World",
+      "predicted": "Business",
+      "count": 56
+    },
+    {
+      "true": "Science",
+      "predicted": "Health",
+      "count": 53
+    }
+  ],
+  "global_feature_importance": {
+    "Politics": {
+      "positive": [
+        {
+          "term": "reuters",
+          "weight": 10.36205
+        },
+        {
+          "term": "bank",
+          "weight": 6.55457
+        },
+        {
+          "term": "reporting",
+          "weight": 5.90411
+        },
+        {
+          "term": "mr",
+          "weight": 5.76801
+        },
+        {
+          "term": "index",
+          "weight": 4.87612
+        },
+        {
+          "term": "editing",
+          "weight": 4.64015
+        },
+        {
+          "term": "stocks",
+          "weight": 4.50226
+        },
+        {
+          "term": "jan",
+          "weight": 4.42138
+        },
+        {
+          "term": "trade",
+          "weight": 4.39254
+        },
+        {
+          "term": "sept",
+          "weight": 4.30358
+        },
+        {
+          "term": "aug",
+          "weight": 4.18246
+        },
+        {
+          "term": "oct",
+          "weight": 4.01178
+        },
+        {
+          "term": "oil",
+          "weight": 4.00947
+        },
+        {
+          "term": "economic",
+          "weight": 4.00944
+        },
+        {
+          "term": "corp",
+          "weight": 3.98835
+        },
+        {
+          "term": "cnn business",
+          "weight": 3.75566
+        },
+        {
+          "term": "15 reuters",
+          "weight": 3.74456
+        },
+        {
+          "term": "nov",
+          "weight": 3.69151
+        },
+        {
+          "term": "prices",
+          "weight": 3.64382
+        },
+        {
+          "term": "april",
+          "weight": 3.53515
+        }
+      ],
+      "negative": [
+        {
+          "term": "london reuters",
+          "weight": -4.08305
+        },
+        {
+          "term": "covid",
+          "weight": -3.84739
+        },
+        {
+          "term": "covid 19",
+          "weight": -3.83509
+        },
+        {
+          "term": "team",
+          "weight": -3.78958
+        },
+        {
+          "term": "cnn",
+          "weight": -3.55714
+        },
+        {
+          "term": "told",
+          "weight": -3.46466
+        },
+        {
+          "term": "coronavirus",
+          "weight": -3.36512
+        },
+        {
+          "term": "washington reuters",
+          "weight": -3.25135
+        },
+        {
+          "term": "police",
+          "weight": -3.05337
+        },
+        {
+          "term": "mobile",
+          "weight": -2.94825
+        },
+        {
+          "term": "people",
+          "weight": -2.94559
+        },
+        {
+          "term": "pollution",
+          "weight": -2.88475
+        },
+        {
+          "term": "season",
+          "weight": -2.80646
+        },
+        {
+          "term": "city",
+          "weight": -2.75013
+        },
+        {
+          "term": "2020",
+          "weight": -2.71843
+        },
+        {
+          "term": "love",
+          "weight": -2.71759
+        },
+        {
+          "term": "health",
+          "weight": -2.67448
+        },
+        {
+          "term": "time",
+          "weight": -2.60485
+        },
+        {
+          "term": "raised",
+          "weight": -2.59331
+        },
+        {
+          "term": "night",
+          "weight": -2.57818
+        }
+      ]
+    },
+    "Business": {
+      "positive": [
+        {
+          "term": "music",
+          "weight": 8.59771
+        },
+        {
+          "term": "singer",
+          "weight": 7.45503
+        },
+        {
+          "term": "album",
+          "weight": 6.97082
+        },
+        {
+          "term": "art",
+          "weight": 6.90928
+        },
+        {
+          "term": "noisey",
+          "weight": 6.4793
+        },
+        {
+          "term": "song",
+          "weight": 6.29721
+        },
+        {
+          "term": "band",
+          "weight": 6.12101
+        },
+        {
+          "term": "rapper",
+          "weight": 6.00091
+        },
+        {
+          "term": "actor",
+          "weight": 5.72122
+        },
+        {
+          "term": "film",
+          "weight": 5.59034
+        },
+        {
+          "term": "mr",
+          "weight": 5.39781
+        },
+        {
+          "term": "artist",
+          "weight": 5.0492
+        },
+        {
+          "term": "museum",
+          "weight": 4.90419
+        },
+        {
+          "term": "episode",
+          "weight": 4.57597
+        },
+        {
+          "term": "concert",
+          "weight": 4.53985
+        },
+        {
+          "term": "star",
+          "weight": 4.3842
+        },
+        {
+          "term": "actress",
+          "weight": 4.33452
+        },
+        {
+          "term": "thump",
+          "weight": 4.27286
+        },
+        {
+          "term": "tv",
+          "weight": 4.14434
+        },
+        {
+          "term": "artists",
+          "weight": 4.13219
+        }
+      ],
+      "negative": [
+        {
+          "term": "food",
+          "weight": -5.57849
+        },
+        {
+          "term": "game",
+          "weight": -5.1384
+        },
+        {
+          "term": "games",
+          "weight": -5.00718
+        },
+        {
+          "term": "broadly",
+          "weight": -4.48391
+        },
+        {
+          "term": "chef",
+          "weight": -3.88084
+        },
+        {
+          "term": "reuters",
+          "weight": -3.72135
+        },
+        {
+          "term": "said",
+          "weight": -3.50843
+        },
+        {
+          "term": "restaurant",
+          "weight": -3.45091
+        },
+        {
+          "term": "trump",
+          "weight": -3.41465
+        },
+        {
+          "term": "president",
+          "weight": -3.34003
+        },
+        {
+          "term": "editing",
+          "weight": -3.33543
+        },
+        {
+          "term": "washington cnn",
+          "weight": -3.27971
+        },
+        {
+          "term": "washington",
+          "weight": -3.07377
+        },
+        {
+          "term": "bank",
+          "weight": -3.07241
+        },
+        {
+          "term": "players",
+          "weight": -3.03743
+        },
+        {
+          "term": "government",
+          "weight": -3.02444
+        },
+        {
+          "term": "motherboard",
+          "weight": -2.97185
+        },
+        {
+          "term": "league",
+          "weight": -2.88073
+        },
+        {
+          "term": "player",
+          "weight": -2.76964
+        },
+        {
+          "term": "data",
+          "weight": -2.75268
+        }
+      ]
+    },
+    "World": {
+      "positive": [
+        {
+          "term": "cnn",
+          "weight": 11.67571
+        },
+        {
+          "term": "health",
+          "weight": 10.17176
+        },
+        {
+          "term": "march",
+          "weight": 9.53717
+        },
+        {
+          "term": "coronavirus",
+          "weight": 7.664
+        },
+        {
+          "term": "feb",
+          "weight": 6.26377
+        },
+        {
+          "term": "medical",
+          "weight": 5.80258
+        },
+        {
+          "term": "body",
+          "weight": 5.24908
+        },
+        {
+          "term": "drug",
+          "weight": 4.91461
+        },
+        {
+          "term": "reuters health",
+          "weight": 4.50297
+        },
+        {
+          "term": "pharmaceutical",
+          "weight": 4.49722
+        },
+        {
+          "term": "hospital",
+          "weight": 4.38552
+        },
+        {
+          "term": "healthcare",
+          "weight": 4.36068
+        },
+        {
+          "term": "doctors",
+          "weight": 4.13532
+        },
+        {
+          "term": "obamacare",
+          "weight": 4.08218
+        },
+        {
+          "term": "pharma",
+          "weight": 3.97256
+        },
+        {
+          "term": "cancer",
+          "weight": 3.95192
+        },
+        {
+          "term": "tobacco",
+          "weight": 3.80242
+        },
+        {
+          "term": "2020",
+          "weight": 3.76692
+        },
+        {
+          "term": "march reuters",
+          "weight": 3.75371
+        },
+        {
+          "term": "drugmaker",
+          "weight": 3.75035
+        }
+      ],
+      "negative": [
+        {
+          "term": "washington cnn",
+          "weight": -3.77154
+        },
+        {
+          "term": "washington",
+          "weight": -3.50004
+        },
+        {
+          "term": "game",
+          "weight": -2.82357
+        },
+        {
+          "term": "music",
+          "weight": -2.7509
+        },
+        {
+          "term": "mr",
+          "weight": -2.71788
+        },
+        {
+          "term": "broadly",
+          "weight": -2.62364
+        },
+        {
+          "term": "amazon",
+          "weight": -2.58254
+        },
+        {
+          "term": "energy",
+          "weight": -2.54267
+        },
+        {
+          "term": "president",
+          "weight": -2.52816
+        },
+        {
+          "term": "world",
+          "weight": -2.52379
+        },
+        {
+          "term": "record",
+          "weight": -2.49932
+        },
+        {
+          "term": "google",
+          "weight": -2.41224
+        },
+        {
+          "term": "power",
+          "weight": -2.37772
+        },
+        {
+          "term": "political",
+          "weight": -2.3676
+        },
+        {
+          "term": "security",
+          "weight": -2.36445
+        },
+        {
+          "term": "microcephaly",
+          "weight": -2.35934
+        },
+        {
+          "term": "apple",
+          "weight": -2.25679
+        },
+        {
+          "term": "killed",
+          "weight": -2.22716
+        },
+        {
+          "term": "donald",
+          "weight": -2.18692
+        },
+        {
+          "term": "users",
+          "weight": -2.12796
+        }
+      ]
+    },
+    "Technology": {
+      "positive": [
+        {
+          "term": "broadly",
+          "weight": 10.59428
+        },
+        {
+          "term": "food",
+          "weight": 8.74412
+        },
+        {
+          "term": "travel",
+          "weight": 6.93315
+        },
+        {
+          "term": "restaurant",
+          "weight": 6.75564
+        },
+        {
+          "term": "chef",
+          "weight": 6.19513
+        },
+        {
+          "term": "munchies",
+          "weight": 6.18005
+        },
+        {
+          "term": "game",
+          "weight": 6.04123
+        },
+        {
+          "term": "games",
+          "weight": 6.00305
+        },
+        {
+          "term": "vice",
+          "weight": 5.89942
+        },
+        {
+          "term": "travelers",
+          "weight": 5.85864
+        },
+        {
+          "term": "pizza",
+          "weight": 5.52129
+        },
+        {
+          "term": "weed",
+          "weight": 5.28651
+        },
+        {
+          "term": "waypoint",
+          "weight": 5.03403
+        },
+        {
+          "term": "photographer",
+          "weight": 4.86607
+        },
+        {
+          "term": "reports",
+          "weight": 4.52779
+        },
+        {
+          "term": "photography",
+          "weight": 4.5042
+        },
+        {
+          "term": "according",
+          "weight": 4.45058
+        },
+        {
+          "term": "women",
+          "weight": 4.39465
+        },
+        {
+          "term": "recipe",
+          "weight": 4.25138
+        },
+        {
+          "term": "beer",
+          "weight": 4.11587
+        }
+      ],
+      "negative": [
+        {
+          "term": "reuters",
+          "weight": -12.51422
+        },
+        {
+          "term": "cnn",
+          "weight": -11.82472
+        },
+        {
+          "term": "said",
+          "weight": -9.43995
+        },
+        {
+          "term": "motherboard",
+          "weight": -4.07664
+        },
+        {
+          "term": "mr",
+          "weight": -4.01932
+        },
+        {
+          "term": "album",
+          "weight": -4.00239
+        },
+        {
+          "term": "team",
+          "weight": -3.98188
+        },
+        {
+          "term": "thursday",
+          "weight": -3.89429
+        },
+        {
+          "term": "friday",
+          "weight": -3.89213
+        },
+        {
+          "term": "noisey",
+          "weight": -3.85903
+        },
+        {
+          "term": "editing",
+          "weight": -3.8242
+        },
+        {
+          "term": "sunday",
+          "weight": -3.80565
+        },
+        {
+          "term": "music",
+          "weight": -3.74459
+        },
+        {
+          "term": "president",
+          "weight": -3.52296
+        },
+        {
+          "term": "science",
+          "weight": -3.50768
+        },
+        {
+          "term": "reporting",
+          "weight": -3.48685
+        },
+        {
+          "term": "song",
+          "weight": -3.47099
+        },
+        {
+          "term": "monday",
+          "weight": -3.25127
+        },
+        {
+          "term": "washington",
+          "weight": -3.24864
+        },
+        {
+          "term": "tech",
+          "weight": -3.24695
+        }
+      ]
+    },
+    "Sports": {
+      "positive": [
+        {
+          "term": "cnn",
+          "weight": 19.34504
+        },
+        {
+          "term": "washington cnn",
+          "weight": 12.18215
+        },
+        {
+          "term": "trump",
+          "weight": 9.75758
+        },
+        {
+          "term": "washington",
+          "weight": 6.90622
+        },
+        {
+          "term": "donald trump",
+          "weight": 5.9493
+        },
+        {
+          "term": "donald",
+          "weight": 5.72283
+        },
+        {
+          "term": "sen",
+          "weight": 5.5563
+        },
+        {
+          "term": "republican",
+          "weight": 5.35594
+        },
+        {
+          "term": "house",
+          "weight": 5.34298
+        },
+        {
+          "term": "president",
+          "weight": 5.038
+        },
+        {
+          "term": "senate",
+          "weight": 4.60293
+        },
+        {
+          "term": "democratic",
+          "weight": 4.51788
+        },
+        {
+          "term": "campaign",
+          "weight": 4.44115
+        },
+        {
+          "term": "cnbc",
+          "weight": 4.41721
+        },
+        {
+          "term": "president donald",
+          "weight": 4.40963
+        },
+        {
+          "term": "clinton",
+          "weight": 4.40438
+        },
+        {
+          "term": "tax",
+          "weight": 3.94252
+        },
+        {
+          "term": "rep",
+          "weight": 3.74248
+        },
+        {
+          "term": "cnn president",
+          "weight": 3.63199
+        },
+        {
+          "term": "presidential",
+          "weight": 3.62941
+        }
+      ],
+      "negative": [
+        {
+          "term": "reuters",
+          "weight": -10.60529
+        },
+        {
+          "term": "mr",
+          "weight": -7.97923
+        },
+        {
+          "term": "company",
+          "weight": -4.70364
+        },
+        {
+          "term": "season",
+          "weight": -3.52835
+        },
+        {
+          "term": "mr trump",
+          "weight": -3.42162
+        },
+        {
+          "term": "cnn business",
+          "weight": -3.23247
+        },
+        {
+          "term": "london",
+          "weight": -2.99769
+        },
+        {
+          "term": "editing",
+          "weight": -2.95751
+        },
+        {
+          "term": "reporting",
+          "weight": -2.90073
+        },
+        {
+          "term": "ms",
+          "weight": -2.79984
+        },
+        {
+          "term": "reuters president",
+          "weight": -2.76176
+        },
+        {
+          "term": "space",
+          "weight": -2.69044
+        },
+        {
+          "term": "game",
+          "weight": -2.58941
+        },
+        {
+          "term": "year",
+          "weight": -2.55639
+        },
+        {
+          "term": "apple",
+          "weight": -2.49484
+        },
+        {
+          "term": "london reuters",
+          "weight": -2.46452
+        },
+        {
+          "term": "vice",
+          "weight": -2.42958
+        },
+        {
+          "term": "like",
+          "weight": -2.39514
+        },
+        {
+          "term": "food",
+          "weight": -2.36573
+        },
+        {
+          "term": "dr",
+          "weight": -2.3515
+        }
+      ]
+    },
+    "Entertainment": {
+      "positive": [
+        {
+          "term": "science",
+          "weight": 8.44041
+        },
+        {
+          "term": "trilobites",
+          "weight": 7.6922
+        },
+        {
+          "term": "climate",
+          "weight": 7.66758
+        },
+        {
+          "term": "physics",
+          "weight": 7.23854
+        },
+        {
+          "term": "scientists",
+          "weight": 7.00907
+        },
+        {
+          "term": "environmental",
+          "weight": 6.68137
+        },
+        {
+          "term": "emissions",
+          "weight": 5.99273
+        },
+        {
+          "term": "nasa",
+          "weight": 5.62941
+        },
+        {
+          "term": "spacex",
+          "weight": 5.44387
+        },
+        {
+          "term": "pollution",
+          "weight": 5.36521
+        },
+        {
+          "term": "space",
+          "weight": 5.25615
+        },
+        {
+          "term": "weather",
+          "weight": 5.07145
+        },
+        {
+          "term": "image",
+          "weight": 4.97656
+        },
+        {
+          "term": "wired",
+          "weight": 4.42159
+        },
+        {
+          "term": "rocket",
+          "weight": 4.40283
+        },
+        {
+          "term": "hurricane",
+          "weight": 4.33423
+        },
+        {
+          "term": "water",
+          "weight": 4.25922
+        },
+        {
+          "term": "km",
+          "weight": 4.20251
+        },
+        {
+          "term": "drought",
+          "weight": 4.14713
+        },
+        {
+          "term": "environment",
+          "weight": 4.12365
+        }
+      ],
+      "negative": [
+        {
+          "term": "cnn",
+          "weight": -12.03873
+        },
+        {
+          "term": "motherboard",
+          "weight": -3.87404
+        },
+        {
+          "term": "games",
+          "weight": -3.3726
+        },
+        {
+          "term": "music",
+          "weight": -3.29302
+        },
+        {
+          "term": "bank",
+          "weight": -3.18635
+        },
+        {
+          "term": "text",
+          "weight": -3.07578
+        },
+        {
+          "term": "game",
+          "weight": -3.04559
+        },
+        {
+          "term": "told",
+          "weight": -2.81902
+        },
+        {
+          "term": "reuters health",
+          "weight": -2.81464
+        },
+        {
+          "term": "brief",
+          "weight": -2.74895
+        },
+        {
+          "term": "security",
+          "weight": -2.72227
+        },
+        {
+          "term": "company coverage",
+          "weight": -2.67559
+        },
+        {
+          "term": "source text",
+          "weight": -2.58654
+        },
+        {
+          "term": "party",
+          "weight": -2.524
+        },
+        {
+          "term": "sports",
+          "weight": -2.40115
+        },
+        {
+          "term": "trump",
+          "weight": -2.38716
+        },
+        {
+          "term": "inbox daily",
+          "weight": -2.37454
+        },
+        {
+          "term": "cnn business",
+          "weight": -2.36954
+        },
+        {
+          "term": "coverage",
+          "weight": -2.35738
+        },
+        {
+          "term": "series",
+          "weight": -2.34144
+        }
+      ]
+    },
+    "Health": {
+      "positive": [
+        {
+          "term": "sports",
+          "weight": 9.83428
+        },
+        {
+          "term": "team",
+          "weight": 9.23206
+        },
+        {
+          "term": "champion",
+          "weight": 6.40579
+        },
+        {
+          "term": "players",
+          "weight": 6.26717
+        },
+        {
+          "term": "coach",
+          "weight": 6.13792
+        },
+        {
+          "term": "olympic",
+          "weight": 6.00514
+        },
+        {
+          "term": "league",
+          "weight": 5.63783
+        },
+        {
+          "term": "win",
+          "weight": 5.4388
+        },
+        {
+          "term": "sport",
+          "weight": 5.11655
+        },
+        {
+          "term": "basketball",
+          "weight": 4.99935
+        },
+        {
+          "term": "football",
+          "weight": 4.72858
+        },
+        {
+          "term": "ufc",
+          "weight": 4.70228
+        },
+        {
+          "term": "cup",
+          "weight": 4.69518
+        },
+        {
+          "term": "olympics",
+          "weight": 4.65397
+        },
+        {
+          "term": "stadium",
+          "weight": 4.53799
+        },
+        {
+          "term": "season",
+          "weight": 4.49924
+        },
+        {
+          "term": "cars",
+          "weight": 4.45212
+        },
+        {
+          "term": "match",
+          "weight": 4.44686
+        },
+        {
+          "term": "game",
+          "weight": 4.4241
+        },
+        {
+          "term": "golf",
+          "weight": 4.3992
+        }
+      ],
+      "negative": [
+        {
+          "term": "cnn",
+          "weight": -7.66393
+        },
+        {
+          "term": "trump",
+          "weight": -4.54843
+        },
+        {
+          "term": "music",
+          "weight": -4.12651
+        },
+        {
+          "term": "reuters",
+          "weight": -3.18472
+        },
+        {
+          "term": "house",
+          "weight": -3.08123
+        },
+        {
+          "term": "ms",
+          "weight": -3.07401
+        },
+        {
+          "term": "singer",
+          "weight": -2.95575
+        },
+        {
+          "term": "food",
+          "weight": -2.94492
+        },
+        {
+          "term": "episode",
+          "weight": -2.86715
+        },
+        {
+          "term": "bank",
+          "weight": -2.79092
+        },
+        {
+          "term": "album",
+          "weight": -2.73624
+        },
+        {
+          "term": "march",
+          "weight": -2.5587
+        },
+        {
+          "term": "source",
+          "weight": -2.47422
+        },
+        {
+          "term": "study",
+          "weight": -2.4223
+        },
+        {
+          "term": "film",
+          "weight": -2.40815
+        },
+        {
+          "term": "energy",
+          "weight": -2.40667
+        },
+        {
+          "term": "people",
+          "weight": -2.38095
+        },
+        {
+          "term": "rocket",
+          "weight": -2.36288
+        },
+        {
+          "term": "facebook",
+          "weight": -2.32543
+        },
+        {
+          "term": "coronavirus",
+          "weight": -2.31748
+        }
+      ]
+    },
+    "Science": {
+      "positive": [
+        {
+          "term": "motherboard",
+          "weight": 13.14756
+        },
+        {
+          "term": "amazon",
+          "weight": 7.34856
+        },
+        {
+          "term": "tech",
+          "weight": 7.34206
+        },
+        {
+          "term": "technology",
+          "weight": 6.43594
+        },
+        {
+          "term": "cnn business",
+          "weight": 6.4222
+        },
+        {
+          "term": "apple",
+          "weight": 6.0034
+        },
+        {
+          "term": "facebook",
+          "weight": 5.81381
+        },
+        {
+          "term": "mobile",
+          "weight": 5.61119
+        },
+        {
+          "term": "ceo",
+          "weight": 5.5982
+        },
+        {
+          "term": "phone",
+          "weight": 5.46983
+        },
+        {
+          "term": "company",
+          "weight": 5.45423
+        },
+        {
+          "term": "internet",
+          "weight": 5.25068
+        },
+        {
+          "term": "bitcoin",
+          "weight": 4.80177
+        },
+        {
+          "term": "online",
+          "weight": 4.48401
+        },
+        {
+          "term": "users",
+          "weight": 4.47213
+        },
+        {
+          "term": "app",
+          "weight": 4.40749
+        },
+        {
+          "term": "computer",
+          "weight": 4.28145
+        },
+        {
+          "term": "google",
+          "weight": 4.17921
+        },
+        {
+          "term": "huawei",
+          "weight": 4.11984
+        },
+        {
+          "term": "cryptocurrency",
+          "weight": 4.11494
+        }
+      ],
+      "negative": [
+        {
+          "term": "reuters",
+          "weight": -7.49172
+        },
+        {
+          "term": "cnn",
+          "weight": -5.56812
+        },
+        {
+          "term": "season",
+          "weight": -4.68503
+        },
+        {
+          "term": "artists",
+          "weight": -2.91355
+        },
+        {
+          "term": "trilobites",
+          "weight": -2.83977
+        },
+        {
+          "term": "album",
+          "weight": -2.81492
+        },
+        {
+          "term": "sign",
+          "weight": -2.71608
+        },
+        {
+          "term": "image",
+          "weight": -2.58955
+        },
+        {
+          "term": "washington",
+          "weight": -2.49374
+        },
+        {
+          "term": "mr",
+          "weight": -2.46326
+        },
+        {
+          "term": "oil",
+          "weight": -2.40229
+        },
+        {
+          "term": "artist",
+          "weight": -2.3674
+        },
+        {
+          "term": "washington cnn",
+          "weight": -2.32937
+        },
+        {
+          "term": "president",
+          "weight": -2.29918
+        },
+        {
+          "term": "women",
+          "weight": -2.2588
+        },
+        {
+          "term": "house",
+          "weight": -2.2189
+        },
+        {
+          "term": "approval",
+          "weight": -2.20015
+        },
+        {
+          "term": "trip",
+          "weight": -2.18216
+        },
+        {
+          "term": "food",
+          "weight": -2.13102
+        },
+        {
+          "term": "sought",
+          "weight": -2.10487
+        }
+      ]
+    },
+    "Lifestyle": {
+      "positive": [
+        {
+          "term": "reuters",
+          "weight": 11.87799
+        },
+        {
+          "term": "mr",
+          "weight": 8.25832
+        },
+        {
+          "term": "said",
+          "weight": 6.68897
+        },
+        {
+          "term": "london reuters",
+          "weight": 6.35726
+        },
+        {
+          "term": "police",
+          "weight": 5.325
+        },
+        {
+          "term": "britain",
+          "weight": 5.05435
+        },
+        {
+          "term": "brexit",
+          "weight": 4.7925
+        },
+        {
+          "term": "reuters president",
+          "weight": 4.5672
+        },
+        {
+          "term": "government",
+          "weight": 4.55274
+        },
+        {
+          "term": "washington reuters",
+          "weight": 4.48933
+        },
+        {
+          "term": "military",
+          "weight": 4.28712
+        },
+        {
+          "term": "aposs",
+          "weight": 4.2603
+        },
+        {
+          "term": "migrants",
+          "weight": 4.07314
+        },
+        {
+          "term": "ms",
+          "weight": 3.97526
+        },
+        {
+          "term": "party",
+          "weight": 3.92879
+        },
+        {
+          "term": "president",
+          "weight": 3.91061
+        },
+        {
+          "term": "minister",
+          "weight": 3.84018
+        },
+        {
+          "term": "killed",
+          "weight": 3.79257
+        },
+        {
+          "term": "country",
+          "weight": 3.66598
+        },
+        {
+          "term": "leader",
+          "weight": 3.55952
+        }
+      ],
+      "negative": [
+        {
+          "term": "washington cnn",
+          "weight": -5.26867
+        },
+        {
+          "term": "cnn",
+          "weight": -4.76733
+        },
+        {
+          "term": "march",
+          "weight": -4.18625
+        },
+        {
+          "term": "republican",
+          "weight": -3.25626
+        },
+        {
+          "term": "season",
+          "weight": -3.23097
+        },
+        {
+          "term": "trump",
+          "weight": -3.20776
+        },
+        {
+          "term": "federal",
+          "weight": -3.0211
+        },
+        {
+          "term": "emissions",
+          "weight": -2.93628
+        },
+        {
+          "term": "california",
+          "weight": -2.9172
+        },
+        {
+          "term": "adds",
+          "weight": -2.84759
+        },
+        {
+          "term": "march reuters",
+          "weight": -2.84481
+        },
+        {
+          "term": "game",
+          "weight": -2.75455
+        },
+        {
+          "term": "team",
+          "weight": -2.75439
+        },
+        {
+          "term": "environmental",
+          "weight": -2.75382
+        },
+        {
+          "term": "cnbc",
+          "weight": -2.73231
+        },
+        {
+          "term": "jan",
+          "weight": -2.6972
+        },
+        {
+          "term": "clinton",
+          "weight": -2.66876
+        },
+        {
+          "term": "trade",
+          "weight": -2.62123
+        },
+        {
+          "term": "feb",
+          "weight": -2.53898
+        },
+        {
+          "term": "cnn president",
+          "weight": -2.52039
+        }
+      ]
+    }
+  },
+  "shap": {
+    "method": "Exact interventional Linear SHAP for the fitted linear classifier (no surrogate).",
+    "explained_samples": 300,
+    "mean_abs_additivity_error": 0.0,
+    "max_abs_additivity_error": 0.0,
+    "global_top_features": [
+      {
+        "term": "reuters",
+        "mean_abs_shap": 0.117868,
+        "coefficient": -1.032897
+      },
+      {
+        "term": "trump",
+        "mean_abs_shap": 0.096135,
+        "coefficient": -0.987463
+      },
+      {
+        "term": "cnn",
+        "mean_abs_shap": 0.094449,
+        "coefficient": -1.362571
+      },
+      {
+        "term": "bank",
+        "mean_abs_shap": 0.054953,
+        "coefficient": -1.09678
+      },
+      {
+        "term": "said",
+        "mean_abs_shap": 0.053553,
+        "coefficient": -0.093889
+      },
+      {
+        "term": "health",
+        "mean_abs_shap": 0.042068,
+        "coefficient": -0.594419
+      },
+      {
+        "term": "company",
+        "mean_abs_shap": 0.042034,
+        "coefficient": -0.372585
+      },
+      {
+        "term": "president",
+        "mean_abs_shap": 0.041647,
+        "coefficient": -0.576148
+      },
+      {
+        "term": "game",
+        "mean_abs_shap": 0.041291,
+        "coefficient": -0.860377
+      },
+      {
+        "term": "reporting",
+        "mean_abs_shap": 0.037169,
+        "coefficient": -0.192497
+      },
+      {
+        "term": "mr",
+        "mean_abs_shap": 0.036368,
+        "coefficient": -0.07757
+      },
+      {
+        "term": "team",
+        "mean_abs_shap": 0.03589,
+        "coefficient": -0.798559
+      },
+      {
+        "term": "editing",
+        "mean_abs_shap": 0.031834,
+        "coefficient": -0.293325
+      },
+      {
+        "term": "march",
+        "mean_abs_shap": 0.031289,
+        "coefficient": -0.304377
+      },
+      {
+        "term": "season",
+        "mean_abs_shap": 0.030699,
+        "coefficient": -0.942877
+      },
+      {
+        "term": "music",
+        "mean_abs_shap": 0.03066,
+        "coefficient": -1.305799
+      },
+      {
+        "term": "house",
+        "mean_abs_shap": 0.03035,
+        "coefficient": -0.474943
+      },
+      {
+        "term": "food",
+        "mean_abs_shap": 0.029925,
+        "coefficient": -0.827763
+      },
+      {
+        "term": "games",
+        "mean_abs_shap": 0.029757,
+        "coefficient": -0.878198
+      },
+      {
+        "term": "donald trump",
+        "mean_abs_shap": 0.029053,
+        "coefficient": -0.844259
+      },
+      {
+        "term": "people",
+        "mean_abs_shap": 0.028101,
+        "coefficient": 0.334287
+      },
+      {
+        "term": "donald",
+        "mean_abs_shap": 0.02804,
+        "coefficient": -0.852741
+      },
+      {
+        "term": "washington",
+        "mean_abs_shap": 0.026229,
+        "coefficient": -0.6789
+      },
+      {
+        "term": "apple",
+        "mean_abs_shap": 0.024875,
+        "coefficient": -0.900172
+      },
+      {
+        "term": "like",
+        "mean_abs_shap": 0.024015,
+        "coefficient": -0.110237
+      }
+    ],
+    "local_examples": [
+      {
+        "article_id": "ATN-1adcb4ceba5a44dd06b3",
+        "title": "Relaxed McIlroy back in the old routine in Dubai",
+        "true_section": "Sports",
+        "predicted_section": "Sports",
+        "correct": false,
+        "confidence": 0.9042,
+        "base_value": -3.8424,
+        "predicted_score": 2.8335,
+        "shap_sum_error": 0.0,
+        "top_positive": [
+          {
+            "term": "champion",
+            "shap_value": 0.38693,
+            "tfidf": 0.0619
+          },
+          {
+            "term": "mcilroy",
+            "shap_value": 0.3537,
+            "tfidf": 0.2727
+          },
+          {
+            "term": "golf",
+            "shap_value": 0.32008,
+            "tfidf": 0.0736
+          },
+          {
+            "term": "win",
+            "shap_value": 0.25566,
+            "tfidf": 0.0503
+          },
+          {
+            "term": "won",
+            "shap_value": 0.24685,
+            "tfidf": 0.0776
+          },
+          {
+            "term": "tournament",
+            "shap_value": 0.20479,
+            "tfidf": 0.0666
+          },
+          {
+            "term": "season",
+            "shap_value": 0.19305,
+            "tfidf": 0.0473
+          },
+          {
+            "term": "club",
+            "shap_value": 0.18974,
+            "tfidf": 0.0618
+          }
+        ],
+        "top_negative": [
+          {
+            "term": "house",
+            "shap_value": -0.11241,
+            "tfidf": 0.0425
+          },
+          {
+            "term": "ve",
+            "shap_value": -0.07599,
+            "tfidf": 0.1028
+          },
+          {
+            "term": "love",
+            "shap_value": -0.07575,
+            "tfidf": 0.0869
+          },
+          {
+            "term": "northern",
+            "shap_value": -0.06583,
+            "tfidf": 0.0607
+          },
+          {
+            "term": "explore",
+            "shap_value": -0.06285,
+            "tfidf": 0.0721
+          }
+        ]
+      },
+      {
+        "article_id": "ATN-c172defbc801559e36f1",
+        "title": "Win or lose, Las Vegas plans parade for Golden Knights",
+        "true_section": "Sports",
+        "predicted_section": "Sports",
+        "correct": false,
+        "confidence": 0.8677,
+        "base_value": -3.8424,
+        "predicted_score": 1.1381,
+        "shap_sum_error": 0.0,
+        "top_positive": [
+          {
+            "term": "team",
+            "shap_value": 0.76414,
+            "tfidf": 0.0879
+          },
+          {
+            "term": "win",
+            "shap_value": 0.53142,
+            "tfidf": 0.101
+          },
+          {
+            "term": "game",
+            "shap_value": 0.39097,
+            "tfidf": 0.0935
+          },
+          {
+            "term": "cup",
+            "shap_value": 0.33447,
+            "tfidf": 0.0732
+          },
+          {
+            "term": "season",
+            "shap_value": 0.23268,
+            "tfidf": 0.0561
+          },
+          {
+            "term": "hockey",
+            "shap_value": 0.23037,
+            "tfidf": 0.0994
+          },
+          {
+            "term": "knights",
+            "shap_value": 0.21678,
+            "tfidf": 0.2916
+          },
+          {
+            "term": "golden",
+            "shap_value": 0.18891,
+            "tfidf": 0.1921
+          }
+        ],
+        "top_negative": [
+          {
+            "term": "washington",
+            "shap_value": -0.12291,
+            "tfidf": 0.0834
+          },
+          {
+            "term": "reporting",
+            "shap_value": -0.08705,
+            "tfidf": 0.0447
+          },
+          {
+            "term": "force",
+            "shap_value": -0.07151,
+            "tfidf": 0.0661
+          },
+          {
+            "term": "editing",
+            "shap_value": -0.07104,
+            "tfidf": 0.0472
+          },
+          {
+            "term": "killed",
+            "shap_value": -0.06704,
+            "tfidf": 0.0644
+          }
+        ]
+      },
+      {
+        "article_id": "ATN-1cd767d23be61c0443e2",
+        "title": "German transport minister denies cosy ties with car industry",
+        "true_section": "Science",
+        "predicted_section": "Science",
+        "correct": false,
+        "confidence": 0.6953,
+        "base_value": -3.7195,
+        "predicted_score": 1.4452,
+        "shap_sum_error": 0.0,
+        "top_positive": [
+          {
+            "term": "emissions",
+            "shap_value": 1.00098,
+            "tfidf": 0.1683
+          },
+          {
+            "term": "pollution",
+            "shap_value": 0.7126,
+            "tfidf": 0.1336
+          },
+          {
+            "term": "environmental",
+            "shap_value": 0.42382,
+            "tfidf": 0.065
+          },
+          {
+            "term": "diesel",
+            "shap_value": 0.3345,
+            "tfidf": 0.1464
+          },
+          {
+            "term": "environment",
+            "shap_value": 0.26974,
+            "tfidf": 0.0667
+          },
+          {
+            "term": "environment minister",
+            "shap_value": 0.2104,
+            "tfidf": 0.1015
+          },
+          {
+            "term": "industry",
+            "shap_value": 0.19982,
+            "tfidf": 0.1254
+          },
+          {
+            "term": "diesel cars",
+            "shap_value": 0.17461,
+            "tfidf": 0.1117
+          }
+        ],
+        "top_negative": [
+          {
+            "term": "berlin",
+            "shap_value": -0.15175,
+            "tfidf": 0.1193
+          },
+          {
+            "term": "told",
+            "shap_value": -0.14031,
+            "tfidf": 0.0579
+          },
+          {
+            "term": "played",
+            "shap_value": -0.09152,
+            "tfidf": 0.0583
+          },
+          {
+            "term": "minister",
+            "shap_value": -0.08904,
+            "tfidf": 0.1028
+          },
+          {
+            "term": "political",
+            "shap_value": -0.08518,
+            "tfidf": 0.0509
+          }
+        ]
+      },
+      {
+        "article_id": "ATN-a4da7e20e457f91bcb06",
+        "title": "Sugar Causes Brain Damage But Salmon Can Help",
+        "true_section": "Lifestyle",
+        "predicted_section": "Health",
+        "correct": false,
+        "confidence": 0.4167,
+        "base_value": -3.8248,
+        "predicted_score": -0.2034,
+        "shap_sum_error": 0.0,
+        "top_positive": [
+          {
+            "term": "brain",
+            "shap_value": 0.53997,
+            "tfidf": 0.1733
+          },
+          {
+            "term": "body",
+            "shap_value": 0.29196,
+            "tfidf": 0.0582
+          },
+          {
+            "term": "fatty",
+            "shap_value": 0.24553,
+            "tfidf": 0.1822
+          },
+          {
+            "term": "cancelled",
+            "shap_value": 0.21777,
+            "tfidf": 0.0964
+          },
+          {
+            "term": "study",
+            "shap_value": 0.18738,
+            "tfidf": 0.0563
+          },
+          {
+            "term": "author",
+            "shap_value": 0.16487,
+            "tfidf": 0.0653
+          },
+          {
+            "term": "eating",
+            "shap_value": 0.16412,
+            "tfidf": 0.0724
+          },
+          {
+            "term": "human",
+            "shap_value": 0.14657,
+            "tfidf": 0.0948
+          }
+        ],
+        "top_negative": [
+          {
+            "term": "push",
+            "shap_value": -0.09624,
+            "tfidf": 0.0648
+          },
+          {
+            "term": "delicious",
+            "shap_value": -0.08151,
+            "tfidf": 0.0855
+          },
+          {
+            "term": "properties",
+            "shap_value": -0.07745,
+            "tfidf": 0.143
+          },
+          {
+            "term": "release",
+            "shap_value": -0.07023,
+            "tfidf": 0.057
+          },
+          {
+            "term": "cnn",
+            "shap_value": -0.06732,
+            "tfidf": 0.0
+          }
+        ]
+      },
+      {
+        "article_id": "ATN-a8c732c029b5f4c19f45",
+        "title": "Storm dumps snow, rain on U.S. Northeast; search on for Georgia toddler",
+        "true_section": "Science",
+        "predicted_section": "Science",
+        "correct": false,
+        "confidence": 0.8529,
+        "base_value": -3.7195,
+        "predicted_score": 2.9261,
+        "shap_sum_error": 0.0,
+        "top_positive": [
+          {
+            "term": "storm",
+            "shap_value": 0.5564,
+            "tfidf": 0.1764
+          },
+          {
+            "term": "weather",
+            "shap_value": 0.53053,
+            "tfidf": 0.106
+          },
+          {
+            "term": "snow",
+            "shap_value": 0.35275,
+            "tfidf": 0.2159
+          },
+          {
+            "term": "winds",
+            "shap_value": 0.35025,
+            "tfidf": 0.1254
+          },
+          {
+            "term": "km",
+            "shap_value": 0.28393,
+            "tfidf": 0.0685
+          },
+          {
+            "term": "northeast",
+            "shap_value": 0.26332,
+            "tfidf": 0.1634
+          },
+          {
+            "term": "weather service",
+            "shap_value": 0.2254,
+            "tfidf": 0.1516
+          },
+          {
+            "term": "rain",
+            "shap_value": 0.20758,
+            "tfidf": 0.1491
+          }
+        ],
+        "top_negative": [
+          {
+            "term": "school",
+            "shap_value": -0.10756,
+            "tfidf": 0.0527
+          },
+          {
+            "term": "mobile",
+            "shap_value": -0.08806,
+            "tfidf": 0.0638
+          },
+          {
+            "term": "weekend",
+            "shap_value": -0.05963,
+            "tfidf": 0.0542
+          },
+          {
+            "term": "police",
+            "shap_value": -0.05785,
+            "tfidf": 0.0524
+          },
+          {
+            "term": "home",
+            "shap_value": -0.05583,
+            "tfidf": 0.042
+          }
+        ]
+      }
+    ]
+  },
+  "temporal_robustness": {
+    "train_years": [
+      2016,
+      2017,
+      2018
+    ],
+    "test_years": [
+      2019,
+      2020
+    ],
+    "train_rows": 39581,
+    "test_rows": 16291,
+    "accuracy": 0.7568,
+    "macro_f1": 0.76,
+    "weighted_f1": 0.7499,
+    "accuracy_delta_vs_random_split": -0.0628,
+    "macro_f1_delta_vs_random_split": -0.0531
+  },
+  "caveats": [
+    "Sections are publisher-provided and noisy; most All the News rows have no section and are excluded from supervised training.",
+    "The sample is stratified by section and capped, so class balance in the sample is not the corpus class balance.",
+    "Temporal holdout uses publication year; All the News spans 2016-2020 and the 2019-2020 slice is smaller."
+  ]
+}

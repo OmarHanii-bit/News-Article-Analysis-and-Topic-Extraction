@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-10T16:45:07+00:00",
+  "seed": 42,
+  "quick": false,
+  "corpus_rows": 2550235,
+  "sample_rows": 55872,
+  "model_cap_per_class": 5000,
+  "topic_target": 45000,
+  "max_text_chars": 1500,
+  "total_cap": 80000,
+  "rule": "Deterministic systematic sampling over the complete deduplicated metadata index: every k-th usable row for the topic sample plus every k-th row per canonical section for the supervised sample. Article text is then resolved from the raw Parquet layer and capped. Full-corpus aggregates remain in data/analytical/atn_eda.json; the sample is used only for VADER, NMF and the linear classifier.",
+  "section_counts": {
+    "Business": 9306,
+    "Entertainment": 6445,
+    "Health": 4617,
+    "Lifestyle": 5884,
+    "Politics": 6457,
+    "Science": 5054,
+    "Sports": 5894,
+    "Technology": 5737,
+    "World": 6478
+  },
+  "publisher_count": 11,
+  "year_counts": {
+    "2016": 13775,
+    "2017": 13635,
+    "2018": 12171,
+    "2019": 11921,
+    "2020": 4370
+  },
+  "text_chars_total": 73568465,
+  "source": "raw text resolved on demand; processed layer stores no article text"
+}

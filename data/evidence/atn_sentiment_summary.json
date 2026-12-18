@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-12-10T16:49:37+00:00",
+  "method": "NLTK VADER compound score on title + first 1,200 characters of the article body.",
+  "sample_rows": 55872,
+  "corpus_rows_eda": 2550235,
+  "sample_rule": "All 55,872 rows of the deterministic stratified sample; the sample is spread across the complete processed corpus.",
+  "runtime_seconds": 123.12,
+  "overall": {
+    "mean_compound": 0.2215,
+    "positive_share_pct": 62.08,
+    "neutral_share_pct": 1.98,
+    "negative_share_pct": 35.93
+  },
+  "by_year": [
+    {
+      "publication_year": "2016",
+      "articles": 13775,
+      "mean_compound": 0.2642,
+      "ci95_low": 0.2516,
+      "ci95_high": 0.2767,
+      "positive_share_pct": 64.49,
+      "neutral_share_pct": 1.97,
+      "negative_share_pct": 33.54
+    },
+    {
+      "publication_year": "2017",
+      "articles": 13635,
+      "mean_compound": 0.2586,
+      "ci95_low": 0.2459,
+      "ci95_high": 0.2712,
+      "positive_share_pct": 64.33,
+      "neutral_share_pct": 2.09,
+      "negative_share_pct": 33.58
+    },
+    {
+      "publication_year": "2018",
+      "articles": 12171,
+      "mean_compound": 0.2147,
+      "ci95_low": 0.2011,
+      "ci95_high": 0.2283,
+      "positive_share_pct": 61.61,
+      "neutral_share_pct": 1.73,
+      "negative_share_pct": 36.66
+    },
+    {
+      "publication_year": "2019",
+      "articles": 11921,
+      "mean_compound": 0.1783,
+      "ci95_low": 0.1645,
+      "ci95_high": 0.1921,
+      "positive_share_pct": 59.69,
+      "neutral_share_pct": 1.77,
+      "negative_share_pct": 38.54
+    },
+    {
+      "publication_year": "2020",
+      "articles": 4370,
+      "mean_compound": 0.1087,
+      "ci95_low": 0.0866,
+      "ci95_high": 0.1308,
+      "positive_share_pct": 55.29,
+      "neutral_share_pct": 3.0,
+      "negative_share_pct": 41.72
+    }
+  ],
+  "by_publication": [
+    {
+      "publisher": "Reuters",
+      "articles": 21490,
+      "mean_compound": 0.1427,
+      "ci95_low": 0.1326,
+      "ci95_high": 0.1527,
+      "positive_share_pct": 57.65,
+      "neutral_share_pct": 3.02,
+      "negative_share_pct": 39.33
+    },
+    {
+      "publisher": "Vice",
+      "articles": 9277,
+      "mean_compound": 0.293,
+      "ci95_low": 0.2776,
+      "ci95_high": 0.3085,
+      "positive_share_pct": 65.99,
+      "neutral_share_pct": 1.19,
+      "negative_share_pct": 32.82
+    },
+    {
+      "publisher": "The New York Times",
+      "articles": 7064,
+      "mean_compound": 0.2662,
+      "ci95_low": 0.2483,
+      "ci95_high": 0.2841,
+      "positive_share_pct": 64.65,
+      "neutral_share_pct": 1.39,
+      "negative_share_pct": 33.96
+    },
+    {
+      "publisher": "CNN",
+      "articles": 5436,
+      "mean_compound": 0.1271,
+      "ci95_low": 0.1062,
+      "ci95_high": 0.1479,
+      "positive_share_pct": 56.49,
+      "neutral_share_pct": 1.32,
+      "negative_share_pct": 42.18
+    },
+    {
+      "publisher": "CNBC",
+      "articles": 4942,
+      "mean_compound": 0.2584,
+      "ci95_low": 0.2374,
+      "ci95_high": 0.2793,
+      "positive_share_pct": 64.25,
+      "neutral_share_pct": 1.42,
+      "negative_share_pct": 34.34
+    },
+    {
+      "publisher": "People",
+      "articles": 3303,
+      "mean_compound": 0.4789,
+      "ci95_low": 0.4545,
+      "ci95_high": 0.5033,
+      "positive_share_pct": 76.32,
+      "neutral_share_pct": 0.61,
+      "negative_share_pct": 23.07
+    },
+    {
+      "publisher": "The Verge",
+      "articles": 1904,
+      "mean_compound": 0.377,
+      "ci95_low": 0.3455,
+      "ci95_high": 0.4085,
+      "positive_share_pct": 71.22,
+      "neutral_share_pct": 1.79,
+      "negative_share_pct": 27.0
+    },
+    {
+      "publisher": "Wired",
+      "articles": 1032,
+      "mean_compound": 0.2414,
+      "ci95_low": 0.1986,
+      "ci95_high": 0.2841,
+      "positive_share_pct": 63.66,
+      "neutral_share_pct": 2.33,
+      "negative_share_pct": 34.01
+    },
+    {
+      "publisher": "Gizmodo",
+      "articles": 624,
+      "mean_compound": 0.2655,
+      "ci95_low": 0.2086,
+      "ci95_high": 0.3224,
+      "positive_share_pct": 64.74,
+      "neutral_share_pct": 1.76,
+      "negative_share_pct": 33.49
+    },
+    {
+      "publisher": "Fox News",
+      "articles": 468,
+      "mean_compound": -0.0761,
+      "ci95_low": -0.1491,
+      "ci95_high": -0.0031,
+      "positive_share_pct": 47.44,
+      "neutral_share_pct": 1.28,
+      "negative_share_pct": 51.28
+    },
+    {
+      "publisher": "Economist",
+      "articles": 332,
+      "mean_compound": 0.2006,
+      "ci95_low": 0.1202,
+      "ci95_high": 0.281,
+      "positive_share_pct": 61.14,
+      "neutral_share_pct": 4.22,
+      "negative_share_pct": 34.64
+    }
+  ],
+  "by_section": [
+    {
+      "section": "Business",
+      "articles": 9306,
+      "mean_compound": 0.2857,
+      "ci95_low": 0.2718,
+      "ci95_high": 0.2997,
+      "positive_share_pct": 66.39,
+      "neutral_share_pct": 3.4,
+      "negative_share_pct": 30.22
+    },
+    {
+      "section": "World",
+      "articles": 6478,
+      "mean_compound": -0.2006,
+      "ci95_low": -0.2195,
+      "ci95_high": -0.1817,
+      "positive_share_pct": 38.22,
+      "neutral_share_pct": 1.88,
+      "negative_share_pct": 59.9
+    },
+    {
+      "section": "Politics",
+      "articles": 6457,
+      "mean_compound": 0.1097,
+      "ci95_low": 0.0909,
+      "ci95_high": 0.1284,
+      "positive_share_pct": 55.61,
+      "neutral_share_pct": 1.89,
+      "negative_share_pct": 42.5
+    },
+    {
+      "section": "Entertainment",
+      "articles": 6445,
+      "mean_compound": 0.4439,
+      "ci95_low": 0.4267,
+      "ci95_high": 0.461,
+      "positive_share_pct": 74.41,
+      "neutral_share_pct": 1.15,
+      "negative_share_pct": 24.44
+    },
+    {
+      "section": "Sports",
+      "articles": 5894,
+      "mean_compound": 0.4354,
+      "ci95_low": 0.4173,
+      "ci95_high": 0.4535,
+      "positive_share_pct": 73.58,
+      "neutral_share_pct": 1.0,
+      "negative_share_pct": 25.42
+    },
+    {
+      "section": "Lifestyle",
+      "articles": 5884,
+      "mean_compound": 0.366,
+      "ci95_low": 0.3469,
+      "ci95_high": 0.385,
+      "positive_share_pct": 70.14,
+      "neutral_share_pct": 1.16,
+      "negative_share_pct": 28.7
+    },
+    {
+      "section": "Technology",
+      "articles": 5737,
+      "mean_compound": 0.3532,
+      "ci95_low": 0.3349,
+      "ci95_high": 0.3714,
+      "positive_share_pct": 69.86,
+      "neutral_share_pct": 1.52,
+      "negative_share_pct": 28.62
+    },
+    {
+      "section": "Science",
+      "articles": 5054,
+      "mean_compound": 0.1116,
+      "ci95_low": 0.0908,
+      "ci95_high": 0.1325,
+      "positive_share_pct": 55.96,
+      "neutral_share_pct": 2.04,
+      "negative_share_pct": 42.01
+    },
+    {
+      "section": "Health",
+      "articles": 4617,
+      "mean_compound": 0.0302,
+      "ci95_low": 0.0082,
+      "ci95_high": 0.0521,
+      "positive_share_pct": 50.81,
+      "neutral_share_pct": 3.4,
+      "negative_share_pct": 45.79
+    }
+  ]
+}

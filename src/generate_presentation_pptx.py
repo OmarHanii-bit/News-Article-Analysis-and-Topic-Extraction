@@ -3,11 +3,12 @@ Automated PowerPoint Slide Deck Generator
 =========================================
 Project: News Article Analysis and Topic Extraction (Big Data Architecture)
 Author: 7-Member Big Data Engineering Team
-Purpose: Generates a publication-grade, 16:9 widescreen 17-slide PowerPoint deck (.pptx)
+Purpose: Generates a publication-grade, 16:9 widescreen 18-slide PowerPoint deck (.pptx)
          complete with corporate color palette, team speaker badges, system architecture,
          embedded high-resolution visualization charts, and technical Q&A defense.
 """
 
+import json
 import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
@@ -15,9 +16,33 @@ from pptx.enum.text import PP_ALIGN
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 
+def _read_json(path, default):
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return default
+
+
 def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.pptx"):
     print("[*] Generating 16:9 PowerPoint Presentation Deck...")
     os.makedirs(os.path.dirname(output_pptx), exist_ok=True)
+    manifest = _read_json("data/evidence/atn_integration_manifest.json", {})
+    eda = _read_json("data/analytical/atn_eda.json", {})
+    model_evidence = _read_json("data/evidence/atn_model_evidence.json", {})
+    atn_raw = int((manifest.get("layers", {}).get("raw", {}) or {}).get("rows", 0) or 0)
+    atn_kept = int((manifest.get("layers", {}).get("processed", {}) or {}).get("all_the_news_rows", 0) or 0)
+    atn_dedup = int((manifest.get("deduplication", {}) or {}).get("duplicate_rows", 0) or 0)
+    atn_storage = manifest.get("storage", {}) or {}
+    atn_sample = int((_read_json("data/analytical/atn_sample_manifest.json", {}) or {}).get("sample_rows", 0) or 0)
+    atn_accuracy = ((model_evidence.get("final_test_performance", {}) or {}).get("accuracy"))
+    atn_macro_f1 = ((model_evidence.get("final_test_performance", {}) or {}).get("macro_f1"))
+    atn_text = (
+        f"Raw corpus: {atn_raw:,} genuine rows / 36 Parquet files; "
+        f"{atn_kept:,} kept after {atn_dedup:,} duplicate flags."
+        if atn_raw else
+        "All the News 2.1 raw corpus is optional and not present in this checkout."
+    )
     
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -182,11 +207,11 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
 
     members = [
         "1. Omar Hani (692400470) — Project Lead & Architect",
-        "2. Mohammed Hossam (602400713) — Hadoop & MapReduce Specialist",
+        "2. Mohammed Hossam (692400713) — Hadoop & MapReduce Specialist",
         "3. Yasmine Mohamed (692400546) — PySpark Engineer (Stage 4b CV)",
         "4. Shehab Osama (692400743) — NLP, Sentiment & ML Scientist (both CVs)",
         "5. Mohamed Ibrahim (692300381) — MongoDB NoSQL Specialist",
-        "6. Mohamed Magdi (692400704) — Visualization Lead (posterior feed)",
+        "6. Mohamed Magdi (692400704) — Visualization Lead (model-labelled Command Center)",
         "7. Mazen Salem (692400708) — QA, Benchmarking & Defense Lead"
     ]
     for m in members:
@@ -236,6 +261,48 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Veracity: Filters web-scraping noise (HTML tags, entities, URLs) and imputes missing author bylines.",
         "Value: Generates quantitative market risk signals, regulatory early warnings, and competitor intelligence."
     ], highlight=True)
+
+    # =========================================================================
+    # SLIDE 2b: Production-Scale All the News 2.1 integration (Omar Hani)
+    # =========================================================================
+    s_atn = prs.slides.add_slide(blank_layout)
+    add_header(
+        s_atn,
+        "Production Scale: Complete All the News 2.1 Integration",
+        "Five-Layer Data Architecture & Storage Optimization",
+        "Omar Hani",
+    )
+    add_card(s_atn, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.3), "Full-Corpus Processing", [
+        atn_text,
+        "One bounded-memory PySpark pass normalizes text/dates, computes 128-bit hashes and flags URL, title+content and exact-content duplicates with deterministic window functions.",
+        "The legacy 500,000-record cap is not applied; genuine and synthetic rows stay separated by collection_source and is_synthetic.",
+        "Full-corpus EDA covers every audited raw row: publishers, canonical sections, years, months, word-count quantiles and missing-value rates; the 2,550,235 deduplicated rows are reported separately.",
+        "Raw Parquet files remain byte-for-byte unchanged; per-file SHA-256 digests are recorded in the manifest.",
+    ], font_size=10)
+    storage_text = (
+        f"Storage: raw {float(atn_storage.get('raw_bytes', 0)) / 1e9:.2f} GB; "
+        f"interim audit {float(atn_storage.get('interim_bytes', 0)) / 1e6:.1f} MB; "
+        f"processed index {float(atn_storage.get('processed_bytes', 0)) / 1e6:.1f} MB."
+        if atn_storage else
+        "The raw layer is the only full-text copy; interim and processed layers store hashes and metadata."
+    )
+    model_text = (
+        f"Documented deterministic sample: {atn_sample:,} rows (seed 42); "
+        "VADER, 10-topic MiniBatchNMF and the section classifier use capped text resolved from raw."
+    )
+    metric_text = (
+        f"Section classifier untouched-test accuracy {atn_accuracy:.4f}, macro-F1 {atn_macro_f1:.4f}."
+        if isinstance(atn_accuracy, (int, float)) and isinstance(atn_macro_f1, (int, float))
+        else "Model evidence is regenerated by src/atn_analytics.py when the raw corpus is present."
+    )
+    add_card(s_atn, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Single Text Lake & Model Evidence", [
+        storage_text,
+        "Earlier runs duplicated every article body in interim/ and processed/, pushing the project above 8.5 GB without analytical value.",
+        "Article bodies now remain only in raw; the analytical sample resolves capped text with a Spark hash join.",
+        model_text,
+        metric_text,
+        "Dashboard badges and counts read the manifest/EDA/evidence JSON rather than hard-coded numbers.",
+    ], highlight=True, font_size=9)
 
     # =========================================================================
     # SLIDE 3: Ingestion & Storage: HDFS & YARN (Mohammed Hossam)
@@ -418,7 +485,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Historical Row-Level Harness (retained): scikit-learn 92.57% / 0.8423 macro-F1; Spark MLlib 92.57% / 0.8411 across 17 categories (80/20 split).",
         "Unsupervised CV: Stage 4b 3-fold LDA at k=6 gives held-out log perplexity 4.9332±0.0058 synthetic / 7.2349±0.0306 Reuters, emitted with every pipeline run.",
         "Live RSS Feed: 521 deduplicated articles - BBC 165, NYT 272, NPR 54, CBS 30 - through genuine Spark Structured Streaming (7-day watermark, dropDuplicates, reused VADER + fitted-LDA terms): 0 duplicate IDs, 172 alerts, restart adds 0. Labels: 19 term-overlap + 502 feed-category, 0 Unassigned.",
-        "Validation: 228 automated tests pass; exact Spark Linear SHAP verified (99.51% lexical, err 2.13e-14); historical SHA-256 unchanged."
+        "Validation: 250 automated tests pass; exact Spark Linear SHAP verified (99.51% lexical, err 2.13e-14); historical SHA-256 unchanged."
     ], highlight=True, font_size=8.0)
 
     # =========================================================================
@@ -501,9 +568,9 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "Temporal Trajectories: stable at ~250 articles/month by construction; no synthetic event-spike claim is made.",
         "Held-Out Forecast (2024->2025): naive persistence beat the linear trend (macro MAE 10.03 vs 10.72) - an honest negative result on 24 monthly points.",
         "Dashboard modes: Historical = full selected lakehouse (6,000 synthetic or 10,712 Reuters) with stored LDA posteriors; Live = 521 RSS only; Combined = 6,521 or 11,233 with disjoint ART_/RSS_ IDs.",
-        "10-section workspace: Overview, News Explorer, Topic Intelligence, Sentiment, Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality, Live Monitoring; 18 legacy views preserved, 20 views total via Section View.",
+        "10-section workspace: Overview, News Explorer, Topic Intelligence, Sentiment, Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality, Live Monitoring; 21 configured views via Section View.",
         "Live label contract: term-overlap only when >=2 distinctive LDA terms score >=0.07; otherwise the publisher's World/Business/Technology section is kept as feed-category. 19 term-overlap + 502 feed-category, 0 Unassigned.",
-        "Command Center: separate 3,110-row posterior-joined sample (2,750 synthetic + 360 Reuters), 100% LDA coverage; 3,631 is that sample + 521, not the Combined mode."
+        "Command Center: separate 3,510-row model-labelled sample (2,750 synthetic + 360 Reuters + 400 All the News 2.1 sample), 100% LDA+NMF coverage; 4,031 is that sample + 521, not the Combined mode."
     ], font_size=8)
     
     # Right: Embed Sentiment Boxplot
@@ -525,7 +592,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "PySpark Pipeline (10,712 real Reuters articles + Stage 4b CV): 228.39 s.",
         "Parquet: 5.72 MB CSV -> 424.6 KB Parquet (92.58% reduction).",
         "MongoDB ingestion: 5,000 article documents + 40 publisher rollups (offline BSON export).",
-        "Reproducibility: 228 tests (22 modules); Phase 2 Reuters 92.69% Acc / 0.8356 Macro-F1 / 0.9765 AUC + 5-model validation comparison + SHAP; historical 3-fold CV 92.57% Acc / 0.8411 Macro-F1; LDA CV 4.9332 / 7.2349.",
+        "Reproducibility: 250 tests (24 modules); Phase 2 Reuters 92.69% Acc / 0.8356 Macro-F1 / 0.9765 AUC + 5-model validation comparison + SHAP; historical 3-fold CV 92.57% Acc / 0.8411 Macro-F1; LDA CV 4.9332 / 7.2349.",
+        "All the News 2.1: 55,872-row sample; 10 NMF topics; SGD logistic 81.96% test Acc / 0.8131 Macro-F1 / 0.5897 log-loss on 11,175 untouched rows; temporal holdout 75.68% / 0.7600; 5.73 GB one-text-lake project data.",
         "Live Structured Streaming: first batch 521 rows + 172 alerts; restart adds 0 rows; checkpoint retained; CI regenerates artifacts."
     ])
     add_card(s13, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Horizontal Cluster Scaling", [
@@ -573,8 +641,8 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "3. System Architecture (2/2): End-to-end HDFS -> YARN -> MapReduce/Spark -> Hive/HBase -> MongoDB/Parquet -> Streamlit.",
         "4. Data Processing Pipeline (2/2): Commented MapReduce + 7-stage PySpark + 9 orchestrated ecosystem modules covering 10 named technologies.",
         "5. Analytical Depth (2/2): Online LDA (k=6) + Stage 4b unsupervised 3-fold CV, CountVectorizer/TF-IDF, VADER sentiment, publisher cross-tabs, held-out forecast eval, leakage-safe Phase 2 evaluation (92.69% Reuters Acc / 0.8356 Macro-F1 on 1,887 untouched rows), historical Spark MLlib Pipeline + supervised 3-fold CV, 4 analytics layers and stats.",
-        "6. Visualization (1/1): 14 unique 300-DPI charts, 10-section Historical/Live/Combined Streamlit workspace (18 legacy views preserved, 20 total; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated posterior-joined Command Center (100% of 3,110 historical rows), two legacy redirects, 3 business actions.",
-        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage, 17 slides, live demo + Cloudflare HTTPS tunnel (`scripts/start_cloudflare_tunnel.py`), 16 Q&A answers, 228 passing tests.",
+        "6. Visualization (1/1): 14 unique 300-DPI charts, 10-section Historical/Live/Combined Streamlit workspace (21 configured views; 6K/10.7K historical, 521 live, combined; 0 unlabelled live rows), consolidated model-labelled Command Center (100% of 3,510 historical rows), two legacy redirects, 3 business actions.",
+        "7. Teamwork & Defense (1/1): balanced 7-member speaking coverage, 18 slides, live demo + Cloudflare HTTPS tunnel (`scripts/start_cloudflare_tunnel.py`), 16 Q&A answers, 250 passing tests.",
         "Internal self-assessment (not an official grade): 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale (docs/REQUIREMENTS_COMPLIANCE.md)."
     ], font_size=9)
     add_card(s15, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3), "Live Demo & Technical Defense Ready", [
@@ -583,7 +651,7 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "  2. MapReduce streaming execution (mapper/reducer).",
         "  3. PySpark distributed pipeline execution & Parquet write.",
         "  4. MongoDB collection query & aggregation pipeline.",
-        "  5. Streamlit 10-section exploration (18 legacy views preserved, 20 total, across Historical -> Live -> Combined) + Dataset & Growth, Data Quality and Live Monitoring audit.",
+        "  5. Streamlit 10-section exploration (21 configured views, across Historical -> Live -> Combined) + Dataset & Growth, Data Quality and Live Monitoring audit.",
         "Technical Q&A Defense Ready:",
         "  • Spark vs MapReduce trade-offs (disk streaming vs DAG).",
         "  • LDA k=6 engineering/interpretability choice & Online Variational Bayes (k sweep figure embedded).",
@@ -591,6 +659,32 @@ def create_deck(output_pptx="presentation/News_Article_Analysis_Presentation.ppt
         "  • YARN memory scheduling & container contention.",
         "  • NoSQL vs Relational document modeling rationale."
     ], highlight=True)
+
+    # =========================================================================
+    # SPEAKER NOTES: one concise script per slide (18 slides)
+    # =========================================================================
+    speaker_notes = [
+        "Slide 1 — Title and team. Welcome the panel, introduce The Distributed Insights Collective and each of the seven speakers. State the one-line thesis: a Hadoop + Spark + ML pipeline that turns 2.69M All the News articles and a genuine Reuters/live-RSS layer into traceable topic, sentiment and decision intelligence.",
+        "Slide 2 — Problem and 5Vs. Explain why spreadsheets fail at 2.69M full-text articles, then map Volume, Velocity, Variety, Veracity and Value to the architecture. Clarify that the legacy 500,000-record cap applies only to the 17,058-row baseline, never to All the News 2.1.",
+        "Slide 3 — Production-scale All the News 2.1. Walk the five-layer contract: raw 5.30 GB mirror preserved byte-for-byte, compact all-row audit, deduplicated metadata index, 55,872-row analytical sample and evidence JSON. Quote 2,688,878 raw rows, 138,643 duplicate flags, 2,550,235 kept, 570.35 s at 4,714 rows/s and 5.73 GB total with one full-text copy. Note the ~3.24 GB saving from removing duplicate text.",
+        "Slide 4 — HDFS and YARN. Explain block storage, replication and the logical × replication invariant, then the YARN capacity plan. Emphasise that batch HDFS remains authoritative and the live RSS file source is explicitly not HDFS.",
+        "Slide 5 — MapReduce. Show the mapper/reducer tokenisation and bigram flow and the local streaming execution evidence. Contrast disk-based MapReduce with Spark's in-memory DAG to set up the next slides.",
+        "Slide 6 — Wider Hadoop ecosystem. Cover Hive, HBase, Pig, Sqoop, Flume, Oozie and ZooKeeper with the committed 9-module evidence. Point the panel to data/hadoop_ecosystem/hadoop_ecosystem_summary.json for exact metrics.",
+        "Slide 7 — Spark and PySpark. Explain why the 2.55M-row aggregation and 40,000-feature classifier are load-bearing distributed work, not a pandas substitute. Mention --integrated-corpus and the Windows winutils fix.",
+        "Slide 8 — Snappy Parquet lakehouse. Describe partitioning, columnar compression and why article text lives only in raw while the analytical sample joins text back by hash. Note the one-full-text-copy policy.",
+        "Slide 9 — Feature engineering and TF-IDF. Walk CountVectorizer/TF-IDF, unigrams plus bigrams, vocabulary control and the leakage-safe split design (group-disjoint train, fit/validation selection, refit, one untouched test).",
+        "Slide 10 — LDA topic modelling. Present the Stage-4b k sweep (3-12) and 3-fold unsupervised CV (4.9332 / 7.2349), then the 10 MiniBatchNMF topics used for All the News. Clarify that synthetic/Reuters use LDA posteriors and ATN uses NMF dominant-topic weights.",
+        "Slide 11 — Reuters validation. Present the leakage-safe Phase 2 result: 0.9269 accuracy / 0.8356 macro-F1 / 0.9765 AUC on 1,887 group-disjoint test rows, the 5-model comparison and exact Linear SHAP. Explain why Reuters is the real-world generalisation check.",
+        "Slide 12 — MongoDB document model. Explain polymorphic documents, the offline collection loader and why NoSQL suits nested article metadata better than a rigid relational schema.",
+        "Slide 13 — MongoDB performance. Walk the indexes and aggregation pipelines, then the measured query improvements. Keep the message on serving-layer readiness rather than infrastructure trivia.",
+        "Slide 14 — Visual analytics. Show topic volume and publisher coverage, including All the News publisher concentration (HHI 0.13273; Reuters 31.24%, NYT 9.38%, CNBC 8.85%). Explain the dashboard's 10 sections and 21 configured views.",
+        "Slide 15 — Sentiment and temporal trajectories. Cover VADER distributions, the positive/neutral/negative split (62.08% / 1.98% / 35.93% on the ATN sample), monthly spikes and section shifts. Note the 2019-2020 temporal holdout drop (0.7568 / 0.7600, delta -0.0628) as disclosed distribution shift.",
+        "Slide 16 — Benchmarks and scalability. Present the 50,000-row benchmark at 10,108 rows/s, the 250-test suite across 24 modules, the 2.57M-row integrated aggregates and the horizontal-scaling projection. State clearly that validation ran on one local multi-core host, not a production cluster.",
+        "Slide 17 — Actionable insights. Connect the evidence to the three business actions, the 9 generated insights and the 40-hour/week review allocation. Stress that thresholds are computed from artifacts, not hand-tuned for the demo.",
+        "Slide 18 — Conclusion and defense handoff. Summarise rubric coverage, restate the ATN classifier result (0.8196 / 0.8131 on 11,175 untouched rows), the 5.73 GB one-text-lake design and the 250-test evidence. Then hand off to the live demo: Hadoop stack, MapReduce, PySpark, MongoDB, Streamlit and the offline Command Center. Invite Q&A.",
+    ]
+    for slide_index, note in enumerate(speaker_notes):
+        prs.slides[slide_index].notes_slide.notes_text_frame.text = note
 
     try:
         prs.save(output_pptx)

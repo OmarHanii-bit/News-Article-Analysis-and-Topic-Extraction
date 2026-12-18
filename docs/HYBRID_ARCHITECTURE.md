@@ -11,8 +11,8 @@ HISTORICAL (unchanged)
   6,000 synthetic  ->  PySpark batch  ->  data/processed_parquet
   10,712 Reuters   ->  same pipeline  ->  data/real_news/processed_parquet
        ->  Historical dashboard mode (full selected lakehouse, LDA posteriors)
-  Command Center separately embeds a 3,110-row posterior-joined sample
-  (2,750 synthetic + 360 Reuters), not the Historical mode.
+  Command Center separately embeds a 3,510-row model-labelled sample
+  (2,750 synthetic + 360 Reuters + 400 All the News 2.1 sample), not the Historical mode.
 
 LIVE (additive)
   BBC / NYT / NPR / CBS RSS  ->  Python collector  ->  JSONL drop folder
@@ -112,13 +112,13 @@ and **172** alerts. A second run with the same checkpoint stayed at 521 rows.
 
 | Mode | Rows | Purpose |
 |---|---|---|
-| Historical | 6,000 synthetic **or** 10,712 Reuters | Full selected batch lakehouse, authoritative LDA posteriors, all original KPIs and 12 deep-dives |
+| Historical | 6,000 synthetic **or** 10,712 Reuters | Full selected batch lakehouse, authoritative LDA posteriors, all original KPIs and all 21 configured views |
 | Live | 521 | Only the streaming sink; collection status, alerts, provenance, `term-overlap`/`feed-category` labels |
 | Combined | 6,521 synthetic **or** 11,233 Reuters | Unified view with disjoint `ART_`/`RSS_` IDs and explicit source labels |
 
-The 3,110-row Command Center feed and its 3,631-row "sample + live" count are
+The 3,510-row Command Center feed and its 4,031-row "sample + live" count are
 separate from these Streamlit modes. Every article carries a `source` / corpus
-label: Synthetic benchmark, Reuters wire, or Live RSS. The sidebar exposes Data Mode, Active Corpus, search,
+label: Synthetic benchmark, Reuters wire, All the News 2.1 sample, or Live RSS. The sidebar exposes Data Mode, Active Corpus, search,
 publisher, topic, sentiment and date filters. Live Monitoring adds a manual
 refresh button and an auto-refresh interval (15/30/60/120 s) using
 `st.fragment(run_every=...)`.
@@ -174,7 +174,7 @@ Run the complete gate with:
 python tests/run_tests.py
 ```
 
-Expected: **228/228 tests**, 0 failures, 0 errors, 0 skipped.
+Expected: **250/250 tests**, 0 failures, 0 errors, 0 skipped.
 
 ## 10. Attribution and limitations
 

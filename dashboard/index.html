@@ -111,12 +111,17 @@
   </header>
 
   <div class="hero">
-    <h2>One command center for a <em>17,058-record</em> verified corpus.</h2>
-    <p>10,590 genuine Reuters wire articles, 521 genuine live RSS articles and a 5,947-row synthetic
-       benchmark: <strong>11,111 genuine records</strong> audited, deduplicated and capped. The Streamlit
-       workspace organises the evidence into <strong>10 main sections</strong> (18 preserved views) across
-       Historical, Live and Combined modes. Phase 2 reports <strong>0.9269 accuracy</strong> and
-       <strong>0.8356 macro-F1</strong> on 1,887 leakage-checked held-out Reuters rows.</p>
+    <h2>One command center for a <em>2.69M-record</em> genuine news corpus.</h2>
+    <p>The complete <strong>All the News 2.1</strong> corpus — 36 Parquet files, <strong>2,688,878 raw rows</strong> —
+       is preserved byte-for-byte, normalized through five auditable layers and analysed without applying the
+       legacy 500,000-record cap. The audit flags <strong>138,643 duplicates</strong> and keeps
+       <strong>2,550,235 rows</strong>; article bodies stay only in the immutable raw layer, so total project data is
+       <strong>5.73 GB</strong> instead of the earlier ~8.36 GB. The committed Reuters / live RSS / synthetic baseline adds
+       <strong>17,058 verified records</strong>, of which 11,111 are genuine. The Streamlit workspace organises
+       the evidence into <strong>10 main sections</strong> (<strong>21 configured views</strong>) with
+       <strong>All the News 2.1 as the default Active Corpus</strong>. Phase 2 reports <strong>0.9269 accuracy</strong> and
+       <strong>0.8356 macro-F1</strong> on 1,887 leakage-checked held-out Reuters rows; the ATN classifier reports
+       <strong>0.8196 accuracy</strong> and <strong>0.8131 macro-F1</strong> on 11,175 untouched rows.</p>
   </div>
 
   <div class="grid">
@@ -124,12 +129,13 @@
       <span class="tag">Intelligence Command Center</span>
       <h3>Dark-mode topic &amp; entity command center</h3>
       <p>Zoomable topic clusters, brushable velocity timeline, entity sentiment bars, a committed feed and a
-         slide-over article inspector. One self-contained file with a synthetic/Reuters corpus filter and no
-         CDN dependency.</p>
+         slide-over article inspector. One self-contained file built from the 3,510-row model-labelled feed
+         (2,750 synthetic + 360 Reuters LDA posteriors + 400 All the News 2.1 NMF weights); the complete
+         2.69M-row corpus is analysed in the Streamlit workspace.</p>
       <div class="metrics">
-        <div class="metric"><b>11</b><span>topics</span></div>
-        <div class="metric"><b>3,110</b><span>historical rows</span></div>
-        <div class="metric"><b>17,058</b><span>unique records</span></div>
+        <div class="metric"><b>21</b><span>topics</span></div>
+        <div class="metric"><b>3,510</b><span>historical rows</span></div>
+        <div class="metric"><b>75</b><span>timeline months</span></div>
         <div class="metric"><b>16</b><span>entities</span></div>
       </div>
       <span class="open">Open Command Center &rarr;</span>
@@ -140,12 +146,13 @@
       <h3>Historical, Live and Combined workspace</h3>
       <p>Genuine BBC / NYT / NPR RSS collection feeds a checkpointed Spark Structured Streaming path.
          The Streamlit app serves 10 main sections — from Overview, News Explorer and Topic Intelligence
-         through Dataset &amp; Growth, Model Performance and Data Quality — with 18 preserved views.</p>
+         through Dataset &amp; Growth, Model Performance and Data Quality — with all 21 configured views and
+         All the News 2.1 as the default corpus.</p>
       <div class="metrics">
         <div class="metric"><b>521</b><span>genuine RSS articles</span></div>
-        <div class="metric"><b>0.9269</b><span>held-out accuracy</span></div>
-        <div class="metric"><b>0.8356</b><span>macro-F1</span></div>
-        <div class="metric"><b>10</b><span>main sections</span></div>
+        <div class="metric"><b>0.9269</b><span>Reuters accuracy</span></div>
+        <div class="metric"><b>0.8196</b><span>ATN accuracy</span></div>
+        <div class="metric"><b>21</b><span>configured views</span></div>
       </div>
       <span class="open">Open the run guide &rarr;</span>
     </a>

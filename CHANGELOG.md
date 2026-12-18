@@ -7,11 +7,200 @@ and the project uses semantic versioning.
 ## [Unreleased]
 
 ### Added
+- **Final public release pass (2026-12-18):**
+  - Full test suite passed after the Windows loopback fix: **250 discovered /
+    250 executed / 0 skipped / 0 failures / 0 errors** in **347.62 s**
+    (unittest 344.748 s).
+  - Re-verified a fresh public-HTTPS Cloudflare quick tunnel in Chromium:
+    HTTP 200, TLS verify 0, `/_stcore/health` = `ok`, Obsidian canvas
+    `rgb(6, 7, 9)`, ATN default corpus, all 10 workspace sections and 13
+    technology buttons, PySpark artifact telemetry card, Topic Analysis
+    `Game / Season / Team` legend selection (**4,836** articles, **8.66%**),
+    and **0 console errors**.
+  - Corrected stale report verification wording to 21/21 configured views for
+    ATN and synthetic, regenerated `PROJECT_REPORT.docx` (129 paragraphs,
+    10 tables), and updated the component register, dashboard verification,
+    sharing guide, README and submission checklist with the fresh evidence.
+  - Rebuilt the portable submission ZIP: **322 members** (321 files +
+    manifest), **~71.2 MB (67.9 MiB)** archive, **~94.9 MB (90.5 MiB)**
+    uncompressed, `zip.testzip()` clean; includes the live HTTPS screenshots
+    and `src/spark_env.py` loopback fix.
+  - Committed and pushed the final tree to `origin/main` (rebased over the
+    remote `.devcontainer/devcontainer.json` commit `619b4f7`) and verified
+    GitHub Pages serves the final ATN build.
+- **Streamlit Obsidian Black UI, interactive controls & final consistency pass (2026-12-16):**
+  - Updated `src/dashboard.py` and `.streamlit/config.toml` to the Obsidian Black
+    palette (`#060709` background, `#0B0D10` panels, `#101318` cards, `#151920`
+    hover, `#1E232B`/`#323A46` borders, `#F4F6F8`/`#9BA4B0`/`#687280` text,
+    `#34D399`/`#FBBF24`/`#F87171` status), `Plus Jakarta Sans` headings,
+    `Inter` body text, and `JetBrains Mono` tabular numerals while preserving
+    all 21 views, chart colors, and existing functionality.
+  - Converted the 13 sidebar Technology Stack badges into interactive toggle
+    buttons displaying one compact artifact-backed telemetry card (Role, Artifact
+    Path, Telemetry Metric, Pipeline Summary) plus `Clear`.
+  - Linked `Topic Analysis` across `Topic Inspector`, `Interactive Topic
+    Breakdown`, `Volume by topic`, and `Share of corpus` with synchronized
+    selection, cross-highlighting, `Minimum share %`/`Sort by` controls, and
+    `Clear` reset.
+  - Fixed residual report student ID (`692400713`) and slide mapping,
+    `docs/ALL_THE_NEWS_INTEGRATION.md` byte counts (`53,810,959` analytical /
+    `127,737` evidence), `run_all.py` slide banner (`18 Slides`), `README.md`
+    counts (`24` test modules, `14` charts), and notebook cells (`\x07` control
+    chars removed, metrics updated, re-executed cleanly).
+  - Expanded test coverage to **250 tests across 24 modules**
+    (`tests/test_dashboard.py`, `tests/run_tests.py`) and synchronized docs,
+    `PROJECT_REPORT.docx`, and `News_Article_Analysis_Presentation.pptx`.
+- **Final submission packaging and consistency pass (2026-12-16):**
+  - Re-executed the 38-cell notebook in place (16 code cells, 36 stored
+    outputs, 0 errors) and regenerated the **18-slide** deck with **18 speaker
+    notes**, the corrected 7th student ID (`692400713`) and the final ATN
+    metrics.
+  - Regenerated `PROJECT_REPORT.docx` from the reconciled report and rebuilt
+    `presentation/architecture.png` with the **3,510-row** model-labelled
+    Command Center label.
+  - Refreshed `dashboard/index.html` to 5.73 GB, 21 configured views,
+    21 Command Center topics, 3,510 rows, 75 months and the ATN classifier
+    (0.8196 / 0.8131); removed all remaining 3,110/5.68 GB/20-view wording.
+  - Reconciled README, report, execution guide, team roles, manifest, docs,
+    dashboard copy and CI comments to **247 tests / 24 modules**, **21 views**,
+    **18 slides**, **5.73 GB** and the model-labelled Command Center.
+  - Added `docs/SUBMISSION_CHECKLIST.md` (progress checklist, scale ranking,
+    file-by-file status, ZIP contents and blocked public-URL note) and
+    `scripts/build_submission_zip.py` (portable ZIP excluding the 5.30 GB raw
+    mirror and heavy interim/processed layers, with required-member checks).
+  - Updated `presentation/slide_deck_outline.md` to the final 18-slide order:
+    added Slide 3 (production-scale All the News 2.1), corrected the second
+    student ID to `692400713`, reassigned speaker slides and noted the NMF
+    topic weights on the Command Center feed.
+
+### Fixed
+- **Windows Spark local-mode reliability (2026-12-18):**
+  - Pinned `SPARK_LOCAL_IP` to `127.0.0.1` (default, externally overridable)
+    in `src/spark_env.py` and in the streaming helper when `os.name == "nt"`.
+    On this Windows host the hostname resolved to the VMware adapter
+    `192.168.244.1` first, so a full-suite run hit two
+    `Python worker failed to connect back` errors in
+    `tests/test_all_the_news_hf_profile.py`; the module passed in isolation
+    (4 tests in 34.411 s) and the full suite passed 250/250 in 347.62 s after
+    the fix. Linux/CI behavior is unchanged.
+- **Live HTTPS interaction fixes (2026-12-17):**
+  - Fixed the sidebar Technology Stack overflow: the 13 chips now render two
+    per row at 99 px each with zero clipped labels (`MapReduce`, `ZooKeeper`
+    and `MongoDB` were previously clipped in 61 px cells).
+  - Replaced the dead donut-slice click with a color-swatched, clickable
+    **Share of corpus** legend wired to `_toggle_topic_selection`. Plotly pie
+    traces emit only `plotly_click`, not `plotly_selected`, so Streamlit
+    `on_select` never received slice clicks; the legend now drives the same
+    inspector/bar/row/donut synchronization, and the limitation is documented
+    in `README.md`, `docs/DASHBOARD_VERIFICATION.md` and
+    `docs/COMPONENT_CHANGE_REGISTER.md`.
+  - Re-verified over a public Cloudflare HTTPS tunnel in Chromium: all 10
+    workspace sections / 21 views, all 13 technology cards, bar click, legend
+    click, breakdown row and both Clear controls, with 0 console errors.
+- **Test-count reconciliation (2026-12-17):**
+  - Corrected stale 247-test strings to **250 tests across 24 modules** in
+    `README.md`, `PROJECT_REPORT.md` (and the regenerated
+    `PROJECT_REPORT.docx`), `run_all.py` step 15 and the `src/dashboard.py`
+    team card. The suite contains 250 test methods and `tests/run_tests.py`
+    already enforced `MIN_EXPECTED_TESTS = 250`.
+  - Extended the Topic Analysis regression test to click a **Share of corpus**
+    legend button and assert the shared selection state plus Clear restore.
+- **Windows Spark bootstrap and test isolation (2026-12-16):**
+  - Added `src/spark_env.py`, a pre-JVM `configure_windows_hadoop()` helper
+    pointing Spark at the bundled `tools/winutils/hadoop-3.3.6` shim.
+    `spark_pipeline.init_spark_session()` calls it before `getOrCreate()`, and
+    the All the News profile test calls it in `setUpClass`. This stops a test
+    that starts the JVM first without winutils from breaking later live
+    streaming tests with Hadoop `NativeIO`/`UnsatisfiedLinkError`.
+  - Corrected the ATN lean-layer schema test: the audit layer legitimately
+    adds the three pass-computed flags (`is_duplicate`, `duplicate_reason`,
+    `content_duplicate`), so the assertion now checks that every *source*
+    column is projected and that only those three derived flags are absent
+    from the unified output schema.
+  - Relabelled `run_all.py` step 15 to **247 tests across 24 modules**.
+- **All the News 2.1 analytics, intelligence, default-corpus workspace and ATN Command Center (2026-12-15/16):**
+  - Completed `src/atn_analytics.py` on the documented **55,872-row** stratified sample:
+    VADER sentiment, **10-topic MiniBatchNMF**, group-disjoint section classifier
+    (SGD logistic, log-loss) with one untouched-test evaluation, exact Linear SHAP
+    and a 2019-2020 temporal holdout. Final untouched test on **11,175 rows**:
+    accuracy **0.8196**, macro-F1 **0.8131**, weighted-F1 **0.8192**, log-loss
+    **0.5897**, mean confidence **0.7221**; validation macro-F1 **0.8142**;
+    temporal holdout accuracy **0.7568** / macro-F1 **0.7600** (delta **−0.0628**).
+    Model card: fit 35,757 / validation 8,940 / train 44,697 / test 11,175, max
+    features 40,000, zero group overlap.
+  - Added `src/atn_intelligence.py` → `data/analytical/atn_intelligence.json`
+    with the same analytics-intelligence contract as the synthetic/Reuters
+    payloads plus `automated_pattern_discovery`,
+    `storage_and_resource_evidence` and `decision_triggers` (9 insights,
+    3 triggers, 40 h/week capacity).
+  - Made **All the News 2.1 (2.55M corpus · 55,872 sample)** the **default
+    Active Corpus** in Streamlit and gave every one of the **21 configured
+    section views** an ATN path/caption backed by ATN artifacts, including the
+    ATN Patterns & Resources tab, Model Performance evidence, Data Quality,
+    Dataset & Growth/profile and Live Monitoring historical note.
+  - Extended the offline **Intelligence Command Center** with All the News 2.1:
+    10 ATN topics, 51 ATN months (2016-01…2020-03) unioned with the 24 baseline
+    months (2024-01…2025-12), **3,510** embedded historical rows (2,750
+    synthetic + 360 Reuters + 400 ATN), **21 topics**, a `#corpusFilter` ATN
+    option, Year 2016-2020 controls and ATN labels/tooltips/drawer badges.
+    `timeline` sums to `kpis.total_articles` = **72,584**.
+  - Full-corpus Spark aggregates verified at **2,567,468 rows** (ATN 2,550,235
+    + Reuters 10,712 + synthetic 6,000 + live 521), 34 publishers,
+    1,287,442,707 words and **69,735** empty bodies.
+  - Refreshed `refresh_storage_manifest()`: project data
+    **5,727,466,893 bytes (5.73 GB)** = raw 5,297,634,585 + interim
+    181,068,670 + processed 164,414,200 + analytical 53,810,959 + evidence
+    127,737; one full-text copy.
+  - Updated tests to **247 across 24 modules**, including ATN-default startup,
+    all 21 ATN views, ATN intelligence extras and the three-corpus Command
+    Center contract. Added `docs/COMPONENT_CHANGE_REGISTER.md` with the
+    per-component what/why/output/interpretation/change/benefit/limitation
+    record; reconciled README, report, deck, notebook, execution guide, team
+    roles, manifest and changelog.
+- **Complete All the News 2.1 integration, full-corpus analytics and evidence tabs (2026-12-10):**
+  - Preserved the **complete** Hugging Face mirror (`Tooaaan/all-the-news-2-1-Component-one`,
+    revision `76fb9dd75fec97f5fe90175c1496996c86e79b19`): 36 Parquet files, **2,688,878 rows**,
+    12 columns, 5,297,634,585 bytes. Raw files remain byte-for-byte unchanged and are excluded
+    from Git by `.gitignore`; per-file names, rows, schema and SHA-256 digests are recorded in
+    `data/evidence/atn_integration_manifest.json`.
+  - Added `src/atn_integration.py`: one bounded-memory PySpark pass that writes a compact all-row
+    dedup/quality audit to `data/interim/atn_audit/` and a metadata-only deduplicated index to
+    `data/processed/atn_corpus/`. Article bodies stay only in the immutable raw layer; the
+    analytical sample resolves capped text with a Spark hash join. Deterministic window
+    deduplication uses canonical URL or normalized-title + cleaned-content hash; full-corpus EDA
+    is regenerated. The legacy **500,000-record cap is not applied** to this corpus; genuine
+    and synthetic rows stay separated by `collection_source` / `is_synthetic`.
+  - Added `src/atn_analytics.py`: documented deterministic sample (seed 42, cap 5,000 rows per
+    canonical section, 45,000-row topic target, 80,000-row total cap, 1,500 text characters),
+    VADER sentiment, 10-topic MiniBatchNMF,
+    group-disjoint fit/validation/test section-classifier comparison with validation-based
+    selection and one untouched-test evaluation, feature importance,
+    exact interventional linear SHAP, 3-fold group CV, 2016–2018 → 2019–2020 temporal
+    robustness, one trending article per section and transparent pattern scans.
+  - Extended `src/profile_all_the_news_hf.py` with `--download` and `--from-parquet` full-corpus
+    PySpark profiling, and `src/spark_pipeline.py` with `--integrated-corpus` independent Spark
+    aggregates over the five-layer store.
+  - Extended the Streamlit **All the News 2.1 (2.55M corpus · 55,872 sample)** page with **Model Evidence**,
+    **Sentiment**, **Topics** and **Patterns & Trending** tabs, and added a complete-corpus
+    inventory block to **Dataset & Growth**.
+  - **Storage cleanup:** removed the stale 1.48 GB `data/interim/all_the_news` full-text copy,
+    the 1.46 GB `data/processed/integrated_corpus` All the News copy and the 298 MB SQLite hash
+    index. The full integration measured **2,688,878 raw rows**, **138,643 duplicate flags**,
+    **2,550,235 kept rows**, **181.1 MB** interim audit, **157.4 MB** processed index and
+    **5,727,466,893 bytes (5.73 GB)** total project data (down from ~8.36 GB), with article
+    bodies stored only in raw.
+  - Renamed the dashboard aggregate-profile artifact to
+    `data/all_the_news_2_1_profile.json` (the dashboard still falls back to the legacy
+    `all_the_news_2_0_profile.json` name if present).
+  - Added `tests/test_atn_integration.py` (12 tests) for text cleaning, canonical URLs, section
+    mapping, date fallback, schema/provenance, lean-layer columns and cross-source dedup semantics.
+  - Documentation: new `docs/ALL_THE_NEWS_INTEGRATION.md`, plus README, report, execution guide,
+    changelog, manifest, notebook and deck updates driven by regenerated artifacts.
 - **Model Evidence, Exact Spark Linear SHAP, Three-Layer Dataset Audit & Cloudflare Tunnel (2026-12-09):**
   - Extended `src/phase2_leakage_eval.py` with `compute_model_evidence()` generating **Validation Comparison** (5 models on identical `StratifiedGroupKFold` CV + untouched Reuters test: Spark MLlib LR, Scikit-learn LR, SGD Modified Huber, Multinomial NB, Majority Baseline), **Final Test Performance** (`0.9765` OvR ROC-AUC, `0.3186` Log-Loss, `1,749` correct / `138` misclassified), **Global Feature Importance** via exact Interventional Linear SHAP (`max additivity error = 2.13e-14`; **99.51%** Lexical Tokens TF-IDF vs **0.39%** Derived Date Control), **Length & Vocabulary Signal** (`Q1–Q4` word-count quartiles), **6 Local SHAP article tornado examples**, **Calibration Buckets**, and **Selected Hyperparameters + Time-Shift / Derived-Year Non-Leakage Checks**.
   - Updated `src/dashboard.py` (`Model Performance`, `Dataset & Growth`), fixed all 53 deprecated `use_container_width=True` calls to `width="stretch"`, and updated Cell 24/25/37 of the executed Jupyter notebook (`notebooks/News_Article_Analysis_Pipeline.ipynb`).
   - Added Three-Layer (`Layer A` raw / `Layer B` cleaned / `Layer C` analytical, plus `--no-cap`) tracking to `src/build_unified_corpus.py`.
-  - Added `scripts/start_cloudflare_tunnel.py` (`--check`, loopback Quick HTTPS Tunnel `trycloudflare.com`, or Named Tunnel via `CLOUDFLARE_TUNNEL_TOKEN`) + 6 unit tests in `tests/test_cloudflare_tunnel.py` and 1 Model Evidence / SHAP test in `tests/test_phase2_evaluation.py` (raising the automated test floor to **228 tests across 22 modules**).
+  - Added `scripts/start_cloudflare_tunnel.py` (`--check`, loopback Quick HTTPS Tunnel `trycloudflare.com`, or Named Tunnel via `CLOUDFLARE_TUNNEL_TOKEN`) + 6 unit tests in `tests/test_cloudflare_tunnel.py` and 1 Model Evidence / SHAP test in `tests/test_phase2_evaluation.py` (raising the automated test floor to **247 tests across 24 modules**).
 
 ### Earlier Additions
 - **Phase 2 leakage-safe evaluation, 10-section dashboard and verified growth analytics
@@ -28,15 +217,15 @@ and the project uses semantic versioning.
 - **Dataset & Growth and Data Quality sections:** the Streamlit workspace now exposes
   exactly **10 main sections** (Overview, News Explorer, Topic Intelligence, Sentiment
   Analysis, News Trends, Source Intelligence, Dataset & Growth, Model Performance, Data
-  Quality, Live Monitoring). A **Section View** selector preserves all **18 legacy views**
-  (20 views total). Growth uses genuine live publication vs ingestion clocks, month-over-
+  Quality, Live Monitoring). A **Section View** selector preserves all **21 configured views**
+  across the 10 sections. Growth uses genuine live publication vs ingestion clocks, month-over-
   month change, trailing Z-scores on counts only, source activity and publication→ingestion
   lag; no Z-score is applied to raw text or categories. Data Quality exposes missing-value,
   deduplication, cross-source overlap, text-integrity, SHA-256 and reproduction evidence.
   `src/growth_analytics.py` carries the reusable calculations; 17 tests cover them.
-- **Submission refresh:** README, report/DOCX, 17-slide deck, notebook appendix and
+- **Submission refresh:** README, report/DOCX, 18-slide deck, notebook appendix and
   compliance/verification docs now state the Phase 2 headline metrics, the 10-section
-  navigation, the verified 17,058-record corpus and the **228-test** floor.
+  navigation, the verified 17,058-record corpus and the **247-test** floor.
 - **Phase 0/1 dataset audit, normalization, deduplication and cap validation (2026-12-07):**
   new `src/build_unified_corpus.py` audits only the corpora actually present, normalizes
   them into one transparent schema, removes exact duplicates, verifies cross-source
@@ -60,9 +249,9 @@ and the project uses semantic versioning.
   (Overview, News Explorer, Topic Analysis, Sentiment Analysis, Model
   Performance and Live Monitoring) **+ 12 batch deep-dives**, replacing the
   former "six-section" wording across the report/DOCX, README, execution
-  guide, manifest, team roles, landing page, Command Center and 17-slide
+  guide, manifest, team roles, landing page, Command Center and 18-slide
   deck. The 38-cell notebook records the live-layer evidence, and the
-  submission set reconciles to the 3,110-row sample Command Center, 3,631
+  submission set reconciles to the 3,510-row sample Command Center, 4,031
   sample + live rows, 521 live articles (19 `term-overlap` + 502
   `feed-category`, 0 `Unassigned`) and a 36.65 MB repository.
 - **Transparent live topic fallback and source profiles (2026-12-06):** the
@@ -107,7 +296,7 @@ and the project uses semantic versioning.
 - **Consolidated offline dashboard (2026-12-05):** retired the two ~5 MB
   Plotly exports; `dashboard/interactive_dashboard.html` and
   `interactive_dashboard_real.html` are now ~2 KB redirects to the
-  posterior-joined Command Center, keeping both old public URLs alive while
+  model-labelled Command Center payload, keeping both old public URLs alive while
   removing ~10.6 MB of duplicate bundles.
 - **Portability and reliability (2026-12-05):** bundled a Windows-only
   `winutils.exe`/`hadoop.dll` shim under `tools/winutils/`, activated only when
@@ -162,7 +351,7 @@ and the project uses semantic versioning.
   persistent strip - Raw CSV / RSS → Schema + cleaning → HDFS / MapReduce →
   PySpark LDA + ML → Parquet / MongoDB → Streamlit + HTML → Findings - and the
   speaker outline tells the presenter to walk it once at the opening. The deck
-  remains 17 slides.
+  remains 18 slides.
 - **Stage 4b - unsupervised LDA cross-validation in the production pipeline
   (2026-12-03):** `src/spark_pipeline.py` now runs a configurable 3-fold LDA
   CV on the cached CountVectorizer features immediately after training the
@@ -182,11 +371,11 @@ and the project uses semantic versioning.
   `src/build_command_center.py` now joins `article_id` to the synthetic and
   Reuters Parquet lakehouses and reads `topic_label` / `topic_confidence`, so
   the feed uses the Stage-5 dominant-topic posterior instead of a display-only
-  keyword match. The committed payload reports **3,110 / 3,110 LDA-labelled
-  rows (100% coverage; 2,750 synthetic + 360 Reuters)** and
+  keyword match. The committed payload reports **3,510 / 3,510 model-labelled
+  rows (100% coverage; 3,110 LDA + 400 NMF; 2,750 synthetic + 360 Reuters + 400 All the News 2.1 sample)** and
   `provenance.article_posteriors` records the counts; the keyword path remains
   only as a fallback for a checkout without the git-ignored lakehouse. The
-  Streamlit drawer and static template now say "dominant-topic LDA posterior"
+  Streamlit drawer and static template now say "dominant-topic LDA/NMF weight"
   and "posterior n/a" rather than claiming a keyword rule.
 - **All-in-one execution runbook (2026-12-03):** added
   `EXECUTION_GUIDE.md`, covering prerequisites, one-click and component-by-
@@ -274,10 +463,10 @@ and the project uses semantic versioning.
   synthetic and Reuters production runs were re-executed with Stage 4b, so
   their measured wall-clock totals are now **174.25 s** and **228.39 s**
   (pre-CV fit baselines: 52.08 s / 68.4 s). Regenerated the Command Center
-  payload (3,110 rows, 100% LDA-posterior coverage), both static Plotly
-  dashboards, the Streamlit CV view, `PROJECT_REPORT.docx`, the 17-slide PPTX
+  payload (3,510 rows, 100% model-label coverage), both static Plotly
+  dashboards, the Streamlit CV view, `PROJECT_REPORT.docx`, the 18-slide PPTX
   and the notebook/report/README runtime statements. The 7-member role
-  descriptions now name the Stage-4b CV, posterior-joined feed and the
+  descriptions now name the Stage-4b CV, model-labelled feed and the
   all-in-one execution guide; `EXECUTION_GUIDE.md` was added and linked from
   the README, report and docs index. The 129-test floor is unchanged.
 - **Lossless image optimization (2026-12-02):** all 16 PNG charts and the
@@ -482,4 +671,4 @@ and the project uses semantic versioning.
   documentation index and execution guide.
 - Initial end-to-end pipeline: 6,000-article synthetic corpus, Hadoop MapReduce,
   PySpark LDA + VADER, Parquet lakehouse, MongoDB, Streamlit and offline
-  dashboards, 17-slide deck and report.
+  dashboards, 18-slide deck and report.

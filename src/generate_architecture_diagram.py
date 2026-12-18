@@ -75,12 +75,12 @@ TIERS = [
     ]),
     ("7 · ANALYTICS / UI", ORANGE, [
         ("Hybrid Streamlit", "6 sections × Historical /\nLive / Combined + refresh"),
-        ("Command Center", "3,110-row posterior\nHTML snapshot"),
+        ("Command Center", "3,510-row model-labelled\nHTML snapshot"),
         ("Matplotlib / Plotly", "14 static 300-DPI charts\n+ interactive figures"),
         ("Jupyter / Colab", "38-cell reproducible\nend-to-end notebook"),
     ]),
     ("8 · INSIGHTS", NAVY, [
-        ("Hybrid KPIs", "6K/10.7K hist. +\n521 live; CC 3,110"),
+        ("Hybrid KPIs", "6K/10.7K hist. +\n521 live; CC 3,510"),
         ("Live Risk Alerts", "172 negative-sentiment\ntriggers at ≤ −0.35"),
         ("Supervised Truth", "Reuters ground truth\n92.6% Acc / 0.84 Macro-F1"),
     ]),

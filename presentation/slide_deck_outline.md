@@ -10,17 +10,17 @@
 
 | Member # | Name | Student ID | Team Role | Presentation Slides | Live Demo Segment |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **Member 1** | Omar Hani | **692400470** | **Project Lead & Solutions Architect** | Slides 1, 2, 10, 17 | Opening, Dataset & Project Vision |
-| **Member 2** | Mohammed Hossam | **602400713** | **Hadoop Ecosystem & MapReduce Specialist** | Slides 3, 4, 5 | Hadoop Ecosystem + MapReduce Demo |
-| **Member 3** | Yasmine Mohamed | **692400546** | **PySpark Distributed Computing Engineer** | Slides 6, 7 | PySpark Pipeline + Stage 4b CV Execution |
-| **Member 4** | Shehab Osama | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Slides 8, 9 | LDA, Sentiment, Supervised + Unsupervised CV |
-| **Member 5** | Mohamed Ibrahim | **692300381** | **NoSQL & MongoDB Database Specialist** | Slides 11, 12 | MongoDB Aggregation Queries |
-| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 13, 14 | 10-section (18 legacy views preserved, 20 total) Historical/Live/Combined Streamlit + posterior-joined HTML Dashboards |
-| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 15, 16 | 228-test suite, streaming restart evidence, Cloudflare HTTPS, Q&A Defense |
+| **Member 1** | Omar Hani | **692400470** | **Project Lead & Solutions Architect** | Slides 1, 2, 3, 11, 18 | Opening, ATN Scale, Dataset & Project Vision |
+| **Member 2** | Mohammed Hossam | **692400713** | **Hadoop Ecosystem & MapReduce Specialist** | Slides 4, 5, 6 | Hadoop Ecosystem + MapReduce Demo |
+| **Member 3** | Yasmine Mohamed | **692400546** | **PySpark Distributed Computing Engineer** | Slides 7, 8 | PySpark Pipeline + Stage 4b CV Execution |
+| **Member 4** | Shehab Osama | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Slides 9, 10 | LDA, Sentiment, Supervised + Unsupervised CV |
+| **Member 5** | Mohamed Ibrahim | **692300381** | **NoSQL & MongoDB Database Specialist** | Slides 12, 13 | MongoDB Aggregation Queries |
+| **Member 6** | Mohamed Magdi | **692400704** | **Visualization & Dashboards Lead** | Slides 14, 15 | 10-section (21 configured views) Historical/Live/Combined Streamlit + model-labelled Command Center |
+| **Member 7** | Mazen Salem | **692400708** | **QA, Benchmarking & Defense Lead** | Slides 16, 17 | 250-test suite, streaming restart evidence, Cloudflare HTTPS, Q&A Defense |
 
 ---
 
-## 📑 Slide-by-Slide Presentation Structure (17 Slides)
+## 📑 Slide-by-Slide Presentation Structure (18 Slides)
 
 ### Slide 1: Title Slide & Project Overview
 - **Speaker:** Omar Hani (Project Lead)
@@ -43,7 +43,17 @@
   - **Value:** Transforming noisy raw prose into structured intelligence, market insights, and regulatory signals.
 - **Key Metric:** Real-world comparison: Excel row limits (1,048,576 rows) and memory crash vs. horizontal distributed cluster scalability.
 
-### Slide 3: Distributed Ingestion & Hadoop HDFS Storage
+### Slide 3: Production-Scale All the News 2.1 Integration
+- **Speaker:** Omar Hani (Project Lead)
+- **Core Headings:**
+  - **Complete corpus preserved byte-for-byte:** 36 Parquet files, **2,688,878 raw rows**, **5,297,634,585 bytes**, SHA-256 manifest; no row deleted, sampled or truncated. Source: Hugging Face `Tooaaan/all-the-news-2-1-Component-one` (revision `76fb9dd75fec97f5fe90175c1496996c86e79b19`).
+  - **Five-layer contract:** `raw/` (single full-text copy) → `interim/` (compact all-row audit) → `processed/` (deduplicated metadata index) → `analytical/` (55,872-row sample + sentiment/topics/predictions) → `evidence/` (JSON evidence).
+  - **Measured preprocessing:** one bounded-memory PySpark pass in **570.35 s** at **4,714 rows/s**; **138,643** duplicate flags; **2,550,235** rows kept; article text resolves from raw by hash join only for the analytical sample.
+  - **Storage outcome:** project data **5.73 GB** (raw 5.30 GB + interim 181 MB + processed 164 MB + analytical 53.8 MB + evidence 0.13 MB) with **one full-text copy**, down from ~8.36 GB.
+  - **Baseline boundary:** the legacy 500,000-record cap applies only to the 17,058-row baseline (6,000 synthetic + 10,712 Reuters + 521 live; 11,111 genuine), never to ATN.
+- **Key Visual:** five-layer diagram with byte counts and the 2,688,878 → 2,550,235 dedup funnel. Evidence: `data/evidence/atn_integration_manifest.json`, `docs/ALL_THE_NEWS_INTEGRATION.md`.
+
+### Slide 4: Distributed Ingestion & Hadoop HDFS Storage
 - **Speaker:** Mohammed Hossam (Hadoop Specialist)
 - **Core Headings:**
   - HDFS Block Storage Architecture (128 MB default block splitting, 3x replication factor).
@@ -52,7 +62,7 @@
   - Raw Ingestion Layer: Handling multi-paragraph text across 6 distinct news domains.
 - **Key Visual:** Diagram showing NameNode metadata coordination and DataNode block distribution. Show the rendered end-to-end blueprint from `presentation/architecture.png` (captioned "End-to-end architecture (rendered from report §3.1)") — the PowerPoint generator embeds it here when the PNG is available.
 
-### Slide 4: First-Stage Batch Processing: Hadoop MapReduce
+### Slide 5: First-Stage Batch Processing: Hadoop MapReduce
 - **Speaker:** Mohammed Hossam (Hadoop Specialist)
 - **Core Headings:**
   - Hadoop Streaming Python integration (`mapper.py` and `reducer.py`).
@@ -61,7 +71,7 @@
   - **Reduce Phase:** Memory-bounded key aggregation with singleton filtering ($N \ge 5$).
 - **Key Benchmark:** Linear scaling across input partitions; extracting 2,200+ distinct n-grams in under 5 seconds.
 
-### Slide 5: The Wider Hadoop Ecosystem (Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper)
+### Slide 6: The Wider Hadoop Ecosystem (Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper)
 - **Speaker:** Mohammed Hossam (Hadoop Specialist)
 - **Core Headings:**
   - **Hive:** External Parquet warehouse tables; 6 HiveQL analytical rollups (topic volume ranking, sentiment ranking, month-over-month change) with partition pruning.
@@ -74,7 +84,7 @@
   - **Cluster Computing (YARN):** CapacityScheduler queues sized from measured on-disk volume; `core-site`/`hdfs-site`/`yarn-site`/`mapred-site` XML emitted.
 - **Verification:** the 9-module Hadoop ecosystem stack, 0 failures in the verified 4.28 s run; 77 production-equivalent `hdfs dfs` commands emitted by the local simulation in `data/hadoop_ecosystem/`.
 
-### Slide 6: Distributed In-Memory Processing: Apache Spark Engine
+### Slide 7: Distributed In-Memory Processing: Apache Spark Engine
 - **Speaker:** Yasmine Mohamed (PySpark Engineer)
 - **Core Headings:**
   - Transition from disk-bound MapReduce to memory-resident PySpark Resilient Distributed Datasets (RDDs) and DataFrames.
@@ -82,14 +92,14 @@
   - Explicit Schema Enforcement (`StructType`) preventing schema drift and handling corrupted records gracefully.
 - **Key Code Snippet:** `SparkSession.builder.master("local[*]").config("spark.sql.shuffle.partitions", "8")`.
 
-### Slide 7: Lakehouse Parquet Storage & Partitioning Strategy
+### Slide 8: Lakehouse Parquet Storage & Partitioning Strategy
 - **Speaker:** Yasmine Mohamed (PySpark Engineer)
 - **Core Headings:**
   - Columnar compression: Snappy-compressed Parquet yielding ~92.6% storage reduction over raw CSV (92.58% in the artifacts).
   - Two-level partitioning scheme: `partitionBy("year", "month")` enabling partition pruning during analytical time-slice scans.
   - Cross-platform fault-tolerant writing: native Hadoop FileSystem with PyArrow fallback for Windows environments.
 
-### Slide 8: Distributed Feature Engineering & TF-IDF Vectorization
+### Slide 9: Distributed Feature Engineering & TF-IDF Vectorization
 - **Speaker:** Shehab Osama (NLP, Sentiment & ML Scientist)
 - **Core Headings:**
   - Distributed `RegexTokenizer` and custom domain stopword filtering.
@@ -98,7 +108,7 @@
     $$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{|D| + 1}{\text{DF}(t, D) + 1}\right)$$
 - **Key Visual:** Token frequency distribution curve and sparsity visualization.
 
-### Slide 9: Latent Dirichlet Allocation (LDA) Topic Extraction
+### Slide 10: Latent Dirichlet Allocation (LDA) Topic Extraction
 - **Speaker:** Shehab Osama (NLP, Sentiment & ML Scientist)
 - **Core Headings:**
   - Unsupervised Bayesian topic modeling via PySpark MLlib `LDA`.
@@ -110,11 +120,11 @@
     - Topic 3: Markets, Politics & Regulation — 2,386 articles (39.8%; Business + Politics merge)
     - Topic 4: Unused — no dominant assignments
     - Topic 5: AI Infrastructure & Compute — 1,470 articles (24.5%)
-  - Document Dominant Topic Assignment with Dirichlet posterior probability confidence scores; the production pipeline emits Stage 4b 3-fold LDA CV at k=6 on every run, and the Command Center feed joins those stored posteriors on `article_id`.
+  - Document Dominant Topic Assignment with Dirichlet posterior probability confidence scores; the production pipeline emits Stage 4b 3-fold LDA CV at k=6 on every run, and the Command Center feed joins those stored posteriors on `article_id` (All the News 2.1 rows use the stored MiniBatchNMF dominant-topic weight).
   - **Semantic Labelling:** LDA topic indices are not stable across runs, so each cluster is named **post-hoc from its majority `category`** (`metadata.label_diagnostics` records the majority and share). The clustering itself remains fully unsupervised; real corpora without a category column use auto-derived labels from each topic's top terms.
   - **Selection Evidence Figure:** the generator embeds `visualizations/lda_k_sweep.png` here when available. Speaker caption: "k sweep (438 terms): statistical knee selected k=3; production retains k=6 for interpretability/cross-corpus comparability. An unsupervised 3-fold CV at k=6 gives 4.9332 ± 0.0058 held-out log perplexity, so the deployed k is stable." See `src/lda_topic_selection.py` and `data/lda_k_sweep.json`.
 
-### Slide 10: Real-World Corpus Validation (Reuters-21578 Wire Archive)
+### Slide 11: Real-World Corpus Validation (Reuters-21578 Wire Archive)
 - **Speaker:** Omar Hani (Project Lead)
 - **Core Headings:**
   - **Authentic Dataset:** NLTK Reuters-21578 news wire corpus - genuine article text (not just headlines), with source links (nltk.org/nltk_data, UCI KDD archive), the Reuters Ltd. research-use licence and a SHA-256 in `data/real_news/provenance.json`.
@@ -125,9 +135,9 @@
   - **One Pipeline, Two Corpora:** `python src/spark_pipeline.py --input-csv <corpus> --auto-labels` — synthetic and real lakehouses both produced and verified.
   - **Phase 2 (authoritative):** leak groups unioned on content hash, normalized title and canonical URL; `StratifiedGroupKFold` (seed 42) assigns whole groups; 7,547 train / 1,887 test; every stage and `regParam` CV fitted on train only. Held-out **0.9269 accuracy / 0.8356 macro-F1 / 0.9262 weighted-F1**, with **zero** overlap on all four leakage channels. The synthetic corpus is **`not_evaluable`** (610 template groups leave Business/Politics absent from test), so no synthetic score is published. Evidence: `data/phase2_evaluation.json`, `docs/PHASE2_EVALUATION.md`.
   - **Historical harness (retained):** the required 11-stage Spark MLlib chain scores **1.0000 accuracy / 1.0000 macro-F1** on the template-separable synthetic corpus and **0.9257 accuracy / 0.8411 macro-F1 / 0.9250 weighted-F1** on 9,549 real Reuters articles across 17 categories. A 3-fold `CrossValidator` over `regParam ∈ {0.01, 0.05, 0.1, 0.5}` selects `regParam=0.01` (validation F1 **0.9265**); synthetic validation F1 is 1.0000. Stage 4b LDA CV gives **4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters at k=6. Evidence: `data/spark_ml_pipeline_metrics.json`.
-  - **Genuine Live Layer:** 521 deduplicated RSS articles (BBC 165, NYT 272, NPR 54, CBS 30 retained seed) flow through a Python collector into JSONL, then a real Spark Structured Streaming `availableNow` query with a 7-day watermark, `dropDuplicates`, reused VADER and fitted-LDA term inference, checkpoints and a separate `data/live/processed_parquet` sink (**0 duplicate IDs**, **172 alerts**; restart stays at 521). Live labels are **19 `term-overlap` + 502 `feed-category`, 0 `Unassigned`**: the LDA taxonomy is used only when at least two distinctive terms match at score ≥ 0.07, otherwise the publisher's own section (World/Business/Technology) is retained. The historical lakehouses (6,000 synthetic, 10,712 Reuters) and the 3,110-row Command Center sample are untouched.
+  - **Genuine Live Layer:** 521 deduplicated RSS articles (BBC 165, NYT 272, NPR 54, CBS 30 retained seed) flow through a Python collector into JSONL, then a real Spark Structured Streaming `availableNow` query with a 7-day watermark, `dropDuplicates`, reused VADER and fitted-LDA term inference, checkpoints and a separate `data/live/processed_parquet` sink (**0 duplicate IDs**, **172 alerts**; restart stays at 521). Live labels are **19 `term-overlap` + 502 `feed-category`, 0 `Unassigned`**: the LDA taxonomy is used only when at least two distinctive terms match at score ≥ 0.07, otherwise the publisher's own section (World/Business/Technology) is retained. The historical lakehouses (6,000 synthetic, 10,712 Reuters) and the 3,510-row Command Center sample are untouched.
 
-### Slide 11: Serving & Persistence: MongoDB NoSQL Document Store
+### Slide 12: Serving & Persistence: MongoDB NoSQL Document Store
 - **Speaker:** Mohamed Ibrahim (MongoDB Specialist)
 - **Core Headings:**
   - Why NoSQL document store over traditional RDBMS: polymorphic article structure, nested topic probabilities, and flexible schema evolution.
@@ -137,23 +147,23 @@
     3. `publisher_analytics`: Aggregated rollups for rapid operational dashboards.
 - **Key Visual:** JSON/BSON document schema diagram.
 
-### Slide 12: High-Performance MongoDB Indexing & Aggregations
+### Slide 13: High-Performance MongoDB Indexing & Aggregations
 - **Speaker:** Mohamed Ibrahim (MongoDB Specialist)
 - **Core Headings:**
   - Compound Indexing: `{"dominant_topic": 1, "date": -1}` reducing query execution time from $O(N)$ table scans to $O(\log N)$ B-tree index seeks.
   - Full-Text Search Index: `{"title": "text", "topic_label": "text"}` for sub-millisecond keyword discovery.
   - MongoDB Aggregation Pipeline demonstration: multi-stage `$match` $\rightarrow$ `$group` $\rightarrow$ `$sort` execution.
 
-### Slide 13: Visual Analytics: Topic Distribution & Publisher Coverage
+### Slide 14: Visual Analytics: Topic Distribution & Publisher Coverage
 - **Speaker:** Mohamed Magdi (Visualization & Dashboards Lead)
 - **Core Headings:**
   - Cross-tabulation heatmap: Publisher coverage mix across topics (Reuters, Bloomberg, WSJ, NYT, TechCrunch, BBC).
   - Honest null result: publishers broadly track the corpus base rates. Every publisher allocates **38.3–41.6%** to Markets, Politics & Regulation and **21.0–26.8%** to AI Infrastructure & Compute; Clinical is 14.5–17.1%, Clean Energy 10.7–13.9% and Quantum 6.8–9.4%. WSJ has the highest AI share (26.8%), Reuters the highest Markets share (41.6%), the FT the highest Clean Energy share (13.9%) and the NYT the highest Quantum share (9.4%). The synthetic generator assigns topic/category independently of publisher, so this is a **null validation check**, not evidence of editorial bias — computed from `data/pipeline_analytics_summary.json` → `publisher_distribution`.
-  - **Hybrid dashboard:** the Streamlit workspace renders **10 main sections** (Overview, News Explorer, Topic Intelligence, Sentiment Analysis, News Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality, Live Monitoring) in three distinct modes, with 15/30/60/120 s auto-refresh. Sections with more than one view expose a **Section View** selector preserving all **18 previous views**. **Historical** = full selected lakehouse (6,000 synthetic or 10,712 Reuters) with stored LDA posteriors. **Live** = 521 RSS rows only, labelled `term-overlap` or `feed-category`. **Combined** = 6,521 or 11,233 rows with disjoint `ART_`/`RSS_` IDs. The separate consolidated Command Center keeps the 3,110-row historical sample (not the Historical mode), and the two legacy URLs redirect to it.
+  - **Hybrid dashboard:** the Streamlit workspace renders **10 main sections** (Overview, News Explorer, Topic Intelligence, Sentiment Analysis, News Trends, Source Intelligence, Dataset & Growth, Model Performance, Data Quality, Live Monitoring) in three distinct modes, with 15/30/60/120 s auto-refresh. Sections with more than one view expose a **Section View** selector preserving all **21 configured views**, with **All the News 2.1 as the default Active Corpus**. **Historical** = full selected lakehouse (6,000 synthetic or 10,712 Reuters) with stored LDA posteriors. **Live** = 521 RSS rows only, labelled `term-overlap` or `feed-category`. **Combined** = 6,521 or 11,233 rows with disjoint `ART_`/`RSS_` IDs. The separate consolidated Command Center keeps the 3,510-row model-labelled sample (2,750 synthetic + 360 Reuters + 400 ATN; not the Historical mode), and the two legacy URLs redirect to it.
   - **Source profiles:** the synthetic multi-publisher view reports topic×source lift with a null-validation caveat. Reuters-21578 is single-publisher, so lift is undefined; the dashboard shows its within-publisher topic mix and top-topic share instead, and the topic specificity table remains valid.
 - **Key Visual:** Side-by-side display of `publisher_topic_heatmap.png` and `topic_volume_distribution.png`.
 
-### Slide 14: Sentiment Dynamics & Temporal Trajectories
+### Slide 15: Sentiment Dynamics & Temporal Trajectories
 - **Speaker:** Mohamed Magdi (Visualization & Dashboards Lead)
 - **Core Headings:**
   - Sentiment polarity distribution across topics (VADER compound score).
@@ -164,7 +174,7 @@
   - **Four analytics layers:** descriptive (counts, shares, sentiment) → diagnostic (Kruskal-Wallis, chi-square/Cramér's V, Spearman, co-movement) → predictive (momentum with derived-date caveat) → prescriptive (40-hour review allocation and generated insights) in `data/analytics_intelligence.json`.
 - **Key Visual:** Display of `temporal_topic_trends.png` and `topic_sentiment_distribution.png`.
 
-### Slide 15: System Benchmarks, Scalability & Performance Analysis
+### Slide 16: System Benchmarks, Scalability & Performance Analysis
 - **Speaker:** Mazen Salem (Benchmarking Lead)
 - **Core Headings:**
   - Comparative execution profiling:
@@ -180,7 +190,7 @@
   - Horizontal scalability projections: projected scale-out model (not measured; pipeline runs `local[*]` on one host).
   - Measured scale benchmark: 50,000 articles at 10,108 rows/s (45 MiB CSV → 7.3 MiB Parquet); labelled linear projection (NOT measured) ~14 s for 143k and ~4.45 min for 2.7M articles. Details in `docs/SCALABILITY_AND_KAGGLE.md`.
 
-### Slide 16: Managerial Recommendations & "What Next?" Decisions
+### Slide 17: Managerial Recommendations & "What Next?" Decisions
 - **Speaker:** Mazen Salem (Benchmarking Lead)
 - **Core Headings:**
   - **Action 1 (Enterprise Intelligence):** The genuine file-drop RSS → Structured Streaming path is already running; the production next step is to replace the collector's file drop with a Kafka topic while keeping the same schema, watermark and idempotent-sink contract.
@@ -189,14 +199,15 @@
   - **Resource optimization:** reallocate 40 weekly analyst-review hours by volume × (1 + positive momentum) × (1 + negative-sentiment risk), clipped to 2–16 h/topic. Synthetic: Markets 15.28 h (baseline 15.91), Grid +0.61 h, Clinical +0.44 h. Reuters: Mln/Dlrs/Net 11.62 h (baseline 12.30), Pct/Bank/Rate +0.50 h, Nil/Prev/Usda +1.51 h. This is a transparent heuristic, not a solved optimization model.
   - **Decision insight example:** Reuters' Pct/Bank/Rate is the fastest-rising topic (+14.95%, z=1.70); the synthetic corpus' lowest-sentiment topic is Quantum Physics (−0.0282). Both are human-review triggers, not trading instructions.
 
-### Slide 17: Conclusion & Technical Defense Handoff
+### Slide 18: Conclusion & Technical Defense Handoff
 - **Speaker:** Omar Hani (Project Lead)
 - **Core Headings:**
   - Summary of accomplishments: full rubric coverage (10/10 self-assessed target; instructor final).
   - **Requirements PDF audit (internal self-assessment, not an official grade):** **9/9 requirement groups**, **100/100 weighted coverage**, **Level 5/5 — Capstone/Portfolio**; full matrix in `docs/REQUIREMENTS_COMPLIANCE.md`. Verified local data: 17,233 raw rows → 17,058 unique (11,111 genuine), 3.41% of the 500,000 ceiling (`docs/DATASET_AUDIT.md`).
   - Verified integration across the 9-module Hadoop ecosystem stack (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), PySpark, MongoDB, and Streamlit.
   - Dual-corpus validation: 5,947 verified synthetic rows + 10,590 verified Reuters wire rows (17,233 raw → 17,058 unique).
-  - Evidence depth: **228 passing tests** (22 modules), leakage-safe Phase 2 evaluation (**0.9269 accuracy / 0.8356 macro-F1 / 0.9765 OvR ROC-AUC** on 1,887 untouched Reuters rows), 5-model validation comparison, exact Linear SHAP explainability (**99.51%** lexical tokens, additivity error `2.13e-14`), held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the historical Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,110-row Command Center feed with **100%** stored LDA-posterior coverage, a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**, and Cloudflare Tunnel HTTPS sharing (`scripts/start_cloudflare_tunnel.py`).
+  - Evidence depth: **250 passing tests** (24 modules), leakage-safe Phase 2 evaluation (**0.9269 accuracy / 0.8356 macro-F1 / 0.9765 OvR ROC-AUC** on 1,887 untouched Reuters rows), 5-model validation comparison, exact Linear SHAP explainability (**99.51%** lexical tokens, additivity error `2.13e-14`), held-out 2024→2025 forecast evaluation (naive baseline wins), measured 50k-article scale benchmark (10,108 rows/s), honest k-selection reconciliation, analytics intelligence with statistical tests and allocation, the historical Spark MLlib Pipeline with supervised 3-fold cross-validation (**92.57% Reuters accuracy / 0.8411 macro-F1; 0.9265 validation F1**), Stage 4b unsupervised LDA CV (**4.9332 ± 0.0058** synthetic / **7.2349 ± 0.0306** Reuters log perplexity), a 3,510-row Command Center feed with **100%** model-label coverage (3,110 LDA + 400 NMF), a genuine 521-row RSS → Spark Structured Streaming live layer with **0 duplicate IDs** and **172 alerts**, and Cloudflare Tunnel HTTPS sharing (`scripts/start_cloudflare_tunnel.py`).
+  - **All the News 2.1 evidence:** 2,688,878 raw / 2,550,235 kept rows; 55,872-row analytical sample; 10 NMF topics; VADER mean +0.2215; SGD logistic **0.8196 accuracy / 0.8131 macro-F1 / 0.5897 log-loss** on **11,175** untouched rows; temporal holdout **0.7568 / 0.7600** (delta **−0.0628**); 9 generated insights and 3 decision triggers in `data/analytical/atn_intelligence.json`.
   - Seamless handoff to Live Interactive Demonstration and technical Q&A session.
 
 ---
@@ -293,7 +304,7 @@ In Spark MLlib, this is solved via the Online Variational Bayes algorithm (Hoffm
 
 ### Q15: How does this architecture handle high-velocity streaming data versus batch runs?
 **Answer (Member 3 - Yasmine Mohamed):**  
-"We run a genuine Spark Structured Streaming `availableNow` query (`src/streaming_news_pipeline.py`) over JSONL dropped by `src/ingest_live_rss.py`. It enforces the live schema, cleans text, applies a 7-day watermark and `dropDuplicates` on `article_id`, reuses the fitted VADER and LDA term dictionary without retraining, fires alerts when sentiment is at or below -0.35, and merges into a separate live Parquet sink. A row keeps a `term-overlap` label only when at least two distinctive terms match at score ≥ 0.07; otherwise it keeps the publisher's feed section as `feed-category`, so all 521 rows are labelled and none is `Unassigned`. Checkpoints plus an idempotent snapshot merge make restarts safe: the first batch wrote 521 rows and 172 alerts, and a restart added 0 rows. The historical lakehouses (5,947 verified synthetic, 10,590 verified Reuters; 3,110-row Command Center sample) are never touched, so batch and live results cannot double-count. We deliberately use a file drop instead of Kafka to keep the university deployment reproducible; the same schema/watermark/sink contract would accept a Kafka source unchanged."
+"We run a genuine Spark Structured Streaming `availableNow` query (`src/streaming_news_pipeline.py`) over JSONL dropped by `src/ingest_live_rss.py`. It enforces the live schema, cleans text, applies a 7-day watermark and `dropDuplicates` on `article_id`, reuses the fitted VADER and LDA term dictionary without retraining, fires alerts when sentiment is at or below -0.35, and merges into a separate live Parquet sink. A row keeps a `term-overlap` label only when at least two distinctive terms match at score ≥ 0.07; otherwise it keeps the publisher's feed section as `feed-category`, so all 521 rows are labelled and none is `Unassigned`. Checkpoints plus an idempotent snapshot merge make restarts safe: the first batch wrote 521 rows and 172 alerts, and a restart added 0 rows. The historical lakehouses (5,947 verified synthetic, 10,590 verified Reuters; 3,510-row Command Center sample) are never touched, so batch and live results cannot double-count. We deliberately use a file drop instead of Kafka to keep the university deployment reproducible; the same schema/watermark/sink contract would accept a Kafka source unchanged."
 
 ### Q16: How does the deployment scale to a true physical cluster?
 **Answer (Member 2 - Mohammed Hossam):**  

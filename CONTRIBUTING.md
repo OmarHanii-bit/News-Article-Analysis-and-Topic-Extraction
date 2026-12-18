@@ -24,7 +24,7 @@ blocks). Materialize them first:
 ```bash
 python run_all.py            # full pipeline (idempotent; skips existing stages)
 python run_all.py --force    # force full regeneration
-python tests/run_tests.py    # 228 tests; exits non-zero on any failure
+python tests/run_tests.py    # 250 tests; exits non-zero on any failure
 ```
 
 `tests/run_tests.py` fails if fewer than the historical floor of tests actually
@@ -46,7 +46,11 @@ Committed: raw CSVs, the Word report, the PowerPoint deck and the offline HTML
 dashboards (so a fresh clone is inspectable).
 
 Not committed: Parquet lakehouses, `data/streaming_parquet/`, MongoDB offline
-collections and simulated HDFS block files — all regenerable via `run_all.py`.
+collections, simulated HDFS block files and the complete 5.30 GB All the News
+2.1 mirror - all regenerable or re-acquirable. The All the News raw corpus is
+preserved byte-for-byte on the analysis host and pinned by per-file SHA-256
+digests in `data/evidence/atn_integration_manifest.json`; never truncate,
+sample or overwrite it. Build its five layers with `src/atn_integration.py`.
 
 ## 5. Commit messages
 

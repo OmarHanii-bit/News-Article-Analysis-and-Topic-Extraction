@@ -65,7 +65,7 @@ Notes:
 
 - The Command Center tab reads the JSON payload island already embedded in
   `dashboard/command_center.html`, so it paints immediately instead of
-  rebuilding the 3,110-article feed (the previous ~73 s first load). The
+  rebuilding the 3,510-article feed (the previous ~73 s first load). The
   `.streamlit/config.toml` file pins the Obsidian-dark theme and headless mode.
 - The analytics tabs read the committed JSON summaries, so they work from a
   fresh clone.
@@ -160,6 +160,18 @@ starts `cloudflared tunnel --url http://127.0.0.1:8501`, and prints the temporar
 `https://<random>.trycloudflare.com` URL. Pressing `Ctrl+C` shuts down both
 child processes cleanly. Never commit tunnel tokens into repository files.
 
+> **Quick-tunnel limits:** `trycloudflare.com` quick tunnels are intended for
+> experiments. They have **no uptime guarantee**, the hostname is **random and
+> changes on every restart**, and Cloudflare can retire a tunnel at any time.
+> During the 2026-12-17 verification the first quick tunnel was retired
+> server-side (`Unauthorized: Tunnel not found`) after roughly 90 minutes and
+> had to be restarted with a new URL; on 2026-12-18 a newly created quick-tunnel
+> hostname returned DNS NXDOMAIN for roughly six minutes before resolving, then
+> served HTTP 200 and `/_stcore/health` = `ok`. For a stable presentation link,
+> use a named Cloudflare Zero Trust tunnel (`CLOUDFLARE_TUNNEL_TOKEN`) or
+> publish the static Command Center to GitHub Pages; keep the Streamlit process
+> running for as long as the tunnel is needed.
+
 ---
 
 ## What is safe to publish
@@ -171,14 +183,17 @@ child processes cleanly. Never commit tunnel tokens into repository files.
   NLTK archive distributed **for research purposes only** (copyright Reuters
   Ltd.); see `data/real_news/provenance.json` for source, licence and SHA-256.
   The 521-article RSS snapshot contains headline + summary only and retains the
-  publisher link; the Kaggle *All the News* dataset is a schema reference and
-  no Kaggle file is redistributed.
+  publisher link. The complete All the News 2.1 corpus is a genuine historical
+  archive acquired from a pinned Hugging Face mirror; it is **not** committed
+  because it is 5.30 GB, but its 36 per-file SHA-256 digests and layer counts are
+  committed in `data/evidence/atn_integration_manifest.json`. No Kaggle file is
+  redistributed.
 - The dashboards do not call external APIs or load remote JavaScript. The
   Command Center embeds its JSON payload and uses only inline CSS/JS.
 
 ## Verification checklist
 
-- [ ] `python tests/run_tests.py` passes locally (228 tests).
+- [ ] `python tests/run_tests.py` passes locally (250 tests).
 - [ ] `python src/build_command_center.py` rewrites the dashboard without error.
 - [ ] The Pages workflow is green under **Actions**.
 - [ ] All four public pages return HTTP 200: landing, `command_center.html`,

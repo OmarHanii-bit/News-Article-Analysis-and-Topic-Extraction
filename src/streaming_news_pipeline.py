@@ -164,20 +164,27 @@ CATEGORY_LABELS = {
 # Spark session and model reuse
 # -----------------------------------------------------------------------------
 def _configure_windows_hadoop() -> None:
-    """Point Spark at the bundled winutils shim on Windows.
+    """Point Spark at the bundled winutils shim and loopback on Windows.
 
     Hadoop's NativeIO calls `access0` while listing local files. Without
-    `hadoop.dll`/`winutils.exe` that call raises UnsatisfiedLinkError. Linux
-    (including GitHub Actions) never enters this branch.
+    `hadoop.dll`/`winutils.exe` that call raises UnsatisfiedLinkError. Spark is
+    pinned to `127.0.0.1` because Windows hostname resolution can prefer a
+    VMware/Hyper-V adapter, causing local Python workers to time out when
+    connecting back to the driver. Linux (including GitHub Actions) never
+    enters this branch.
     """
     if os.name != "nt":
         return
+    os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
     root = Path(__file__).resolve().parent.parent / "tools" / "winutils" / "hadoop-3.3.6"
     winutils = root / "bin" / "winutils.exe"
-    if winutils.exists():
-        os.environ.setdefault("HADOOP_HOME", str(root))
-        os.environ.setdefault("hadoop.home.dir", str(root))
-        os.environ["PATH"] = str(root / "bin") + os.pathsep + os.environ.get("PATH", "")
+    if not winutils.exists():
+        return
+    os.environ.setdefault("HADOOP_HOME", str(root))
+    os.environ.setdefault("hadoop.home.dir", str(root))
+    bin_dir = str(root / "bin")
+    if bin_dir.lower() not in os.environ.get("PATH", "").lower():
+        os.environ["PATH"] = bin_dir + os.pathsep + os.environ.get("PATH", "")
 
 
 def init_spark_session(app_name: str = "LiveNewsStructuredStreaming") -> SparkSession:

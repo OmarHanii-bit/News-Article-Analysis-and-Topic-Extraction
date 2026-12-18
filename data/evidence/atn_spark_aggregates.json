@@ -1,0 +1,596 @@
+{
+  "generated_at": "2026-12-15T14:05:19Z",
+  "engine": "PySpark",
+  "spark_version": "4.2.0",
+  "input": "data/processed/atn_corpus",
+  "totals": {
+    "rows": 2567468,
+    "publishers": 34,
+    "sections": 11,
+    "words": 1287442707,
+    "synthetic_rows": 6000,
+    "genuine_rows": 2561468,
+    "empty_bodies": 69735
+  },
+  "by_source": [
+    {
+      "collection_source": "all_the_news",
+      "is_synthetic": false,
+      "count": 2550235
+    },
+    {
+      "collection_source": "reuters",
+      "is_synthetic": false,
+      "count": 10712
+    },
+    {
+      "collection_source": "synthetic",
+      "is_synthetic": true,
+      "count": 6000
+    },
+    {
+      "collection_source": "live_rss",
+      "is_synthetic": false,
+      "count": 521
+    }
+  ],
+  "by_section": [
+    {
+      "section": "Unknown",
+      "count": 874674
+    },
+    {
+      "section": "Other",
+      "count": 746850
+    },
+    {
+      "section": "Business",
+      "count": 382456
+    },
+    {
+      "section": "World",
+      "count": 126671
+    },
+    {
+      "section": "Entertainment",
+      "count": 95270
+    },
+    {
+      "section": "Politics",
+      "count": 90633
+    },
+    {
+      "section": "Health",
+      "count": 63445
+    },
+    {
+      "section": "Sports",
+      "count": 63371
+    },
+    {
+      "section": "Technology",
+      "count": 61163
+    },
+    {
+      "section": "Lifestyle",
+      "count": 37911
+    },
+    {
+      "section": "Science",
+      "count": 25024
+    }
+  ],
+  "by_year": [
+    {
+      "_year": 2016,
+      "count": 589582
+    },
+    {
+      "_year": 2017,
+      "count": 625898
+    },
+    {
+      "_year": 2018,
+      "count": 534732
+    },
+    {
+      "_year": 2019,
+      "count": 591786
+    },
+    {
+      "_year": 2020,
+      "count": 208237
+    },
+    {
+      "_year": 2024,
+      "count": 8194
+    },
+    {
+      "_year": 2025,
+      "count": 8518
+    },
+    {
+      "_year": 2026,
+      "count": 521
+    }
+  ],
+  "top_publishers": [
+    {
+      "publisher": "Reuters",
+      "count": 755371
+    },
+    {
+      "publisher": "The New York Times",
+      "count": 244929
+    },
+    {
+      "publisher": "CNBC",
+      "count": 235168
+    },
+    {
+      "publisher": "The Hill",
+      "count": 208357
+    },
+    {
+      "publisher": "People",
+      "count": 136455
+    },
+    {
+      "publisher": "CNN",
+      "count": 127280
+    },
+    {
+      "publisher": "Refinery 29",
+      "count": 101187
+    },
+    {
+      "publisher": "Vice",
+      "count": 101060
+    },
+    {
+      "publisher": "Mashable",
+      "count": 94017
+    },
+    {
+      "publisher": "Business Insider",
+      "count": 57951
+    },
+    {
+      "publisher": "TechCrunch",
+      "count": 52836
+    },
+    {
+      "publisher": "The Verge",
+      "count": 52388
+    },
+    {
+      "publisher": "TMZ",
+      "count": 49593
+    },
+    {
+      "publisher": "Axios",
+      "count": 47759
+    },
+    {
+      "publisher": "Vox",
+      "count": 47170
+    },
+    {
+      "publisher": "Politico",
+      "count": 46280
+    },
+    {
+      "publisher": "Washington Post",
+      "count": 34876
+    },
+    {
+      "publisher": "Buzzfeed News",
+      "count": 32734
+    },
+    {
+      "publisher": "Gizmodo",
+      "count": 27218
+    },
+    {
+      "publisher": "Economist",
+      "count": 24898
+    },
+    {
+      "publisher": "Wired",
+      "count": 20222
+    },
+    {
+      "publisher": "Fox News",
+      "count": 20144
+    },
+    {
+      "publisher": "Vice News",
+      "count": 15538
+    },
+    {
+      "publisher": "Hyperallergic",
+      "count": 13550
+    },
+    {
+      "publisher": "New Republic",
+      "count": 11807
+    },
+    {
+      "publisher": "New Yorker",
+      "count": 4701
+    },
+    {
+      "publisher": "BBC News",
+      "count": 913
+    },
+    {
+      "publisher": "Financial Times",
+      "count": 765
+    },
+    {
+      "publisher": "Associated Press",
+      "count": 752
+    },
+    {
+      "publisher": "Bloomberg",
+      "count": 741
+    }
+  ],
+  "monthly_volume": [
+    {
+      "_month": "2016-01",
+      "count": 46529
+    },
+    {
+      "_month": "2016-02",
+      "count": 47262
+    },
+    {
+      "_month": "2016-03",
+      "count": 50247
+    },
+    {
+      "_month": "2016-04",
+      "count": 48794
+    },
+    {
+      "_month": "2016-05",
+      "count": 49620
+    },
+    {
+      "_month": "2016-06",
+      "count": 50203
+    },
+    {
+      "_month": "2016-07",
+      "count": 49392
+    },
+    {
+      "_month": "2016-08",
+      "count": 49687
+    },
+    {
+      "_month": "2016-09",
+      "count": 49231
+    },
+    {
+      "_month": "2016-10",
+      "count": 52516
+    },
+    {
+      "_month": "2016-11",
+      "count": 51600
+    },
+    {
+      "_month": "2016-12",
+      "count": 44501
+    },
+    {
+      "_month": "2017-01",
+      "count": 51926
+    },
+    {
+      "_month": "2017-02",
+      "count": 50756
+    },
+    {
+      "_month": "2017-03",
+      "count": 58012
+    },
+    {
+      "_month": "2017-04",
+      "count": 51108
+    },
+    {
+      "_month": "2017-05",
+      "count": 57891
+    },
+    {
+      "_month": "2017-06",
+      "count": 53582
+    },
+    {
+      "_month": "2017-07",
+      "count": 49825
+    },
+    {
+      "_month": "2017-08",
+      "count": 52347
+    },
+    {
+      "_month": "2017-09",
+      "count": 49548
+    },
+    {
+      "_month": "2017-10",
+      "count": 53777
+    },
+    {
+      "_month": "2017-11",
+      "count": 53813
+    },
+    {
+      "_month": "2017-12",
+      "count": 43313
+    },
+    {
+      "_month": "2018-01",
+      "count": 49518
+    },
+    {
+      "_month": "2018-02",
+      "count": 47952
+    },
+    {
+      "_month": "2018-03",
+      "count": 51935
+    },
+    {
+      "_month": "2018-04",
+      "count": 48811
+    },
+    {
+      "_month": "2018-05",
+      "count": 50960
+    },
+    {
+      "_month": "2018-06",
+      "count": 46944
+    },
+    {
+      "_month": "2018-07",
+      "count": 44444
+    },
+    {
+      "_month": "2018-08",
+      "count": 41364
+    },
+    {
+      "_month": "2018-09",
+      "count": 37767
+    },
+    {
+      "_month": "2018-10",
+      "count": 42167
+    },
+    {
+      "_month": "2018-11",
+      "count": 39788
+    },
+    {
+      "_month": "2018-12",
+      "count": 33082
+    },
+    {
+      "_month": "2019-01",
+      "count": 39578
+    },
+    {
+      "_month": "2019-02",
+      "count": 39304
+    },
+    {
+      "_month": "2019-03",
+      "count": 44950
+    },
+    {
+      "_month": "2019-04",
+      "count": 44806
+    },
+    {
+      "_month": "2019-05",
+      "count": 46765
+    },
+    {
+      "_month": "2019-06",
+      "count": 49318
+    },
+    {
+      "_month": "2019-07",
+      "count": 52618
+    },
+    {
+      "_month": "2019-08",
+      "count": 50811
+    },
+    {
+      "_month": "2019-09",
+      "count": 57008
+    },
+    {
+      "_month": "2019-10",
+      "count": 61795
+    },
+    {
+      "_month": "2019-11",
+      "count": 53933
+    },
+    {
+      "_month": "2019-12",
+      "count": 50900
+    },
+    {
+      "_month": "2020-01",
+      "count": 63899
+    },
+    {
+      "_month": "2020-02",
+      "count": 66695
+    },
+    {
+      "_month": "2020-03",
+      "count": 77468
+    },
+    {
+      "_month": "2020-04",
+      "count": 175
+    },
+    {
+      "_month": "2024-01",
+      "count": 712
+    },
+    {
+      "_month": "2024-02",
+      "count": 655
+    },
+    {
+      "_month": "2024-03",
+      "count": 730
+    },
+    {
+      "_month": "2024-04",
+      "count": 650
+    },
+    {
+      "_month": "2024-05",
+      "count": 714
+    },
+    {
+      "_month": "2024-06",
+      "count": 661
+    },
+    {
+      "_month": "2024-07",
+      "count": 661
+    },
+    {
+      "_month": "2024-08",
+      "count": 667
+    },
+    {
+      "_month": "2024-09",
+      "count": 667
+    },
+    {
+      "_month": "2024-10",
+      "count": 681
+    },
+    {
+      "_month": "2024-11",
+      "count": 680
+    },
+    {
+      "_month": "2024-12",
+      "count": 716
+    },
+    {
+      "_month": "2025-01",
+      "count": 742
+    },
+    {
+      "_month": "2025-02",
+      "count": 615
+    },
+    {
+      "_month": "2025-03",
+      "count": 745
+    },
+    {
+      "_month": "2025-04",
+      "count": 759
+    },
+    {
+      "_month": "2025-05",
+      "count": 748
+    },
+    {
+      "_month": "2025-06",
+      "count": 719
+    },
+    {
+      "_month": "2025-07",
+      "count": 669
+    },
+    {
+      "_month": "2025-08",
+      "count": 685
+    },
+    {
+      "_month": "2025-09",
+      "count": 702
+    },
+    {
+      "_month": "2025-10",
+      "count": 764
+    },
+    {
+      "_month": "2025-11",
+      "count": 672
+    },
+    {
+      "_month": "2025-12",
+      "count": 698
+    },
+    {
+      "_month": "2026-06",
+      "count": 1
+    },
+    {
+      "_month": "2026-07",
+      "count": 1
+    },
+    {
+      "_month": "2026-09",
+      "count": 3
+    },
+    {
+      "_month": "2026-10",
+      "count": 12
+    },
+    {
+      "_month": "2026-11",
+      "count": 281
+    },
+    {
+      "_month": "2026-12",
+      "count": 223
+    }
+  ],
+  "word_count_buckets": [
+    {
+      "_word_bucket": "0-49",
+      "count": 219099
+    },
+    {
+      "_word_bucket": "1000+",
+      "count": 302301
+    },
+    {
+      "_word_bucket": "200-499",
+      "count": 926707
+    },
+    {
+      "_word_bucket": "50-199",
+      "count": 515112
+    },
+    {
+      "_word_bucket": "500-999",
+      "count": 604249
+    }
+  ],
+  "quality": {
+    "empty_bodies": 69735,
+    "rows_with_unknown_section": 874674,
+    "rows_with_unknown_publisher": 1
+  }
+}

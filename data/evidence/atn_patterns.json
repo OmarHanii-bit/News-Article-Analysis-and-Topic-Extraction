@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-12-10T16:55:57+00:00",
+  "method": "Transparent statistical scans over full-corpus EDA aggregates and sampled sentiment/topic outputs.",
+  "monthly_volume_spikes": [
+    {
+      "month": "2020-04",
+      "articles": 199,
+      "trailing_z": -7.088
+    },
+    {
+      "month": "2019-03",
+      "articles": 59582,
+      "trailing_z": 6.75
+    },
+    {
+      "month": "2016-10",
+      "articles": 53613,
+      "trailing_z": 6.321
+    },
+    {
+      "month": "2016-12",
+      "articles": 45468,
+      "trailing_z": -5.106
+    },
+    {
+      "month": "2017-12",
+      "articles": 44554,
+      "trailing_z": -4.803
+    },
+    {
+      "month": "2020-03",
+      "articles": 88548,
+      "trailing_z": 3.694
+    },
+    {
+      "month": "2018-12",
+      "articles": 34267,
+      "trailing_z": -3.057
+    },
+    {
+      "month": "2018-07",
+      "articles": 45749,
+      "trailing_z": -2.983
+    },
+    {
+      "month": "2017-03",
+      "articles": 59325,
+      "trailing_z": 2.928
+    },
+    {
+      "month": "2019-10",
+      "articles": 69974,
+      "trailing_z": 2.837
+    }
+  ],
+  "publication_concentration": {
+    "hhi": 0.13273,
+    "interpretation": "HHI near 1 means one publisher dominates; lower values mean a more distributed corpus.",
+    "top_publications": [
+      {
+        "publisher": "Reuters",
+        "articles": 840094,
+        "share_pct": 31.24
+      },
+      {
+        "publisher": "The New York Times",
+        "articles": 252259,
+        "share_pct": 9.38
+      },
+      {
+        "publisher": "CNBC",
+        "articles": 238096,
+        "share_pct": 8.85
+      },
+      {
+        "publisher": "The Hill",
+        "articles": 208411,
+        "share_pct": 7.75
+      },
+      {
+        "publisher": "People",
+        "articles": 136488,
+        "share_pct": 5.08
+      }
+    ]
+  },
+  "section_share_shifts": [
+    {
+      "section": "Unknown",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 32.52,
+      "last_share_pct": 40.96,
+      "delta_pp": 8.44
+    },
+    {
+      "section": "Other",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 27.96,
+      "last_share_pct": 20.74,
+      "delta_pp": -7.22
+    },
+    {
+      "section": "Health",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 1.81,
+      "last_share_pct": 8.71,
+      "delta_pp": 6.9
+    },
+    {
+      "section": "Entertainment",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 5.56,
+      "last_share_pct": 1.42,
+      "delta_pp": -4.14
+    },
+    {
+      "section": "World",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 4.36,
+      "last_share_pct": 6.78,
+      "delta_pp": 2.42
+    },
+    {
+      "section": "Business",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 16.12,
+      "last_share_pct": 13.88,
+      "delta_pp": -2.24
+    },
+    {
+      "section": "Lifestyle",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 1.98,
+      "last_share_pct": 0.27,
+      "delta_pp": -1.7
+    },
+    {
+      "section": "Sports",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 3.43,
+      "last_share_pct": 1.8,
+      "delta_pp": -1.63
+    },
+    {
+      "section": "Politics",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 2.92,
+      "last_share_pct": 2.37,
+      "delta_pp": -0.55
+    },
+    {
+      "section": "Technology",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 2.33,
+      "last_share_pct": 2.08,
+      "delta_pp": -0.25
+    },
+    {
+      "section": "Science",
+      "first_year": "2016",
+      "last_year": "2020",
+      "first_share_pct": 1.0,
+      "last_share_pct": 0.97,
+      "delta_pp": -0.03
+    }
+  ],
+  "sentiment_by_year": [
+    {
+      "year": "2016",
+      "mean_compound": 0.2642,
+      "positive_share_pct": 64.49,
+      "articles": 13775
+    },
+    {
+      "year": "2017",
+      "mean_compound": 0.2586,
+      "positive_share_pct": 64.33,
+      "articles": 13635
+    },
+    {
+      "year": "2018",
+      "mean_compound": 0.2147,
+      "positive_share_pct": 61.61,
+      "articles": 12171
+    },
+    {
+      "year": "2019",
+      "mean_compound": 0.1783,
+      "positive_share_pct": 59.69,
+      "articles": 11921
+    },
+    {
+      "year": "2020",
+      "mean_compound": 0.1087,
+      "positive_share_pct": 55.29,
+      "articles": 4370
+    }
+  ],
+  "duplicate_rate_by_publication": {
+    "Reuters": 11.46,
+    "Unknown Publisher": 99.99,
+    "Refinery 29": 9.19,
+    "The New York Times": 3.29,
+    "Washington Post": 14.69,
+    "CNBC": 1.23,
+    "Economist": 5.07,
+    "CNN": 0.25,
+    "Vox": 0.22,
+    "Politico": 0.21,
+    "Mashable": 0.1,
+    "Buzzfeed News": 0.26,
+    "Vice": 0.08,
+    "Axios": 0.12,
+    "The Hill": 0.03
+  },
+  "topic_headline": [
+    {
+      "topic_id": 0,
+      "topic_label": "Said / Reuters / United",
+      "articles": 6338,
+      "share_pct": 11.34
+    },
+    {
+      "topic_id": 1,
+      "topic_label": "Million / Brief / Coverage",
+      "articles": 3332,
+      "share_pct": 5.96
+    },
+    {
+      "topic_id": 2,
+      "topic_label": "Like / Just / New",
+      "articles": 15810,
+      "share_pct": 28.3
+    },
+    {
+      "topic_id": 3,
+      "topic_label": "Trump / President / Donald",
+      "articles": 5730,
+      "share_pct": 10.26
+    },
+    {
+      "topic_id": 4,
+      "topic_label": "Percent / Stocks / Market",
+      "articles": 3713,
+      "share_pct": 6.65
+    }
+  ]
+}

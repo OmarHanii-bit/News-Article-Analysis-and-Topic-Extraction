@@ -1,0 +1,5011 @@
+{
+  "corpus": "all_the_news_2_1",
+  "corpus_label": "All the News 2.1 (2,550,235 kept articles)",
+  "generated_at": "2026-12-15 14:15:29 UTC",
+  "source": {
+    "parquet": "data/analytical/atn_sample.parquet (+ atn_sentiment / atn_topics)",
+    "summary": "data/analytical/atn_eda.json + data/evidence/atn_*.json",
+    "articles": 55872,
+    "corpus_rows": 2550235,
+    "raw_rows": 2688878,
+    "publishers": 11,
+    "topics": 10,
+    "date_min": "2016-01-01",
+    "date_max": "2020-03-31",
+    "sample_scope": "deterministic stratified sample; full-corpus aggregates cover all rows"
+  },
+  "topic_specificity": [
+    {
+      "topic_id": 2,
+      "topic": "Like / Just / New",
+      "articles": 15810,
+      "share_pct": 28.3,
+      "mean_sentiment": 0.446,
+      "mean_confidence": 0.0274,
+      "dominant_category": "Entertainment",
+      "category_purity": 0.351,
+      "category_hhi": 0.237,
+      "publisher_hhi": 0.238,
+      "term_concentration_top5": 0.439,
+      "specificity_index": 0.29,
+      "top_terms": [
+        "like",
+        "just",
+        "new",
+        "time",
+        "people",
+        "life",
+        "ve",
+        "way"
+      ],
+      "source_lift": [
+        {
+          "source": "Vice",
+          "articles": 6637,
+          "share_within_topic": 0.42,
+          "corpus_share": 0.166,
+          "lift": 2.528
+        },
+        {
+          "source": "People",
+          "articles": 2519,
+          "share_within_topic": 0.159,
+          "corpus_share": 0.059,
+          "lift": 2.695
+        },
+        {
+          "source": "The New York Times",
+          "articles": 2442,
+          "share_within_topic": 0.154,
+          "corpus_share": 0.126,
+          "lift": 1.222
+        },
+        {
+          "source": "CNN",
+          "articles": 1067,
+          "share_within_topic": 0.067,
+          "corpus_share": 0.097,
+          "lift": 0.694
+        },
+        {
+          "source": "The Verge",
+          "articles": 1054,
+          "share_within_topic": 0.067,
+          "corpus_share": 0.034,
+          "lift": 1.956
+        },
+        {
+          "source": "Wired",
+          "articles": 655,
+          "share_within_topic": 0.041,
+          "corpus_share": 0.018,
+          "lift": 2.243
+        },
+        {
+          "source": "Gizmodo",
+          "articles": 428,
+          "share_within_topic": 0.027,
+          "corpus_share": 0.011,
+          "lift": 2.424
+        },
+        {
+          "source": "Reuters",
+          "articles": 413,
+          "share_within_topic": 0.026,
+          "corpus_share": 0.385,
+          "lift": 0.068
+        },
+        {
+          "source": "CNBC",
+          "articles": 338,
+          "share_within_topic": 0.021,
+          "corpus_share": 0.088,
+          "lift": 0.242
+        },
+        {
+          "source": "Economist",
+          "articles": 135,
+          "share_within_topic": 0.009,
+          "corpus_share": 0.006,
+          "lift": 1.437
+        }
+      ]
+    },
+    {
+      "topic_id": 8,
+      "topic": "Company / Companies / Facebook",
+      "articles": 6639,
+      "share_pct": 11.88,
+      "mean_sentiment": 0.2043,
+      "mean_confidence": 0.0329,
+      "dominant_category": "Technology",
+      "category_purity": 0.456,
+      "category_hhi": 0.282,
+      "publisher_hhi": 0.225,
+      "term_concentration_top5": 0.428,
+      "specificity_index": 0.31,
+      "top_terms": [
+        "company",
+        "companies",
+        "facebook",
+        "court",
+        "billion",
+        "said",
+        "apple",
+        "google"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 2490,
+          "share_within_topic": 0.375,
+          "corpus_share": 0.385,
+          "lift": 0.975
+        },
+        {
+          "source": "CNBC",
+          "articles": 1527,
+          "share_within_topic": 0.23,
+          "corpus_share": 0.088,
+          "lift": 2.6
+        },
+        {
+          "source": "The New York Times",
+          "articles": 703,
+          "share_within_topic": 0.106,
+          "corpus_share": 0.126,
+          "lift": 0.838
+        },
+        {
+          "source": "Vice",
+          "articles": 589,
+          "share_within_topic": 0.089,
+          "corpus_share": 0.166,
+          "lift": 0.534
+        },
+        {
+          "source": "The Verge",
+          "articles": 520,
+          "share_within_topic": 0.078,
+          "corpus_share": 0.034,
+          "lift": 2.298
+        },
+        {
+          "source": "CNN",
+          "articles": 477,
+          "share_within_topic": 0.072,
+          "corpus_share": 0.097,
+          "lift": 0.738
+        },
+        {
+          "source": "Wired",
+          "articles": 133,
+          "share_within_topic": 0.02,
+          "corpus_share": 0.018,
+          "lift": 1.085
+        },
+        {
+          "source": "People",
+          "articles": 76,
+          "share_within_topic": 0.011,
+          "corpus_share": 0.059,
+          "lift": 0.194
+        },
+        {
+          "source": "Fox News",
+          "articles": 57,
+          "share_within_topic": 0.009,
+          "corpus_share": 0.008,
+          "lift": 1.025
+        },
+        {
+          "source": "Economist",
+          "articles": 38,
+          "share_within_topic": 0.006,
+          "corpus_share": 0.006,
+          "lift": 0.963
+        }
+      ]
+    },
+    {
+      "topic_id": 0,
+      "topic": "Said / Reuters / United",
+      "articles": 6338,
+      "share_pct": 11.34,
+      "mean_sentiment": 0.0194,
+      "mean_confidence": 0.0238,
+      "dominant_category": "Science",
+      "category_purity": 0.292,
+      "category_hhi": 0.213,
+      "publisher_hhi": 0.435,
+      "term_concentration_top5": 0.47,
+      "specificity_index": 0.292,
+      "top_terms": [
+        "said",
+        "reuters",
+        "united",
+        "china",
+        "states",
+        "new",
+        "government",
+        "country"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 4038,
+          "share_within_topic": 0.637,
+          "corpus_share": 0.385,
+          "lift": 1.656
+        },
+        {
+          "source": "The New York Times",
+          "articles": 860,
+          "share_within_topic": 0.136,
+          "corpus_share": 0.126,
+          "lift": 1.073
+        },
+        {
+          "source": "CNBC",
+          "articles": 508,
+          "share_within_topic": 0.08,
+          "corpus_share": 0.088,
+          "lift": 0.906
+        },
+        {
+          "source": "CNN",
+          "articles": 322,
+          "share_within_topic": 0.051,
+          "corpus_share": 0.097,
+          "lift": 0.522
+        },
+        {
+          "source": "Vice",
+          "articles": 240,
+          "share_within_topic": 0.038,
+          "corpus_share": 0.166,
+          "lift": 0.228
+        },
+        {
+          "source": "The Verge",
+          "articles": 104,
+          "share_within_topic": 0.016,
+          "corpus_share": 0.034,
+          "lift": 0.482
+        },
+        {
+          "source": "Fox News",
+          "articles": 73,
+          "share_within_topic": 0.012,
+          "corpus_share": 0.008,
+          "lift": 1.375
+        },
+        {
+          "source": "Wired",
+          "articles": 73,
+          "share_within_topic": 0.012,
+          "corpus_share": 0.018,
+          "lift": 0.624
+        },
+        {
+          "source": "Gizmodo",
+          "articles": 49,
+          "share_within_topic": 0.008,
+          "corpus_share": 0.011,
+          "lift": 0.692
+        },
+        {
+          "source": "Economist",
+          "articles": 44,
+          "share_within_topic": 0.007,
+          "corpus_share": 0.006,
+          "lift": 1.168
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "topic": "Trump / President / Donald",
+      "articles": 5730,
+      "share_pct": 10.26,
+      "mean_sentiment": 0.1623,
+      "mean_confidence": 0.0404,
+      "dominant_category": "Politics",
+      "category_purity": 0.799,
+      "category_hhi": 0.645,
+      "publisher_hhi": 0.286,
+      "term_concentration_top5": 0.513,
+      "specificity_index": 0.557,
+      "top_terms": [
+        "trump",
+        "president",
+        "donald",
+        "house",
+        "cnn",
+        "republican",
+        "white",
+        "campaign"
+      ],
+      "source_lift": [
+        {
+          "source": "CNN",
+          "articles": 2634,
+          "share_within_topic": 0.46,
+          "corpus_share": 0.097,
+          "lift": 4.725
+        },
+        {
+          "source": "Reuters",
+          "articles": 1079,
+          "share_within_topic": 0.188,
+          "corpus_share": 0.385,
+          "lift": 0.49
+        },
+        {
+          "source": "CNBC",
+          "articles": 997,
+          "share_within_topic": 0.174,
+          "corpus_share": 0.088,
+          "lift": 1.967
+        },
+        {
+          "source": "Vice",
+          "articles": 362,
+          "share_within_topic": 0.063,
+          "corpus_share": 0.166,
+          "lift": 0.38
+        },
+        {
+          "source": "People",
+          "articles": 325,
+          "share_within_topic": 0.057,
+          "corpus_share": 0.059,
+          "lift": 0.959
+        },
+        {
+          "source": "The New York Times",
+          "articles": 196,
+          "share_within_topic": 0.034,
+          "corpus_share": 0.126,
+          "lift": 0.271
+        },
+        {
+          "source": "Fox News",
+          "articles": 54,
+          "share_within_topic": 0.009,
+          "corpus_share": 0.008,
+          "lift": 1.125
+        },
+        {
+          "source": "The Verge",
+          "articles": 28,
+          "share_within_topic": 0.005,
+          "corpus_share": 0.034,
+          "lift": 0.143
+        },
+        {
+          "source": "Wired",
+          "articles": 24,
+          "share_within_topic": 0.004,
+          "corpus_share": 0.018,
+          "lift": 0.227
+        },
+        {
+          "source": "Gizmodo",
+          "articles": 22,
+          "share_within_topic": 0.004,
+          "corpus_share": 0.011,
+          "lift": 0.344
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "topic": "Game / Season / Team",
+      "articles": 4836,
+      "share_pct": 8.66,
+      "mean_sentiment": 0.5036,
+      "mean_confidence": 0.0426,
+      "dominant_category": "Sports",
+      "category_purity": 0.903,
+      "category_hhi": 0.817,
+      "publisher_hhi": 0.327,
+      "term_concentration_top5": 0.459,
+      "specificity_index": 0.627,
+      "top_terms": [
+        "game",
+        "season",
+        "team",
+        "win",
+        "games",
+        "league",
+        "second",
+        "final"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 2073,
+          "share_within_topic": 0.429,
+          "corpus_share": 0.385,
+          "lift": 1.114
+        },
+        {
+          "source": "The New York Times",
+          "articles": 1682,
+          "share_within_topic": 0.348,
+          "corpus_share": 0.126,
+          "lift": 2.751
+        },
+        {
+          "source": "Vice",
+          "articles": 678,
+          "share_within_topic": 0.14,
+          "corpus_share": 0.166,
+          "lift": 0.844
+        },
+        {
+          "source": "People",
+          "articles": 208,
+          "share_within_topic": 0.043,
+          "corpus_share": 0.059,
+          "lift": 0.728
+        },
+        {
+          "source": "CNBC",
+          "articles": 79,
+          "share_within_topic": 0.016,
+          "corpus_share": 0.088,
+          "lift": 0.185
+        },
+        {
+          "source": "CNN",
+          "articles": 51,
+          "share_within_topic": 0.011,
+          "corpus_share": 0.097,
+          "lift": 0.108
+        },
+        {
+          "source": "The Verge",
+          "articles": 27,
+          "share_within_topic": 0.006,
+          "corpus_share": 0.034,
+          "lift": 0.164
+        },
+        {
+          "source": "Fox News",
+          "articles": 14,
+          "share_within_topic": 0.003,
+          "corpus_share": 0.008,
+          "lift": 0.346
+        },
+        {
+          "source": "Wired",
+          "articles": 14,
+          "share_within_topic": 0.003,
+          "corpus_share": 0.018,
+          "lift": 0.157
+        },
+        {
+          "source": "Economist",
+          "articles": 10,
+          "share_within_topic": 0.002,
+          "corpus_share": 0.006,
+          "lift": 0.348
+        }
+      ]
+    },
+    {
+      "topic_id": 7,
+      "topic": "Health / Coronavirus / Study",
+      "articles": 4166,
+      "share_pct": 7.46,
+      "mean_sentiment": -0.1782,
+      "mean_confidence": 0.0399,
+      "dominant_category": "Health",
+      "category_purity": 0.537,
+      "category_hhi": 0.326,
+      "publisher_hhi": 0.211,
+      "term_concentration_top5": 0.476,
+      "specificity_index": 0.359,
+      "top_terms": [
+        "health",
+        "coronavirus",
+        "study",
+        "cases",
+        "disease",
+        "virus",
+        "patients",
+        "outbreak"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 1585,
+          "share_within_topic": 0.38,
+          "corpus_share": 0.385,
+          "lift": 0.989
+        },
+        {
+          "source": "CNN",
+          "articles": 634,
+          "share_within_topic": 0.152,
+          "corpus_share": 0.097,
+          "lift": 1.564
+        },
+        {
+          "source": "Vice",
+          "articles": 593,
+          "share_within_topic": 0.142,
+          "corpus_share": 0.166,
+          "lift": 0.857
+        },
+        {
+          "source": "The New York Times",
+          "articles": 466,
+          "share_within_topic": 0.112,
+          "corpus_share": 0.126,
+          "lift": 0.885
+        },
+        {
+          "source": "CNBC",
+          "articles": 340,
+          "share_within_topic": 0.082,
+          "corpus_share": 0.088,
+          "lift": 0.923
+        },
+        {
+          "source": "The Verge",
+          "articles": 155,
+          "share_within_topic": 0.037,
+          "corpus_share": 0.034,
+          "lift": 1.092
+        },
+        {
+          "source": "People",
+          "articles": 119,
+          "share_within_topic": 0.029,
+          "corpus_share": 0.059,
+          "lift": 0.483
+        },
+        {
+          "source": "Wired",
+          "articles": 114,
+          "share_within_topic": 0.027,
+          "corpus_share": 0.018,
+          "lift": 1.481
+        },
+        {
+          "source": "Gizmodo",
+          "articles": 94,
+          "share_within_topic": 0.023,
+          "corpus_share": 0.011,
+          "lift": 2.02
+        },
+        {
+          "source": "Economist",
+          "articles": 34,
+          "share_within_topic": 0.008,
+          "corpus_share": 0.006,
+          "lift": 1.373
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "topic": "Percent / Stocks / Market",
+      "articles": 3713,
+      "share_pct": 6.65,
+      "mean_sentiment": 0.1961,
+      "mean_confidence": 0.0491,
+      "dominant_category": "Business",
+      "category_purity": 0.835,
+      "category_hhi": 0.703,
+      "publisher_hhi": 0.568,
+      "term_concentration_top5": 0.428,
+      "specificity_index": 0.547,
+      "top_terms": [
+        "percent",
+        "stocks",
+        "market",
+        "bank",
+        "index",
+        "prices",
+        "growth",
+        "markets"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 2679,
+          "share_within_topic": 0.722,
+          "corpus_share": 0.385,
+          "lift": 1.876
+        },
+        {
+          "source": "CNBC",
+          "articles": 802,
+          "share_within_topic": 0.216,
+          "corpus_share": 0.088,
+          "lift": 2.442
+        },
+        {
+          "source": "The New York Times",
+          "articles": 115,
+          "share_within_topic": 0.031,
+          "corpus_share": 0.126,
+          "lift": 0.245
+        },
+        {
+          "source": "Economist",
+          "articles": 34,
+          "share_within_topic": 0.009,
+          "corpus_share": 0.006,
+          "lift": 1.541
+        },
+        {
+          "source": "Vice",
+          "articles": 29,
+          "share_within_topic": 0.008,
+          "corpus_share": 0.166,
+          "lift": 0.047
+        },
+        {
+          "source": "CNN",
+          "articles": 25,
+          "share_within_topic": 0.007,
+          "corpus_share": 0.097,
+          "lift": 0.069
+        },
+        {
+          "source": "Fox News",
+          "articles": 11,
+          "share_within_topic": 0.003,
+          "corpus_share": 0.008,
+          "lift": 0.354
+        },
+        {
+          "source": "The Verge",
+          "articles": 9,
+          "share_within_topic": 0.002,
+          "corpus_share": 0.034,
+          "lift": 0.071
+        },
+        {
+          "source": "Wired",
+          "articles": 8,
+          "share_within_topic": 0.002,
+          "corpus_share": 0.018,
+          "lift": 0.117
+        },
+        {
+          "source": "People",
+          "articles": 1,
+          "share_within_topic": 0.0,
+          "corpus_share": 0.059,
+          "lift": 0.005
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "topic": "Million / Brief / Coverage",
+      "articles": 3332,
+      "share_pct": 5.96,
+      "mean_sentiment": 0.4948,
+      "mean_confidence": 0.0521,
+      "dominant_category": "Business",
+      "category_purity": 0.604,
+      "category_hhi": 0.468,
+      "publisher_hhi": 0.952,
+      "term_concentration_top5": 0.433,
+      "specificity_index": 0.413,
+      "top_terms": [
+        "million",
+        "brief",
+        "coverage",
+        "text",
+        "source",
+        "company",
+        "eikon",
+        "share"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 3251,
+          "share_within_topic": 0.976,
+          "corpus_share": 0.385,
+          "lift": 2.537
+        },
+        {
+          "source": "CNBC",
+          "articles": 74,
+          "share_within_topic": 0.022,
+          "corpus_share": 0.088,
+          "lift": 0.251
+        },
+        {
+          "source": "The New York Times",
+          "articles": 3,
+          "share_within_topic": 0.001,
+          "corpus_share": 0.126,
+          "lift": 0.007
+        },
+        {
+          "source": "CNN",
+          "articles": 2,
+          "share_within_topic": 0.001,
+          "corpus_share": 0.097,
+          "lift": 0.006
+        },
+        {
+          "source": "Fox News",
+          "articles": 1,
+          "share_within_topic": 0.0,
+          "corpus_share": 0.008,
+          "lift": 0.036
+        },
+        {
+          "source": "The Verge",
+          "articles": 1,
+          "share_within_topic": 0.0,
+          "corpus_share": 0.034,
+          "lift": 0.009
+        }
+      ]
+    },
+    {
+      "topic_id": 9,
+      "topic": "Syria / Syrian / Forces",
+      "articles": 3201,
+      "share_pct": 5.73,
+      "mean_sentiment": -0.4976,
+      "mean_confidence": 0.043,
+      "dominant_category": "World",
+      "category_purity": 0.716,
+      "category_hhi": 0.53,
+      "publisher_hhi": 0.486,
+      "term_concentration_top5": 0.407,
+      "specificity_index": 0.439,
+      "top_terms": [
+        "syria",
+        "syrian",
+        "forces",
+        "russia",
+        "military",
+        "russian",
+        "islamic",
+        "turkey"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 2168,
+          "share_within_topic": 0.677,
+          "corpus_share": 0.385,
+          "lift": 1.761
+        },
+        {
+          "source": "The New York Times",
+          "articles": 443,
+          "share_within_topic": 0.138,
+          "corpus_share": 0.126,
+          "lift": 1.095
+        },
+        {
+          "source": "CNN",
+          "articles": 201,
+          "share_within_topic": 0.063,
+          "corpus_share": 0.097,
+          "lift": 0.645
+        },
+        {
+          "source": "CNBC",
+          "articles": 127,
+          "share_within_topic": 0.04,
+          "corpus_share": 0.088,
+          "lift": 0.449
+        },
+        {
+          "source": "Vice",
+          "articles": 122,
+          "share_within_topic": 0.038,
+          "corpus_share": 0.166,
+          "lift": 0.23
+        },
+        {
+          "source": "Fox News",
+          "articles": 85,
+          "share_within_topic": 0.027,
+          "corpus_share": 0.008,
+          "lift": 3.17
+        },
+        {
+          "source": "People",
+          "articles": 23,
+          "share_within_topic": 0.007,
+          "corpus_share": 0.059,
+          "lift": 0.122
+        },
+        {
+          "source": "Economist",
+          "articles": 16,
+          "share_within_topic": 0.005,
+          "corpus_share": 0.006,
+          "lift": 0.841
+        },
+        {
+          "source": "Wired",
+          "articles": 10,
+          "share_within_topic": 0.003,
+          "corpus_share": 0.018,
+          "lift": 0.169
+        },
+        {
+          "source": "The Verge",
+          "articles": 4,
+          "share_within_topic": 0.001,
+          "corpus_share": 0.034,
+          "lift": 0.037
+        }
+      ]
+    },
+    {
+      "topic_id": 6,
+      "topic": "Brexit / Eu / European",
+      "articles": 2107,
+      "share_pct": 3.77,
+      "mean_sentiment": 0.2085,
+      "mean_confidence": 0.0523,
+      "dominant_category": "World",
+      "category_purity": 0.579,
+      "category_hhi": 0.402,
+      "publisher_hhi": 0.673,
+      "term_concentration_top5": 0.467,
+      "specificity_index": 0.397,
+      "top_terms": [
+        "brexit",
+        "eu",
+        "european",
+        "britain",
+        "minister",
+        "union",
+        "prime",
+        "deal"
+      ],
+      "source_lift": [
+        {
+          "source": "Reuters",
+          "articles": 1714,
+          "share_within_topic": 0.813,
+          "corpus_share": 0.385,
+          "lift": 2.115
+        },
+        {
+          "source": "The New York Times",
+          "articles": 154,
+          "share_within_topic": 0.073,
+          "corpus_share": 0.126,
+          "lift": 0.578
+        },
+        {
+          "source": "CNBC",
+          "articles": 150,
+          "share_within_topic": 0.071,
+          "corpus_share": 0.088,
+          "lift": 0.805
+        },
+        {
+          "source": "Vice",
+          "articles": 27,
+          "share_within_topic": 0.013,
+          "corpus_share": 0.166,
+          "lift": 0.077
+        },
+        {
+          "source": "CNN",
+          "articles": 23,
+          "share_within_topic": 0.011,
+          "corpus_share": 0.097,
+          "lift": 0.112
+        },
+        {
+          "source": "Fox News",
+          "articles": 19,
+          "share_within_topic": 0.009,
+          "corpus_share": 0.008,
+          "lift": 1.077
+        },
+        {
+          "source": "Economist",
+          "articles": 12,
+          "share_within_topic": 0.006,
+          "corpus_share": 0.006,
+          "lift": 0.958
+        },
+        {
+          "source": "People",
+          "articles": 5,
+          "share_within_topic": 0.002,
+          "corpus_share": 0.059,
+          "lift": 0.04
+        },
+        {
+          "source": "The Verge",
+          "articles": 2,
+          "share_within_topic": 0.001,
+          "corpus_share": 0.034,
+          "lift": 0.028
+        },
+        {
+          "source": "Wired",
+          "articles": 1,
+          "share_within_topic": 0.0,
+          "corpus_share": 0.018,
+          "lift": 0.026
+        }
+      ]
+    }
+  ],
+  "publisher_profiles": [
+    {
+      "source": "Reuters",
+      "articles": 21490,
+      "share_of_corpus_pct": 38.46,
+      "top_topic": "Said / Reuters / United",
+      "top_topic_share_pct": 18.79,
+      "most_overrepresented_topic": "Million / Brief / Coverage",
+      "max_lift": 2.537,
+      "topic_entropy": 2.186,
+      "topic_mix": [
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 18.79,
+          "lift": 1.656
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 15.13,
+          "lift": 2.537
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 12.47,
+          "lift": 1.876
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 11.59,
+          "lift": 0.975
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 10.09,
+          "lift": 1.761
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 9.65,
+          "lift": 1.114
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 7.98,
+          "lift": 2.115
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 7.38,
+          "lift": 0.989
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 5.02,
+          "lift": 0.49
+        },
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 1.92,
+          "lift": 0.068
+        }
+      ]
+    },
+    {
+      "source": "Vice",
+      "articles": 9277,
+      "share_of_corpus_pct": 16.6,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 71.54,
+      "most_overrepresented_topic": "Like / Just / New",
+      "max_lift": 2.528,
+      "topic_entropy": 1.095,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 71.54,
+          "lift": 2.528
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 7.31,
+          "lift": 0.844
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 6.39,
+          "lift": 0.857
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 6.35,
+          "lift": 0.534
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 3.9,
+          "lift": 0.38
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 2.59,
+          "lift": 0.228
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 1.32,
+          "lift": 0.23
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 0.31,
+          "lift": 0.047
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 0.29,
+          "lift": 0.077
+        }
+      ]
+    },
+    {
+      "source": "The New York Times",
+      "articles": 7064,
+      "share_of_corpus_pct": 12.64,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 34.57,
+      "most_overrepresented_topic": "Game / Season / Team",
+      "max_lift": 2.751,
+      "topic_entropy": 1.801,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 34.57,
+          "lift": 1.222
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 23.81,
+          "lift": 2.751
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 12.17,
+          "lift": 1.073
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 9.95,
+          "lift": 0.838
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 6.6,
+          "lift": 0.885
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 6.27,
+          "lift": 1.095
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 2.77,
+          "lift": 0.271
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 2.18,
+          "lift": 0.578
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 1.63,
+          "lift": 0.245
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 0.04,
+          "lift": 0.007
+        }
+      ]
+    },
+    {
+      "source": "CNN",
+      "articles": 5436,
+      "share_of_corpus_pct": 9.73,
+      "top_topic": "Trump / President / Donald",
+      "top_topic_share_pct": 48.45,
+      "most_overrepresented_topic": "Trump / President / Donald",
+      "max_lift": 4.725,
+      "topic_entropy": 1.519,
+      "topic_mix": [
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 48.45,
+          "lift": 4.725
+        },
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 19.63,
+          "lift": 0.694
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 11.66,
+          "lift": 1.564
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 8.77,
+          "lift": 0.738
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 5.92,
+          "lift": 0.522
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 3.7,
+          "lift": 0.645
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 0.94,
+          "lift": 0.108
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 0.46,
+          "lift": 0.069
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 0.42,
+          "lift": 0.112
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 0.04,
+          "lift": 0.006
+        }
+      ]
+    },
+    {
+      "source": "CNBC",
+      "articles": 4942,
+      "share_of_corpus_pct": 8.85,
+      "top_topic": "Company / Companies / Facebook",
+      "top_topic_share_pct": 30.9,
+      "most_overrepresented_topic": "Company / Companies / Facebook",
+      "max_lift": 2.6,
+      "topic_entropy": 1.912,
+      "topic_mix": [
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 30.9,
+          "lift": 2.6
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 20.17,
+          "lift": 1.967
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 16.23,
+          "lift": 2.442
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 10.28,
+          "lift": 0.906
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 6.88,
+          "lift": 0.923
+        },
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 6.84,
+          "lift": 0.242
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 3.04,
+          "lift": 0.805
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 2.57,
+          "lift": 0.449
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 1.6,
+          "lift": 0.185
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 1.5,
+          "lift": 0.251
+        }
+      ]
+    },
+    {
+      "source": "People",
+      "articles": 3303,
+      "share_of_corpus_pct": 5.91,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 76.26,
+      "most_overrepresented_topic": "Like / Just / New",
+      "max_lift": 2.695,
+      "topic_entropy": 0.902,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 76.26,
+          "lift": 2.695
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 9.84,
+          "lift": 0.959
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 6.3,
+          "lift": 0.728
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 3.6,
+          "lift": 0.483
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 2.3,
+          "lift": 0.194
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 0.82,
+          "lift": 0.072
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 0.7,
+          "lift": 0.122
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 0.15,
+          "lift": 0.04
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 0.03,
+          "lift": 0.005
+        }
+      ]
+    },
+    {
+      "source": "The Verge",
+      "articles": 1904,
+      "share_of_corpus_pct": 3.41,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 55.36,
+      "most_overrepresented_topic": "Company / Companies / Facebook",
+      "max_lift": 2.298,
+      "topic_entropy": 1.217,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 55.36,
+          "lift": 1.956
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 27.31,
+          "lift": 2.298
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 8.14,
+          "lift": 1.092
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 5.46,
+          "lift": 0.482
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 1.47,
+          "lift": 0.143
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 1.42,
+          "lift": 0.164
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 0.47,
+          "lift": 0.071
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 0.21,
+          "lift": 0.037
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 0.11,
+          "lift": 0.028
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 0.05,
+          "lift": 0.009
+        }
+      ]
+    },
+    {
+      "source": "Wired",
+      "articles": 1032,
+      "share_of_corpus_pct": 1.85,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 63.47,
+      "most_overrepresented_topic": "Like / Just / New",
+      "max_lift": 2.243,
+      "topic_entropy": 1.218,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 63.47,
+          "lift": 2.243
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 12.89,
+          "lift": 1.085
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 11.05,
+          "lift": 1.481
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 7.07,
+          "lift": 0.624
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 2.33,
+          "lift": 0.227
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 1.36,
+          "lift": 0.157
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 0.97,
+          "lift": 0.169
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 0.78,
+          "lift": 0.117
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 0.1,
+          "lift": 0.026
+        }
+      ]
+    },
+    {
+      "source": "Gizmodo",
+      "articles": 624,
+      "share_of_corpus_pct": 1.12,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 68.59,
+      "most_overrepresented_topic": "Like / Just / New",
+      "max_lift": 2.424,
+      "topic_entropy": 1.023,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 68.59,
+          "lift": 2.424
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 15.06,
+          "lift": 2.02
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 7.85,
+          "lift": 0.692
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 4.65,
+          "lift": 0.391
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 3.53,
+          "lift": 0.344
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 0.32,
+          "lift": 0.056
+        }
+      ]
+    },
+    {
+      "source": "Fox News",
+      "articles": 468,
+      "share_of_corpus_pct": 0.84,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 26.07,
+      "most_overrepresented_topic": "Syria / Syrian / Forces",
+      "max_lift": 3.17,
+      "topic_entropy": 1.975,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 26.07,
+          "lift": 0.921
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 18.16,
+          "lift": 3.17
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 15.6,
+          "lift": 1.375
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 12.18,
+          "lift": 1.025
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 11.54,
+          "lift": 1.125
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 6.84,
+          "lift": 0.917
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 4.06,
+          "lift": 1.077
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 2.99,
+          "lift": 0.346
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 2.35,
+          "lift": 0.354
+        },
+        {
+          "topic": "Million / Brief / Coverage",
+          "share_pct": 0.21,
+          "lift": 0.036
+        }
+      ]
+    },
+    {
+      "source": "Economist",
+      "articles": 332,
+      "share_of_corpus_pct": 0.59,
+      "top_topic": "Like / Just / New",
+      "top_topic_share_pct": 40.66,
+      "most_overrepresented_topic": "Percent / Stocks / Market",
+      "max_lift": 1.541,
+      "topic_entropy": 1.818,
+      "topic_mix": [
+        {
+          "topic": "Like / Just / New",
+          "share_pct": 40.66,
+          "lift": 1.437
+        },
+        {
+          "topic": "Said / Reuters / United",
+          "share_pct": 13.25,
+          "lift": 1.168
+        },
+        {
+          "topic": "Company / Companies / Facebook",
+          "share_pct": 11.45,
+          "lift": 0.963
+        },
+        {
+          "topic": "Health / Coronavirus / Study",
+          "share_pct": 10.24,
+          "lift": 1.373
+        },
+        {
+          "topic": "Percent / Stocks / Market",
+          "share_pct": 10.24,
+          "lift": 1.541
+        },
+        {
+          "topic": "Syria / Syrian / Forces",
+          "share_pct": 4.82,
+          "lift": 0.841
+        },
+        {
+          "topic": "Brexit / Eu / European",
+          "share_pct": 3.61,
+          "lift": 0.958
+        },
+        {
+          "topic": "Game / Season / Team",
+          "share_pct": 3.01,
+          "lift": 0.348
+        },
+        {
+          "topic": "Trump / President / Donald",
+          "share_pct": 2.71,
+          "lift": 0.264
+        }
+      ]
+    }
+  ],
+  "trending": {
+    "method": "Last 3 sampled months (2020-01 to 2020-03) vs the preceding up-to-9-month baseline; z = difference / baseline standard deviation.",
+    "window_months": 51,
+    "recent_months": [
+      "2020-01",
+      "2020-02",
+      "2020-03"
+    ],
+    "topics": [
+      {
+        "topic": "Million / Brief / Coverage",
+        "articles": 3332,
+        "recent_3m_avg": 218.33,
+        "baseline_avg": 14.89,
+        "pct_change": 1366.42,
+        "momentum_z": 38.69,
+        "slope_per_month": -0.537,
+        "status": "Rising"
+      },
+      {
+        "topic": "Health / Coronavirus / Study",
+        "articles": 4166,
+        "recent_3m_avg": 339.0,
+        "baseline_avg": 67.67,
+        "pct_change": 400.99,
+        "momentum_z": 28.09,
+        "slope_per_month": 1.68,
+        "status": "Rising"
+      },
+      {
+        "topic": "Percent / Stocks / Market",
+        "articles": 3713,
+        "recent_3m_avg": 105.33,
+        "baseline_avg": 84.11,
+        "pct_change": 25.23,
+        "momentum_z": 1.33,
+        "slope_per_month": 0.446,
+        "status": "Rising"
+      },
+      {
+        "topic": "Said / Reuters / United",
+        "articles": 6338,
+        "recent_3m_avg": 172.0,
+        "baseline_avg": 152.56,
+        "pct_change": 12.75,
+        "momentum_z": 0.6,
+        "slope_per_month": 1.359,
+        "status": "Stable"
+      },
+      {
+        "topic": "Syria / Syrian / Forces",
+        "articles": 3201,
+        "recent_3m_avg": 74.67,
+        "baseline_avg": 66.56,
+        "pct_change": 12.19,
+        "momentum_z": 0.5,
+        "slope_per_month": 0.052,
+        "status": "Stable"
+      },
+      {
+        "topic": "Game / Season / Team",
+        "articles": 4836,
+        "recent_3m_avg": 101.0,
+        "baseline_avg": 100.78,
+        "pct_change": 0.22,
+        "momentum_z": 0.01,
+        "slope_per_month": -0.608,
+        "status": "Stable"
+      },
+      {
+        "topic": "Trump / President / Donald",
+        "articles": 5730,
+        "recent_3m_avg": 100.33,
+        "baseline_avg": 101.67,
+        "pct_change": -1.31,
+        "momentum_z": -0.09,
+        "slope_per_month": -0.125,
+        "status": "Stable"
+      },
+      {
+        "topic": "Company / Companies / Facebook",
+        "articles": 6639,
+        "recent_3m_avg": 140.0,
+        "baseline_avg": 156.0,
+        "pct_change": -10.26,
+        "momentum_z": -0.97,
+        "slope_per_month": 1.049,
+        "status": "Stable"
+      },
+      {
+        "topic": "Brexit / Eu / European",
+        "articles": 2107,
+        "recent_3m_avg": 55.0,
+        "baseline_avg": 62.56,
+        "pct_change": -12.08,
+        "momentum_z": -0.35,
+        "slope_per_month": 0.799,
+        "status": "Stable"
+      },
+      {
+        "topic": "Like / Just / New",
+        "articles": 15810,
+        "recent_3m_avg": 151.0,
+        "baseline_avg": 221.11,
+        "pct_change": -31.71,
+        "momentum_z": -2.61,
+        "slope_per_month": -5.677,
+        "status": "Falling"
+      }
+    ],
+    "rising": [
+      {
+        "topic": "Million / Brief / Coverage",
+        "articles": 3332,
+        "recent_3m_avg": 218.33,
+        "baseline_avg": 14.89,
+        "pct_change": 1366.42,
+        "momentum_z": 38.69,
+        "slope_per_month": -0.537,
+        "status": "Rising"
+      },
+      {
+        "topic": "Health / Coronavirus / Study",
+        "articles": 4166,
+        "recent_3m_avg": 339.0,
+        "baseline_avg": 67.67,
+        "pct_change": 400.99,
+        "momentum_z": 28.09,
+        "slope_per_month": 1.68,
+        "status": "Rising"
+      },
+      {
+        "topic": "Percent / Stocks / Market",
+        "articles": 3713,
+        "recent_3m_avg": 105.33,
+        "baseline_avg": 84.11,
+        "pct_change": 25.23,
+        "momentum_z": 1.33,
+        "slope_per_month": 0.446,
+        "status": "Rising"
+      }
+    ],
+    "falling": [
+      {
+        "topic": "Like / Just / New",
+        "articles": 15810,
+        "recent_3m_avg": 151.0,
+        "baseline_avg": 221.11,
+        "pct_change": -31.71,
+        "momentum_z": -2.61,
+        "slope_per_month": -5.677,
+        "status": "Falling"
+      }
+    ],
+    "monthly_totals": [
+      {
+        "period": "2016-01",
+        "articles": 1076
+      },
+      {
+        "period": "2016-02",
+        "articles": 1088
+      },
+      {
+        "period": "2016-03",
+        "articles": 1206
+      },
+      {
+        "period": "2016-04",
+        "articles": 1160
+      },
+      {
+        "period": "2016-05",
+        "articles": 1137
+      },
+      {
+        "period": "2016-06",
+        "articles": 1234
+      },
+      {
+        "period": "2016-07",
+        "articles": 1181
+      },
+      {
+        "period": "2016-08",
+        "articles": 1127
+      },
+      {
+        "period": "2016-09",
+        "articles": 1189
+      },
+      {
+        "period": "2016-10",
+        "articles": 1183
+      },
+      {
+        "period": "2016-11",
+        "articles": 1181
+      },
+      {
+        "period": "2016-12",
+        "articles": 1013
+      },
+      {
+        "period": "2017-01",
+        "articles": 1160
+      },
+      {
+        "period": "2017-02",
+        "articles": 1176
+      },
+      {
+        "period": "2017-03",
+        "articles": 1316
+      },
+      {
+        "period": "2017-04",
+        "articles": 1125
+      },
+      {
+        "period": "2017-05",
+        "articles": 1256
+      },
+      {
+        "period": "2017-06",
+        "articles": 1193
+      },
+      {
+        "period": "2017-07",
+        "articles": 1117
+      },
+      {
+        "period": "2017-08",
+        "articles": 1125
+      },
+      {
+        "period": "2017-09",
+        "articles": 1007
+      },
+      {
+        "period": "2017-10",
+        "articles": 1111
+      },
+      {
+        "period": "2017-11",
+        "articles": 1137
+      },
+      {
+        "period": "2017-12",
+        "articles": 912
+      },
+      {
+        "period": "2018-01",
+        "articles": 1053
+      },
+      {
+        "period": "2018-02",
+        "articles": 1045
+      },
+      {
+        "period": "2018-03",
+        "articles": 1090
+      },
+      {
+        "period": "2018-04",
+        "articles": 1037
+      },
+      {
+        "period": "2018-05",
+        "articles": 1148
+      },
+      {
+        "period": "2018-06",
+        "articles": 1179
+      },
+      {
+        "period": "2018-07",
+        "articles": 995
+      },
+      {
+        "period": "2018-08",
+        "articles": 968
+      },
+      {
+        "period": "2018-09",
+        "articles": 860
+      },
+      {
+        "period": "2018-10",
+        "articles": 1096
+      },
+      {
+        "period": "2018-11",
+        "articles": 940
+      },
+      {
+        "period": "2018-12",
+        "articles": 760
+      },
+      {
+        "period": "2019-01",
+        "articles": 911
+      },
+      {
+        "period": "2019-02",
+        "articles": 817
+      },
+      {
+        "period": "2019-03",
+        "articles": 942
+      },
+      {
+        "period": "2019-04",
+        "articles": 933
+      },
+      {
+        "period": "2019-05",
+        "articles": 948
+      },
+      {
+        "period": "2019-06",
+        "articles": 1082
+      },
+      {
+        "period": "2019-07",
+        "articles": 1133
+      },
+      {
+        "period": "2019-08",
+        "articles": 985
+      },
+      {
+        "period": "2019-09",
+        "articles": 1116
+      },
+      {
+        "period": "2019-10",
+        "articles": 1213
+      },
+      {
+        "period": "2019-11",
+        "articles": 967
+      },
+      {
+        "period": "2019-12",
+        "articles": 874
+      },
+      {
+        "period": "2020-01",
+        "articles": 1105
+      },
+      {
+        "period": "2020-02",
+        "articles": 1215
+      },
+      {
+        "period": "2020-03",
+        "articles": 2050
+      }
+    ],
+    "monthly_by_topic": {
+      "Brexit / Eu / European": [
+        {
+          "period": "2016-01",
+          "articles": 16
+        },
+        {
+          "period": "2016-02",
+          "articles": 20
+        },
+        {
+          "period": "2016-03",
+          "articles": 22
+        },
+        {
+          "period": "2016-04",
+          "articles": 23
+        },
+        {
+          "period": "2016-05",
+          "articles": 27
+        },
+        {
+          "period": "2016-06",
+          "articles": 80
+        },
+        {
+          "period": "2016-07",
+          "articles": 47
+        },
+        {
+          "period": "2016-08",
+          "articles": 16
+        },
+        {
+          "period": "2016-09",
+          "articles": 27
+        },
+        {
+          "period": "2016-10",
+          "articles": 25
+        },
+        {
+          "period": "2016-11",
+          "articles": 39
+        },
+        {
+          "period": "2016-12",
+          "articles": 27
+        },
+        {
+          "period": "2017-01",
+          "articles": 38
+        },
+        {
+          "period": "2017-02",
+          "articles": 27
+        },
+        {
+          "period": "2017-03",
+          "articles": 39
+        },
+        {
+          "period": "2017-04",
+          "articles": 22
+        },
+        {
+          "period": "2017-05",
+          "articles": 25
+        },
+        {
+          "period": "2017-06",
+          "articles": 35
+        },
+        {
+          "period": "2017-07",
+          "articles": 31
+        },
+        {
+          "period": "2017-08",
+          "articles": 15
+        },
+        {
+          "period": "2017-09",
+          "articles": 25
+        },
+        {
+          "period": "2017-10",
+          "articles": 37
+        },
+        {
+          "period": "2017-11",
+          "articles": 36
+        },
+        {
+          "period": "2017-12",
+          "articles": 44
+        },
+        {
+          "period": "2018-01",
+          "articles": 30
+        },
+        {
+          "period": "2018-02",
+          "articles": 33
+        },
+        {
+          "period": "2018-03",
+          "articles": 41
+        },
+        {
+          "period": "2018-04",
+          "articles": 22
+        },
+        {
+          "period": "2018-05",
+          "articles": 48
+        },
+        {
+          "period": "2018-06",
+          "articles": 44
+        },
+        {
+          "period": "2018-07",
+          "articles": 43
+        },
+        {
+          "period": "2018-08",
+          "articles": 23
+        },
+        {
+          "period": "2018-09",
+          "articles": 35
+        },
+        {
+          "period": "2018-10",
+          "articles": 54
+        },
+        {
+          "period": "2018-11",
+          "articles": 52
+        },
+        {
+          "period": "2018-12",
+          "articles": 30
+        },
+        {
+          "period": "2019-01",
+          "articles": 65
+        },
+        {
+          "period": "2019-02",
+          "articles": 40
+        },
+        {
+          "period": "2019-03",
+          "articles": 76
+        },
+        {
+          "period": "2019-04",
+          "articles": 44
+        },
+        {
+          "period": "2019-05",
+          "articles": 53
+        },
+        {
+          "period": "2019-06",
+          "articles": 51
+        },
+        {
+          "period": "2019-07",
+          "articles": 60
+        },
+        {
+          "period": "2019-08",
+          "articles": 57
+        },
+        {
+          "period": "2019-09",
+          "articles": 82
+        },
+        {
+          "period": "2019-10",
+          "articles": 116
+        },
+        {
+          "period": "2019-11",
+          "articles": 52
+        },
+        {
+          "period": "2019-12",
+          "articles": 48
+        },
+        {
+          "period": "2020-01",
+          "articles": 42
+        },
+        {
+          "period": "2020-02",
+          "articles": 57
+        },
+        {
+          "period": "2020-03",
+          "articles": 66
+        }
+      ],
+      "Company / Companies / Facebook": [
+        {
+          "period": "2016-01",
+          "articles": 105
+        },
+        {
+          "period": "2016-02",
+          "articles": 93
+        },
+        {
+          "period": "2016-03",
+          "articles": 135
+        },
+        {
+          "period": "2016-04",
+          "articles": 121
+        },
+        {
+          "period": "2016-05",
+          "articles": 108
+        },
+        {
+          "period": "2016-06",
+          "articles": 130
+        },
+        {
+          "period": "2016-07",
+          "articles": 109
+        },
+        {
+          "period": "2016-08",
+          "articles": 89
+        },
+        {
+          "period": "2016-09",
+          "articles": 117
+        },
+        {
+          "period": "2016-10",
+          "articles": 96
+        },
+        {
+          "period": "2016-11",
+          "articles": 90
+        },
+        {
+          "period": "2016-12",
+          "articles": 83
+        },
+        {
+          "period": "2017-01",
+          "articles": 81
+        },
+        {
+          "period": "2017-02",
+          "articles": 107
+        },
+        {
+          "period": "2017-03",
+          "articles": 124
+        },
+        {
+          "period": "2017-04",
+          "articles": 126
+        },
+        {
+          "period": "2017-05",
+          "articles": 108
+        },
+        {
+          "period": "2017-06",
+          "articles": 139
+        },
+        {
+          "period": "2017-07",
+          "articles": 110
+        },
+        {
+          "period": "2017-08",
+          "articles": 121
+        },
+        {
+          "period": "2017-09",
+          "articles": 132
+        },
+        {
+          "period": "2017-10",
+          "articles": 143
+        },
+        {
+          "period": "2017-11",
+          "articles": 162
+        },
+        {
+          "period": "2017-12",
+          "articles": 125
+        },
+        {
+          "period": "2018-01",
+          "articles": 139
+        },
+        {
+          "period": "2018-02",
+          "articles": 133
+        },
+        {
+          "period": "2018-03",
+          "articles": 156
+        },
+        {
+          "period": "2018-04",
+          "articles": 176
+        },
+        {
+          "period": "2018-05",
+          "articles": 146
+        },
+        {
+          "period": "2018-06",
+          "articles": 137
+        },
+        {
+          "period": "2018-07",
+          "articles": 136
+        },
+        {
+          "period": "2018-08",
+          "articles": 126
+        },
+        {
+          "period": "2018-09",
+          "articles": 102
+        },
+        {
+          "period": "2018-10",
+          "articles": 169
+        },
+        {
+          "period": "2018-11",
+          "articles": 115
+        },
+        {
+          "period": "2018-12",
+          "articles": 119
+        },
+        {
+          "period": "2019-01",
+          "articles": 113
+        },
+        {
+          "period": "2019-02",
+          "articles": 141
+        },
+        {
+          "period": "2019-03",
+          "articles": 153
+        },
+        {
+          "period": "2019-04",
+          "articles": 137
+        },
+        {
+          "period": "2019-05",
+          "articles": 165
+        },
+        {
+          "period": "2019-06",
+          "articles": 155
+        },
+        {
+          "period": "2019-07",
+          "articles": 169
+        },
+        {
+          "period": "2019-08",
+          "articles": 149
+        },
+        {
+          "period": "2019-09",
+          "articles": 176
+        },
+        {
+          "period": "2019-10",
+          "articles": 179
+        },
+        {
+          "period": "2019-11",
+          "articles": 129
+        },
+        {
+          "period": "2019-12",
+          "articles": 145
+        },
+        {
+          "period": "2020-01",
+          "articles": 149
+        },
+        {
+          "period": "2020-02",
+          "articles": 156
+        },
+        {
+          "period": "2020-03",
+          "articles": 115
+        }
+      ],
+      "Game / Season / Team": [
+        {
+          "period": "2016-01",
+          "articles": 135
+        },
+        {
+          "period": "2016-02",
+          "articles": 106
+        },
+        {
+          "period": "2016-03",
+          "articles": 142
+        },
+        {
+          "period": "2016-04",
+          "articles": 142
+        },
+        {
+          "period": "2016-05",
+          "articles": 137
+        },
+        {
+          "period": "2016-06",
+          "articles": 128
+        },
+        {
+          "period": "2016-07",
+          "articles": 139
+        },
+        {
+          "period": "2016-08",
+          "articles": 175
+        },
+        {
+          "period": "2016-09",
+          "articles": 109
+        },
+        {
+          "period": "2016-10",
+          "articles": 108
+        },
+        {
+          "period": "2016-11",
+          "articles": 70
+        },
+        {
+          "period": "2016-12",
+          "articles": 78
+        },
+        {
+          "period": "2017-01",
+          "articles": 86
+        },
+        {
+          "period": "2017-02",
+          "articles": 70
+        },
+        {
+          "period": "2017-03",
+          "articles": 108
+        },
+        {
+          "period": "2017-04",
+          "articles": 89
+        },
+        {
+          "period": "2017-05",
+          "articles": 105
+        },
+        {
+          "period": "2017-06",
+          "articles": 98
+        },
+        {
+          "period": "2017-07",
+          "articles": 85
+        },
+        {
+          "period": "2017-08",
+          "articles": 70
+        },
+        {
+          "period": "2017-09",
+          "articles": 88
+        },
+        {
+          "period": "2017-10",
+          "articles": 61
+        },
+        {
+          "period": "2017-11",
+          "articles": 67
+        },
+        {
+          "period": "2017-12",
+          "articles": 51
+        },
+        {
+          "period": "2018-01",
+          "articles": 69
+        },
+        {
+          "period": "2018-02",
+          "articles": 85
+        },
+        {
+          "period": "2018-03",
+          "articles": 60
+        },
+        {
+          "period": "2018-04",
+          "articles": 63
+        },
+        {
+          "period": "2018-05",
+          "articles": 82
+        },
+        {
+          "period": "2018-06",
+          "articles": 131
+        },
+        {
+          "period": "2018-07",
+          "articles": 96
+        },
+        {
+          "period": "2018-08",
+          "articles": 82
+        },
+        {
+          "period": "2018-09",
+          "articles": 89
+        },
+        {
+          "period": "2018-10",
+          "articles": 90
+        },
+        {
+          "period": "2018-11",
+          "articles": 55
+        },
+        {
+          "period": "2018-12",
+          "articles": 61
+        },
+        {
+          "period": "2019-01",
+          "articles": 89
+        },
+        {
+          "period": "2019-02",
+          "articles": 50
+        },
+        {
+          "period": "2019-03",
+          "articles": 77
+        },
+        {
+          "period": "2019-04",
+          "articles": 92
+        },
+        {
+          "period": "2019-05",
+          "articles": 78
+        },
+        {
+          "period": "2019-06",
+          "articles": 152
+        },
+        {
+          "period": "2019-07",
+          "articles": 116
+        },
+        {
+          "period": "2019-08",
+          "articles": 105
+        },
+        {
+          "period": "2019-09",
+          "articles": 114
+        },
+        {
+          "period": "2019-10",
+          "articles": 90
+        },
+        {
+          "period": "2019-11",
+          "articles": 93
+        },
+        {
+          "period": "2019-12",
+          "articles": 67
+        },
+        {
+          "period": "2020-01",
+          "articles": 104
+        },
+        {
+          "period": "2020-02",
+          "articles": 89
+        },
+        {
+          "period": "2020-03",
+          "articles": 110
+        }
+      ],
+      "Health / Coronavirus / Study": [
+        {
+          "period": "2016-01",
+          "articles": 50
+        },
+        {
+          "period": "2016-02",
+          "articles": 87
+        },
+        {
+          "period": "2016-03",
+          "articles": 89
+        },
+        {
+          "period": "2016-04",
+          "articles": 79
+        },
+        {
+          "period": "2016-05",
+          "articles": 66
+        },
+        {
+          "period": "2016-06",
+          "articles": 75
+        },
+        {
+          "period": "2016-07",
+          "articles": 69
+        },
+        {
+          "period": "2016-08",
+          "articles": 75
+        },
+        {
+          "period": "2016-09",
+          "articles": 77
+        },
+        {
+          "period": "2016-10",
+          "articles": 54
+        },
+        {
+          "period": "2016-11",
+          "articles": 67
+        },
+        {
+          "period": "2016-12",
+          "articles": 67
+        },
+        {
+          "period": "2017-01",
+          "articles": 53
+        },
+        {
+          "period": "2017-02",
+          "articles": 66
+        },
+        {
+          "period": "2017-03",
+          "articles": 85
+        },
+        {
+          "period": "2017-04",
+          "articles": 67
+        },
+        {
+          "period": "2017-05",
+          "articles": 60
+        },
+        {
+          "period": "2017-06",
+          "articles": 81
+        },
+        {
+          "period": "2017-07",
+          "articles": 78
+        },
+        {
+          "period": "2017-08",
+          "articles": 69
+        },
+        {
+          "period": "2017-09",
+          "articles": 56
+        },
+        {
+          "period": "2017-10",
+          "articles": 51
+        },
+        {
+          "period": "2017-11",
+          "articles": 62
+        },
+        {
+          "period": "2017-12",
+          "articles": 51
+        },
+        {
+          "period": "2018-01",
+          "articles": 61
+        },
+        {
+          "period": "2018-02",
+          "articles": 51
+        },
+        {
+          "period": "2018-03",
+          "articles": 53
+        },
+        {
+          "period": "2018-04",
+          "articles": 47
+        },
+        {
+          "period": "2018-05",
+          "articles": 62
+        },
+        {
+          "period": "2018-06",
+          "articles": 68
+        },
+        {
+          "period": "2018-07",
+          "articles": 70
+        },
+        {
+          "period": "2018-08",
+          "articles": 71
+        },
+        {
+          "period": "2018-09",
+          "articles": 57
+        },
+        {
+          "period": "2018-10",
+          "articles": 76
+        },
+        {
+          "period": "2018-11",
+          "articles": 72
+        },
+        {
+          "period": "2018-12",
+          "articles": 49
+        },
+        {
+          "period": "2019-01",
+          "articles": 49
+        },
+        {
+          "period": "2019-02",
+          "articles": 53
+        },
+        {
+          "period": "2019-03",
+          "articles": 67
+        },
+        {
+          "period": "2019-04",
+          "articles": 80
+        },
+        {
+          "period": "2019-05",
+          "articles": 63
+        },
+        {
+          "period": "2019-06",
+          "articles": 63
+        },
+        {
+          "period": "2019-07",
+          "articles": 64
+        },
+        {
+          "period": "2019-08",
+          "articles": 77
+        },
+        {
+          "period": "2019-09",
+          "articles": 73
+        },
+        {
+          "period": "2019-10",
+          "articles": 78
+        },
+        {
+          "period": "2019-11",
+          "articles": 63
+        },
+        {
+          "period": "2019-12",
+          "articles": 48
+        },
+        {
+          "period": "2020-01",
+          "articles": 116
+        },
+        {
+          "period": "2020-02",
+          "articles": 224
+        },
+        {
+          "period": "2020-03",
+          "articles": 677
+        }
+      ],
+      "Like / Just / New": [
+        {
+          "period": "2016-01",
+          "articles": 409
+        },
+        {
+          "period": "2016-02",
+          "articles": 422
+        },
+        {
+          "period": "2016-03",
+          "articles": 434
+        },
+        {
+          "period": "2016-04",
+          "articles": 421
+        },
+        {
+          "period": "2016-05",
+          "articles": 426
+        },
+        {
+          "period": "2016-06",
+          "articles": 440
+        },
+        {
+          "period": "2016-07",
+          "articles": 383
+        },
+        {
+          "period": "2016-08",
+          "articles": 393
+        },
+        {
+          "period": "2016-09",
+          "articles": 427
+        },
+        {
+          "period": "2016-10",
+          "articles": 430
+        },
+        {
+          "period": "2016-11",
+          "articles": 388
+        },
+        {
+          "period": "2016-12",
+          "articles": 395
+        },
+        {
+          "period": "2017-01",
+          "articles": 386
+        },
+        {
+          "period": "2017-02",
+          "articles": 413
+        },
+        {
+          "period": "2017-03",
+          "articles": 437
+        },
+        {
+          "period": "2017-04",
+          "articles": 396
+        },
+        {
+          "period": "2017-05",
+          "articles": 401
+        },
+        {
+          "period": "2017-06",
+          "articles": 370
+        },
+        {
+          "period": "2017-07",
+          "articles": 384
+        },
+        {
+          "period": "2017-08",
+          "articles": 346
+        },
+        {
+          "period": "2017-09",
+          "articles": 309
+        },
+        {
+          "period": "2017-10",
+          "articles": 324
+        },
+        {
+          "period": "2017-11",
+          "articles": 297
+        },
+        {
+          "period": "2017-12",
+          "articles": 253
+        },
+        {
+          "period": "2018-01",
+          "articles": 294
+        },
+        {
+          "period": "2018-02",
+          "articles": 288
+        },
+        {
+          "period": "2018-03",
+          "articles": 312
+        },
+        {
+          "period": "2018-04",
+          "articles": 301
+        },
+        {
+          "period": "2018-05",
+          "articles": 300
+        },
+        {
+          "period": "2018-06",
+          "articles": 338
+        },
+        {
+          "period": "2018-07",
+          "articles": 266
+        },
+        {
+          "period": "2018-08",
+          "articles": 297
+        },
+        {
+          "period": "2018-09",
+          "articles": 246
+        },
+        {
+          "period": "2018-10",
+          "articles": 288
+        },
+        {
+          "period": "2018-11",
+          "articles": 273
+        },
+        {
+          "period": "2018-12",
+          "articles": 216
+        },
+        {
+          "period": "2019-01",
+          "articles": 238
+        },
+        {
+          "period": "2019-02",
+          "articles": 200
+        },
+        {
+          "period": "2019-03",
+          "articles": 226
+        },
+        {
+          "period": "2019-04",
+          "articles": 230
+        },
+        {
+          "period": "2019-05",
+          "articles": 261
+        },
+        {
+          "period": "2019-06",
+          "articles": 251
+        },
+        {
+          "period": "2019-07",
+          "articles": 242
+        },
+        {
+          "period": "2019-08",
+          "articles": 206
+        },
+        {
+          "period": "2019-09",
+          "articles": 192
+        },
+        {
+          "period": "2019-10",
+          "articles": 229
+        },
+        {
+          "period": "2019-11",
+          "articles": 203
+        },
+        {
+          "period": "2019-12",
+          "articles": 176
+        },
+        {
+          "period": "2020-01",
+          "articles": 176
+        },
+        {
+          "period": "2020-02",
+          "articles": 133
+        },
+        {
+          "period": "2020-03",
+          "articles": 144
+        }
+      ],
+      "Million / Brief / Coverage": [
+        {
+          "period": "2016-01",
+          "articles": 22
+        },
+        {
+          "period": "2016-02",
+          "articles": 40
+        },
+        {
+          "period": "2016-03",
+          "articles": 34
+        },
+        {
+          "period": "2016-04",
+          "articles": 82
+        },
+        {
+          "period": "2016-05",
+          "articles": 100
+        },
+        {
+          "period": "2016-06",
+          "articles": 79
+        },
+        {
+          "period": "2016-07",
+          "articles": 93
+        },
+        {
+          "period": "2016-08",
+          "articles": 96
+        },
+        {
+          "period": "2016-09",
+          "articles": 56
+        },
+        {
+          "period": "2016-10",
+          "articles": 92
+        },
+        {
+          "period": "2016-11",
+          "articles": 128
+        },
+        {
+          "period": "2016-12",
+          "articles": 70
+        },
+        {
+          "period": "2017-01",
+          "articles": 85
+        },
+        {
+          "period": "2017-02",
+          "articles": 108
+        },
+        {
+          "period": "2017-03",
+          "articles": 110
+        },
+        {
+          "period": "2017-04",
+          "articles": 86
+        },
+        {
+          "period": "2017-05",
+          "articles": 141
+        },
+        {
+          "period": "2017-06",
+          "articles": 88
+        },
+        {
+          "period": "2017-07",
+          "articles": 97
+        },
+        {
+          "period": "2017-08",
+          "articles": 124
+        },
+        {
+          "period": "2017-09",
+          "articles": 63
+        },
+        {
+          "period": "2017-10",
+          "articles": 104
+        },
+        {
+          "period": "2017-11",
+          "articles": 105
+        },
+        {
+          "period": "2017-12",
+          "articles": 55
+        },
+        {
+          "period": "2018-01",
+          "articles": 82
+        },
+        {
+          "period": "2018-02",
+          "articles": 98
+        },
+        {
+          "period": "2018-03",
+          "articles": 81
+        },
+        {
+          "period": "2018-04",
+          "articles": 79
+        },
+        {
+          "period": "2018-05",
+          "articles": 66
+        },
+        {
+          "period": "2018-06",
+          "articles": 4
+        },
+        {
+          "period": "2018-07",
+          "articles": 10
+        },
+        {
+          "period": "2018-08",
+          "articles": 7
+        },
+        {
+          "period": "2018-09",
+          "articles": 3
+        },
+        {
+          "period": "2018-10",
+          "articles": 13
+        },
+        {
+          "period": "2018-11",
+          "articles": 12
+        },
+        {
+          "period": "2018-12",
+          "articles": 4
+        },
+        {
+          "period": "2019-01",
+          "articles": 9
+        },
+        {
+          "period": "2019-02",
+          "articles": 10
+        },
+        {
+          "period": "2019-03",
+          "articles": 7
+        },
+        {
+          "period": "2019-04",
+          "articles": 8
+        },
+        {
+          "period": "2019-05",
+          "articles": 16
+        },
+        {
+          "period": "2019-06",
+          "articles": 7
+        },
+        {
+          "period": "2019-07",
+          "articles": 21
+        },
+        {
+          "period": "2019-08",
+          "articles": 12
+        },
+        {
+          "period": "2019-09",
+          "articles": 14
+        },
+        {
+          "period": "2019-10",
+          "articles": 21
+        },
+        {
+          "period": "2019-11",
+          "articles": 22
+        },
+        {
+          "period": "2019-12",
+          "articles": 13
+        },
+        {
+          "period": "2020-01",
+          "articles": 17
+        },
+        {
+          "period": "2020-02",
+          "articles": 170
+        },
+        {
+          "period": "2020-03",
+          "articles": 468
+        }
+      ],
+      "Percent / Stocks / Market": [
+        {
+          "period": "2016-01",
+          "articles": 95
+        },
+        {
+          "period": "2016-02",
+          "articles": 77
+        },
+        {
+          "period": "2016-03",
+          "articles": 67
+        },
+        {
+          "period": "2016-04",
+          "articles": 75
+        },
+        {
+          "period": "2016-05",
+          "articles": 54
+        },
+        {
+          "period": "2016-06",
+          "articles": 58
+        },
+        {
+          "period": "2016-07",
+          "articles": 67
+        },
+        {
+          "period": "2016-08",
+          "articles": 67
+        },
+        {
+          "period": "2016-09",
+          "articles": 76
+        },
+        {
+          "period": "2016-10",
+          "articles": 69
+        },
+        {
+          "period": "2016-11",
+          "articles": 61
+        },
+        {
+          "period": "2016-12",
+          "articles": 61
+        },
+        {
+          "period": "2017-01",
+          "articles": 64
+        },
+        {
+          "period": "2017-02",
+          "articles": 74
+        },
+        {
+          "period": "2017-03",
+          "articles": 75
+        },
+        {
+          "period": "2017-04",
+          "articles": 72
+        },
+        {
+          "period": "2017-05",
+          "articles": 77
+        },
+        {
+          "period": "2017-06",
+          "articles": 61
+        },
+        {
+          "period": "2017-07",
+          "articles": 69
+        },
+        {
+          "period": "2017-08",
+          "articles": 66
+        },
+        {
+          "period": "2017-09",
+          "articles": 45
+        },
+        {
+          "period": "2017-10",
+          "articles": 63
+        },
+        {
+          "period": "2017-11",
+          "articles": 85
+        },
+        {
+          "period": "2017-12",
+          "articles": 51
+        },
+        {
+          "period": "2018-01",
+          "articles": 68
+        },
+        {
+          "period": "2018-02",
+          "articles": 75
+        },
+        {
+          "period": "2018-03",
+          "articles": 77
+        },
+        {
+          "period": "2018-04",
+          "articles": 57
+        },
+        {
+          "period": "2018-05",
+          "articles": 70
+        },
+        {
+          "period": "2018-06",
+          "articles": 80
+        },
+        {
+          "period": "2018-07",
+          "articles": 66
+        },
+        {
+          "period": "2018-08",
+          "articles": 66
+        },
+        {
+          "period": "2018-09",
+          "articles": 41
+        },
+        {
+          "period": "2018-10",
+          "articles": 72
+        },
+        {
+          "period": "2018-11",
+          "articles": 68
+        },
+        {
+          "period": "2018-12",
+          "articles": 63
+        },
+        {
+          "period": "2019-01",
+          "articles": 78
+        },
+        {
+          "period": "2019-02",
+          "articles": 70
+        },
+        {
+          "period": "2019-03",
+          "articles": 60
+        },
+        {
+          "period": "2019-04",
+          "articles": 59
+        },
+        {
+          "period": "2019-05",
+          "articles": 65
+        },
+        {
+          "period": "2019-06",
+          "articles": 70
+        },
+        {
+          "period": "2019-07",
+          "articles": 104
+        },
+        {
+          "period": "2019-08",
+          "articles": 108
+        },
+        {
+          "period": "2019-09",
+          "articles": 84
+        },
+        {
+          "period": "2019-10",
+          "articles": 91
+        },
+        {
+          "period": "2019-11",
+          "articles": 93
+        },
+        {
+          "period": "2019-12",
+          "articles": 83
+        },
+        {
+          "period": "2020-01",
+          "articles": 78
+        },
+        {
+          "period": "2020-02",
+          "articles": 93
+        },
+        {
+          "period": "2020-03",
+          "articles": 145
+        }
+      ],
+      "Said / Reuters / United": [
+        {
+          "period": "2016-01",
+          "articles": 107
+        },
+        {
+          "period": "2016-02",
+          "articles": 91
+        },
+        {
+          "period": "2016-03",
+          "articles": 124
+        },
+        {
+          "period": "2016-04",
+          "articles": 95
+        },
+        {
+          "period": "2016-05",
+          "articles": 91
+        },
+        {
+          "period": "2016-06",
+          "articles": 100
+        },
+        {
+          "period": "2016-07",
+          "articles": 88
+        },
+        {
+          "period": "2016-08",
+          "articles": 97
+        },
+        {
+          "period": "2016-09",
+          "articles": 113
+        },
+        {
+          "period": "2016-10",
+          "articles": 106
+        },
+        {
+          "period": "2016-11",
+          "articles": 96
+        },
+        {
+          "period": "2016-12",
+          "articles": 92
+        },
+        {
+          "period": "2017-01",
+          "articles": 93
+        },
+        {
+          "period": "2017-02",
+          "articles": 100
+        },
+        {
+          "period": "2017-03",
+          "articles": 129
+        },
+        {
+          "period": "2017-04",
+          "articles": 97
+        },
+        {
+          "period": "2017-05",
+          "articles": 100
+        },
+        {
+          "period": "2017-06",
+          "articles": 117
+        },
+        {
+          "period": "2017-07",
+          "articles": 98
+        },
+        {
+          "period": "2017-08",
+          "articles": 137
+        },
+        {
+          "period": "2017-09",
+          "articles": 134
+        },
+        {
+          "period": "2017-10",
+          "articles": 124
+        },
+        {
+          "period": "2017-11",
+          "articles": 140
+        },
+        {
+          "period": "2017-12",
+          "articles": 108
+        },
+        {
+          "period": "2018-01",
+          "articles": 121
+        },
+        {
+          "period": "2018-02",
+          "articles": 98
+        },
+        {
+          "period": "2018-03",
+          "articles": 130
+        },
+        {
+          "period": "2018-04",
+          "articles": 132
+        },
+        {
+          "period": "2018-05",
+          "articles": 152
+        },
+        {
+          "period": "2018-06",
+          "articles": 148
+        },
+        {
+          "period": "2018-07",
+          "articles": 128
+        },
+        {
+          "period": "2018-08",
+          "articles": 120
+        },
+        {
+          "period": "2018-09",
+          "articles": 137
+        },
+        {
+          "period": "2018-10",
+          "articles": 136
+        },
+        {
+          "period": "2018-11",
+          "articles": 117
+        },
+        {
+          "period": "2018-12",
+          "articles": 95
+        },
+        {
+          "period": "2019-01",
+          "articles": 107
+        },
+        {
+          "period": "2019-02",
+          "articles": 115
+        },
+        {
+          "period": "2019-03",
+          "articles": 136
+        },
+        {
+          "period": "2019-04",
+          "articles": 111
+        },
+        {
+          "period": "2019-05",
+          "articles": 103
+        },
+        {
+          "period": "2019-06",
+          "articles": 165
+        },
+        {
+          "period": "2019-07",
+          "articles": 179
+        },
+        {
+          "period": "2019-08",
+          "articles": 139
+        },
+        {
+          "period": "2019-09",
+          "articles": 202
+        },
+        {
+          "period": "2019-10",
+          "articles": 190
+        },
+        {
+          "period": "2019-11",
+          "articles": 149
+        },
+        {
+          "period": "2019-12",
+          "articles": 135
+        },
+        {
+          "period": "2020-01",
+          "articles": 198
+        },
+        {
+          "period": "2020-02",
+          "articles": 143
+        },
+        {
+          "period": "2020-03",
+          "articles": 175
+        }
+      ],
+      "Syria / Syrian / Forces": [
+        {
+          "period": "2016-01",
+          "articles": 64
+        },
+        {
+          "period": "2016-02",
+          "articles": 76
+        },
+        {
+          "period": "2016-03",
+          "articles": 85
+        },
+        {
+          "period": "2016-04",
+          "articles": 56
+        },
+        {
+          "period": "2016-05",
+          "articles": 56
+        },
+        {
+          "period": "2016-06",
+          "articles": 73
+        },
+        {
+          "period": "2016-07",
+          "articles": 82
+        },
+        {
+          "period": "2016-08",
+          "articles": 63
+        },
+        {
+          "period": "2016-09",
+          "articles": 63
+        },
+        {
+          "period": "2016-10",
+          "articles": 56
+        },
+        {
+          "period": "2016-11",
+          "articles": 50
+        },
+        {
+          "period": "2016-12",
+          "articles": 49
+        },
+        {
+          "period": "2017-01",
+          "articles": 59
+        },
+        {
+          "period": "2017-02",
+          "articles": 47
+        },
+        {
+          "period": "2017-03",
+          "articles": 56
+        },
+        {
+          "period": "2017-04",
+          "articles": 67
+        },
+        {
+          "period": "2017-05",
+          "articles": 52
+        },
+        {
+          "period": "2017-06",
+          "articles": 79
+        },
+        {
+          "period": "2017-07",
+          "articles": 41
+        },
+        {
+          "period": "2017-08",
+          "articles": 66
+        },
+        {
+          "period": "2017-09",
+          "articles": 35
+        },
+        {
+          "period": "2017-10",
+          "articles": 84
+        },
+        {
+          "period": "2017-11",
+          "articles": 71
+        },
+        {
+          "period": "2017-12",
+          "articles": 64
+        },
+        {
+          "period": "2018-01",
+          "articles": 58
+        },
+        {
+          "period": "2018-02",
+          "articles": 60
+        },
+        {
+          "period": "2018-03",
+          "articles": 47
+        },
+        {
+          "period": "2018-04",
+          "articles": 70
+        },
+        {
+          "period": "2018-05",
+          "articles": 91
+        },
+        {
+          "period": "2018-06",
+          "articles": 77
+        },
+        {
+          "period": "2018-07",
+          "articles": 68
+        },
+        {
+          "period": "2018-08",
+          "articles": 60
+        },
+        {
+          "period": "2018-09",
+          "articles": 48
+        },
+        {
+          "period": "2018-10",
+          "articles": 71
+        },
+        {
+          "period": "2018-11",
+          "articles": 42
+        },
+        {
+          "period": "2018-12",
+          "articles": 45
+        },
+        {
+          "period": "2019-01",
+          "articles": 59
+        },
+        {
+          "period": "2019-02",
+          "articles": 42
+        },
+        {
+          "period": "2019-03",
+          "articles": 46
+        },
+        {
+          "period": "2019-04",
+          "articles": 53
+        },
+        {
+          "period": "2019-05",
+          "articles": 44
+        },
+        {
+          "period": "2019-06",
+          "articles": 72
+        },
+        {
+          "period": "2019-07",
+          "articles": 59
+        },
+        {
+          "period": "2019-08",
+          "articles": 62
+        },
+        {
+          "period": "2019-09",
+          "articles": 79
+        },
+        {
+          "period": "2019-10",
+          "articles": 103
+        },
+        {
+          "period": "2019-11",
+          "articles": 69
+        },
+        {
+          "period": "2019-12",
+          "articles": 58
+        },
+        {
+          "period": "2020-01",
+          "articles": 112
+        },
+        {
+          "period": "2020-02",
+          "articles": 58
+        },
+        {
+          "period": "2020-03",
+          "articles": 54
+        }
+      ],
+      "Trump / President / Donald": [
+        {
+          "period": "2016-01",
+          "articles": 73
+        },
+        {
+          "period": "2016-02",
+          "articles": 76
+        },
+        {
+          "period": "2016-03",
+          "articles": 74
+        },
+        {
+          "period": "2016-04",
+          "articles": 66
+        },
+        {
+          "period": "2016-05",
+          "articles": 72
+        },
+        {
+          "period": "2016-06",
+          "articles": 71
+        },
+        {
+          "period": "2016-07",
+          "articles": 104
+        },
+        {
+          "period": "2016-08",
+          "articles": 56
+        },
+        {
+          "period": "2016-09",
+          "articles": 124
+        },
+        {
+          "period": "2016-10",
+          "articles": 147
+        },
+        {
+          "period": "2016-11",
+          "articles": 192
+        },
+        {
+          "period": "2016-12",
+          "articles": 91
+        },
+        {
+          "period": "2017-01",
+          "articles": 215
+        },
+        {
+          "period": "2017-02",
+          "articles": 164
+        },
+        {
+          "period": "2017-03",
+          "articles": 153
+        },
+        {
+          "period": "2017-04",
+          "articles": 103
+        },
+        {
+          "period": "2017-05",
+          "articles": 187
+        },
+        {
+          "period": "2017-06",
+          "articles": 125
+        },
+        {
+          "period": "2017-07",
+          "articles": 124
+        },
+        {
+          "period": "2017-08",
+          "articles": 111
+        },
+        {
+          "period": "2017-09",
+          "articles": 120
+        },
+        {
+          "period": "2017-10",
+          "articles": 120
+        },
+        {
+          "period": "2017-11",
+          "articles": 112
+        },
+        {
+          "period": "2017-12",
+          "articles": 110
+        },
+        {
+          "period": "2018-01",
+          "articles": 131
+        },
+        {
+          "period": "2018-02",
+          "articles": 124
+        },
+        {
+          "period": "2018-03",
+          "articles": 133
+        },
+        {
+          "period": "2018-04",
+          "articles": 90
+        },
+        {
+          "period": "2018-05",
+          "articles": 131
+        },
+        {
+          "period": "2018-06",
+          "articles": 152
+        },
+        {
+          "period": "2018-07",
+          "articles": 112
+        },
+        {
+          "period": "2018-08",
+          "articles": 116
+        },
+        {
+          "period": "2018-09",
+          "articles": 102
+        },
+        {
+          "period": "2018-10",
+          "articles": 127
+        },
+        {
+          "period": "2018-11",
+          "articles": 134
+        },
+        {
+          "period": "2018-12",
+          "articles": 78
+        },
+        {
+          "period": "2019-01",
+          "articles": 104
+        },
+        {
+          "period": "2019-02",
+          "articles": 96
+        },
+        {
+          "period": "2019-03",
+          "articles": 94
+        },
+        {
+          "period": "2019-04",
+          "articles": 119
+        },
+        {
+          "period": "2019-05",
+          "articles": 100
+        },
+        {
+          "period": "2019-06",
+          "articles": 96
+        },
+        {
+          "period": "2019-07",
+          "articles": 119
+        },
+        {
+          "period": "2019-08",
+          "articles": 70
+        },
+        {
+          "period": "2019-09",
+          "articles": 100
+        },
+        {
+          "period": "2019-10",
+          "articles": 116
+        },
+        {
+          "period": "2019-11",
+          "articles": 94
+        },
+        {
+          "period": "2019-12",
+          "articles": 101
+        },
+        {
+          "period": "2020-01",
+          "articles": 113
+        },
+        {
+          "period": "2020-02",
+          "articles": 92
+        },
+        {
+          "period": "2020-03",
+          "articles": 96
+        }
+      ]
+    },
+    "note": "All the News 2.1 dates are authentic publication dates (2016-01-01 to 2020-04-02). Momentum is computed on the deterministic stratified sample, so treat it as a sample-level monitor and re-check against the full corpus before operational decisions."
+  },
+  "patterns": {
+    "topic_correlations": [
+      {
+        "left": "Health / Coronavirus / Study",
+        "right": "Million / Brief / Coverage",
+        "correlation": 0.808
+      },
+      {
+        "left": "Company / Companies / Facebook",
+        "right": "Said / Reuters / United",
+        "correlation": 0.669
+      },
+      {
+        "left": "Health / Coronavirus / Study",
+        "right": "Percent / Stocks / Market",
+        "correlation": 0.648
+      },
+      {
+        "left": "Like / Just / New",
+        "right": "Said / Reuters / United",
+        "correlation": -0.632
+      },
+      {
+        "left": "Brexit / Eu / European",
+        "right": "Said / Reuters / United",
+        "correlation": 0.563
+      },
+      {
+        "left": "Company / Companies / Facebook",
+        "right": "Like / Just / New",
+        "correlation": -0.556
+      },
+      {
+        "left": "Brexit / Eu / European",
+        "right": "Like / Just / New",
+        "correlation": -0.543
+      },
+      {
+        "left": "Brexit / Eu / European",
+        "right": "Company / Companies / Facebook",
+        "correlation": 0.522
+      }
+    ],
+    "source_lift": [
+      {
+        "source": "CNN",
+        "topic": "Trump / President / Donald",
+        "articles": 2634,
+        "share_pct": 48.45,
+        "corpus_share_pct": 10.26,
+        "lift": 4.725
+      },
+      {
+        "source": "Fox News",
+        "topic": "Syria / Syrian / Forces",
+        "articles": 85,
+        "share_pct": 18.16,
+        "corpus_share_pct": 5.73,
+        "lift": 3.17
+      },
+      {
+        "source": "The New York Times",
+        "topic": "Game / Season / Team",
+        "articles": 1682,
+        "share_pct": 23.81,
+        "corpus_share_pct": 8.66,
+        "lift": 2.751
+      },
+      {
+        "source": "People",
+        "topic": "Like / Just / New",
+        "articles": 2519,
+        "share_pct": 76.26,
+        "corpus_share_pct": 28.3,
+        "lift": 2.695
+      },
+      {
+        "source": "CNBC",
+        "topic": "Company / Companies / Facebook",
+        "articles": 1527,
+        "share_pct": 30.9,
+        "corpus_share_pct": 11.88,
+        "lift": 2.6
+      },
+      {
+        "source": "Reuters",
+        "topic": "Million / Brief / Coverage",
+        "articles": 3251,
+        "share_pct": 15.13,
+        "corpus_share_pct": 5.96,
+        "lift": 2.537
+      },
+      {
+        "source": "Vice",
+        "topic": "Like / Just / New",
+        "articles": 6637,
+        "share_pct": 71.54,
+        "corpus_share_pct": 28.3,
+        "lift": 2.528
+      },
+      {
+        "source": "CNBC",
+        "topic": "Percent / Stocks / Market",
+        "articles": 802,
+        "share_pct": 16.23,
+        "corpus_share_pct": 6.65,
+        "lift": 2.442
+      },
+      {
+        "source": "Gizmodo",
+        "topic": "Like / Just / New",
+        "articles": 428,
+        "share_pct": 68.59,
+        "corpus_share_pct": 28.3,
+        "lift": 2.424
+      },
+      {
+        "source": "The Verge",
+        "topic": "Company / Companies / Facebook",
+        "articles": 520,
+        "share_pct": 27.31,
+        "corpus_share_pct": 11.88,
+        "lift": 2.298
+      }
+    ],
+    "term_overlap": [
+      {
+        "left": "Like / Just / New",
+        "right": "Said / Reuters / United",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "new"
+        ]
+      },
+      {
+        "left": "Company / Companies / Facebook",
+        "right": "Said / Reuters / United",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "said"
+        ]
+      },
+      {
+        "left": "Company / Companies / Facebook",
+        "right": "Million / Brief / Coverage",
+        "jaccard": 0.067,
+        "shared_terms": [
+          "company"
+        ]
+      },
+      {
+        "left": "Like / Just / New",
+        "right": "Company / Companies / Facebook",
+        "jaccard": 0.0,
+        "shared_terms": []
+      },
+      {
+        "left": "Like / Just / New",
+        "right": "Trump / President / Donald",
+        "jaccard": 0.0,
+        "shared_terms": []
+      }
+    ],
+    "method": "Pearson correlation on monthly sampled topic counts; source lift = observed source-topic share / corpus share; term overlap = Jaccard of top-8 NMF terms.",
+    "caveat": "Topic shares in the analytical sample are affected by the stratified sampling caps and by overlapping unigram NMF topics; correlations describe co-movement in the sample, not causality."
+  },
+  "statistics": {
+    "by_topic": [
+      {
+        "topic": "Like / Just / New",
+        "articles": 15810,
+        "sentiment_mean": 0.446,
+        "sentiment_median": 0.8383,
+        "sentiment_std": 0.693,
+        "sentiment_ci95_low": 0.4352,
+        "sentiment_ci95_high": 0.4568,
+        "word_count_mean": 699.64,
+        "word_count_median": 500.0
+      },
+      {
+        "topic": "Company / Companies / Facebook",
+        "articles": 6639,
+        "sentiment_mean": 0.2043,
+        "sentiment_median": 0.5423,
+        "sentiment_std": 0.7467,
+        "sentiment_ci95_low": 0.1863,
+        "sentiment_ci95_high": 0.2223,
+        "word_count_mean": 475.56,
+        "word_count_median": 384.0
+      },
+      {
+        "topic": "Said / Reuters / United",
+        "articles": 6338,
+        "sentiment_mean": 0.0194,
+        "sentiment_median": 0.072,
+        "sentiment_std": 0.7627,
+        "sentiment_ci95_low": 0.0007,
+        "sentiment_ci95_high": 0.0382,
+        "word_count_mean": 504.53,
+        "word_count_median": 408.0
+      },
+      {
+        "topic": "Trump / President / Donald",
+        "articles": 5730,
+        "sentiment_mean": 0.1623,
+        "sentiment_median": 0.4484,
+        "sentiment_std": 0.7533,
+        "sentiment_ci95_low": 0.1428,
+        "sentiment_ci95_high": 0.1818,
+        "word_count_mean": 616.58,
+        "word_count_median": 505.0
+      },
+      {
+        "topic": "Game / Season / Team",
+        "articles": 4836,
+        "sentiment_mean": 0.5036,
+        "sentiment_median": 0.8834,
+        "sentiment_std": 0.6709,
+        "sentiment_ci95_low": 0.4847,
+        "sentiment_ci95_high": 0.5225,
+        "word_count_mean": 654.8,
+        "word_count_median": 502.0
+      },
+      {
+        "topic": "Health / Coronavirus / Study",
+        "articles": 4166,
+        "sentiment_mean": -0.1782,
+        "sentiment_median": -0.4767,
+        "sentiment_std": 0.7569,
+        "sentiment_ci95_low": -0.2012,
+        "sentiment_ci95_high": -0.1552,
+        "word_count_mean": 608.01,
+        "word_count_median": 501.0
+      },
+      {
+        "topic": "Percent / Stocks / Market",
+        "articles": 3713,
+        "sentiment_mean": 0.1961,
+        "sentiment_median": 0.483,
+        "sentiment_std": 0.732,
+        "sentiment_ci95_low": 0.1726,
+        "sentiment_ci95_high": 0.2197,
+        "word_count_mean": 415.71,
+        "word_count_median": 392.0
+      },
+      {
+        "topic": "Million / Brief / Coverage",
+        "articles": 3332,
+        "sentiment_mean": 0.4948,
+        "sentiment_median": 0.7065,
+        "sentiment_std": 0.5151,
+        "sentiment_ci95_low": 0.4773,
+        "sentiment_ci95_high": 0.5123,
+        "word_count_mean": 100.98,
+        "word_count_median": 76.0
+      },
+      {
+        "topic": "Syria / Syrian / Forces",
+        "articles": 3201,
+        "sentiment_mean": -0.4976,
+        "sentiment_median": -0.8834,
+        "sentiment_std": 0.665,
+        "sentiment_ci95_low": -0.5207,
+        "sentiment_ci95_high": -0.4746,
+        "word_count_mean": 437.93,
+        "word_count_median": 337.0
+      },
+      {
+        "topic": "Brexit / Eu / European",
+        "articles": 2107,
+        "sentiment_mean": 0.2085,
+        "sentiment_median": 0.4939,
+        "sentiment_std": 0.7242,
+        "sentiment_ci95_low": 0.1776,
+        "sentiment_ci95_high": 0.2395,
+        "word_count_mean": 380.94,
+        "word_count_median": 303.0
+      }
+    ],
+    "sentiment_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (sentiment across topics)",
+      "h": 7643.016,
+      "p_value": 0.0,
+      "epsilon_squared": 0.1367,
+      "interpretation": "significant"
+    },
+    "word_count_kruskal": {
+      "available": true,
+      "test": "Kruskal-Wallis (word count across topics)",
+      "h": 9744.793,
+      "p_value": 0.0,
+      "epsilon_squared": 0.1743,
+      "interpretation": "significant"
+    },
+    "source_topic_association": {
+      "available": true,
+      "test": "Chi-square independence (publisher x topic)",
+      "chi2": 45782.503,
+      "p_value": 0.0,
+      "dof": 90,
+      "cramers_v": 0.3017,
+      "interpretation": "significant"
+    },
+    "correlations": [
+      {
+        "left": "clean_word_count",
+        "right": "sentiment_polarity",
+        "spearman_rho": 0.0082,
+        "p_value": 0.05209961876571723,
+        "n": 55872
+      },
+      {
+        "left": "topic_confidence",
+        "right": "sentiment_polarity",
+        "spearman_rho": 0.0648,
+        "p_value": 4.547022072945002e-53,
+        "n": 55872
+      }
+    ],
+    "overall_sentiment": {
+      "mean": 0.2215,
+      "median": 0.5911,
+      "std": 0.7594,
+      "ci95_low": 0.2152,
+      "ci95_high": 0.2279,
+      "bootstrap_resamples": 1000,
+      "n": 55872
+    },
+    "method": "Non-parametric tests (Kruskal-Wallis, chi-square, Spearman) with 1000-resample bootstrap confidence intervals on the deterministic analytical sample; no normality assumption."
+  },
+  "resource_optimization": {
+    "capacity_hours_per_week": 40.0,
+    "constraints": {
+      "min_hours_per_topic": 2.0,
+      "max_hours_per_topic": 16.0
+    },
+    "method": "Priority = volume share x (1 + positive momentum) x (1 + negative-sentiment risk); proportional allocation with min/max clipping, balanced in cents. A transparent heuristic, not a solved optimization model.",
+    "allocation": [
+      {
+        "topic": "Million / Brief / Coverage",
+        "share_pct": 5.96,
+        "momentum_pct": 1366.42,
+        "priority_weight": 0.8745,
+        "baseline_hours": 2.39,
+        "recommended_hours": 14.75,
+        "delta_hours": 12.36
+      },
+      {
+        "topic": "Health / Coronavirus / Study",
+        "share_pct": 7.46,
+        "momentum_pct": 400.99,
+        "priority_weight": 0.4401,
+        "baseline_hours": 2.98,
+        "recommended_hours": 7.02,
+        "delta_hours": 4.04
+      },
+      {
+        "topic": "Like / Just / New",
+        "share_pct": 28.3,
+        "momentum_pct": -31.71,
+        "priority_weight": 0.283,
+        "baseline_hours": 11.32,
+        "recommended_hours": 4.23,
+        "delta_hours": -7.09
+      },
+      {
+        "topic": "Company / Companies / Facebook",
+        "share_pct": 11.88,
+        "momentum_pct": -10.26,
+        "priority_weight": 0.1188,
+        "baseline_hours": 4.75,
+        "recommended_hours": 2.0,
+        "delta_hours": -2.75
+      },
+      {
+        "topic": "Said / Reuters / United",
+        "share_pct": 11.34,
+        "momentum_pct": 12.75,
+        "priority_weight": 0.1279,
+        "baseline_hours": 4.54,
+        "recommended_hours": 2.0,
+        "delta_hours": -2.54
+      },
+      {
+        "topic": "Trump / President / Donald",
+        "share_pct": 10.26,
+        "momentum_pct": -1.31,
+        "priority_weight": 0.1026,
+        "baseline_hours": 4.1,
+        "recommended_hours": 2.0,
+        "delta_hours": -2.1
+      },
+      {
+        "topic": "Game / Season / Team",
+        "share_pct": 8.66,
+        "momentum_pct": 0.22,
+        "priority_weight": 0.0867,
+        "baseline_hours": 3.46,
+        "recommended_hours": 2.0,
+        "delta_hours": -1.46
+      },
+      {
+        "topic": "Percent / Stocks / Market",
+        "share_pct": 6.65,
+        "momentum_pct": 25.23,
+        "priority_weight": 0.0832,
+        "baseline_hours": 2.66,
+        "recommended_hours": 2.0,
+        "delta_hours": -0.66
+      },
+      {
+        "topic": "Syria / Syrian / Forces",
+        "share_pct": 5.73,
+        "momentum_pct": 12.19,
+        "priority_weight": 0.0963,
+        "baseline_hours": 2.29,
+        "recommended_hours": 2.0,
+        "delta_hours": -0.29
+      },
+      {
+        "topic": "Brexit / Eu / European",
+        "share_pct": 3.77,
+        "momentum_pct": -12.08,
+        "priority_weight": 0.0377,
+        "baseline_hours": 1.51,
+        "recommended_hours": 2.0,
+        "delta_hours": 0.49
+      }
+    ]
+  },
+  "automated_pattern_discovery": {
+    "method": "Transparent statistical scans over full-corpus EDA aggregates and the deterministic analytical sample; each detection lists its rule and artifact.",
+    "detection_count": 14,
+    "detections": [
+      {
+        "type": "monthly_volume",
+        "label": "2020-04 volume trough",
+        "value": -7.088,
+        "unit": "trailing z-score",
+        "articles": 199,
+        "rule": "|trailing z-score| >= 3 on full-corpus monthly volume",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "monthly_volume",
+        "label": "2019-03 volume spike",
+        "value": 6.75,
+        "unit": "trailing z-score",
+        "articles": 59582,
+        "rule": "|trailing z-score| >= 3 on full-corpus monthly volume",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "monthly_volume",
+        "label": "2016-10 volume spike",
+        "value": 6.321,
+        "unit": "trailing z-score",
+        "articles": 53613,
+        "rule": "|trailing z-score| >= 3 on full-corpus monthly volume",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "monthly_volume",
+        "label": "2016-12 volume trough",
+        "value": -5.106,
+        "unit": "trailing z-score",
+        "articles": 45468,
+        "rule": "|trailing z-score| >= 3 on full-corpus monthly volume",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "monthly_volume",
+        "label": "2017-12 volume trough",
+        "value": -4.803,
+        "unit": "trailing z-score",
+        "articles": 44554,
+        "rule": "|trailing z-score| >= 3 on full-corpus monthly volume",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "publisher_concentration",
+        "label": "Publisher concentration HHI 0.1327",
+        "value": 0.13273,
+        "unit": "HHI",
+        "detail": "Largest publisher Reuters holds 31.24% of full-corpus rows",
+        "rule": "HHI > 0.25 would indicate high concentration; current corpus is distributed",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "section_share_shift",
+        "label": "Unknown share shift +8.44 pp",
+        "value": 8.44,
+        "unit": "percentage points (2016 -> 2020)",
+        "detail": "2016: 32.52% -> 2020: 40.96%",
+        "rule": "|delta_pp| >= 3 between first and last evaluated year",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "section_share_shift",
+        "label": "Other share shift -7.22 pp",
+        "value": -7.22,
+        "unit": "percentage points (2016 -> 2020)",
+        "detail": "2016: 27.96% -> 2020: 20.74%",
+        "rule": "|delta_pp| >= 3 between first and last evaluated year",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "section_share_shift",
+        "label": "Health share shift +6.90 pp",
+        "value": 6.9,
+        "unit": "percentage points (2016 -> 2020)",
+        "detail": "2016: 1.81% -> 2020: 8.71%",
+        "rule": "|delta_pp| >= 3 between first and last evaluated year",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "section_share_shift",
+        "label": "Entertainment share shift -4.14 pp",
+        "value": -4.14,
+        "unit": "percentage points (2016 -> 2020)",
+        "detail": "2016: 5.56% -> 2020: 1.42%",
+        "rule": "|delta_pp| >= 3 between first and last evaluated year",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "sentiment_outlier",
+        "label": "Lowest-sentiment section: World",
+        "value": -0.2006,
+        "unit": "VADER mean compound",
+        "detail": "95% CI -0.2195 to -0.1817; highest section Entertainment at 0.4439",
+        "rule": "CI upper bound below 0 flags a negative-sentiment section",
+        "evidence": "data/evidence/atn_sentiment_summary.json"
+      },
+      {
+        "type": "duplicate_hotspot",
+        "label": "Highest duplicate rate: Unknown Publisher",
+        "value": 99.99,
+        "unit": "% duplicate rows",
+        "detail": "Duplicate flag rate by publication on full-corpus EDA",
+        "rule": "rate > 10% flags a duplicate hotspot for source-level review",
+        "evidence": "data/evidence/atn_patterns.json"
+      },
+      {
+        "type": "topic_dominance",
+        "label": "Largest NMF topic: Like / Just / New",
+        "value": 28.3,
+        "unit": "% of sampled articles",
+        "detail": "Balanced share would be 10.0%; 10 topics fitted",
+        "rule": "dominant share > 2x balanced share flags topic concentration",
+        "evidence": "data/evidence/atn_topics_summary.json"
+      },
+      {
+        "type": "corpus_scale",
+        "label": "Production-scale corpus reconciled in Spark",
+        "value": 2567468,
+        "unit": "kept rows (unified aggregates)",
+        "detail": "34 publishers, 1,287,442,707 words, 69,735 empty bodies",
+        "rule": "Aggregate reconciliation across ATN + baseline corpora",
+        "evidence": "data/evidence/atn_spark_aggregates.json"
+      }
+    ],
+    "raw_signals": {
+      "monthly_volume_spikes": [
+        {
+          "month": "2020-04",
+          "articles": 199,
+          "trailing_z": -7.088
+        },
+        {
+          "month": "2019-03",
+          "articles": 59582,
+          "trailing_z": 6.75
+        },
+        {
+          "month": "2016-10",
+          "articles": 53613,
+          "trailing_z": 6.321
+        },
+        {
+          "month": "2016-12",
+          "articles": 45468,
+          "trailing_z": -5.106
+        },
+        {
+          "month": "2017-12",
+          "articles": 44554,
+          "trailing_z": -4.803
+        },
+        {
+          "month": "2020-03",
+          "articles": 88548,
+          "trailing_z": 3.694
+        },
+        {
+          "month": "2018-12",
+          "articles": 34267,
+          "trailing_z": -3.057
+        },
+        {
+          "month": "2018-07",
+          "articles": 45749,
+          "trailing_z": -2.983
+        },
+        {
+          "month": "2017-03",
+          "articles": 59325,
+          "trailing_z": 2.928
+        },
+        {
+          "month": "2019-10",
+          "articles": 69974,
+          "trailing_z": 2.837
+        }
+      ],
+      "publication_concentration": {
+        "hhi": 0.13273,
+        "interpretation": "HHI near 1 means one publisher dominates; lower values mean a more distributed corpus.",
+        "top_publications": [
+          {
+            "publisher": "Reuters",
+            "articles": 840094,
+            "share_pct": 31.24
+          },
+          {
+            "publisher": "The New York Times",
+            "articles": 252259,
+            "share_pct": 9.38
+          },
+          {
+            "publisher": "CNBC",
+            "articles": 238096,
+            "share_pct": 8.85
+          },
+          {
+            "publisher": "The Hill",
+            "articles": 208411,
+            "share_pct": 7.75
+          },
+          {
+            "publisher": "People",
+            "articles": 136488,
+            "share_pct": 5.08
+          }
+        ]
+      },
+      "section_share_shifts": [
+        {
+          "section": "Unknown",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 32.52,
+          "last_share_pct": 40.96,
+          "delta_pp": 8.44
+        },
+        {
+          "section": "Other",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 27.96,
+          "last_share_pct": 20.74,
+          "delta_pp": -7.22
+        },
+        {
+          "section": "Health",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 1.81,
+          "last_share_pct": 8.71,
+          "delta_pp": 6.9
+        },
+        {
+          "section": "Entertainment",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 5.56,
+          "last_share_pct": 1.42,
+          "delta_pp": -4.14
+        },
+        {
+          "section": "World",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 4.36,
+          "last_share_pct": 6.78,
+          "delta_pp": 2.42
+        },
+        {
+          "section": "Business",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 16.12,
+          "last_share_pct": 13.88,
+          "delta_pp": -2.24
+        },
+        {
+          "section": "Lifestyle",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 1.98,
+          "last_share_pct": 0.27,
+          "delta_pp": -1.7
+        },
+        {
+          "section": "Sports",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 3.43,
+          "last_share_pct": 1.8,
+          "delta_pp": -1.63
+        },
+        {
+          "section": "Politics",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 2.92,
+          "last_share_pct": 2.37,
+          "delta_pp": -0.55
+        },
+        {
+          "section": "Technology",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 2.33,
+          "last_share_pct": 2.08,
+          "delta_pp": -0.25
+        },
+        {
+          "section": "Science",
+          "first_year": "2016",
+          "last_year": "2020",
+          "first_share_pct": 1.0,
+          "last_share_pct": 0.97,
+          "delta_pp": -0.03
+        }
+      ],
+      "sentiment_by_year": [
+        {
+          "year": "2016",
+          "mean_compound": 0.2642,
+          "positive_share_pct": 64.49,
+          "articles": 13775
+        },
+        {
+          "year": "2017",
+          "mean_compound": 0.2586,
+          "positive_share_pct": 64.33,
+          "articles": 13635
+        },
+        {
+          "year": "2018",
+          "mean_compound": 0.2147,
+          "positive_share_pct": 61.61,
+          "articles": 12171
+        },
+        {
+          "year": "2019",
+          "mean_compound": 0.1783,
+          "positive_share_pct": 59.69,
+          "articles": 11921
+        },
+        {
+          "year": "2020",
+          "mean_compound": 0.1087,
+          "positive_share_pct": 55.29,
+          "articles": 4370
+        }
+      ],
+      "duplicate_rate_by_publication": {
+        "Reuters": 11.46,
+        "Unknown Publisher": 99.99,
+        "Refinery 29": 9.19,
+        "The New York Times": 3.29,
+        "Washington Post": 14.69,
+        "CNBC": 1.23,
+        "Economist": 5.07,
+        "CNN": 0.25,
+        "Vox": 0.22,
+        "Politico": 0.21,
+        "Mashable": 0.1,
+        "Buzzfeed News": 0.26,
+        "Vice": 0.08,
+        "Axios": 0.12,
+        "The Hill": 0.03
+      },
+      "eda_counts": {
+        "rows_in": 2688878,
+        "rows_kept": 2550235,
+        "duplicate_rows": 138643,
+        "empty_article_rows": 105252,
+        "unknown_section_rows": 912273,
+        "below_min_words_rows": 106257
+      }
+    }
+  },
+  "storage_and_resource_evidence": {
+    "raw_bytes": 5297634585,
+    "interim_bytes": 181068670,
+    "processed_bytes": 164414200,
+    "analytical_bytes": 53686259,
+    "evidence_bytes": 127737,
+    "project_data_bytes": 5727342193,
+    "full_text_copies": 1,
+    "rows_in": 2688878,
+    "rows_kept": 2550235,
+    "duplicate_rows": 138643,
+    "duplicate_url_rows": 17,
+    "duplicate_title_content_rows": 138643,
+    "content_duplicate_rows": 223475,
+    "measured_at": "2026-12-15T14:06:17+00:00",
+    "wall_seconds": 570.35,
+    "rows_per_second": 4714.4,
+    "method": "One immutable raw Parquet lake (36 files, zstd) plus compact derived layers; article text is resolved on demand and capped only inside the analytical sample."
+  },
+  "analytics_framework": {
+    "descriptive": {
+      "question": "What happened?",
+      "items": [
+        {
+          "statement": "2,550,235 deduplicated articles resolve into 10 analytical-sample topics (sample n=55,872).",
+          "evidence": "topic_specificity[].articles + source.articles"
+        },
+        {
+          "statement": "The largest sampled topic is Like / Just / New at 28.30% of the sample; its dominant section is Entertainment.",
+          "evidence": "topic_specificity[0]"
+        },
+        {
+          "statement": "Overall VADER mean sentiment is +0.2215 (95% bootstrap CI +0.2152 to +0.2279).",
+          "evidence": "statistics.overall_sentiment"
+        },
+        {
+          "statement": "Storage design keeps one full-text copy: 5,727,342,193 data bytes total, of which raw is 5,297,634,585 bytes.",
+          "evidence": "storage_and_resource_evidence"
+        }
+      ]
+    },
+    "diagnostic": {
+      "question": "Why did it happen?",
+      "items": [
+        {
+          "statement": "Sentiment differs across topics: Kruskal-Wallis p=0.00e+00, epsilon-squared=0.1367.",
+          "evidence": "statistics.sentiment_kruskal"
+        },
+        {
+          "statement": "Publisher x topic association: Cramer's V=0.3017, p=0.00e+00.",
+          "evidence": "statistics.source_topic_association"
+        },
+        {
+          "statement": "The lowest-sentiment topic is Syria / Syrian / Forces (-0.4976); its 95% CI is -0.5207 to -0.4746.",
+          "evidence": "statistics.by_topic"
+        },
+        {
+          "statement": "The strongest monthly co-movement is Health / Coronavirus / Study vs Million / Brief / Coverage (r=+0.808).",
+          "evidence": "patterns.topic_correlations[0]"
+        },
+        {
+          "statement": "Duplicate flags were audited on all 2,688,878 raw rows; 138,643 rows were flagged and 2,550,235 kept.",
+          "evidence": "automated_pattern_discovery + storage_and_resource_evidence"
+        },
+        {
+          "statement": "Detected 2020-04 volume trough (-7.09 trailing z, ) under rule: |trailing z-score| >= 3 on full-corpus monthly volume.",
+          "evidence": "data/evidence/atn_patterns.json"
+        }
+      ]
+    },
+    "predictive": {
+      "question": "What is likely next?",
+      "items": [
+        {
+          "statement": "Fastest-rising sampled topic: Million / Brief / Coverage (+1366.42% recent vs baseline, z=+38.69).",
+          "evidence": "trending.rising[0]"
+        },
+        {
+          "statement": "Fastest-falling sampled topic: Like / Just / New (-31.71%, z=-2.61).",
+          "evidence": "trending.falling[-1]"
+        },
+        {
+          "statement": "Lowest-sentiment topic Syria / Syrian / Forces (-0.4976) is the first candidate for a human review queue.",
+          "evidence": "statistics.by_topic"
+        },
+        {
+          "statement": "If section trends persist, the first/last-year section shares shift most for 2016-10 volume spike.",
+          "evidence": "automated_pattern_discovery"
+        }
+      ]
+    },
+    "prescriptive": {
+      "question": "What should we do?",
+      "items": [
+        {
+          "statement": "Allocate 14.8 of 40 weekly analyst hours to Million / Brief / Coverage (baseline 2.4).",
+          "evidence": "resource_optimization.allocation[0]"
+        },
+        {
+          "statement": "Use the rising/falling list and detected shifts as monitoring triggers, not editorial or trading instructions, until validated on the live stream.",
+          "evidence": "trending.note"
+        },
+        {
+          "statement": "Preserve the one-text-lake design: recompute derived layers from raw Parquet and never duplicate full article bodies.",
+          "evidence": "storage_and_resource_evidence"
+        }
+      ]
+    }
+  },
+  "insights": [
+    {
+      "title": "Topic concentration",
+      "finding": "Like / Just / New carries 28.30% of the analytical sample.",
+      "evidence": "15,810 sampled articles; section purity 0.351; top terms like, just, new, time, people.",
+      "action": "Keep a baseline desk allocation, but protect weekly capacity for rising topics and review low-sentiment coverage below.",
+      "confidence": "high"
+    },
+    {
+      "title": "Sentiment outlier",
+      "finding": "Syria / Syrian / Forces has the lowest mean sentiment (-0.4976).",
+      "evidence": "95% CI -0.5207 to -0.4746 on 3,201 sampled articles.",
+      "action": "Route negative-sentiment coverage to a human reviewer before escalation.",
+      "confidence": "high"
+    },
+    {
+      "title": "Early-warning trend",
+      "finding": "Million / Brief / Coverage is the fastest-rising sampled topic (+1366.42% recent vs baseline).",
+      "evidence": "z=+38.69; window 2020-01 to 2020-03.",
+      "action": "Set a monthly review trigger and verify on the live RSS layer before acting.",
+      "confidence": "high"
+    },
+    {
+      "title": "Publisher mix",
+      "finding": "Reuters is the largest sampled publisher (38.46%); its top topic is Said / Reuters / United.",
+      "evidence": "Max lift 2.54 on Million / Brief / Coverage; publisher concentration and duplicate rates are in automated_pattern_discovery.",
+      "action": "Use source lift only as a routing prior; confirm with the association test and per-publisher duplicate audit before editorial claims.",
+      "confidence": "high"
+    },
+    {
+      "title": "Statistical association",
+      "finding": "Publisher and topic are associated (Cramer's V=0.3017).",
+      "evidence": "p=0.00e+00; topic sentiment Kruskal-Wallis p=0.00e+00.",
+      "action": "Treat section/topic differences as real editorial structure and monitor them per publisher rather than pooling all sources.",
+      "confidence": "high"
+    },
+    {
+      "title": "Capacity recommendation",
+      "finding": "Recommended weekly analyst allocation: 14.8 hours to Million / Brief / Coverage.",
+      "evidence": "Baseline 2.4 h; delta +12.4 h; capacity 40 h/week with 2.0-16.0 h bounds.",
+      "action": "Adopt the allocation as a starting heuristic and recompute after each corpus refresh or validated live-stream update.",
+      "confidence": "medium"
+    },
+    {
+      "title": "One-text-lake resource efficiency",
+      "finding": "The production corpus keeps 1 full-text copy; 5,727,342,193 data bytes are stored across raw, interim, processed, analytical and evidence layers.",
+      "evidence": "Raw 5,297,634,585 B; interim 181,068,670 B; processed 164,414,200 B; analytical 53,686,259 B; 138,643 duplicate flags removed.",
+      "action": "Keep article text in the raw Parquet layer and resolve it on demand; never materialize a second full-text copy in derived layers.",
+      "confidence": "high"
+    },
+    {
+      "title": "Detected volume anomaly",
+      "finding": "2020-04 volume trough",
+      "evidence": "value -7.09 trailing z-score; ; rule: |trailing z-score| >= 3 on full-corpus monthly volume.",
+      "action": "Inspect that month's publication/section mix and verify whether the anomaly is editorial or a collection artifact.",
+      "confidence": "high"
+    },
+    {
+      "title": "Detected volume anomaly",
+      "finding": "2019-03 volume spike",
+      "evidence": "value +6.75 trailing z-score; ; rule: |trailing z-score| >= 3 on full-corpus monthly volume.",
+      "action": "Inspect that month's publication/section mix and verify whether the anomaly is editorial or a collection artifact.",
+      "confidence": "high"
+    }
+  ],
+  "decision_triggers": [
+    {
+      "trigger": "Lowest-topic mean sentiment < -0.15",
+      "current": "-0.4976 (Syria / Syrian / Forces)",
+      "status": "amber",
+      "owner": "NLP lead / section editor",
+      "action": "Human-review queue for the lowest-sentiment topic."
+    },
+    {
+      "trigger": "Overall mean sentiment 95% CI crosses zero",
+      "current": "+0.2215 (+0.2152 to +0.2279)",
+      "status": "green",
+      "owner": "Analytics lead",
+      "action": "Treat corpus-wide sentiment as mixed; avoid aggregate trading rules."
+    },
+    {
+      "trigger": "Topic allocation below min or above max bounds",
+      "current": "14.8 h to Million / Brief / Coverage; bounds 2.0-16.0 h",
+      "status": "green",
+      "owner": "Editorial operations",
+      "action": "Re-balance weekly review capacity using resource_optimization."
+    }
+  ]
+}

@@ -228,6 +228,9 @@ def init_spark_session(app_name: str = "NewsArticleTopicExtraction") -> SparkSes
     """
     Initializes an enterprise-configured SparkSession with optimized memory parameters.
     """
+    from src.spark_env import configure_windows_hadoop
+
+    configure_windows_hadoop()
     print("[*] Initializing PySpark Session...")
     builder = (
         SparkSession.builder
@@ -665,6 +668,133 @@ def run_distributed_pipeline(
     spark.stop()
     return analytics_payload
 
+def run_integrated_corpus_aggregates(
+    integrated_dir: str = "data/processed/atn_corpus",
+    output_json: str = "data/evidence/atn_spark_aggregates.json",
+    other_sources_dir: str | None = "data/processed/integrated_corpus",
+) -> dict:
+    """Full-corpus PySpark aggregation over the lean five-layer Parquet store.
+
+    The All the News processed layer stores metadata and hashes only; article
+    text stays in the immutable raw layer.  This job reads every deduplicated
+    row (2.69M All the News + Reuters/live/synthetic) and produces source,
+    section, publisher and temporal aggregates without collecting text.
+    """
+    print(f"[*] Aggregating integrated corpus: {integrated_dir}")
+    # Make the bundled Windows winutils/Hadoop native libraries discoverable
+    # before the session starts; without this native file I/O fails on Windows.
+    if os.name == "nt":
+        hadoop_home = os.path.join(PROJECT_ROOT, "tools", "winutils", "hadoop-3.3.6")
+        if os.path.isdir(hadoop_home):
+            os.environ.setdefault("HADOOP_HOME", hadoop_home)
+            hadoop_bin = os.path.join(hadoop_home, "bin")
+            current_path = os.environ.get("PATH", "")
+            if hadoop_bin.lower() not in current_path.lower():
+                os.environ["PATH"] = hadoop_bin + os.pathsep + current_path
+    spark = (
+        SparkSession.builder.appName("IntegratedCorpusAggregates")
+        .master(os.environ.get("SPARK_MASTER", "local[2]"))
+        .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "3g"))
+        .config("spark.sql.shuffle.partitions", "32")
+        .config("spark.sql.adaptive.enabled", "true")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    spark.sparkContext.setLogLevel("WARN")
+    try:
+        frame = spark.read.parquet(integrated_dir)
+        if other_sources_dir and os.path.isdir(other_sources_dir):
+            other = spark.read.parquet(other_sources_dir)
+            common = [
+                "publisher", "section", "publication_date", "publication_year",
+                "word_count", "collection_source", "is_synthetic",
+            ]
+            frame = frame.select(*common).unionByName(
+                other.select(*common), allowMissingColumns=True
+            )
+        enriched = (
+            frame.withColumn(
+                "_year",
+                F.when(
+                    F.col("publication_year").isNotNull(),
+                    F.col("publication_year").cast("int"),
+                ).otherwise(F.year(F.to_date(F.col("publication_date")))),
+            )
+            .withColumn(
+                "_month",
+                F.substring(F.col("publication_date").cast("string"), 1, 7),
+            )
+            .withColumn(
+                "_word_bucket",
+                F.when(F.col("word_count") < 50, F.lit("0-49"))
+                .when(F.col("word_count") < 200, F.lit("50-199"))
+                .when(F.col("word_count") < 500, F.lit("200-499"))
+                .when(F.col("word_count") < 1000, F.lit("500-999"))
+                .otherwise(F.lit("1000+")),
+            )
+        )
+
+        def rows(query) -> list[dict]:
+            return [row.asDict() for row in query.collect()]
+
+        totals = enriched.agg(
+            F.count(F.lit(1)).alias("rows"),
+            F.countDistinct("publisher").alias("publishers"),
+            F.countDistinct("section").alias("sections"),
+            F.sum("word_count").alias("words"),
+            F.sum(F.when(F.coalesce(F.col("is_synthetic"), F.lit(False)), 1).otherwise(0)).alias("synthetic_rows"),
+            F.sum(F.when(~F.coalesce(F.col("is_synthetic"), F.lit(False)), 1).otherwise(0)).alias("genuine_rows"),
+            F.sum(F.when(F.coalesce(F.col("word_count"), F.lit(0)) <= 0, 1).otherwise(0)).alias("empty_bodies"),
+        ).collect()[0].asDict()
+        totals = {key: int(value or 0) for key, value in totals.items()}
+
+        payload = {
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "engine": "PySpark",
+            "spark_version": spark.version,
+            "input": integrated_dir,
+            "totals": totals,
+            "by_source": rows(
+                enriched.groupBy("collection_source", "is_synthetic")
+                .count()
+                .orderBy(F.desc("count"))
+            ),
+            "by_section": rows(
+                enriched.groupBy("section").count().orderBy(F.desc("count")).limit(50)
+            ),
+            "by_year": rows(
+                enriched.filter(F.col("_year").isNotNull())
+                .groupBy("_year").count().orderBy("_year")
+            ),
+            "top_publishers": rows(
+                enriched.groupBy("publisher").count().orderBy(F.desc("count")).limit(30)
+            ),
+            "monthly_volume": rows(
+                enriched.filter(F.length(F.col("_month")) == 7)
+                .groupBy("_month").count().orderBy("_month")
+            ),
+            "word_count_buckets": rows(
+                enriched.groupBy("_word_bucket").count().orderBy("_word_bucket")
+            ),
+            "quality": {
+                "empty_bodies": totals.get("empty_bodies", 0),
+                "rows_with_unknown_section": int(
+                    enriched.filter(F.col("section") == "Unknown").count()
+                ),
+                "rows_with_unknown_publisher": int(
+                    enriched.filter(F.col("publisher") == "Unknown Publisher").count()
+                ),
+            },
+        }
+        os.makedirs(os.path.dirname(output_json) or ".", exist_ok=True)
+        with open(output_json, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+        print(f"[+] Integrated aggregates -> {output_json}")
+        return payload
+    finally:
+        spark.stop()
+
+
 if __name__ == "__main__":
     # Command-line interface lets the SAME pipeline process either the canonical
     # synthetic demo corpus (defaults) or a real full-text corpus, e.g.:
@@ -693,7 +823,21 @@ if __name__ == "__main__":
     parser.add_argument("--cv-folds", type=int, default=3,
                         help="Unsupervised LDA cross-validation folds "
                              "(default: 3; use 0/1 to disable for smoke tests).")
+    parser.add_argument("--integrated-corpus", action="store_true",
+                        help="Aggregate the five-layer integrated Parquet corpus with "
+                             "PySpark instead of running the CSV/LDA pipeline.")
+    parser.add_argument("--integrated-dir", default="data/processed/atn_corpus",
+                        help="Path to the lean All the News processed index.")
+    parser.add_argument("--integrated-json", default="data/evidence/atn_spark_aggregates.json",
+                        help="Destination for integrated-corpus aggregates.")
     args = parser.parse_args()
+
+    if args.integrated_corpus:
+        run_integrated_corpus_aggregates(
+            integrated_dir=args.integrated_dir,
+            output_json=args.integrated_json,
+        )
+        raise SystemExit(0)
 
     run_distributed_pipeline(
         input_csv_path=args.input_csv,

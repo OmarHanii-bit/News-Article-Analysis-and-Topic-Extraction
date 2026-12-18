@@ -1,0 +1,1225 @@
+{
+  "generated_at": "2026-12-10T16:50:07+00:00",
+  "method": "TF-IDF (unigrams, sublinear tf) + MiniBatchNMF",
+  "n_topics": 10,
+  "sample_rows": 55872,
+  "corpus_rows_eda": 2550235,
+  "sample_rule": "Deterministic stratified analytical sample drawn from the complete processed corpus; the full corpus is used for EDA and aggregation.",
+  "vocabulary_size": 30000,
+  "runtime_seconds": 29.17,
+  "topics": [
+    {
+      "topic_id": 0,
+      "top_terms": [
+        "said",
+        "reuters",
+        "united",
+        "china",
+        "states",
+        "new",
+        "government",
+        "country",
+        "north",
+        "told",
+        "world",
+        "south",
+        "state",
+        "week",
+        "president"
+      ],
+      "weights": [
+        1.55846,
+        0.82147,
+        0.8195,
+        0.81369,
+        0.80345,
+        0.69162,
+        0.63112,
+        0.62135,
+        0.51895,
+        0.5185,
+        0.51768,
+        0.48718,
+        0.48616,
+        0.48615,
+        0.48208
+      ],
+      "label": "Said / Reuters / United"
+    },
+    {
+      "topic_id": 1,
+      "top_terms": [
+        "million",
+        "brief",
+        "coverage",
+        "text",
+        "source",
+        "company",
+        "eikon",
+        "share",
+        "reuters",
+        "earnings",
+        "revenue",
+        "net",
+        "versus",
+        "quarter",
+        "fy"
+      ],
+      "weights": [
+        1.41716,
+        1.20646,
+        1.18529,
+        1.17826,
+        1.13282,
+        1.1018,
+        1.03906,
+        1.03889,
+        0.84123,
+        0.78779,
+        0.77213,
+        0.67214,
+        0.5964,
+        0.58039,
+        0.57138
+      ],
+      "label": "Million / Brief / Coverage"
+    },
+    {
+      "topic_id": 2,
+      "top_terms": [
+        "like",
+        "just",
+        "new",
+        "time",
+        "people",
+        "life",
+        "ve",
+        "way",
+        "know",
+        "music",
+        "don",
+        "make",
+        "really",
+        "video",
+        "years"
+      ],
+      "weights": [
+        0.85679,
+        0.65095,
+        0.54838,
+        0.52966,
+        0.52041,
+        0.44429,
+        0.43149,
+        0.40368,
+        0.39691,
+        0.39646,
+        0.39237,
+        0.38875,
+        0.38857,
+        0.37456,
+        0.35701
+      ],
+      "label": "Like / Just / New"
+    },
+    {
+      "topic_id": 3,
+      "top_terms": [
+        "trump",
+        "president",
+        "donald",
+        "house",
+        "cnn",
+        "republican",
+        "white",
+        "campaign",
+        "washington",
+        "senate",
+        "election",
+        "democratic",
+        "democrats",
+        "clinton",
+        "presidential"
+      ],
+      "weights": [
+        2.13962,
+        1.18146,
+        1.01472,
+        1.01163,
+        0.73902,
+        0.72629,
+        0.69417,
+        0.62531,
+        0.57482,
+        0.55992,
+        0.54954,
+        0.54565,
+        0.51057,
+        0.49456,
+        0.49326
+      ],
+      "label": "Trump / President / Donald"
+    },
+    {
+      "topic_id": 4,
+      "top_terms": [
+        "percent",
+        "stocks",
+        "market",
+        "bank",
+        "index",
+        "prices",
+        "growth",
+        "markets",
+        "rate",
+        "investors",
+        "rates",
+        "rose",
+        "trade",
+        "economy",
+        "stock"
+      ],
+      "weights": [
+        1.1917,
+        0.66597,
+        0.66043,
+        0.62111,
+        0.57294,
+        0.56486,
+        0.55759,
+        0.52545,
+        0.52043,
+        0.49634,
+        0.48764,
+        0.48094,
+        0.44605,
+        0.43999,
+        0.43427
+      ],
+      "label": "Percent / Stocks / Market"
+    },
+    {
+      "topic_id": 5,
+      "top_terms": [
+        "game",
+        "season",
+        "team",
+        "win",
+        "games",
+        "league",
+        "second",
+        "final",
+        "won",
+        "players",
+        "victory",
+        "round",
+        "play",
+        "points",
+        "cup"
+      ],
+      "weights": [
+        0.85162,
+        0.7185,
+        0.68347,
+        0.62086,
+        0.59865,
+        0.47498,
+        0.46331,
+        0.43898,
+        0.43242,
+        0.41411,
+        0.39206,
+        0.38403,
+        0.37265,
+        0.36679,
+        0.34971
+      ],
+      "label": "Game / Season / Team"
+    },
+    {
+      "topic_id": 6,
+      "top_terms": [
+        "brexit",
+        "eu",
+        "european",
+        "britain",
+        "minister",
+        "union",
+        "prime",
+        "deal",
+        "british",
+        "parliament",
+        "london",
+        "uk",
+        "johnson",
+        "theresa",
+        "vote"
+      ],
+      "weights": [
+        1.37464,
+        1.22,
+        1.07141,
+        1.05799,
+        0.93861,
+        0.8675,
+        0.79671,
+        0.79247,
+        0.6706,
+        0.66325,
+        0.65079,
+        0.61385,
+        0.48534,
+        0.45789,
+        0.45587
+      ],
+      "label": "Brexit / Eu / European"
+    },
+    {
+      "topic_id": 7,
+      "top_terms": [
+        "health",
+        "coronavirus",
+        "study",
+        "cases",
+        "disease",
+        "virus",
+        "patients",
+        "outbreak",
+        "people",
+        "medical",
+        "drug",
+        "researchers",
+        "dr",
+        "care",
+        "risk"
+      ],
+      "weights": [
+        1.22255,
+        0.81858,
+        0.67622,
+        0.62703,
+        0.623,
+        0.59281,
+        0.55055,
+        0.48236,
+        0.44098,
+        0.43956,
+        0.42857,
+        0.40253,
+        0.34918,
+        0.34582,
+        0.33162
+      ],
+      "label": "Health / Coronavirus / Study"
+    },
+    {
+      "topic_id": 8,
+      "top_terms": [
+        "company",
+        "companies",
+        "facebook",
+        "court",
+        "billion",
+        "said",
+        "apple",
+        "google",
+        "amazon",
+        "business",
+        "users",
+        "ceo",
+        "tech",
+        "technology",
+        "firm"
+      ],
+      "weights": [
+        0.93806,
+        0.56608,
+        0.54082,
+        0.49797,
+        0.44573,
+        0.44223,
+        0.43718,
+        0.43406,
+        0.41884,
+        0.41497,
+        0.38255,
+        0.38203,
+        0.36837,
+        0.3647,
+        0.34246
+      ],
+      "label": "Company / Companies / Facebook"
+    },
+    {
+      "topic_id": 9,
+      "top_terms": [
+        "syria",
+        "syrian",
+        "forces",
+        "russia",
+        "military",
+        "russian",
+        "islamic",
+        "turkey",
+        "killed",
+        "al",
+        "attack",
+        "state",
+        "police",
+        "iran",
+        "turkish"
+      ],
+      "weights": [
+        0.86863,
+        0.66608,
+        0.6173,
+        0.59917,
+        0.57615,
+        0.56265,
+        0.55126,
+        0.54626,
+        0.51692,
+        0.4847,
+        0.45454,
+        0.44835,
+        0.43382,
+        0.42446,
+        0.41816
+      ],
+      "label": "Syria / Syrian / Forces"
+    }
+  ],
+  "topic_distribution": [
+    {
+      "topic_id": 2,
+      "topic_label": "Like / Just / New",
+      "articles": 15810,
+      "share_pct": 28.3
+    },
+    {
+      "topic_id": 8,
+      "topic_label": "Company / Companies / Facebook",
+      "articles": 6639,
+      "share_pct": 11.88
+    },
+    {
+      "topic_id": 0,
+      "topic_label": "Said / Reuters / United",
+      "articles": 6338,
+      "share_pct": 11.34
+    },
+    {
+      "topic_id": 3,
+      "topic_label": "Trump / President / Donald",
+      "articles": 5730,
+      "share_pct": 10.26
+    },
+    {
+      "topic_id": 5,
+      "topic_label": "Game / Season / Team",
+      "articles": 4836,
+      "share_pct": 8.66
+    },
+    {
+      "topic_id": 7,
+      "topic_label": "Health / Coronavirus / Study",
+      "articles": 4166,
+      "share_pct": 7.46
+    },
+    {
+      "topic_id": 4,
+      "topic_label": "Percent / Stocks / Market",
+      "articles": 3713,
+      "share_pct": 6.65
+    },
+    {
+      "topic_id": 1,
+      "topic_label": "Million / Brief / Coverage",
+      "articles": 3332,
+      "share_pct": 5.96
+    },
+    {
+      "topic_id": 9,
+      "topic_label": "Syria / Syrian / Forces",
+      "articles": 3201,
+      "share_pct": 5.73
+    },
+    {
+      "topic_id": 6,
+      "topic_label": "Brexit / Eu / European",
+      "articles": 2107,
+      "share_pct": 3.77
+    }
+  ],
+  "by_year": [
+    {
+      "publication_year": "2016",
+      "articles": 13775,
+      "share_pct": 24.65
+    },
+    {
+      "publication_year": "2017",
+      "articles": 13635,
+      "share_pct": 24.4
+    },
+    {
+      "publication_year": "2018",
+      "articles": 12171,
+      "share_pct": 21.78
+    },
+    {
+      "publication_year": "2019",
+      "articles": 11921,
+      "share_pct": 21.34
+    },
+    {
+      "publication_year": "2020",
+      "articles": 4370,
+      "share_pct": 7.82
+    }
+  ],
+  "by_publication": [
+    {
+      "publisher": "Reuters",
+      "articles": 21490,
+      "share_pct": 38.46
+    },
+    {
+      "publisher": "Vice",
+      "articles": 9277,
+      "share_pct": 16.6
+    },
+    {
+      "publisher": "The New York Times",
+      "articles": 7064,
+      "share_pct": 12.64
+    },
+    {
+      "publisher": "CNN",
+      "articles": 5436,
+      "share_pct": 9.73
+    },
+    {
+      "publisher": "CNBC",
+      "articles": 4942,
+      "share_pct": 8.85
+    },
+    {
+      "publisher": "People",
+      "articles": 3303,
+      "share_pct": 5.91
+    },
+    {
+      "publisher": "The Verge",
+      "articles": 1904,
+      "share_pct": 3.41
+    },
+    {
+      "publisher": "Wired",
+      "articles": 1032,
+      "share_pct": 1.85
+    },
+    {
+      "publisher": "Gizmodo",
+      "articles": 624,
+      "share_pct": 1.12
+    },
+    {
+      "publisher": "Fox News",
+      "articles": 468,
+      "share_pct": 0.84
+    },
+    {
+      "publisher": "Economist",
+      "articles": 332,
+      "share_pct": 0.59
+    }
+  ],
+  "by_section": [
+    {
+      "section": "Business",
+      "topic_id": 4,
+      "articles": 3102,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 5.55
+    },
+    {
+      "section": "Business",
+      "topic_id": 1,
+      "articles": 2012,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 3.6
+    },
+    {
+      "section": "Business",
+      "topic_id": 8,
+      "articles": 1638,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 2.93
+    },
+    {
+      "section": "Business",
+      "topic_id": 0,
+      "articles": 1286,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 2.3
+    },
+    {
+      "section": "Business",
+      "topic_id": 6,
+      "articles": 522,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.93
+    },
+    {
+      "section": "Business",
+      "topic_id": 9,
+      "articles": 239,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.43
+    },
+    {
+      "section": "Business",
+      "topic_id": 2,
+      "articles": 175,
+      "topic_label": "Like / Just / New",
+      "share_pct": 0.31
+    },
+    {
+      "section": "Business",
+      "topic_id": 7,
+      "articles": 159,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.28
+    },
+    {
+      "section": "Business",
+      "topic_id": 3,
+      "articles": 153,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.27
+    },
+    {
+      "section": "Business",
+      "topic_id": 5,
+      "articles": 20,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.04
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 2,
+      "articles": 5557,
+      "topic_label": "Like / Just / New",
+      "share_pct": 9.95
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 8,
+      "articles": 281,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.5
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 3,
+      "articles": 151,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.27
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 5,
+      "articles": 119,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.21
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 0,
+      "articles": 95,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 0.17
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 1,
+      "articles": 81,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 7,
+      "articles": 66,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.12
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 9,
+      "articles": 54,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.1
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 6,
+      "articles": 26,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.05
+    },
+    {
+      "section": "Entertainment",
+      "topic_id": 4,
+      "articles": 15,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.03
+    },
+    {
+      "section": "Health",
+      "topic_id": 7,
+      "articles": 2236,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 4.0
+    },
+    {
+      "section": "Health",
+      "topic_id": 1,
+      "articles": 1056,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 1.89
+    },
+    {
+      "section": "Health",
+      "topic_id": 2,
+      "articles": 749,
+      "topic_label": "Like / Just / New",
+      "share_pct": 1.34
+    },
+    {
+      "section": "Health",
+      "topic_id": 8,
+      "articles": 153,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.27
+    },
+    {
+      "section": "Health",
+      "topic_id": 0,
+      "articles": 126,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 0.23
+    },
+    {
+      "section": "Health",
+      "topic_id": 3,
+      "articles": 107,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.19
+    },
+    {
+      "section": "Health",
+      "topic_id": 4,
+      "articles": 71,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.13
+    },
+    {
+      "section": "Health",
+      "topic_id": 6,
+      "articles": 47,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.08
+    },
+    {
+      "section": "Health",
+      "topic_id": 5,
+      "articles": 45,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.08
+    },
+    {
+      "section": "Health",
+      "topic_id": 9,
+      "articles": 27,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.05
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 2,
+      "articles": 4587,
+      "topic_label": "Like / Just / New",
+      "share_pct": 8.21
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 7,
+      "articles": 308,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.55
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 8,
+      "articles": 248,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.44
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 0,
+      "articles": 226,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 0.4
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 3,
+      "articles": 226,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.4
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 5,
+      "articles": 109,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.2
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 9,
+      "articles": 80,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 4,
+      "articles": 64,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.11
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 6,
+      "articles": 26,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.05
+    },
+    {
+      "section": "Lifestyle",
+      "topic_id": 1,
+      "articles": 10,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.02
+    },
+    {
+      "section": "Politics",
+      "topic_id": 3,
+      "articles": 4578,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 8.19
+    },
+    {
+      "section": "Politics",
+      "topic_id": 0,
+      "articles": 579,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 1.04
+    },
+    {
+      "section": "Politics",
+      "topic_id": 8,
+      "articles": 348,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.62
+    },
+    {
+      "section": "Politics",
+      "topic_id": 9,
+      "articles": 299,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.54
+    },
+    {
+      "section": "Politics",
+      "topic_id": 2,
+      "articles": 268,
+      "topic_label": "Like / Just / New",
+      "share_pct": 0.48
+    },
+    {
+      "section": "Politics",
+      "topic_id": 7,
+      "articles": 156,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.28
+    },
+    {
+      "section": "Politics",
+      "topic_id": 6,
+      "articles": 112,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.2
+    },
+    {
+      "section": "Politics",
+      "topic_id": 4,
+      "articles": 88,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.16
+    },
+    {
+      "section": "Politics",
+      "topic_id": 5,
+      "articles": 29,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.05
+    },
+    {
+      "section": "Science",
+      "topic_id": 2,
+      "articles": 1872,
+      "topic_label": "Like / Just / New",
+      "share_pct": 3.35
+    },
+    {
+      "section": "Science",
+      "topic_id": 0,
+      "articles": 1851,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 3.31
+    },
+    {
+      "section": "Science",
+      "topic_id": 7,
+      "articles": 585,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 1.05
+    },
+    {
+      "section": "Science",
+      "topic_id": 8,
+      "articles": 332,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.59
+    },
+    {
+      "section": "Science",
+      "topic_id": 3,
+      "articles": 118,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.21
+    },
+    {
+      "section": "Science",
+      "topic_id": 6,
+      "articles": 86,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.15
+    },
+    {
+      "section": "Science",
+      "topic_id": 9,
+      "articles": 81,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Science",
+      "topic_id": 4,
+      "articles": 80,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Science",
+      "topic_id": 5,
+      "articles": 43,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.08
+    },
+    {
+      "section": "Science",
+      "topic_id": 1,
+      "articles": 6,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.01
+    },
+    {
+      "section": "Sports",
+      "topic_id": 5,
+      "articles": 4368,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 7.82
+    },
+    {
+      "section": "Sports",
+      "topic_id": 2,
+      "articles": 805,
+      "topic_label": "Like / Just / New",
+      "share_pct": 1.44
+    },
+    {
+      "section": "Sports",
+      "topic_id": 8,
+      "articles": 327,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.59
+    },
+    {
+      "section": "Sports",
+      "topic_id": 0,
+      "articles": 186,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 0.33
+    },
+    {
+      "section": "Sports",
+      "topic_id": 9,
+      "articles": 79,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Sports",
+      "topic_id": 7,
+      "articles": 77,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.14
+    },
+    {
+      "section": "Sports",
+      "topic_id": 3,
+      "articles": 33,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.06
+    },
+    {
+      "section": "Sports",
+      "topic_id": 4,
+      "articles": 10,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.02
+    },
+    {
+      "section": "Sports",
+      "topic_id": 6,
+      "articles": 7,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.01
+    },
+    {
+      "section": "Sports",
+      "topic_id": 1,
+      "articles": 2,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.0
+    },
+    {
+      "section": "Technology",
+      "topic_id": 8,
+      "articles": 3028,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 5.42
+    },
+    {
+      "section": "Technology",
+      "topic_id": 2,
+      "articles": 1538,
+      "topic_label": "Like / Just / New",
+      "share_pct": 2.75
+    },
+    {
+      "section": "Technology",
+      "topic_id": 0,
+      "articles": 272,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 0.49
+    },
+    {
+      "section": "Technology",
+      "topic_id": 7,
+      "articles": 257,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.46
+    },
+    {
+      "section": "Technology",
+      "topic_id": 4,
+      "articles": 217,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.39
+    },
+    {
+      "section": "Technology",
+      "topic_id": 1,
+      "articles": 163,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.29
+    },
+    {
+      "section": "Technology",
+      "topic_id": 3,
+      "articles": 95,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.17
+    },
+    {
+      "section": "Technology",
+      "topic_id": 6,
+      "articles": 62,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 0.11
+    },
+    {
+      "section": "Technology",
+      "topic_id": 5,
+      "articles": 56,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.1
+    },
+    {
+      "section": "Technology",
+      "topic_id": 9,
+      "articles": 49,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 0.09
+    },
+    {
+      "section": "World",
+      "topic_id": 9,
+      "articles": 2293,
+      "topic_label": "Syria / Syrian / Forces",
+      "share_pct": 4.1
+    },
+    {
+      "section": "World",
+      "topic_id": 0,
+      "articles": 1717,
+      "topic_label": "Said / Reuters / United",
+      "share_pct": 3.07
+    },
+    {
+      "section": "World",
+      "topic_id": 6,
+      "articles": 1219,
+      "topic_label": "Brexit / Eu / European",
+      "share_pct": 2.18
+    },
+    {
+      "section": "World",
+      "topic_id": 7,
+      "articles": 322,
+      "topic_label": "Health / Coronavirus / Study",
+      "share_pct": 0.58
+    },
+    {
+      "section": "World",
+      "topic_id": 8,
+      "articles": 284,
+      "topic_label": "Company / Companies / Facebook",
+      "share_pct": 0.51
+    },
+    {
+      "section": "World",
+      "topic_id": 3,
+      "articles": 269,
+      "topic_label": "Trump / President / Donald",
+      "share_pct": 0.48
+    },
+    {
+      "section": "World",
+      "topic_id": 2,
+      "articles": 259,
+      "topic_label": "Like / Just / New",
+      "share_pct": 0.46
+    },
+    {
+      "section": "World",
+      "topic_id": 4,
+      "articles": 66,
+      "topic_label": "Percent / Stocks / Market",
+      "share_pct": 0.12
+    },
+    {
+      "section": "World",
+      "topic_id": 5,
+      "articles": 47,
+      "topic_label": "Game / Season / Team",
+      "share_pct": 0.08
+    },
+    {
+      "section": "World",
+      "topic_id": 1,
+      "articles": 2,
+      "topic_label": "Million / Brief / Coverage",
+      "share_pct": 0.0
+    }
+  ],
+  "dominant_topic_share": [
+    {
+      "topic_id": 0,
+      "topic_label": "Said / Reuters / United",
+      "articles": 6338,
+      "share_pct": 11.34
+    },
+    {
+      "topic_id": 1,
+      "topic_label": "Million / Brief / Coverage",
+      "articles": 3332,
+      "share_pct": 5.96
+    },
+    {
+      "topic_id": 2,
+      "topic_label": "Like / Just / New",
+      "articles": 15810,
+      "share_pct": 28.3
+    },
+    {
+      "topic_id": 3,
+      "topic_label": "Trump / President / Donald",
+      "articles": 5730,
+      "share_pct": 10.26
+    },
+    {
+      "topic_id": 4,
+      "topic_label": "Percent / Stocks / Market",
+      "articles": 3713,
+      "share_pct": 6.65
+    },
+    {
+      "topic_id": 5,
+      "topic_label": "Game / Season / Team",
+      "articles": 4836,
+      "share_pct": 8.66
+    },
+    {
+      "topic_id": 6,
+      "topic_label": "Brexit / Eu / European",
+      "articles": 2107,
+      "share_pct": 3.77
+    },
+    {
+      "topic_id": 7,
+      "topic_label": "Health / Coronavirus / Study",
+      "articles": 4166,
+      "share_pct": 7.46
+    },
+    {
+      "topic_id": 8,
+      "topic_label": "Company / Companies / Facebook",
+      "articles": 6639,
+      "share_pct": 11.88
+    },
+    {
+      "topic_id": 9,
+      "topic_label": "Syria / Syrian / Forces",
+      "articles": 3201,
+      "share_pct": 5.73
+    }
+  ]
+}

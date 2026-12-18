@@ -1,6 +1,6 @@
 # Dataset Audit & Data Quality Report
 
-Generated: 2026-12-09T15:26:01+00:00
+Generated: 2026-12-10T16:44:44+00:00
 
 This report is produced by `src/build_unified_corpus.py`. It describes only the datasets actually present in the repository. Kaggle All the News 1.0/2.0 were **not** found locally, and no external corpus was downloaded for this phase.
 
@@ -64,18 +64,20 @@ The 500,000 limit is a strict ceiling, not a target. No records were added to ap
 
 ## Performance
 
-- Wall time: **12.458 s**
-- Throughput: **1,369.2 rows/s**
+- Wall time: **8.938 s**
+- Throughput: **1,908.5 rows/s**
 - Measurement note: Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1.
 
 ## All the News discovery
 
-- Available locally: **False**
+- Kaggle All the News available locally: **False**
 - Note: No Kaggle All the News 1.0/2.0 file was found in the repository. Published reference volumes are not local record counts.
+- Complete All the News 2.1 integration available: **True**
+- Integration note: This is a separate, optional production-scale corpus. It is not part of the 500,000-record Layer A/B/C baseline and is excluded from Git because the raw mirror is 5.30 GB.
 
 ## Limitations
 
-- Kaggle All the News 1.0/2.0 are not present in the repository; the published ~204k/~2.69M volumes are reference figures, not local counts.
+- Kaggle All the News 1.0/2.0 are not present in the repository; the published ~204k/~2.69M volumes are reference figures, not local counts. The separate complete All the News 2.1 Hugging Face mirror is optional, excluded from the Layer A/B/C cap, and tracked in its own manifest.
 - Reuters-21578 has no timestamps; its dates are deterministically derived and must be excluded from genuine temporal-trend claims.
 - The synthetic 6,000-row benchmark is template-generated and is not evidence of real dataset growth; it is labelled is_synthetic=true.
 - Live RSS has no ground truth; live labels are descriptive, not accuracy claims. Publication time and ingestion time are kept separate.

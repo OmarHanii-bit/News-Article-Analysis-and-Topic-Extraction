@@ -12,6 +12,8 @@ Purpose: Orchestrates the entire end-to-end Big Data pipeline from a single entr
 import os
 import sys
 import csv
+import glob
+import json
 import time
 import subprocess
 import shutil
@@ -295,6 +297,47 @@ def main():
         "Unified Corpus Audit")
     if not success: return
 
+    # Step 7c: Optional complete All the News 2.1 integration. The 5.30 GB raw
+    # mirror is not committed, so this is opt-in; the default run stays compact.
+    print_step("7c", "Optional All the News 2.1 Full-Corpus Integration & Evidence")
+    if "--with-all-the-news" in sys.argv:
+        raw_files = glob.glob("data/raw/all_the_news_hf/data/*.parquet")
+        manifest_path = "data/evidence/atn_integration_manifest.json"
+        manifest_complete = False
+        if os.path.exists(manifest_path):
+            try:
+                with open(manifest_path, "r", encoding="utf-8") as handle:
+                    manifest_complete = bool(json.load(handle).get("complete_corpus"))
+            except (OSError, ValueError):
+                manifest_complete = False
+        if not raw_files:
+            print("[!] No All the News raw Parquet files found. Run "
+                  "`python src/profile_all_the_news_hf.py --download` first; "
+                  "skipping the optional full-corpus layer.")
+        else:
+            if force or not manifest_complete:
+                success = run_command([sys.executable, "src/atn_integration.py"],
+                                      "All the News Spark Integration")
+                if not success: return
+            else:
+                print("[+] Complete All the News manifest found; reusing compact layers.")
+            success = run_command([sys.executable, "src/profile_all_the_news_hf.py",
+                                   "--from-parquet"],
+                                  "All the News Aggregate Profile")
+            if not success: print("[!] Aggregate profile failed; continuing with the manifest.")
+            success = run_command([sys.executable, "src/spark_pipeline.py",
+                                   "--integrated-corpus"],
+                                  "All the News Spark Aggregates")
+            if not success: print("[!] Spark aggregates failed; continuing with existing evidence.")
+            success = run_command([sys.executable, "src/atn_analytics.py", "--rebuild-sample"],
+                                  "All the News Analytics & Model Evidence")
+            if not success: return
+    else:
+        print("[*] Optional layer skipped. The committed baseline is fully reproduced "
+              "without the 5.30 GB download. To include the complete All the News 2.1 "
+              "corpus, run `python run_all.py --with-all-the-news` (after "
+              "`python src/profile_all_the_news_hf.py --download`).")
+
     # Step 8: Supervised benchmarks (Reuters scikit-learn + Spark MLlib Pipeline)
     print_step(8, "Supervised Benchmarks (Reuters-21578 | Spark MLlib Pipeline)")
     success = run_command(
@@ -331,7 +374,7 @@ def main():
     if not success: return
 
     # Step 13: PowerPoint Presentation
-    print_step(13, "PowerPoint Slide Deck Generation (17 Slides .pptx)")
+    print_step(13, "PowerPoint Slide Deck Generation (18 Slides .pptx)")
     success = run_command([sys.executable, "src/generate_presentation_pptx.py"], "Slide Deck Generation")
     if not success: return
 
@@ -344,7 +387,7 @@ def main():
     if not success: return
 
     # Step 15: Automated Tests (Final verification gate after all artifacts exist)
-    print_step(15, "Automated Test Suite Verification (228 Tests Across 22 Modules)")
+    print_step(15, "Automated Test Suite Verification (250 Tests Across 24 Modules)")
     if os.path.exists("tests/run_tests.py"):
         success = run_command([sys.executable, "tests/run_tests.py"], "Test Suite")
         if not success: return

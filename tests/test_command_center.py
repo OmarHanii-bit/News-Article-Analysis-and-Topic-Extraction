@@ -46,11 +46,12 @@ class TestCommandCenterPayload(unittest.TestCase):
         else:
             cls.payload = build_payload()
 
-    def test_topics_cover_both_corpora_and_sum_to_total(self):
+    def test_topics_cover_every_corpus_and_sum_to_total(self):
         """Every topic belongs to a corpus and volumes reconcile to the KPI."""
         topics = self.payload["topics"]
-        self.assertGreaterEqual(len(topics), 8)
-        self.assertEqual({t["corpus"] for t in topics}, {"synthetic", "reuters"})
+        self.assertGreaterEqual(len(topics), 18)
+        self.assertEqual({t["corpus"] for t in topics},
+                         {"synthetic", "reuters", "atn"})
         self.assertEqual(sum(t["volume"] for t in topics),
                          self.payload["kpis"]["total_articles"])
         ids = [t["id"] for t in topics]
@@ -62,25 +63,33 @@ class TestCommandCenterPayload(unittest.TestCase):
         self.assertGreaterEqual(len(articles), 12)
         self.assertGreaterEqual(len({a["topic"] for a in articles}), 8)
         self.assertGreaterEqual(len({a["source"] for a in articles}), 2)
-        self.assertEqual({a["corpus"] for a in articles}, {"synthetic", "reuters"})
+        self.assertEqual({a["corpus"] for a in articles},
+                         {"synthetic", "reuters", "atn"})
         corpus_counts = {
             corpus: sum(1 for a in articles if a["corpus"] == corpus)
-            for corpus in ("synthetic", "reuters")
+            for corpus in ("synthetic", "reuters", "atn")
         }
         self.assertEqual(sum(corpus_counts.values()), len(articles))
-        self.assertGreater(corpus_counts["synthetic"], corpus_counts["reuters"])
+        self.assertEqual(corpus_counts["synthetic"], 2750)
+        self.assertEqual(corpus_counts["reuters"], 360)
+        self.assertEqual(corpus_counts["atn"], 400)
         topic_ids = {t["id"] for t in self.payload["topics"]}
         self.assertTrue({a["topic"] for a in articles} <= topic_ids)
         self.assertTrue(all(a["date"] for a in articles))
         self.assertLessEqual(max(a["date"] for a in articles),
                              self.payload["kpis"]["date_max"])
 
-        # The feed must carry the stored LDA posterior, not a display-only
-        # keyword label. A small fallback allowance keeps the contract robust
-        # for a checkout without the (git-ignored) Parquet lakehouse.
+        # The feed must carry a stored model weight (LDA posterior for the
+        # synthetic/Reuters lakehouses, NMF dominant weight for ATN), not a
+        # display-only keyword label. A small fallback allowance keeps the
+        # contract robust for a checkout without the Parquet layers.
         posterior = [a for a in articles
-                     if a.get("label_method") == "lda" and a.get("confidence") is not None]
+                     if a.get("label_method") in {"lda", "nmf-dominant"}
+                     and a.get("confidence") is not None]
         self.assertGreaterEqual(len(posterior) / len(articles), 0.95)
+        atn = [a for a in articles if a["corpus"] == "atn"]
+        self.assertTrue(all(a.get("label_method") == "nmf-dominant" for a in atn))
+        self.assertLessEqual(min(a["date"] for a in atn), "2020-03-31")
         coverage = self.payload["provenance"]["article_posteriors"]
         self.assertEqual(coverage["embedded_articles"], len(articles))
         self.assertGreaterEqual(coverage["coverage_pct"], 95.0)
@@ -107,10 +116,12 @@ class TestCommandCenterPayload(unittest.TestCase):
             self.assertGreater(entity["count"], 0)
 
     def test_monthly_timeline_is_complete(self):
-        """The 24-month timeline must carry every topic's monthly series."""
+        """The union timeline must carry every topic's monthly series."""
         months = self.payload["months"]
-        self.assertEqual(len(months), 24)
-        self.assertEqual(months[0], "2024-01")
+        self.assertEqual(len(months), 75)
+        self.assertEqual(months[0], "2016-01")
+        self.assertEqual(months[50], "2020-03")
+        self.assertEqual(months[51], "2024-01")
         self.assertEqual(months[-1], "2025-12")
         for month in months:
             bucket = self.payload["timeline"][month]
@@ -118,6 +129,7 @@ class TestCommandCenterPayload(unittest.TestCase):
             self.assertIn("by_topic", bucket)
         self.assertEqual(sum(self.payload["timeline"][m]["total"] for m in months),
                          self.payload["kpis"]["total_articles"])
+        self.assertEqual(self.payload["kpis"]["total_articles"], 72584)
 
 
 class TestCommittedCommandCenter(unittest.TestCase):
@@ -135,8 +147,11 @@ class TestCommittedCommandCenter(unittest.TestCase):
                 continue
             self.assertIn(f'id="{element_id}"', html, element_id)
         self.assertIn("All corpora", html)
+        self.assertIn("All the News 2.1 (sample)", html)
         self.assertIn("Reuters wire", html)
-        self.assertGreaterEqual(len(payload["topics"]), 8)
+        self.assertIn("Year 2020", html)
+        self.assertIn("Year 2016", html)
+        self.assertGreaterEqual(len(payload["topics"]), 18)
         self.assertGreaterEqual(len(payload["articles"]), 12)
 
     @unittest.skipUnless(os.path.exists(DASHBOARD), "command center artifact absent")

@@ -23,8 +23,9 @@ INTELLIGENCE = {
     "synthetic": os.path.join(ROOT, "data", "analytics_intelligence.json"),
     "reuters": os.path.join(ROOT, "data", "real_news", "analytics_intelligence.json"),
 }
+ATN_INTELLIGENCE = os.path.join(ROOT, "data", "analytical", "atn_intelligence.json")
 
-# The 10 main sections map onto the 18 preserved views. Each tuple is
+# The 10 main sections map onto the 21 preserved views. Each tuple is
 # (main section, section view); a one-view section needs no second selector.
 VIEWS = [
     ("Overview", "Overview"),
@@ -40,12 +41,18 @@ VIEWS = [
     ("News Trends", "Temporal Trajectory"),
     ("News Trends", "Analytics Intelligence"),
     ("News Explorer", "Article Explorer"),
+    ("Dataset & Growth", "Dataset & Growth"),
     ("Dataset & Growth", "Hadoop Ecosystem Stack"),
+    ("Dataset & Growth", "All the News 2.1 Profile"),
+    ("Data Quality", None),
     ("Overview", "Architecture & 7-Member Team"),
     ("Model Performance", "Supervised ML & Drift Monitoring"),
     ("Source Intelligence", "Cross-Corpus Benchmark"),
     ("Overview", "Insights & What Next"),
 ]
+
+ATN_CORPUS = "All the News 2.1 (2.55M corpus · 55,872 sample)"
+SYNTHETIC_CORPUS = "Synthetic Benchmark (6,000 articles)"
 
 
 def select_view(app, main, sub=None):
@@ -142,6 +149,34 @@ class TestAnalyticsIntelligence(unittest.TestCase):
                     self.assertIn(field, insight)
 
 
+class TestATNIntelligence(unittest.TestCase):
+    """All the News 2.1 must emit the same contract plus its ATN extras."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(ATN_INTELLIGENCE, "r", encoding="utf-8") as handle:
+            cls.payload = json.load(handle)
+
+    def test_atn_payload_matches_the_intelligence_contract(self):
+        for key in ("source", "topic_specificity", "publisher_profiles", "trending",
+                    "patterns", "statistics", "resource_optimization",
+                    "analytics_framework", "insights"):
+            self.assertIn(key, self.payload, f"ATN: missing {key}")
+        self.assertEqual(self.payload["source"]["corpus_rows"], 2550235)
+        self.assertEqual(self.payload["source"]["raw_rows"], 2688878)
+        self.assertTrue(self.payload["insights"])
+
+    def test_atn_specific_features_are_present(self):
+        for key in ("automated_pattern_discovery", "storage_and_resource_evidence",
+                    "decision_triggers"):
+            self.assertIn(key, self.payload, f"ATN: missing {key}")
+        self.assertTrue(self.payload["decision_triggers"])
+        resources = self.payload["resource_optimization"]
+        self.assertAlmostEqual(
+            sum(row["recommended_hours"] for row in resources["allocation"]),
+            resources["capacity_hours_per_week"], places=1)
+
+
 class TestConsolidatedDashboardRedirects(unittest.TestCase):
     """The two legacy Plotly URLs must stay alive as lightweight redirects."""
 
@@ -184,8 +219,14 @@ class TestStreamlitApplication(unittest.TestCase):
         self.assertGreaterEqual(len(app.title), 1)
         self.assertGreaterEqual(len(app.metric), 4)
 
-        # The hybrid workspace lands on the mode-aware Overview; the Command
-        # Center remains the batch deep-dive with the real brief summaries.
+        # All the News 2.1 is the default Active Corpus.
+        active_corpus = next(
+            widget for widget in app.sidebar.selectbox if widget.label == "Active Corpus"
+        )
+        self.assertEqual(active_corpus.value, ATN_CORPUS)
+
+        # The Command Center remains the batch deep-dive with the real brief
+        # summaries; render it under the default ATN corpus.
         select_view(app, "Topic Intelligence", "Intelligence Command Center")
         self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
         summaries = [m.value for m in app.markdown if "Brief Summary" in m.value]
@@ -194,15 +235,41 @@ class TestStreamlitApplication(unittest.TestCase):
             self.assertNotIn("No summary available", block)
             self.assertNotIn("Click here for full terms", block)
 
+        # Every configured section view must render from ATN artifacts.
+        for main, sub in VIEWS:
+            select_view(app, main, sub)
+            self.assertEqual(
+                len(app.exception), 0,
+                msg=f"ATN {main}/{sub}: {[str(e.value) for e in app.exception]}",
+            )
+
         # The synthetic corpus is the fastest fixture; render the ten main
         # sections and every retained batch deep-dive view.
-        app.sidebar.selectbox[0].set_value("Synthetic Benchmark (6,000 articles)").run()
+        active_corpus = next(
+            widget for widget in app.sidebar.selectbox if widget.label == "Active Corpus"
+        )
+        active_corpus.set_value(SYNTHETIC_CORPUS).run()
         for main, sub in VIEWS:
             select_view(app, main, sub)
             self.assertEqual(
                 len(app.exception), 0,
                 msg=f"{main}/{sub}: {[str(e.value) for e in app.exception]}",
             )
+
+        active_corpus = next(
+            widget for widget in app.sidebar.selectbox if widget.label == "Active Corpus"
+        )
+        active_corpus.set_value(ATN_CORPUS).run()
+        self.assertEqual(
+            len(app.exception), 0, msg=[str(e.value) for e in app.exception]
+        )
+        self.assertTrue(
+            any("All the News 2.1" in block.value for block in app.markdown)
+        )
+        active_corpus = next(
+            widget for widget in app.sidebar.selectbox if widget.label == "Active Corpus"
+        )
+        active_corpus.set_value(SYNTHETIC_CORPUS).run()
 
         # Regression for the topic selector: the formatter must accept the
         # formatted label that AppTest can echo back, not only the raw key.
@@ -248,6 +315,138 @@ class TestStreamlitApplication(unittest.TestCase):
             "search must stay inside the selected corpus",
         )
         self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+
+    def test_obsidian_palette_and_typography_present(self):
+        """Obsidian Black palette, typography families, and tabular numbers must be configured."""
+        with open(os.path.join(ROOT, "src", "dashboard.py"), encoding="utf-8") as fh:
+            dash_src = fh.read()
+        for token in (
+            "#060709", "#0B0D10", "#101318", "#151920", "#1E232B", "#323A46",
+            "#F4F6F8", "#9BA4B0", "#687280", "#34D399", "#FBBF24", "#F87171",
+            "Plus Jakarta Sans", "Inter", "JetBrains Mono", "tabular-nums",
+        ):
+            self.assertIn(token, dash_src, f"Missing palette/typography token: {token}")
+        with open(os.path.join(ROOT, ".streamlit", "config.toml"), encoding="utf-8") as fh:
+            cfg = fh.read()
+        self.assertIn('#060709', cfg)
+        self.assertIn('#0B0D10', cfg)
+        self.assertIn('#F4F6F8', cfg)
+
+    def test_interactive_technology_stack_buttons_and_clear(self):
+        """All 13 Technology Stack toggle buttons must open real artifact telemetry cards and Clear must dismiss them."""
+        try:
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest("streamlit.testing is unavailable")
+
+        expected_stack = [
+            "Hadoop", "HDFS", "YARN", "MapReduce", "Hive", "HBase",
+            "Pig", "Sqoop", "Flume", "Oozie", "ZooKeeper", "PySpark", "MongoDB",
+        ]
+        app = AppTest.from_file(os.path.join(ROOT, "src", "dashboard.py"), default_timeout=300)
+        app.run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        self.assertFalse(any("tech-detail-card" in m.value for m in app.sidebar.markdown))
+
+        for tech in expected_stack:
+            btn = next(b for b in app.sidebar.button if b.label == tech)
+            btn.click().run()
+            self.assertEqual(len(app.exception), 0, msg=f"{tech}: {[str(e.value) for e in app.exception]}")
+            self.assertEqual(app.session_state["selected_tech"], tech)
+            cards = [m.value for m in app.sidebar.markdown if "tech-detail-card" in m.value]
+            self.assertEqual(len(cards), 1, f"{tech}: expected exactly 1 compact detail card")
+            card_html = cards[0]
+            self.assertIn(tech, card_html)
+            self.assertIn("Role", card_html)
+            self.assertIn("Artifact Path", card_html)
+            self.assertIn("Telemetry Metric", card_html)
+            # Extract artifact path and assert it exists in workspace
+            import re
+            path_match = re.search(r'class="tech-detail-path">([^<]+)<', card_html)
+            self.assertIsNotNone(path_match, f"{tech}: missing artifact path in detail card")
+            rel_artifact = path_match.group(1)
+            self.assertTrue(
+                os.path.exists(os.path.join(ROOT, rel_artifact)),
+                f"{tech}: referenced artifact path does not exist: {rel_artifact}",
+            )
+
+        # Toggle off active technology on second click
+        next(b for b in app.sidebar.button if b.label == "MongoDB").click().run()
+        self.assertIsNone(app.session_state["selected_tech"])
+        self.assertFalse(any("tech-detail-card" in m.value for m in app.sidebar.markdown))
+
+        # Select Hive then click Clear
+        next(b for b in app.sidebar.button if b.label == "Hive").click().run()
+        self.assertEqual(app.session_state["selected_tech"], "Hive")
+        clear_btn = next(b for b in app.sidebar.button if b.label == "Clear")
+        clear_btn.click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        self.assertIsNone(app.session_state["selected_tech"])
+        self.assertFalse(any("tech-detail-card" in m.value for m in app.sidebar.markdown))
+
+    def test_topic_analysis_linked_selection_and_clear(self):
+        """Topic Breakdown row buttons, Topic Inspector, charts, and Clear must synchronize cleanly."""
+        try:
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest("streamlit.testing is unavailable")
+
+        app = AppTest.from_file(os.path.join(ROOT, "src", "dashboard.py"), default_timeout=300)
+        app.run()
+        select_view(app, "Topic Intelligence", "Topic Analysis")
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+
+        row_buttons = [b for b in app.button if "Interactive" not in b.label and b.key and b.key.startswith("topic_btn_")]
+        self.assertGreaterEqual(len(row_buttons), 3)
+        # Click the second topic row (Said / Reuters / United or second sorted topic)
+        row_buttons[1].click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        selected_topic = app.session_state["topic_selected_Historical"]
+        self.assertIsNotNone(selected_topic)
+        insp_cards = [m.value for m in app.markdown if "topic-inspector-card active" in m.value]
+        self.assertEqual(len(insp_cards), 1)
+        self.assertIn("SELECTED", insp_cards[0])
+        self.assertIn(selected_topic.split("/")[0].strip(), insp_cards[0])
+
+        # Verify Clear button restores full unselected view
+        clear_btn = next(b for b in app.button if "Clear" in b.label and b.key and b.key.startswith("topic_clear_insp_"))
+        clear_btn.click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        self.assertIsNone(app.session_state["topic_selected_Historical"])
+        self.assertTrue(any("TOP TOPIC" in m.value for m in app.markdown if "topic-inspector-card" in m.value))
+
+        # The clickable Share of corpus legend drives the same selection state.
+        legend_buttons = [b for b in app.button if b.key and b.key.startswith("topic_share_")]
+        self.assertGreaterEqual(len(legend_buttons), 3)
+        legend_topic = legend_buttons[0].label.split("  ")[0].strip()
+        legend_buttons[0].click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        self.assertEqual(app.session_state["topic_selected_Historical"], legend_topic)
+        legend_cards = [m.value for m in app.markdown if "topic-inspector-card active" in m.value]
+        self.assertEqual(len(legend_cards), 1)
+        self.assertIn("SELECTED", legend_cards[0])
+        legend_clear = next(
+            b for b in app.button
+            if "Clear Selection" in b.label and b.key and b.key.startswith("topic_clear_insp_")
+        )
+        legend_clear.click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        self.assertIsNone(app.session_state["topic_selected_Historical"])
+
+        # Exercise Minimum share % slider and Sort by, then restore via top Clear
+        share_slider = next(s for s in app.slider if s.label == "Minimum share %")
+        share_slider.set_value(10.0).run()
+        sort_box = next(s for s in app.selectbox if s.label == "Sort by")
+        sort_box.set_value("Topic (A → Z)").run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        filtered_rows = [b for b in app.button if b.key and b.key.startswith("topic_btn_")]
+        self.assertLess(len(filtered_rows), len(row_buttons))
+
+        top_clear = next(b for b in app.button if b.label == "Clear" and b.key and b.key.startswith("topic_clear_top_"))
+        top_clear.click().run()
+        self.assertEqual(len(app.exception), 0, msg=[str(e.value) for e in app.exception])
+        restored_rows = [b for b in app.button if b.key and b.key.startswith("topic_btn_")]
+        self.assertEqual(len(restored_rows), len(row_buttons))
 
 
 if __name__ == "__main__":

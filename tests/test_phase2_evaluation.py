@@ -337,6 +337,9 @@ class CommittedEvidenceTests(unittest.TestCase):
         val_rows = evidence.get("validation_comparison", [])
         self.assertGreaterEqual(len(val_rows), 5)
         self.assertTrue(any(row.get("is_primary") for row in val_rows))
+        compared_models = {row["model"] for row in val_rows}
+        self.assertTrue(any("LogisticRegression" in name for name in compared_models))
+        self.assertTrue(any("Naive Bayes" in name for name in compared_models))
         for row in val_rows:
             self.assertGreaterEqual(row["test_accuracy"], 0.0)
             self.assertLessEqual(row["test_accuracy"], 1.0)
@@ -345,6 +348,18 @@ class CommittedEvidenceTests(unittest.TestCase):
         final = evidence["final_test_performance"]
         self.assertEqual(final["correct_count"] + final["misclassified_count"], final["test_rows"])
         self.assertEqual(final["test_rows"], reuters["split"]["test_rows"])
+        for key in (
+            "accuracy",
+            "precision_macro",
+            "recall_macro",
+            "f1_macro",
+            "precision_weighted",
+            "recall_weighted",
+            "f1_weighted",
+        ):
+            self.assertIn(key, final)
+            self.assertGreaterEqual(final[key], 0.0, key)
+            self.assertLessEqual(final[key], 1.0, key)
 
         exp = evidence["explainability_evidence"]
         self.assertLess(exp["max_shap_additivity_error"], 1e-6)

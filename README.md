@@ -16,20 +16,22 @@
 | Deliverable | File / URL | What it is |
 |---|---|---|
 | **Submission report (recommended for grading)** | [`PROJECT_REPORT.md`](PROJECT_REPORT.md) · [`PROJECT_REPORT.docx`](PROJECT_REPORT.docx) | Concise, assignment-aligned report (Sections 1–10, ~3,000 words) |
-| **Presentation** | [`presentation/News_Article_Analysis_Presentation.pptx`](presentation/News_Article_Analysis_Presentation.pptx) | 17-slide, 7-speaker defense deck |
-| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 10 main sections (18 legacy views preserved, 20 total) across Historical / Live / Combined modes + one consolidated offline Command Center |
+| **Presentation** | [`presentation/News_Article_Analysis_Presentation.pptx`](presentation/News_Article_Analysis_Presentation.pptx) | 18-slide, 7-speaker defense deck |
+| **Live dashboards** | [Public site](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/) · `streamlit run src/dashboard.py` | 10 main sections · 21 configured views · All the News 2.1 default Active Corpus, plus one consolidated offline Command Center |
 | **Reproduction** | [`EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md) | Copy-paste runbook for every stage |
 | **Submission manifest** | [`SUBMISSION_MANIFEST.md`](SUBMISSION_MANIFEST.md) | PDF deliverable map and final compliance checklist |
+| **Final checklist & file status** | [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | Progress checklist, scale ranking, file-by-file status and ZIP contents |
 | **Requirements PDF audit & scale rating** | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) | Internal self-assessment: 9/9 requirement groups, 100/100 weighted coverage, Level 5/5 scale rating — **not an official grade** |
 | **Verified dataset audit & 500k cap** | [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md) · [`data/unified/corpus_manifest.json`](data/unified/corpus_manifest.json) | Actual local counts, dedup, overlap, missing values, provenance and cap utilization |
+| **Complete All the News 2.1 integration** | [`docs/ALL_THE_NEWS_INTEGRATION.md`](docs/ALL_THE_NEWS_INTEGRATION.md) · [`data/evidence/atn_integration_manifest.json`](data/evidence/atn_integration_manifest.json) | 36 Parquet files, **2,688,878 rows**, five layers, dedup audit, full-corpus EDA and model evidence |
 
-> **Authenticity:** the Reuters-21578 corpus is genuine wire text (10,712 raw rows; 10,590 after deduplication); the synthetic benchmark is labelled as such everywhere (6,000 raw rows; 5,947 after deduplication); the 521 live RSS rows are genuine headlines/summaries. **Kaggle All the News 1.0/2.0 are not present locally and are never used in a metric.** Raw committed rows total 17,233; after normalization-aware deduplication the verified corpus is **17,058 rows, of which 11,111 are genuine** (3.41% of the 500,000 ceiling). Full evidence: [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md).
+> **Authenticity:** the Reuters-21578 corpus is genuine wire text (10,712 raw rows; 10,590 after deduplication); the synthetic benchmark is labelled as such everywhere (6,000 raw rows; 5,947 after deduplication); the 521 live RSS rows are genuine headlines/summaries. The **complete All the News 2.1 corpus is now integrated**: 36 Parquet files, **2,688,878 raw rows** (5.30 GB), preserved byte-for-byte, normalized into five layers and deduplicated without applying the legacy 500,000-record cap. Raw All the News files are excluded from Git because of their size and are re-acquirable with one command; all counts and SHA-256 digests are recorded in `data/evidence/atn_integration_manifest.json`. Full integration evidence: [`docs/ALL_THE_NEWS_INTEGRATION.md`](docs/ALL_THE_NEWS_INTEGRATION.md).
 
 ---
 
 ## 📋 Project Summary
 
-This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: **the 9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus historical design** (5,947 unique synthetic benchmark rows + 10,590 unique Reuters wire rows after deduplication), a **leakage-safe Phase 2 evaluation** (0.9269 accuracy / 0.8356 macro-F1 on 1,887 group-disjoint Reuters test rows), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every historical dashboard, one-click orchestrators, an automated **228-test** suite (22 modules), exact Spark Linear SHAP model evidence (`data/phase2_evaluation.json`), Cloudflare Tunnel HTTPS launcher (`scripts/start_cloudflare_tunnel.py`), a 17-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), and a **genuine RSS → PySpark Structured Streaming hybrid layer** that adds 521 deduplicated live BBC / NYT / NPR / CBS articles without retraining the fitted models or overwriting historical data.
+This directory represents the **single, unified, and complete Big Data project deliverable**. It integrates all foundational baseline implementations (data synthesis, Hadoop MapReduce, PySpark distributed engine, MongoDB NoSQL, Snappy Parquet lakehouse) together with all advanced production capabilities: the **complete 2,688,878-row All the News 2.1 corpus** preserved byte-for-byte through five auditable layers without the legacy 500,000-record cap, the **9-module Hadoop ecosystem stack** (HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, ZooKeeper), a **dual-corpus baseline** (5,947 unique synthetic benchmark rows + 10,590 unique Reuters wire rows after deduplication), a **leakage-safe Phase 2 evaluation** (0.9269 accuracy / 0.8356 macro-F1 on 1,887 group-disjoint Reuters test rows), **both supervised and unsupervised cross-validation inside the production Spark MLlib workflows**, probabilistic LDA-posterior article labels in every historical dashboard, an automated **250-test** suite (24 modules), exact Spark Linear SHAP model evidence (`data/phase2_evaluation.json`), Cloudflare Tunnel HTTPS launcher (`scripts/start_cloudflare_tunnel.py`), an 18-slide PowerPoint deck, a held-out temporal forecast evaluation (`src/temporal_forecast_eval.py`), a measured 50,000-article scale benchmark (`src/scale_benchmark.py`), and a **genuine RSS → PySpark Structured Streaming hybrid layer** that adds 521 deduplicated live BBC / NYT / NPR / CBS articles without retraining the fitted models or overwriting historical data.
 
 ---
 
@@ -40,7 +42,7 @@ The static dashboard is published from `dashboard/` by the
 
 | Dashboard | Public link | What it shows |
 |---|---|---|
-| **Intelligence Command Center** | [command_center.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/command_center.html) | Dark-mode topic clusters, brushable velocity timeline, entity sentiment, cross-filtered feed and slide-over article inspector; built-in Synthetic / Reuters corpus filter |
+| **Intelligence Command Center** | [command_center.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/command_center.html) | Dark-mode topic clusters, brushable velocity timeline, entity sentiment, cross-filtered feed and slide-over article inspector; built-in All the News 2.1 / Synthetic / Reuters corpus filter |
 | **Legacy synthetic URL** | [interactive_dashboard.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard.html) | Lightweight redirect kept alive for the old submission link; opens the consolidated Command Center |
 | **Legacy Reuters URL** | [interactive_dashboard_real.html](https://omarhanii-bit.github.io/News-Article-Analysis-and-Topic-Extraction/interactive_dashboard_real.html) | Lightweight redirect kept alive for the old submission link; opens the consolidated Command Center |
 
@@ -56,13 +58,13 @@ Docker and LAN sharing are in [`docs/SHARING.md`](docs/SHARING.md).
 
 | Member | Name | Student ID | Role | Primary Responsibility & File Ownership |
 | :---: | :--- | :---: | :--- | :--- |
-| **1** | **Omar Hani** | **692400470** | **Project Lead & Solutions Architect** | End-to-end architecture blueprint, 5Vs scoping, Kaggle ingestion adapter (`src/ingest_kaggle_real.py`), `README.md`, `PROJECT_REPORT.md` |
-| **2** | **Mohammed Hossam** | **602400713** | **Hadoop Ecosystem & MapReduce Specialist** | HDFS storage design ($128\text{ MB}$ blocks, $3\times$ replication), full Hadoop ecosystem layer (`src/hadoop/`), Hadoop Streaming mapper & reducer (`src/mapreduce/`) |
-| **3** | **Yasmine Mohamed** | **692400546** | **PySpark Distributed Engineer** | PySpark 7-stage pipeline + Stage 4b unsupervised LDA cross-validation, YARN cluster configuration, explicit `StructType` schema enforcement, Parquet lakehouse (`src/spark_pipeline.py`) |
-| **4** | **Shehab Osama** | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Distributed TF-IDF vectorization, PySpark MLlib LDA + k-sweep/3-fold unsupervised CV, VADER sentiment UDF, Spark MLlib logistic-regression pipeline with 3-fold supervised `CrossValidator` (`src/supervised_classifier.py`, `src/lda_topic_selection.py`) |
+| **1** | **Omar Hani** | **692400470** | **Project Lead & Solutions Architect** | End-to-end architecture blueprint, 5Vs scoping, complete All the News integration contract (`src/atn_integration.py`, `docs/ALL_THE_NEWS_INTEGRATION.md`), optional Kaggle adapter (`src/ingest_kaggle_real.py`), `README.md`, `PROJECT_REPORT.md` |
+| **2** | **Mohammed Hossam** | **692400713** | **Hadoop Ecosystem & MapReduce Specialist** | HDFS storage design ($128\text{ MB}$ blocks, $3\times$ replication), full Hadoop ecosystem layer (`src/hadoop/`), Hadoop Streaming mapper & reducer (`src/mapreduce/`) |
+| **3** | **Yasmine Mohamed** | **692400546** | **PySpark Distributed Engineer** | PySpark 7-stage pipeline + Stage 4b unsupervised LDA cross-validation, YARN cluster configuration, explicit `StructType` schema enforcement, Parquet lakehouse, full-corpus Spark profile/aggregates (`src/spark_pipeline.py`, `src/profile_all_the_news_hf.py`) |
+| **4** | **Shehab Osama** | **692400743** | **NLP, Sentiment & Machine Learning Scientist** | Distributed TF-IDF vectorization, PySpark MLlib LDA + k-sweep/3-fold unsupervised CV, VADER sentiment UDF, Spark MLlib logistic-regression pipeline with 3-fold supervised `CrossValidator`, All the News sentiment/topics/classifier/SHAP/temporal evidence (`src/supervised_classifier.py`, `src/lda_topic_selection.py`, `src/atn_analytics.py`) |
 | **5** | **Mohamed Ibrahim** | **692300381** | **NoSQL & MongoDB Specialist** | MongoDB polymorphic document modeling, BSON schema design, compound B-tree & text search indexes, aggregation pipelines (`src/mongo_loader.py`) |
-| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, 10-section Historical/Live/Combined workspace (18 legacy views preserved, 20 total), live monitoring and auto-refresh, LDA-posterior-joined Command Center, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`) |
-| **7** | **Mazen Salem** | **692400708** | **QA, Benchmarking & Presentation Lead** | Automated 228-test suite (22 modules), Cloudflare Tunnel launcher, scale benchmark, temporal forecast evaluation, topic-drift monitoring, 17-slide PowerPoint deck, CI/Pages verification (`tests/`, `scripts/`, `presentation/`, `.github/workflows/`) |
+| **6** | **Mohamed Magdi** | **692400704** | **Visualization & Dashboards Lead** | Publication-quality chart generator ($300\text{ DPI}$), semantic word cloud grids, 10-section Historical/Live/Combined workspace (21 configured views across 10 sections), All the News evidence tabs, live monitoring and auto-refresh, model-labelled Command Center, GitHub Pages (`src/dashboard.py`, `src/build_command_center.py`) |
+| **7** | **Mazen Salem** | **692400708** | **QA, Benchmarking & Presentation Lead** | Automated 250-test suite (24 modules), Cloudflare Tunnel launcher, scale benchmark, temporal forecast evaluation, topic-drift monitoring, 18-slide PowerPoint deck, CI/Pages verification (`tests/`, `scripts/`, `presentation/`, `.github/workflows/`) |
 
 The read-only hybrid ownership map — what each member owns, what changed in the live release, and the final verification each member signs off — is in [`TEAM_ROLES.md`](TEAM_ROLES.md).
 
@@ -86,7 +88,7 @@ c:\News Article Analysis and Topic Extraction\
 ├── .editorconfig                      # Cross-editor formatting rules
 ├── .gitattributes                     # LF/CRLF normalisation and binary asset rules
 ├── .gitignore                         # Excludes regenerable intermediates & secrets
-├── .github/workflows/ci.yml           # GitHub Actions: compile, regenerate, run 228 tests
+├── .github/workflows/ci.yml           # GitHub Actions: compile, regenerate, run 250 tests
 ├── .github/workflows/pages.yml        # GitHub Actions: publish dashboard/ to GitHub Pages
 ├── .streamlit/config.toml             # Obsidian-dark Streamlit theme + headless server
 ├── requirements.txt                   # Flexible runtime dependencies (lower bounds)
@@ -114,6 +116,12 @@ c:\News Article Analysis and Topic Extraction\
 │   │   ├── live_rss_provenance.json   # Collection runs, feeds, last successful collection
 │   │   ├── live_rss_sentiment.json    # VADER summary for the 521-row live snapshot
 │   │   └── provenance.json            # Full provenance: source, licence, counts, sha256
+│   ├── raw/all_the_news_hf/           # COMPLETE ALL THE NEWS 2.1 (36 Parquet, 2,688,878 rows; Git-ignored)
+│   ├── interim/atn_audit/             # Compact all-row dedup/quality audit (hashes only)
+│   ├── processed/atn_corpus/          # Deduplicated metadata index (no article text)
+│   ├── processed/integrated_corpus/   # Small Reuters/live/synthetic full-text sources
+│   ├── analytical/                    # Full-corpus EDA, documented sample, topics, trends
+│   ├── evidence/                      # Integration/model/sentiment/topic/pattern JSON evidence
 │   ├── live/                          # HYBRID LIVE LAYER (additive, never overwrites history)
 │   │   ├── processed_parquet/         # 521 deduplicated RSS rows + VADER/topic inference
 │   │   ├── live_status.json           # Checkpoint, batch audit, totals, model source
@@ -150,6 +158,11 @@ c:\News Article Analysis and Topic Extraction\
 │   ├── ingest_live_rss.py             # Genuine append-only RSS ingestion (BBC, NYT, NPR) + provenance
 │   ├── streaming_news_pipeline.py     # PySpark Structured Streaming: clean, dedup, VADER, topic reuse
 │   ├── spark_pipeline.py              # 7-stage PySpark pipeline + Stage 4b unsupervised LDA CV (corpus-agnostic CLI)
+│   ├── spark_env.py                   # Pre-JVM winutils/Hadoop + Windows loopback SPARK_LOCAL_IP bootstrap used by all Spark entry points
+│   ├── atn_integration.py             # Complete All the News 2.1 -> compact five layers, Spark dedup, manifest/EDA
+│   ├── atn_analytics.py               # Documented sample -> VADER, NMF, classifier, SHAP, temporal, patterns
+│   ├── atn_intelligence.py            # ATN insights, automated pattern discovery, allocation, decision triggers
+│   ├── profile_all_the_news_hf.py     # Download + full-corpus PySpark profile of the All the News mirror
 │   ├── supervised_classifier.py       # Reuters sklearn benchmark + Spark MLlib Pipeline (dual-corpus)
 │   ├── analytics_intelligence.py      # Specificity, trends, patterns, tests, allocation, insights
 │   ├── topic_drift_monitor.py         # MLOps concept drift monitoring (Jensen-Shannon & PSI)
@@ -160,7 +173,7 @@ c:\News Article Analysis and Topic Extraction\
 │   ├── generate_architecture_diagram.py # Headless renderer -> presentation/architecture.png (300 DPI)
 │   ├── mongo_loader.py                # MongoDB NoSQL loader with compound/text indexes
 │   ├── visualize_analytics.py         # 6-chart publication visualization suite (300 DPI)
-│   ├── generate_presentation_pptx.py  # 17-slide PowerPoint deck generator (python-pptx)
+│   ├── generate_presentation_pptx.py  # 18-slide PowerPoint deck generator (python-pptx)
 │   ├── dashboard.py                   # Interactive Streamlit executive web dashboard
 │   ├── build_command_center.py        # Consolidated dark-mode Command Center builder (JSON payload + HTML)
 │   ├── export_report_docx.py          # Markdown -> Word (.docx) report exporter (python-docx)
@@ -185,14 +198,16 @@ c:\News Article Analysis and Topic Extraction\
 │
 ├── dashboard/
 │   ├── index.html                     # Dark landing page: Command Center + live Streamlit handoff
-│   ├── command_center.html            # Intelligence Command Center (self-contained, ~2 MB, 3,110 rows)
+│   ├── command_center.html            # Intelligence Command Center (self-contained, ~2 MB, 3,510 rows)
 │   ├── command_center.template.html   # Source template (CSS/JS) for the Command Center builder
 │   ├── interactive_dashboard.html     # Legacy URL kept alive as a ~2 KB redirect to command_center.html
 │   ├── interactive_dashboard_real.html # Legacy URL kept alive as a ~2 KB redirect to command_center.html
 │   └── .nojekyll                      # Serve dashboard/ as-is on GitHub Pages
 │
 ├── scripts/
-│   └── reexecute_notebook.py          # Re-execute the notebook in place (nbconvert --execute --inplace)
+│   ├── reexecute_notebook.py          # Re-execute the notebook in place (nbconvert --execute --inplace)
+│   ├── build_submission_zip.py        # Portable submission ZIP with required-member checks
+│   └── start_cloudflare_tunnel.py     # Instant HTTPS sharing for the Streamlit workspace
 │
 ├── docs/
 │   ├── README.md                      # Documentation index and evidence map
@@ -200,11 +215,11 @@ c:\News Article Analysis and Topic Extraction\
 │   ├── DATASET_AUDIT.md               # Verified local counts, Three-Layer policy, dedup, provenance and 500k cap
 │   ├── HYBRID_ARCHITECTURE.md         # Historical + live contracts, checkpoints, 12-scenario matrix
 │   ├── SHARING.md                     # GitHub Pages, Cloudflare Tunnel HTTPS, Streamlit Cloud, Docker & LAN sharing
-│   ├── DASHBOARD_VERIFICATION.md      # 10 sections x 3 modes + 18 legacy views preserved, filters and regression
+│   ├── DASHBOARD_VERIFICATION.md      # 10 sections x 3 modes + 21 configured views, filters and regression
 │   ├── screenshots/                   # Live Streamlit evidence (Command Center, LDA view)
 │   └── SCALABILITY_AND_KAGGLE.md      # Proof-of-concept vs production scale; Kaggle ingest commands
 │
-├── tests/                             # Automated Test Suite (228/228 Passing across 22 Modules)
+├── tests/                             # Automated Test Suite (250/250 Passing across 24 Modules)
 │   ├── run_tests.py                   # Unified test runner
 │   ├── test_mapreduce.py              # MapReduce regex, stopwords & bigram unit tests
 │   ├── test_spark_schema.py           # StructType schema & VADER sentiment UDF tests
@@ -245,11 +260,11 @@ c:\News Article Analysis and Topic Extraction\
 │   └── topic_drift_monitoring.png     # Chart 14: JSD & PSI drift over quarterly windows
 │
 └── presentation/
-    ├── News_Article_Analysis_Presentation.pptx # Widescreen 16:9 17-slide PowerPoint deck
+    ├── News_Article_Analysis_Presentation.pptx # Widescreen 16:9 18-slide PowerPoint deck
     ├── architecture.png               # 300-DPI rendering of report §3.1 architecture blueprint
     ├── dashboard_screenshot.png       # 1600x1050 capture of the Streamlit executive dashboard
     ├── dashboard_screenshot.md        # Provenance & regeneration steps for the screenshot
-    └── slide_deck_outline.md          # 17-slide speaking notes, demo runbook & 16 Q&A defense answers
+    └── slide_deck_outline.md          # 18-slide speaking notes, demo runbook & 16 Q&A defense answers
 ```
 
 > **Simulation vs. Production:** The `data/hadoop_ecosystem/**/real_cluster_commands.md` files and `hadoop_cli_commands.md` are **production-equivalent command templates**; the workload in this repository was executed locally via the Python simulation in `src/hadoop/`. No real Hadoop/Spark cluster was provisioned for validation. The commands document operating procedures that would apply on a real cluster, and the recorded `hdfs dfs` lines are emitted by the local simulation.
@@ -258,7 +273,7 @@ c:\News Article Analysis and Topic Extraction\
 
 ## 📊 Visual Analytics Gallery
 
-Three of the seventeen 300 DPI charts in the gallery (`src/visualize_analytics.py` renders the six core charts) (the complete set is in [`visualizations/`](visualizations/), with the canonical inventory in `data/visualization_manifest.json`). These are static PNGs; the interactive, filterable versions of the same views are in the Streamlit dashboard (Method 2).
+Three of the fourteen 300 DPI charts in the gallery (`src/visualize_analytics.py` renders the six core charts) (the complete set is in [`visualizations/`](visualizations/), with the canonical inventory in `data/visualization_manifest.json`). These are static PNGs; the interactive, filterable versions of the same views are in the Streamlit dashboard (Method 2).
 
 **Topic Volume Distribution — synthetic benchmark (6,000 raw / 5,947 unique)**
 
@@ -371,15 +386,16 @@ unbalanced and has no live ground truth.
 | **Synthetic benchmark — 6,000 articles** | **Synthetic. Not Reuters and not Kaggle data.** Generated by our own template synthesizer | `src/generate_sample_data.py` (seed 42); 12-column schema modeled on Kaggle's *All the News* | Project code is MIT; no third-party article text is included | `data/raw_news_articles.csv` (SHA-256 `5b404997…41ca6b2`), 6,000 rows |
 | **Reuters-21578 — 10,712 articles** | **Genuine Reuters newswire text** | NLTK `reuters` corpus: <https://www.nltk.org/nltk_data/> (original archive: <https://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html>); ingested by `src/ingest_real_news.py` | Copyright Reuters Ltd.; free distribution **for research purposes only**. Cite “Reuters-21578, Distribution 1.0” | `data/real_news/provenance.json` (SHA-256 `0c89e155…34f9f6d1`), 10,712 rows |
 | **Live RSS — 521 articles** | **Genuine headlines and RSS summaries** | Public RSS endpoints of BBC, The New York Times and NPR; the 521-row snapshot includes 30 CBS rows retained from the original seed; refreshed 2026-12-05 by `src/ingest_live_rss.py` | Publisher copyright; only headline + summary (~33 words/article) retained with the source URL; research/educational use | `data/real_news/live_rss_provenance.json`, `data/real_news/live_rss_articles.csv` (SHA-256 `31ef9f2b…24dffece` CRLF / `9d917d27…e5c29739` LF), `data/live/processed_parquet/` |
-| **Kaggle “All the News”** | **Reference schema only — no Kaggle file is committed or used at grading time** | <https://www.kaggle.com/datasets/snapcrack/all-the-news> (canonical; sign-in/availability varies); public CSV mirror: <https://github.com/hyunwookshin/all_news_dataset_kaggle> | Kaggle dataset terms; verify the licence on the dataset page before reuse | 12-column schema in `PROJECT_REPORT.md` §2.2; adapter `src/ingest_kaggle_real.py` |
+| **All the News 2.1 — 2,688,878 articles** | **Genuine historical news text** | Hugging Face redistribution: <https://huggingface.co/datasets/Tooaaan/all-the-news-2-1-Component-one> (original Components.one release by Andrew Thompson) | Publisher copyright remains with each outlet; research use only | `data/evidence/atn_integration_manifest.json` (36 files, per-file SHA-256, 2,688,878 rows); `data/all_the_news_2_1_profile.json`; `data/analytical/atn_eda.json` |
+| **Kaggle “All the News”** | **Reference schema only — no Kaggle file is committed** | <https://www.kaggle.com/datasets/snapcrack/all-the-news> | Kaggle dataset terms | 12-column schema; optional `src/ingest_kaggle_real.py` adapter |
 
 **Line endings and hashes.** The SHA-256 values above are for the Windows CRLF working tree. The committed LF-normalized content hashes are `14c516c4…34f9f6d1` (Reuters), `6a7ca120…badebe74a` (synthetic) and `9d917d27…e5c29739` (live RSS). `tests/test_live_collector.py` pins both historical variants and the live snapshot's shape, unique IDs, provenance and publisher coverage, so a Windows checkout and the Linux CI checkout verify the same data.
 
-**Authenticity statement.** Of the three corpora, only Reuters-21578 and the 521-article live RSS snapshot contain genuine news text. The synthetic benchmark (6,000 raw rows, 5,947 unique) is synthetic and is labelled “Synthetic benchmark” in every report, dashboard and slide. No Kaggle data is redistributed; Kaggle is cited only as the schema reference.
+**Authenticity statement.** Reuters-21578, the 521-article live RSS snapshot and the complete All the News 2.1 corpus contain genuine news text. The synthetic benchmark (6,000 raw rows, 5,947 unique) is synthetic and is labelled “Synthetic benchmark” in every report, dashboard and slide. No Kaggle data is redistributed; Kaggle is cited only as the schema reference. The Hugging Face mirror is used as the reproducible acquisition path for All the News 2.1 and is recorded with its revision hash.
 
-**Verified Phase 1 counts.** The raw committed rows total **17,233** (6,000 synthetic + 10,712 Reuters + 521 live). HTML/whitespace-normalized deduplication removes **175** exact duplicate rows (53 synthetic, 122 Reuters, 0 live, 0 cross-source), leaving **17,058 unique records**, of which **11,111 are genuine** (10,590 Reuters + 521 live). The corpus uses **3.4116%** of the strict 500,000-record ceiling. Reproduce with `python src/build_unified_corpus.py`; see [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md) for the stage-by-stage audit.
+**Verified Phase 1 counts.** The committed Reuters/live/synthetic raw rows total **17,233** (6,000 synthetic + 10,712 Reuters + 521 live). HTML/whitespace-normalized deduplication removes **175** exact duplicate rows (53 synthetic, 122 Reuters, 0 live, 0 cross-source), leaving **17,058 unique records**, of which **11,111 are genuine** (10,590 Reuters + 521 live). Those committed rows use **3.4116%** of the strict 500,000-record ceiling. Reproduce with `python src/build_unified_corpus.py`; see [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md).
 
-**Kaggle All the News 1.0/2.0 status.** Neither version exists in this repository or its Git history. Published reference volumes (~204,000 and ~2.69 million rows) are third-party figures, not local counts, and are not reported as project data anywhere.
+**Complete All the News 2.1 status.** The full 36-file corpus is present in the acquisition workspace and processed through the five-layer pipeline. The raw layer is **2,688,878 rows / 5.30 GB**, preserved without truncation and kept as the **only full-text copy**. The measured audit flags **138,643 duplicates** (17 canonical-URL collisions, 138,643 title+content collisions, 17 both, and 223,475 exact-content repeats) and keeps **2,550,235** rows. The interim layer is a compact all-row dedup/quality audit (`data/interim/atn_audit/`, **181.1 MB**), and the processed layer is a deduplicated metadata index (`data/processed/atn_corpus/`, **157.4 MB** for All the News) with no article bodies, titles or URLs. Sampled text is resolved from raw with a Spark hash join for VADER/NMF/classifier fitting. The full integration runs in **570 s** at **4,714 rows/s** on `local[6]`. Total project data is **5.73 GB**, of which **92.5%** is the immutable raw corpus; the previous duplicated-text layout was about **8.36 GB**. Exact deduplication counts, layer bytes, cross-source drops and per-file hashes are recorded in `data/evidence/atn_integration_manifest.json`; the dashboard reads those artifacts rather than hard-coded numbers. Commands and contract: [`docs/ALL_THE_NEWS_INTEGRATION.md`](docs/ALL_THE_NEWS_INTEGRATION.md).
 
 ### Definitions
 
@@ -431,7 +447,7 @@ unbalanced and has no live ground truth.
 |---|---|---|---|
 | Compliance review: synthetic and genuine corpora were easy to conflate | A reader could mistake the 6,000-article benchmark for Reuters or Kaggle data | Added a source/attribution register with NLTK/UCI/Kaggle links, the Reuters research-only licence, the RSS publisher-copyright note, both SHA-256 hashes and an explicit “what is genuine vs synthetic” statement | `README.md` dataset section; `PROJECT_REPORT.md` §2; `data/real_news/provenance.json` |
 | Dashboard filters were only smoke-tested on the default view | A selector could crash on interaction without the test suite noticing | Ran 18 section × mode checks, 24 legacy view × corpus runs and 12 filter interactions (all 0 exceptions); fixed the idempotency bug in the topic selector; strengthened the committed dashboard test | `docs/DASHBOARD_VERIFICATION.md`, `docs/screenshots/`, `tests/test_dashboard.py`, `tests/test_hybrid_dashboard.py` |
-| LDA cluster IDs were being read as stable topic names | Charts/report could show a label attached to the wrong cluster after a re-run | Labels are assigned post-hoc from each cluster's majority `category`; `label_mode = majority-category`; cluster IDs remain model artifacts, labels are descriptive | `data/pipeline_analytics_summary.json` metadata; 14 unique charts and 1 consolidated dashboard regenerated; 228 tests |
+| LDA cluster IDs were being read as stable topic names | Charts/report could show a label attached to the wrong cluster after a re-run | Labels are assigned post-hoc from each cluster's majority `category`; `label_mode = majority-category`; cluster IDs remain model artifacts, labels are descriptive | `data/pipeline_analytics_summary.json` metadata; 14 unique charts and 1 consolidated dashboard regenerated; 250 tests |
 | Publisher shares were over-interpreted as editorial bias | A synthetic corpus with category assigned independently of publisher produced apparent "specialization" | Documented as a **null validation check**; deviations reported, no bias claim | `publisher_distribution` + `visualizations/publisher_topic_heatmap.png` |
 | Sentiment numbers drifted after the label fix | Old values no longer matched the regenerated topic assignment | Recomputed VADER means by topic and overall; all report/deck/dashboard values updated from the JSON | Markets +0.337, AI +0.568, Clinical +0.558, Grid +0.787, Quantum −0.028, overall +0.4543 |
 | Streamlit sidebar contrast bug (white sidebar + transparent blue-highlighted text) | Mixing `#F8FAFC` white sidebar CSS inside dark-mode Streamlit made sidebar controls invisible unless highlighted | Added `.streamlit/config.toml` (`base="dark"`), unified Obsidian Dark CSS across sidebar and all legacy views, styled tech-stack pill chips, and added shared `style_plotly()` helper | Headless `AppTest` executes all 12 legacy views across both corpora with 0 exceptions |
@@ -439,13 +455,13 @@ unbalanced and has no live ground truth.
 | Spark MLlib 2-point CV grid capped Reuters at 91.26% | Regularization grid `{0.0, 0.1}` missed lighter optimal penalty | Expanded 3-fold `CrossValidator` grid to `{0.01, 0.05, 0.1, 0.5}`, selecting `regParam=0.01` (`0.9265` val F1) and reaching **0.9257** held-out accuracy (**0.8411** macro-F1) | `data/spark_ml_pipeline_metrics.json`, 5 Spark MLlib tests passing |
 | Required Spark MLlib stages were missing | Rubric required `StringIndexer`, `OneHotEncoder`, `StandardScaler`, `VectorAssembler`, `Pipeline`, `LogisticRegression`, predictions | Added explicit `build_spark_ml_pipeline()` + `run_spark_ml_pipeline()` and `--spark-ml`/`--all` CLI; dual-corpus metrics, prediction CSV, and 3-fold `CrossValidator` | `data/spark_ml_pipeline_metrics.json`, `data/spark_ml_predictions_sample.csv`, 5 tests |
 | Analytics stopped at description | No specificity, trend, pattern, statistical or prescriptive evidence | Added `src/analytics_intelligence.py` computing all layers from the committed Parquet/summaries; new Streamlit view and three static figures | `data/analytics_intelligence.json`, `data/real_news/analytics_intelligence.json`, 5 tests |
-| Windows Spark path/Java & streaming CI test timing issues | `ModuleNotFoundError: src` on direct runs; streaming test skipped before generator step in CI | Added project-root `sys.path` bootstrap, `SPARK_LOCAL_IP=127.0.0.1`, `PYSPARK_PYTHON=sys.executable`; bundled a Windows-only `winutils` shim gated by `os.name == "nt"`; reordered `run_all.py` so tests run last | CI green; `python tests/run_tests.py` passes 228/228 |
+| Windows Spark path/Java & streaming CI test timing issues | `ModuleNotFoundError: src` on direct runs; streaming test skipped before generator step in CI | Added project-root `sys.path` bootstrap, `SPARK_LOCAL_IP=127.0.0.1`, `PYSPARK_PYTHON=sys.executable`; bundled a Windows-only `winutils` shim gated by `os.name == "nt"`; reordered `run_all.py` so tests run last | CI green; `python tests/run_tests.py` passes 250/250 |
 
 ---
 
 ## ✅ Course Requirement Verification (PDF checklist)
 
-**Project scale rating: Level 5 / 5 — Capstone / Portfolio-grade · 9/9 requirement groups · 100/100 weighted coverage.** The PDF lists required components but no numeric scale; this is an evidence-based internal self-assessment, not an official grade. The project is **large / hybrid batch + live**: 17,233 committed records across three corpora, a 50,000-row scale benchmark, Spark batch + Structured Streaming, exact Linear SHAP model evidence, 228 tests, Cloudflare HTTPS sharing, and four public URLs. Full matrix: [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md).
+**Project scale rating: Level 5 / 5 — Capstone / Portfolio-grade · 9/9 requirement groups · 100/100 weighted coverage.** The PDF lists required components but no numeric scale; this is an evidence-based internal self-assessment, not an official grade. The project is **large / hybrid batch + live**: 73,105 model-labelled records including the 55,872-row All the News 2.1 sample, a 50,000-row scale benchmark, Spark batch + Structured Streaming, exact Linear SHAP model evidence, 250 tests, Cloudflare HTTPS sharing, and four public URLs. Full matrix: [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md).
 
 | Course requirement | Score | Status | Where it is satisfied | Evidence |
 |---|---:|:---:|---|---|
@@ -455,7 +471,7 @@ unbalanced and has no live ground truth.
 | 3. Apache Spark / PySpark used meaningfully | 20/20 | ✅ | 7-stage DataFrame pipeline + Stage-4b LDA CV with filters/aggregations, Spark SQL queries (notebook §9), MLlib LDA + logistic regression | `src/spark_pipeline.py`, `notebooks/News_Article_Analysis_Pipeline.ipynb` |
 | 4. EDA + meaningful patterns | 10/10 | ✅ | 14 publication charts, trending topics, pattern discovery, non-parametric tests | `visualizations/`, `data/analytics_intelligence.json` |
 | 5. Project-specific analysis / ML + evaluation | 15/15 | ✅ | LDA topic model + unsupervised 3-fold CV, VADER sentiment, logistic regression with supervised 3-fold CV, forecast evaluation, scale benchmark | `data/spark_ml_pipeline_metrics.json`, `data/temporal_forecast_evaluation.json` |
-| 6. Interactive dashboard | 10/10 | ✅ | 10 main sections (18 legacy views preserved, 20 total) across Historical/Live/Combined + one consolidated offline Command Center | `src/dashboard.py`, `dashboard/command_center.html` |
+| 6. Interactive dashboard | 10/10 | ✅ | 10 main sections (21 configured views across 10 sections) across Historical/Live/Combined + one consolidated offline Command Center | `src/dashboard.py`, `dashboard/command_center.html` |
 | Dashboard: title/description, KPIs, filters, findings, model results | 5/5 | ✅ | Every view carries a title/description, KPI cards, sidebar/corpus filters, findings and model metrics | Streamlit app, Command Center, public Pages site |
 | Final deliverables: code/notebook, dataset, dashboard, report, deck, README | 15/15 | ✅ | All six present and linked | Table below |
 | **Weighted total** | **100/100** | **✅ 9/9 groups** | **Level 5/5 — Capstone/Portfolio (self-assessed; not an official grade)** | [`docs/REQUIREMENTS_COMPLIANCE.md`](docs/REQUIREMENTS_COMPLIANCE.md) |
@@ -484,7 +500,7 @@ unbalanced and has no live ground truth.
   ```
   For byte-for-byte reproducibility, install the pinned lock file instead: `pip install -r requirements.lock.txt`. Optional environment overrides (Mongo URI, Spark master/memory, Kaggle credentials) are documented in `.env.example`; every variable has a safe default.
 
-> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the live RSS snapshot (`data/real_news/live_rss_articles.csv`), the live Parquet sink (`data/live/processed_parquet/`), the Word report and the consolidated offline Command Center are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the historical Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, Hadoop staging/spool files and Spark checkpoints - are intentionally git-ignored; materialize them with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 228-test floor actually *execute* (the suite currently contains 228 tests across 22 modules).
+> **Fresh clone note:** the canonical raw datasets (`data/raw_news_articles.csv`, `data/real_news/raw_news_articles_real.csv`), the live RSS snapshot (`data/real_news/live_rss_articles.csv`), the live Parquet sink (`data/live/processed_parquet/`), the Word report, the consolidated offline Command Center and the light ATN JSON evidence are **committed**, so the project is inspectable immediately. Large *regenerable* intermediates - the historical Parquet lakehouses, MongoDB offline collections, simulated HDFS block files, Hadoop staging/spool files, Spark checkpoints, the 5.30 GB raw ATN mirror and the git-ignored ATN `data/analytical/*.parquet` sample/section-model files - are intentionally excluded from Git; the complete analytical Parquet files are included in the portable submission ZIP (`scripts/build_submission_zip.py`) and the ATN ones are rebuilt from the Hugging Face mirror with `python src/atn_integration.py` then `python src/atn_analytics.py --rebuild-sample` (see `docs/ALL_THE_NEWS_INTEGRATION.md`). Materialize remaining lakehouses with `python run_all.py` (or the individual stages below) before running the full test suite. Tests that depend on absent artifacts report as **skipped**, and the runner fails if fewer than the 250-test floor actually *execute* (the suite currently contains 250 tests across 24 modules).
 
 ---
 
@@ -498,7 +514,7 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-# 1) Reproduce every artifact (synthetic + Reuters + live seed + dashboards + report/deck + 228 tests)
+# 1) Reproduce every artifact (synthetic + Reuters + live seed + dashboards + report/deck + 250 tests)
 python run_all.py
 
 # 2) Launch the interactive dashboard (or expose live HTTPS via Cloudflare Tunnel)
@@ -506,12 +522,13 @@ streamlit run src/dashboard.py
 python scripts/start_cloudflare_tunnel.py
 ```
 
-Expected: `run_all.py` prints 16 step banners (0–15) and ends with a **228 passed** test summary; Streamlit opens at `http://localhost:8501` (or `https://<random>.trycloudflare.com` via `start_cloudflare_tunnel.py`). A full run takes roughly 5–10 minutes on a laptop (the two Spark runs dominate). If PowerShell blocks the virtual-environment activation script, run `Set-ExecutionPolicy -Scope Process Bypass` once in that shell. The live collection step is offline by default; use `python run_all.py --live` to refresh genuine RSS feeds, or `python src/ingest_live_rss.py` followed by `python src/streaming_news_pipeline.py` for the explicit two-step path.
+Expected: `run_all.py` prints 16 step banners (0–15) and ends with a **250 passed** test summary; Streamlit opens at `http://localhost:8501` (or `https://<random>.trycloudflare.com` via `start_cloudflare_tunnel.py`). A full run takes roughly 5–10 minutes on a laptop (the two Spark runs dominate). If PowerShell blocks the virtual-environment activation script, run `Set-ExecutionPolicy -Scope Process Bypass` once in that shell. The live collection step is offline by default; use `python run_all.py --live` to refresh genuine RSS feeds, or `python src/ingest_live_rss.py` followed by `python src/streaming_news_pipeline.py` for the explicit two-step path.
 
-**Dataset preparation.** Both raw corpora are committed, so no download is required to grade:
+**Dataset preparation.** The Reuters/live/synthetic corpora are committed, so no download is required to grade. The complete All the News 2.1 mirror is multi-gigabyte and excluded from Git; fetch it with one command (idempotent):
 
 - **Synthetic (6,000):** `python src/generate_sample_data.py` regenerates `data/raw_news_articles.csv` with seed 42.
 - **Reuters (10,712):** `python -c "import nltk; nltk.download('reuters')"` then `python src/ingest_real_news.py --source reuters --output data/real_news/raw_news_articles_real.csv` re-fetches the genuine NLTK corpus. The committed CSV is used by default.
+- **All the News 2.1 (2,688,878):** `python src/profile_all_the_news_hf.py --download` fetches the 36 Parquet files into `data/raw/all_the_news_hf/`. Then run `python src/atn_integration.py` to build the compact five layers, and `python src/atn_analytics.py --rebuild-sample` to resolve sample text and regenerate model evidence. Raw files are never committed.
 - **Optional Kaggle adapter:** `python src/ingest_kaggle_real.py --input <all-the-news.csv> --output data/real_news/kaggle_news.csv --limit 50000` normalizes a user-supplied Kaggle CSV; no Kaggle file is committed or used for reported metrics.
 
 ### Method 1: One-Click Master Pipeline Orchestrator (Recommended)
@@ -526,7 +543,7 @@ python run_all.py
 #### Via Windows File Explorer:
 Double-click `run_all.bat`.
 
-> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The delivered project is **36.65 MB including the Git object store** (27.50 MB working tree + 9.15 MB Git) — under the 50 MB limit — after the consolidation of the two 5 MB Plotly exports; regenerable Parquet/HDFS/checkpoint state is ignored.
+> **Disk footprint:** a full run creates ~40 MB of simulated HDFS/Sqoop/Flume/Pig/ZooKeeper state for the local stack. `run_all.py` removes that regenerable runtime automatically when it finishes; committed summaries, command logs and query results are untouched. Use `python run_all.py --keep-runtime` to preserve the state for inspection, or `python run_all.py --clean-only` to clean an existing run. The delivered repository is **~41.7 MB including packed Git history** (30.4 MB working tree + 11.3 MB reachable-history bundle) — under the 50 MB limit — after the consolidation of the two 5 MB Plotly exports; regenerable Parquet/HDFS/checkpoint state is ignored. The separate portable submission ZIP is larger (~68 MiB) because it intentionally includes the incompressible analytical Parquet sample; the 50 MB gate applies to the repository, not that ZIP.
 
 #### What Happens Under the Hood:
 | Stage | Operation | Module | Key Output / Verification |
@@ -544,9 +561,9 @@ Double-click `run_all.bat`.
 | **10** | **MongoDB NoSQL Ingestion** | `src/mongo_loader.py` | Ingests 3 collections & builds B-tree/text indexes (with offline JSON fallback) |
 | **11** | **Visual Analytics & Intelligence Suite** | `src/visualize_analytics.py` + `src/analytics_intelligence.py` | Renders the six-chart publication suite/word clouds and computes specificity, trends, patterns, statistics, allocation and insights for both corpora |
 | **12** | **Offline Command Center** | `src/build_command_center.py` | One consolidated dark-mode Intelligence Command Center (`dashboard/command_center.html`); the two old Plotly URLs are lightweight redirects |
-| **13** | **PowerPoint Presentation Deck** | `src/generate_presentation_pptx.py` | Generates 16:9 widescreen 17-slide deck (`presentation/News_Article_Analysis_Presentation.pptx`) |
+| **13** | **PowerPoint Presentation Deck** | `src/generate_presentation_pptx.py` | Generates 16:9 widescreen 18-slide deck (`presentation/News_Article_Analysis_Presentation.pptx`) |
 | **14** | **Report Export to Word** | `src/export_report_docx.py` | `PROJECT_REPORT.docx` regenerated from the Markdown source |
-| **15** | **Automated Test Suite** | `tests/run_tests.py` | Executes 228 unit & integration tests with 0 failures |
+| **15** | **Automated Test Suite** | `tests/run_tests.py` | Executes 250 unit & integration tests with 0 failures |
 | **16** | **Optional LDA k Sweep** | `src/lda_topic_selection.py` | Enabled with `--run-lda-sweep`; writes `data/lda_k_sweep.json` and the k-sweep chart |
 
 > **Interactive Dashboard:** launch separately with `streamlit run src/dashboard.py` (see Method 2).
@@ -562,8 +579,8 @@ streamlit run src/dashboard.py
 ```
 - **URL**: `http://localhost:8501` (also reachable from phones/tablets on the same LAN)
 - **Primary navigation (10 main sections)**:
-  - **Data Mode** in the sidebar: **Historical** (full selected lakehouse: 6,000 synthetic or 10,712 Reuters), **Live** (521 genuine RSS rows), or **Combined** (6,521 or 11,233 rows with disjoint IDs). The separate Command Center embeds a 3,110-row historical sample; that is not the Historical mode.
-  - **Overview**, **News Explorer**, **Topic Intelligence**, **Sentiment Analysis**, **News Trends**, **Source Intelligence**, **Dataset & Growth**, **Model Performance**, **Data Quality** and **Live Monitoring**. Sections with more than one view expose a **Section View** selector that preserves all 18 legacy views (20 views in total).
+  - **Data Mode** in the sidebar: **Historical** (full selected lakehouse: 6,000 synthetic or 10,712 Reuters), **Live** (521 genuine RSS rows), or **Combined** (6,521 or 11,233 rows with disjoint IDs). The separate Command Center embeds a 3,510-row historical sample; that is not the Historical mode.
+  - **Overview**, **News Explorer**, **Topic Intelligence**, **Sentiment Analysis**, **News Trends**, **Source Intelligence**, **Dataset & Growth**, **Model Performance**, **Data Quality** and **Live Monitoring**. Sections with more than one view expose a **Section View** selector that preserves all 21 configured views.
   - **Live Monitoring** shows per-feed collection status, last successful collection, checkpoint/batch audit, duplicate-integrity count and recent negative-sentiment alerts. Auto-refresh is configurable (15/30/60/120 s) and can be toggled off.
   - **Dataset & Growth** adds verified corpus composition, month-over-month growth, trailing Z-scores (counts only), source activity and strict 500,000-cap evidence; **Data Quality** adds missing-value, duplicate, overlap, text-integrity, provenance and reproducibility evidence.
 - **Retained views under the 10 sections**: Intelligence Command Center, Executive Overview, Topic Modeling & Keywords, Publisher Editorial Analysis, Temporal Trajectory, Analytics Intelligence, Article Explorer, Hadoop Ecosystem Stack, Architecture & 7-Member Team, Supervised ML & Drift Monitoring, Cross-Corpus Benchmark and Insights & What Next.
@@ -579,20 +596,26 @@ streamlit run src/dashboard.py
   - Interactive full-text article search engine with sentiment badges.
   - Sidebar download of the consolidated Command Center plus the live RSS CSV for audit.
 
-#### Streamlit verification (10 main sections · 18 legacy views preserved · 20 views total · Obsidian Dark UI)
+#### Streamlit verification (10 main sections · 21 configured views · ATN default · Obsidian Dark UI)
 
-Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas `#090D16`, card slate `#111827`, cyan accent `#06B6D4`) and shared `style_plotly()` helpers. All ten main sections render in all three data modes with zero exceptions; the twelve batch views remain available through the **Section View** selector.
+Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian black canvas `#060709`, panel `#0B0D10`, card `#101318`, hover `#151920`, borders `#1E232B`/`#323A46`, text `#F4F6F8`/`#9BA4B0`/`#687280`), typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono` with tabular numbers), and shared `style_plotly()` helpers. All ten main sections render in all three baseline data modes with zero exceptions; the ATN workspace and every batch deep-dive remain available through the **Section View** selector.
 
 | Primary section | Historical | Live | Combined |
 |---|---|---|---|
 | **Overview** | Full selected lakehouse (6,000 synthetic or 10,712 Reuters), batch KPIs | 521 RSS rows, collection status | 6,521 or 11,233 rows, source-labelled KPIs |
 | **News Explorer** | Full-text search + filters | Latest live feed | Unified search across both |
-| **Topic Analysis** | LDA posterior topics | Reused term-overlap/feed-category labels | Side-by-side topic shares |
+| **Topic Analysis** | LDA/NMF posterior topics with synchronized Topic Inspector, Interactive Topic Breakdown, Volume by topic, clickable Share of corpus legend & Clear | Reused term-overlap/feed-category labels + synchronized topic selection | Side-by-side topic shares + cross-highlighted selection |
 | **Sentiment Analysis** | VADER distribution by topic | Live sentiment + alerts | Combined distribution |
 | **Model Performance** | Supervised/unsupervised metrics + Phase 2 leakage-safe results | Inference contract + drift | Both, clearly separated |
 | **Data Quality** | Missing values, duplicates, overlap, hashes | Same verified corpus | Same verified corpus |
 | **Dataset & Growth** | Corpus composition + cap evidence | Live growth, Z-scores, publication→ingestion lag | Both, separated by clock |
 | **Live Monitoring** | — | Feed status, checkpoint, alerts | Live slice of the merged view |
+
+> **Topic selection note:** Plotly pie traces emit `plotly_click`, not
+> `plotly_selected`, so Streamlit `on_select` cannot receive a donut-slice click.
+> The color-swatched **Share of corpus** legend under the donut is the supported
+> clickable equivalent and drives the same synchronized selection; the donut
+> itself remains a live display of the selected state.
 
 | Batch deep-dive | What it shows & clarifies | Committed evidence | Verified |
 |---|---|---|---|
@@ -608,12 +631,12 @@ Configured cleanly via `.streamlit/config.toml` (`base="dark"`, obsidian canvas 
 | **Supervised ML & Drift Monitoring** | Phase 2 leakage-safe Reuters (`92.69%`, macro-F1 `0.8356`), historical row-level harness, JSD/PSI drift, streaming sink | `phase2_evaluation.json`, `supervised_classification_metrics.json`, `spark_ml_pipeline_metrics.json`, `topic_drift_analysis.json` | ✅ |
 | **Cross-Corpus Benchmark** | Definitions, purpose, why scores differ, 11-stage Spark MLlib chain, supervised + unsupervised 3-fold CV tables, per-class F1, predictions | `spark_ml_pipeline_metrics.json`, `spark_ml_predictions_sample.csv` | ✅ |
 | **Insights & What Next** | Numeric threshold triggers → accountable owners → concrete operational actions | `PROJECT_REPORT.md §6.3`, computed KPIs | ✅ |
-| Sidebar controls | Data Mode (`Historical` / `Live` / `Combined`), corpus switcher, live `label_mode`, 13 tech chips, Command Center download, live RSS CSV download | `CORPORA` registry, `dashboard/command_center.html`, `data/real_news/live_rss_articles.csv` | ✅ |
+| Sidebar controls | Data Mode (`Historical` / `Live` / `Combined`), corpus switcher, live `label_mode`, 13 interactive tech toggle buttons + detail card + Clear, Command Center download, live RSS CSV download | `CORPORA` registry, `dashboard/command_center.html`, `data/real_news/live_rss_articles.csv` | ✅ |
 
 The Streamlit app is a presentation layer over committed artifacts; it does not
 invent numbers. Every KPI and chart is traceable to a JSON/CSV/Parquet file in
-this repository. The ten-section × three-mode matrix, the eighteen legacy
-views plus the two new sections, and live screenshots are recorded in
+this repository. The ten-section × three-mode matrix, all 21 configured views
+(including the all-ATN pass) and live screenshots are recorded in
 [`docs/DASHBOARD_VERIFICATION.md`](docs/DASHBOARD_VERIFICATION.md). The hybrid
 design and reliability contract are in
 [`docs/HYBRID_ARCHITECTURE.md`](docs/HYBRID_ARCHITECTURE.md).
@@ -624,9 +647,9 @@ For a portable, self-contained deliverable that opens in any browser with **no S
 ```bash
 python src/build_command_center.py
 ```
-- **Output**: `dashboard/command_center.html` (≈2 MB, 3,110 historical rows, 11 topics, 16 entities), published to GitHub Pages.
+- **Output**: `dashboard/command_center.html` (≈2.4 MB, 3,510 historical rows, 21 topics, 16 entities), published to GitHub Pages.
 - **Legacy URLs**: `dashboard/interactive_dashboard.html` and `dashboard/interactive_dashboard_real.html` are now ~2 KB redirect pages, so the two old public links stay alive without shipping duplicate 5 MB Plotly bundles.
-- **Contents**: cross-filtered topic map, brushable velocity timeline, entity sentiment, article feed and slide-over inspector; built-in Synthetic / Reuters corpus filter. All values are computed from committed PySpark artifacts.
+- **Contents**: cross-filtered topic map, brushable velocity timeline, entity sentiment, article feed and slide-over inspector; built-in Synthetic / Reuters / All the News 2.1 corpus filter. All values are computed from committed PySpark artifacts.
 - **Mobile**: static HTML/CSS/JS with responsive breakpoints at 1180 px and 720 px; works on iOS Safari and Android Chrome without an app.
 
 #### Intelligence Command Center (dark mode, cross-filtered)
@@ -638,10 +661,10 @@ embeds its JSON payload so the page works offline:
 python src/build_command_center.py
 ```
 
-- **Output**: `dashboard/command_center.html` (≈2 MB, 11 topics, 3,110 article rows, 16 entities).
+- **Output**: `dashboard/command_center.html` (≈2.4 MB, 21 topics, 3,510 article rows, 16 entities).
 - **Layout**: sticky command bar (search, date range, source multi-select), four KPI cards with sparklines, a zoomable topic cluster map (60%), a brushable topic-velocity timeline with a sentiment ribbon (40%), top-entity sentiment bars, and a live article feed with a slide-over inspector.
-- **Interaction**: every filter cross-filters the KPI cards, map, entity list and feed; clicking a bubble or an entity sets a filter chip; dragging the timeline brushes the date range; the article drawer highlights gazetteer entities inline and shows the dominant-topic LDA posterior probability.
-- **Provenance**: topic volume, sentiment, confidence and monthly series are measured LDA outputs. Article topic assignments join the committed Parquet lakehouse on `article_id` and carry the Stage-5 `topic_label` / `topic_confidence` posterior for **100% of the 3,110 embedded rows** (2,750 synthetic + 360 Reuters); `provenance.article_posteriors` records the coverage. The named-entity gazetteer remains a documented display heuristic; the learned-term keyword path is retained only as a fallback for a checkout without the lakehouse (see the footer and `src/build_command_center.py`).
+- **Interaction**: every filter cross-filters the KPI cards, map, entity list and feed; clicking a bubble or an entity sets a filter chip; dragging the timeline brushes the date range; the article drawer highlights gazetteer entities inline and shows the dominant-topic LDA/NMF probability.
+- **Provenance**: topic volume, sentiment, confidence and monthly series are measured PySpark/NMF outputs. Article topic assignments join the committed Parquet lakehouse on `article_id` and carry the Stage-5 `topic_label` / `topic_confidence` posterior (synthetic/Reuters) or the stored NMF dominant-topic weight (ATN) for **100% of the 3,510 embedded rows** (2,750 synthetic + 360 Reuters + 400 All the News 2.1 sample); `provenance.article_posteriors` records the coverage (3,110 LDA + 400 NMF, 0 keyword fallback). The named-entity gazetteer remains a documented display heuristic; the learned-term keyword path is retained only as a fallback for a checkout without the lakehouse (see the footer and `src/build_command_center.py`).
 
 #### Publishing the dashboards
 The **Publish Dashboards** workflow deploys `dashboard/` to GitHub Pages on every
@@ -679,8 +702,8 @@ Each component of the architecture can be run standalone from the project root:
 | **5** | **Real-World Corpus Re-Run** | `python src/ingest_real_news.py --source reuters --output data/real_news/raw_news_articles_real.csv` then `python src/spark_pipeline.py --input-csv data/real_news/raw_news_articles_real.csv --output-parquet data/real_news/processed_parquet --output-json data/real_news/pipeline_analytics_summary.json --auto-labels` | `data/real_news/` (10,712-article lakehouse + summary) |
 | **6** | **MongoDB NoSQL Load** | `python src/mongo_loader.py` | `data/mongodb_offline_collections/` |
 | **7** | **Generate Charts (300 DPI)** | `python src/visualize_analytics.py` | `visualizations/*.png` (6 core charts; 14 unique assets total) |
-| **8** | **Build Slide Deck** | `python src/generate_presentation_pptx.py` | `presentation/News_Article_Analysis_Presentation.pptx` (17 slides) |
-| **9** | **Run Test Suite** | `python tests/run_tests.py` | 228 unit & regression test reports |
+| **8** | **Build Slide Deck** | `python src/generate_presentation_pptx.py` | `presentation/News_Article_Analysis_Presentation.pptx` (18 slides) |
+| **9** | **Run Test Suite** | `python tests/run_tests.py` | 250 unit & regression test reports |
 | **10** | **Build Offline Command Center** | `python src/build_command_center.py` | `dashboard/command_center.html` (consolidated, self-contained) |
 | **11** | **Export Report to Word** | `python src/export_report_docx.py` | `PROJECT_REPORT.docx` (Markdown source left intact) |
 | **12** | **Collect + Stream Live RSS** | `python src/ingest_live_rss.py` then `python src/streaming_news_pipeline.py` | `data/real_news/live_rss_articles.csv`, `data/live/processed_parquet/`, `data/live/live_status.json` |
@@ -697,13 +720,13 @@ python tests/run_tests.py
 
 > **Windows note:** if the test runner prints an encoding error, run with `PYTHONIOENCODING=utf-8` (already fixed in `run_all.bat`).
 
-The test runner validates 228 tests across 22 specialized test modules:
+The test runner validates 250 tests across 24 specialized test modules:
 - `test_mapreduce.py`: Verifies HTML tag stripping, URL removal, entity decoding (`&amp;`), stopword purging, and bigram generation.
 - `test_spark_schema.py`: Verifies PySpark `StructType` schema enforcement, null handling, VADER sentiment bounds $[-1.0, +1.0]$, and dominant topic indexing.
 - `test_mongo_schema.py`: Verifies BSON document schema validity, field completeness, and index specifications.
 - `test_data_integrity.py`: Data-driven verification of raw CSV row counts, Parquet partition structures (`year=*/month=*`), summary JSON invariants (`total_articles_processed` matches the lakehouse row count, `num_topics` matches the emitted topic list), slide-deck validity, and the real-corpus artifacts (`label_mode == "auto"`) when present.
 - `test_hadoop_ecosystem.py`: Verifies all 9 ecosystem services executed without failure, HDFS block integrity ($\text{logical} \times 3 = \text{physical}$, $3\times$ replication, 3 live DataNodes, 0 missing blocks), cluster config files, ZooKeeper coordination, the Sqoop transfer, Flume ingestion, the HBase column-family store ($\ge 3$ families), Hive queries + result CSVs, Pig Latin ETL, and the Oozie workflow terminating `SUCCEEDED`.
-- `test_dashboard.py`: Regression-tests the interactive layer — the dual-corpus registry, the consolidated Command Center payload/HTML, the redirect pages, the HDFS-invariant ecosystem panel, and headless `AppTest` runs across the ten main sections and all eighteen preserved views.
+- `test_dashboard.py`: Regression-tests the interactive layer — the three-corpus registry (All the News 2.1 default), the consolidated Command Center payload/HTML, the ATN intelligence contract, the redirect pages, the HDFS-invariant ecosystem panel, and headless `AppTest` runs across the ten main sections and all 21 configured views under both the ATN and synthetic corpora.
 - `test_ingest_kaggle.py`: Exercises the external-dataset adapter (`src/ingest_kaggle_real.py`) — polymorphic column mapping onto the canonical 12-attribute schema, temporal decomposition, id namespacing and fallback, the mandatory full-text column contract, the $\ge 15$-word hygiene filter, chunked streaming across multiple chunks (index re-basing), the `--max-rows` cap, and the documented CLI flags end to end.
 - `test_lda_topic_selection.py`: Held-out split determinism and k-selection/validation logic (Spark-free).
 - `test_scale_benchmark.py`: Projection math, byte formatting, and JSON schema (offline).
@@ -712,10 +735,12 @@ The test runner validates 228 tests across 22 specialized test modules:
 - `test_live_rss_and_streaming.py`: Committed 521-row RSS snapshot, live Parquet sink, status/batch audit and alert integrity.
 - `test_live_collector.py`: RSS parsing, append-only dedup by ID and normalised URL, retries/backoff, 429 handling, outage recovery, provenance and historical SHA-256 guards.
 - `test_live_streaming.py`: Real local Spark `availableNow` query, cleaning, VADER/topic inference, checkpoint restart, idempotent sink, empty-batch safety and alerts.
-- `test_hybrid_dashboard.py`: Six sections × three data modes, combined-count reconciliation, disjoint IDs, live status labels, auto-refresh controls and empty/error states.
+- `test_hybrid_dashboard.py`: Ten sections × three data modes, ATN default-corpus startup, combined-count reconciliation, disjoint IDs, live status labels, auto-refresh controls and empty/error states.
+- `test_all_the_news_hf_profile.py`: Five-layer ATN manifest, raw-row/byte invariants, per-file hashes and profile contract.
+- `test_atn_integration.py`: ATN dedup/audit contracts, compact derived layers and one-full-text-copy storage evidence.
 - `test_portability.py`: Windows/macOS/Linux execution contracts and iOS/Android viewport/responsive breakpoints.
 - `test_topic_drift_monitor.py`: JSD/PSI maths, quarterly windows, and alert thresholds.
-- `test_command_center.py`: Command Center payload contract, topic/entity counts, and HTML build.
+- `test_command_center.py`: Command Center payload contract, 21 topics, three-corpus union timeline, ATN feed rows and HTML build.
 
 ---
 
@@ -751,3 +776,60 @@ python src/ingest_kaggle_real.py --input path/to/all-the-news-2-1.csv --max-rows
 - Performs streaming, chunked reading to prevent memory exhaustion.
 - Standardizes diverse publisher column names into the pipeline's schema.
 - Emits clean CSV ready for immediate ingestion by PySpark and MapReduce.
+
+### Method 8: Integrating All the News 2.1 (complete corpus)
+
+The project integrates the **complete** Hugging Face redistribution of All the
+News 2.1: 36 Parquet files, **2,688,878 rows**, 12 source columns and 5.30 GB.
+The source is preserved byte-for-byte in `data/raw/all_the_news_hf/` and is
+never sampled, truncated or overwritten. One bounded-memory PySpark pass
+normalizes and hashes every row, writes an all-row dedup/quality audit to
+`data/interim/atn_audit/` and a deduplicated metadata index to
+`data/processed/atn_corpus/`. Article bodies stay only in the raw layer; the
+analytical sample resolves capped text from raw with a Spark hash join.
+Genuine and synthetic rows stay separated by `collection_source` and
+`is_synthetic`.
+
+```powershell
+python -m pip install -r requirements.txt
+
+# Download the complete mirror (idempotent, resumes partial downloads)
+python src/profile_all_the_news_hf.py --download
+
+# Build the five layers (raw/interim/processed/analytical/evidence)
+python src/atn_integration.py
+
+# Spark profile of every row + independent Spark aggregates
+python src/profile_all_the_news_hf.py --from-parquet
+python src/spark_pipeline.py --integrated-corpus
+
+# Documented stratified sample -> VADER, NMF, classifier, SHAP, temporal checks
+python src/atn_analytics.py --rebuild-sample
+```
+
+The complete full-corpus profile is written to `data/all_the_news_2_1_profile.json`.
+In Streamlit, **All the News 2.1 (2.55M corpus · 55,872 sample)** is the
+**default Active Corpus**: it renders provenance, quality evidence, word-count
+buckets, filterable publication/year/section charts, the regenerated model
+evidence (untouched test, confusion matrix, feature importance, exact linear
+SHAP and temporal holdout), sentiment, topics and the highest trending article
+per section from ATN artifacts. Full-corpus EDA covers every audited raw row
+(2,688,878); only VADER/NMF/linear-SVM fitting uses the documented 55,872-row
+sample recorded in `data/analytical/atn_sample_manifest.json`. The final ATN
+classifier is SGD logistic (log-loss) with 0.8196 accuracy / 0.8131 macro-F1 on
+**11,175 untouched group-disjoint test rows** (validation macro-F1 0.8142), and
+the 2019-2020 temporal holdout scores 0.7568 accuracy / 0.7600 macro-F1.
+Topic intelligence is generated by `src/atn_intelligence.py`
+(`data/analytical/atn_intelligence.json`, same contract as the synthetic /
+Reuters payloads plus ATN-specific pattern discovery, resource evidence and
+decision triggers).
+Source links: [Hugging Face mirror](https://huggingface.co/datasets/Tooaaan/all-the-news-2-1-Component-one)
+and [archived Components.one dataset page](https://web.archive.org/web/20210416001405/https://components.one/datasets/all-the-news-2-news-articles-dataset/).
+The full contract and provenance record are in
+[`docs/ALL_THE_NEWS_INTEGRATION.md`](docs/ALL_THE_NEWS_INTEGRATION.md).
+
+Model Evidence is available under **Model Performance** for the Reuters
+ground-truth evaluation. It includes validation comparisons, untouched-test
+metrics and confusion evidence, global and local exact linear SHAP, selected
+hyperparameters, and time-shift checks. These Reuters results are not presented
+as All the News 2.1 model results.

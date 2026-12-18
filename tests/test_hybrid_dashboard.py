@@ -1,7 +1,7 @@
 """
 Verification Tests: Hybrid Historical / Live / Combined Dashboard
 =================================================================
-Component: 10-section Streamlit workspace (18 preserved views), mode-aware
+Component: 10-section Streamlit workspace (21 configured views), mode-aware
            merges, live status, auto-refresh controls and empty/error states.
 
 The tests use Streamlit's headless AppTest. They never mutate committed data;
@@ -9,6 +9,7 @@ the empty-state test points the dashboard at a temporary directory through the
 documented environment overrides.
 """
 
+import json
 import os
 import sys
 import tempfile
@@ -63,7 +64,13 @@ class HybridDashboardTestCase(unittest.TestCase):
         app.run()
         return app
 
+    def _select_corpus(self, app, corpus):
+        next(w for w in app.sidebar.selectbox
+             if w.label == "Active Corpus").set_value(corpus).run()
+        return app
+
     def _select_mode(self, app, mode):
+        self._select_corpus(app, "Real Reuters-21578 Wire (10,712 articles)")
         next(w for w in app.sidebar.selectbox if w.label == "Data Mode").set_value(mode).run()
         return app
 
@@ -81,8 +88,20 @@ class HybridDashboardTestCase(unittest.TestCase):
 
 
 class TestSixSections(HybridDashboardTestCase):
+    def test_default_corpus_is_all_the_news_2_1(self):
+        app = self._app()
+        active = next(w for w in app.sidebar.selectbox if w.label == "Active Corpus")
+        self.assertEqual(active.value,
+                         "All the News 2.1 (2.55M corpus · 55,872 sample)")
+        self.assertFalse(any(w.label == "Data Mode" for w in app.sidebar.selectbox))
+        self.assertEqual(len(app.exception), 0,
+                         msg=[str(e.value) for e in app.exception])
+        self.assertTrue(any("News Intelligence Overview" in title.value
+                            for title in app.title))
+
     def test_all_ten_main_sections_render_in_each_data_mode(self):
         app = self._app()
+        app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
         self.assertEqual(list(app.sidebar.radio[0].options), MAIN_SECTIONS)
         for mode in ("Historical", "Live", "Combined"):
             self._select_mode(app, mode)
@@ -105,6 +124,7 @@ class TestSixSections(HybridDashboardTestCase):
 
     def test_model_performance_reports_the_authoritative_metrics(self):
         app = self._app()
+        app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
         self._select_section(app, "Model Performance")
         self.assertEqual(len(app.exception), 0,
                          msg=[str(e.value) for e in app.exception])
@@ -116,9 +136,85 @@ class TestSixSections(HybridDashboardTestCase):
         self.assertIn("GLOBAL FEATURE IMPORTANCE", markdowns)
         self.assertIn("EXPLAINABILITY EVIDENCE", markdowns)
         self.assertIn("TUNING AND RELIABILITY", markdowns)
+        captions = "\n".join(caption.value for caption in app.caption)
+        self.assertIn("row-level CrossValidator folds", captions)
+        self.assertIn("do not drive tuning", captions)
+
+        evidence_path = os.path.join(ROOT, "data", "phase2_evaluation.json")
+        with open(evidence_path, encoding="utf-8") as handle:
+            expected = json.load(handle)["corpora"]["reuters"]["model_evidence"]
+
+        final = expected["final_test_performance"]
+        self.assertEqual(_metric(app, "Test accuracy"), f"{final['accuracy']:.4f}")
+        tabs = [tab.label for tab in app.tabs]
+        for label in ("Global SHAP", "Local SHAP", "Length & Vocabulary Signal",
+                      "Test Evidence"):
+            self.assertIn(label, tabs)
+
+        tables = [element.value for element in app.dataframe]
+        candidate_table = next(
+            table for table in tables if "Candidate Model" in table.columns
+        )
+        spark_candidate = expected["validation_comparison"][0]
+        self.assertEqual(candidate_table.iloc[0]["Candidate Model"], spark_candidate["model"])
+        self.assertAlmostEqual(
+            candidate_table.iloc[0]["3-Fold CV w-F1"],
+            spark_candidate["cv_weighted_f1"],
+        )
+        final_metrics = next(
+            table for table in tables
+            if {"Average", "Precision", "Recall", "F1"} <= set(table.columns)
+        )
+        self.assertAlmostEqual(
+            final_metrics.loc[final_metrics["Average"] == "Macro", "Precision"].iloc[0],
+            final["precision_macro"],
+        )
+        self.assertAlmostEqual(
+            final_metrics.loc[final_metrics["Average"] == "Weighted", "Recall"].iloc[0],
+            final["recall_weighted"],
+        )
+
+        feature_table = next(
+            table for table in tables if "mean_abs_shap" in table.columns
+        )
+        self.assertEqual(
+            feature_table.iloc[0]["display_name"],
+            expected["explainability_evidence"]["global_shap"][0]["display_name"],
+        )
+        tuning_table = next(
+            table for table in tables
+            if {"reg_param", "cv_weighted_f1", "selected"} <= set(table.columns)
+        )
+        selected = expected["tuning_and_reliability"]["selected_hyperparameters"]
+        selected_row = tuning_table[tuning_table["selected"]].iloc[0]
+        self.assertEqual(selected_row["reg_param"], selected["best_reg_param"])
+        self.assertAlmostEqual(
+            selected_row["cv_weighted_f1"], selected["best_validation_f1"]
+        )
+        temporal_table = next(
+            table for table in tables if {"slice", "accuracy", "macro_f1"} <= set(table.columns)
+        )
+        expected_slice = expected["tuning_and_reliability"]["time_shift_check"][
+            "frozen_model_slices"
+        ][0]
+        self.assertEqual(temporal_table.iloc[0]["slice"], expected_slice["slice"])
+        self.assertAlmostEqual(temporal_table.iloc[0]["accuracy"], expected_slice["accuracy"])
+
+        local_selector = next(
+            widget for widget in app.selectbox
+            if widget.label == "Inspect untouched test article"
+        )
+        local_selector.select_index(1).run()
+        self.assertEqual(len(app.exception), 0,
+                         msg=[str(e.value) for e in app.exception])
+        self.assertTrue(any(metric.label == "True / Predicted" for metric in app.metric))
+        self.assertTrue(any(
+            "Shapley sum check" in caption.value for caption in app.caption
+        ))
 
     def test_news_explorer_empty_filter_state(self):
         app = self._app()
+        app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
         self._select_section(app, "News Explorer")
         app.text_input[0].set_value("zzzz-no-such-article-zzzz").run()
         self.assertEqual(len(app.exception), 0,
@@ -130,6 +226,7 @@ class TestSixSections(HybridDashboardTestCase):
 class TestDatasetSections(HybridDashboardTestCase):
     def test_dataset_growth_reports_verified_counts(self):
         app = self._app()
+        app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
         self._select_section(app, "Dataset & Growth")
         self.assertEqual(len(app.exception), 0,
                          msg=[str(e.value) for e in app.exception])
@@ -141,6 +238,7 @@ class TestDatasetSections(HybridDashboardTestCase):
 
     def test_data_quality_reports_verification(self):
         app = self._app()
+        app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
         self._select_section(app, "Data Quality")
         self.assertEqual(len(app.exception), 0,
                          msg=[str(e.value) for e in app.exception])
@@ -217,6 +315,7 @@ class TestEmptyLiveState(HybridDashboardTestCase):
             os.environ["NEWS_LIVE_PROVENANCE"] = os.path.join(empty_dir, "missing.json")
 
             app = self._app()
+            app = self._select_corpus(app, "Synthetic Benchmark (6,000 articles)")
             self._select_mode(app, "Live")
             self._select_section(app, "Live Monitoring")
             self.assertEqual(len(app.exception), 0,

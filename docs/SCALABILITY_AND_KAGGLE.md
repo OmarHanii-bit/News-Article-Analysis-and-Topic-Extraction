@@ -1,18 +1,17 @@
-# Scalability Evidence & Kaggle Dataset Status
+# Scalability Evidence & Complete Corpus Integration
 
-**Purpose.** Reviewers asked why this project needs a Big Data stack when the shipped corpora are only 5.7 MB (6,000 synthetic full-text articles) and 10.7 MB (10,712 Reuters articles). This note records an actual larger-volume local run, the extrapolation to the Kaggle target volumes, and the real status of Kaggle credentials in this environment. All measured values are reproducible from `data/scale_benchmark.json`.
+**Purpose.** Reviewers asked why this project needs a Big Data stack when the shipped baseline corpora are only 5.7 MB (6,000 synthetic full-text articles) and 10.7 MB (10,712 Reuters articles). This note records the measured 50,000-row benchmark, the **complete 2,688,878-row All the News 2.1 integration**, and the historical Kaggle-credential finding. All measured values are reproducible from `data/scale_benchmark.json` and `data/evidence/atn_integration_manifest.json`.
 
-## 1. Proof-of-concept scale vs target production scale
+## 1. Proof-of-concept baseline vs complete production corpus
 
-| Corpus | Articles | Full-text CSV size | Status |
+| Corpus | Articles | Full-text size | Status |
 |---|---:|---:|---|
 | Synthetic demo (`data/raw_news_articles.csv`) | 6,000 | ~5.7 MB | Shipped, used by all baseline runs |
 | Reuters-21578 via NLTK (`data/real_news/raw_news_articles_real.csv`) | 10,712 | 10.7 MB (10,665,206 bytes) | Shipped, genuinely external corpus |
 | **Benchmark corpus (`src/scale_benchmark.py`, default)** | **50,000** | **45.06 MiB (47,245,451 bytes)** | Generated locally, measured, then deleted |
-| Kaggle *All the News* (143k edition) | 143,000 | Not present locally | **Published reference volume only**; never downloaded or measured here |
-| Kaggle *All the News 2.0* (2.7M edition) | ~2,690,000 | Not present locally | **Published reference volume only**; never downloaded or measured here |
+| **All the News 2.1 (complete)** | **2,688,878** | **5,297,634,585 bytes (5.30 GB, 36 Parquet files)** | **Present locally, preserved byte-for-byte, integrated through five layers without the legacy cap** |
 
-The two shipped corpora are intentionally small **proof-of-concept** artifacts: they exercise the full PySpark → MapReduce → MongoDB → Parquet pipeline end to end and stay small enough for a repository/grading environment. The Kaggle figures above are **third-party published volumes shown for context**, not project data and not a delivery target. The project enforces a strict **500,000-record ceiling** on the verified analytical corpus, which currently holds 17,058 unique rows (11,111 genuine). The benchmark below demonstrates that the ingestion/cleaning/storage path is designed for larger volumes rather than for a spreadsheet.
+The shipped Reuters/live/synthetic corpora remain small **proof-of-concept** artifacts: they exercise the full PySpark → MapReduce → MongoDB → Parquet pipeline end to end and stay small enough for a repository/grading environment. The complete All the News 2.1 corpus is the production-scale workload: `src/atn_integration.py` normalizes and hashes every row in one bounded-memory PySpark pass, writes a compact all-row audit to `data/interim/atn_audit/` and a deduplicated metadata index to `data/processed/atn_corpus/`, and the dashboard/EDA read the full-corpus aggregates. Article bodies remain only in raw; the analytical sample resolves capped text with a Spark hash join. The measured run processed **2,688,878 rows in 570.35 s (4,714 rows/s)** on `local[6]`, flagged **138,643 duplicates**, kept **2,550,235 rows**, and wrote **181.1 MB + 157.4 MB** of derived metadata instead of the previous ~3.24 GB of duplicated full text. Only VADER/NMF/linear-SVM fitting uses that documented deterministic sample because full-corpus inference is not practical on the 12 GB analysis laptop. The strict **500,000-record ceiling** applies to the committed baseline (17,058 unique rows, 11,111 genuine); it is **not** applied to the preserved All the News corpus.
 
 ## 2. What was actually measured
 
@@ -41,7 +40,7 @@ Measured on 2026-11-21 (Python 3.13.14, Windows 11, 12 logical CPUs, pandas 2.3.
 
 Here `1 MB = 1,048,576 bytes (MiB)`, as stated in the JSON. Timings cover only the two measured stages; interpreter startup and JSON serialization are excluded.
 
-## 3. Linear projection to Kaggle volumes — NOT a measurement
+## 3. Linear projection from the 50k benchmark — superseded by the actual corpus
 
 > **LINEAR PROJECTION (NOT A MEASUREMENT).** These numbers are arithmetic extrapolation of the measured 10,107.77 rows/s. They assume constant per-row cost and ignore I/O saturation, garbage collection, Spark shuffle/network, larger vocabularies, and storage growth. They are an order-of-magnitude argument, not a capacity plan.
 
@@ -50,38 +49,27 @@ Here `1 MB = 1,048,576 bytes (MiB)`, as stated in the JSON. Timings cover only t
 | 143,000 | 14.15 | 0.24 | 20.85 MiB |
 | 2,700,000 | 267.12 | 4.45 | 393.74 MiB |
 
-Even with a pessimistic 10× slowdown once real corpus diversity, distributed LDA and cluster scheduling are included, a 2.7M-article workload remains a batch job measured in hours rather than a spreadsheet task. Conversely, the projected Parquet footprint (~394 MiB) is small enough that the bottleneck is CPU/NLP work and shuffle, not raw storage. The shipped ingestion adapter is chunked (`--chunk-size 100000`) precisely so the driver never needs to hold that corpus in memory.
+The projection is retained as a historical cross-check. It is **superseded by the actual integration**: 2,688,878 raw rows were processed file by file with measured wall-clock time and per-file throughput recorded in `data/evidence/atn_integration_manifest.json`. Real per-row cost is higher than the synthetic 10,107 rows/s because All the News contains longer article bodies, HTML entities and many more duplicate keys; the manifest reports the measured rate rather than a projection.
 
-## 4. Kaggle credentials: actual finding in this environment
-
-Checked directly, with no download attempted:
+## 4. Acquisition path: Hugging Face mirror, not Kaggle credentials
 
 | Check | Result |
 |---|---|
-| `KAGGLE_USERNAME` environment variable | **Not set** |
-| `KAGGLE_KEY` environment variable | **Not set** |
-| `import kagglehub` | **Unavailable** (`ModuleNotFoundError`) |
-| `import kaggle` | **Unavailable** (`ModuleNotFoundError`) |
+| `KAGGLE_USERNAME` / `KAGGLE_KEY` | Not set; no Kaggle credentials are needed |
+| `import kagglehub` / `import kaggle` | Not installed; not required |
+| Hugging Face mirror (`Tooaaan/all-the-news-2-1-Component-one`) | **Downloaded and verified**: 36 Parquet files, 2,688,878 rows, revision `76fb9dd75fec97f5fe90175c1496996c86e79b19` |
 
-**Conclusion:** Kaggle API credentials and the Kaggle CLI/hub client are not available here, so no Kaggle dataset can be fetched automatically. No multi-GB dataset was downloaded. The pipeline remains ready for a user-supplied CSV, which is the documented offline path.
+**Conclusion:** the project acquires All the News 2.1 from its pinned Hugging Face mirror with `python src/profile_all_the_news_hf.py --download`; no Kaggle account, credential or client is required. The optional Kaggle CSV adapter remains available for a user-supplied Kaggle download but is not part of any reported metric.
 
-To use real Kaggle data, obtain the CSV yourself (Kaggle web UI, or configure `KAGGLE_USERNAME`/`KAGGLE_KEY` plus a Kaggle client on a machine where you install it) and run, from the project root:
+## 5. Why the raw corpus is not committed
 
-```powershell
-python src/ingest_kaggle_real.py --input <path> --chunk-size 100000
-python run_all.py --force
-```
+The complete *All the News* archive is large third-party news content (5.30 GB across 36 Parquet files), so bulk redistribution is impractical and not version-control friendly; publisher copyright remains with each outlet. This project therefore ships:
 
-The adapter streams the CSV in 100,000-row chunks, maps Kaggle column aliases (`headline` → `title`, `article` → `content`, etc.) into the canonical 12-column schema, purges short/empty articles, writes `data/raw_news_articles.csv`, and emits `data/date_imputation_report.json` for rows whose dates were imputed. Re-running the orchestrator with `--force` then rebuilds both the CSV-derived and PySpark stages instead of reusing cached artifacts (`--force-rerun-spark` remains available for re-running only the PySpark stage).
+- the **synthetic** generator (`src/generate_sample_data.py`), which creates full-text, noisy articles locally with a fixed seed;
+- **Reuters-21578 via NLTK**, acquired through `src/ingest_real_news.py --source reuters` and documented in `data/real_news/provenance.json` (10,712 ingested articles, 90 true category labels, SHA-256 recorded); and
+- the **All the News integration code, manifest, profile and evidence JSON**, with per-file SHA-256 digests and a pinned Hugging Face revision, so the corpus can be re-acquired and verified without committing it.
 
-## 5. Why no Kaggle file is redistributed
-
-Kaggle datasets are governed by the providers' licences and Kaggle's Terms of Service. The *All the News* archives are large, third-party news content and may not be/redistributed in a course repository without explicit permission; bulk redistribution would also be impractical (multi-GB artifacts, not version-control friendly). This project therefore ships only:
-
-- the **synthetic** generator (`src/generate_sample_data.py`), which creates full-text, noisy articles locally with a fixed seed, and
-- **Reuters-21578 via NLTK**, acquired through `src/ingest_real_news.py --source reuters` and documented in `data/real_news/provenance.json` (10,712 ingested articles, 90 true category labels, SHA-256 recorded).
-
-Reuters-21578 is the genuinely external shipped corpus: real news wire text obtained from the NLTK data repository for research use, with provenance and deterministic date derivation recorded. It is real data, but it is still only ~10.7 MB — which is exactly why the volume benchmark in this note is needed to justify the Big Data architecture.
+No Kaggle file is redistributed or used for a reported metric. The raw All the News files are preserved **byte-for-byte on the analysis host** and excluded from Git by `.gitignore`; they are never truncated, sampled or overwritten.
 
 ## 6. Reproducing and extending the evidence
 
@@ -92,10 +80,11 @@ python src/scale_benchmark.py --rows 5000
 # Full default run (overwrites data/scale_benchmark.json with 50k figures)
 python src/scale_benchmark.py
 
-# Debug: keep the generated chunk CSVs and partitioned Parquet files
-python src/scale_benchmark.py --keep-workdir
+# Complete All the News acquisition + five layers
+python src/profile_all_the_news_hf.py --download
+python src/atn_integration.py
 
-# Offline unit tests for the benchmark helpers (no corpus is generated)
+# Offline unit tests for the benchmark/integration helpers
 python tests\run_tests.py
 ```
 

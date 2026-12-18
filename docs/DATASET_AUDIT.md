@@ -5,9 +5,12 @@
 **Evidence:** `data/unified/corpus_manifest.json`, `data/unified/dataset_audit.json`, `data/unified/DATA_QUALITY_REPORT.md`  
 **Last verified run:** 2026-12-07
 
-This document describes **only the datasets actually present in this repository**. It replaces
+This document describes the datasets present in the project workspace. It replaces
 informal record-count claims with reproducible, stage-by-stage counts. Published third-party
 volume figures are explicitly labelled as reference values, never as local record counts.
+The **committed baseline** is the three-corpus Reuters/live/synthetic archive subject to the
+500,000-record cap; the **complete All the News 2.1 corpus** is a separate, multi-gigabyte
+workspace dataset processed through five layers without that cap.
 
 ---
 
@@ -18,7 +21,12 @@ volume figures are explicitly labelled as reference values, never as local recor
 | Synthetic benchmark — `data/raw_news_articles.csv` | 6,000 | 5,947 | **No — template-generated** | Derived Jan 2024 – Dec 2025 | Full text (~84 words mean) |
 | Reuters-21578 via NLTK — `data/real_news/raw_news_articles_real.csv` | 10,712 | 10,590 | **Yes** | Derived 2024–2025 (no wire timestamps) | Wire full text (~129 words mean) |
 | Live RSS snapshot — `data/real_news/live_rss_articles.csv` | 521 | 521 | **Yes** | Genuine 2026-06-30 → 2026-12-05 | Headline + RSS summary |
-| **Total** | **17,233** | **17,058** | **11,111 genuine** | 2024-01-01 → 2026-12-05 | — |
+| **Committed baseline total** | **17,233** | **17,058** | **11,111 genuine** | 2024-01-01 → 2026-12-05 | — |
+| Complete All the News 2.1 (workspace, excluded from Git) | **2,688,878** | Full-corpus count in `atn_integration_manifest.json` | **Yes — genuine historical text** | Mostly 2016–2020 | Full article text (36 Parquet files) |
+
+The All the News rows are **not** subject to the 500,000-record cap and are never pooled with
+the committed baseline in a single metric. See
+[`ALL_THE_NEWS_INTEGRATION.md`](ALL_THE_NEWS_INTEGRATION.md).
 
 The 175 removed rows are exact duplicates after HTML/whitespace normalization:
 
@@ -31,23 +39,37 @@ The 175 removed rows are exact duplicates after HTML/whitespace normalization:
 Both numbers are reported because they answer different questions: `17,233` is the raw committed
 row count; `17,058` remains after normalization-aware deduplication.
 
-## 2. Kaggle “All the News” status
+## 2. Complete “All the News 2.1” status
 
-**No All the News 1.0 or 2.0 file exists in this repository or in the project history.**
+**The complete corpus is present in the analysis workspace and integrated through five layers.**
+It is not committed to Git because the raw archive is 5.30 GB.
 
-- A recursive search of the repository and the local project environment found no
-  `all-the-news` CSV, Parquet or ZIP.
-- `docs/SCALABILITY_AND_KAGGLE.md` already recorded “Not downloaded”.
-- `git log --all --name-only` contains no All the News data file.
-- The only related artifact is a derived 11,233-row Reuters + live RSS export
-  (`news_explorer_combined.csv`), which is not a Kaggle corpus.
+- Acquisition: the pinned Hugging Face mirror
+  <https://huggingface.co/datasets/Tooaaan/all-the-news-2-1-Component-one>,
+  revision `76fb9dd75fec97f5fe90175c1496996c86e79b19`.
+- Volume: **36 Parquet files, 2,688,878 rows, 12 source columns, 5,297,634,585 bytes**.
+- Preservation: raw files are byte-for-byte unchanged; per-file names, row counts, schema,
+  sizes and SHA-256 digests are recorded in
+  `data/evidence/atn_integration_manifest.json`.
+- Processing: `src/atn_integration.py` runs one bounded-memory PySpark pass that writes a compact
+  all-row dedup/quality audit to `data/interim/atn_audit/` and a deduplicated metadata index to
+  `data/processed/atn_corpus/`. Both layers store hashes/flags/dimensions only; article bodies
+  remain solely in the immutable raw layer. Canonical URL or normalized-title + cleaned-content
+  hashes drive deduplication, and sampled text is resolved from raw for model fitting.
+- Deduplication result: **138,643 duplicate flags** (17 canonical-URL, 138,643 title+content,
+  17 both; 223,475 exact-content repeats counted separately), leaving **2,550,235** kept rows.
+- Storage result: interim audit **181,068,670 bytes**, processed index **164,414,200 bytes**
+  (157,399,491 for All the News), total project data **5,727,466,893 bytes (5.73 GB)** with a
+  single full-text copy. The previous duplicated-text layout was approximately 8.36 GB.
+- Scope: genuine and synthetic rows remain separated by `collection_source` / `is_synthetic`;
+  the legacy 500,000-record cap applies only to the committed Reuters/live/synthetic baseline.
+- Evidence: full-corpus EDA in `data/analytical/atn_eda.json`, aggregate Spark profile in
+  `data/all_the_news_2_1_profile.json`, model/sentiment/topic evidence in `data/evidence/`, and
+  the contract in [`ALL_THE_NEWS_INTEGRATION.md`](ALL_THE_NEWS_INTEGRATION.md).
 
-Commonly published reference volumes — roughly **204,000** rows for All the News 1.0 and
-**~2.69 million** for All the News 2.0 — are **third-party published figures**. They are not
-local counts, were not measured here, and are not used in any metric or chart.
-
-The optional adapter `src/ingest_kaggle_real.py` can normalize a user-supplied Kaggle CSV, but
-no Kaggle data is bundled, redistributed or required at grading time.
+No Kaggle file is bundled, redistributed or used for a reported metric. The optional adapter
+`src/ingest_kaggle_real.py` can normalize a user-supplied Kaggle CSV, but the reproducible
+acquisition path used here is the Hugging Face mirror.
 
 ## 3. Publisher and category coverage
 
@@ -133,7 +155,10 @@ committed.
 - The synthetic corpus is template-generated and is not evidence of real dataset growth.
 - Live RSS labels are descriptive, not ground truth; the live layer is not used to claim
   classification accuracy.
-- All the News 1.0/2.0 were never downloaded; no Kaggle-based metric exists.
+- All the News 2.1 is a historical archive (mostly 2016–2020), not a live feed. Its raw files are
+  present in the analysis workspace but excluded from Git because of size; per-file hashes are in
+  `data/evidence/atn_integration_manifest.json`.
+- No Kaggle file was downloaded or used for a metric; the reproducible path is the Hugging Face mirror.
 - No HuffPost or other external corpus was ingested.
 
 ## 8. Measured runtime and memory

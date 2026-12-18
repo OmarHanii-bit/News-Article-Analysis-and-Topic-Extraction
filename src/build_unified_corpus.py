@@ -21,7 +21,9 @@ external corpus. The repository currently contains:
 Kaggle All the News 1.0 / 2.0 are NOT present locally. Their published
 reference volumes (~204k / ~2.69M) are not local record counts and are never
 reported as such. The existing ingestion adapter can consume a user-supplied
-CSV, but this phase intentionally does not fetch one.
+CSV, but this phase intentionally does not fetch one. The separate complete
+All the News 2.1 Hugging Face mirror is tracked by `src/atn_integration.py`
+and summarized under `all_the_news_2_1_integration` when its manifest exists.
 
 DESIGN NOTES
 ------------
@@ -628,6 +630,43 @@ def _frame_stats(frame: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+def all_the_news_integration_summary() -> dict[str, Any]:
+    """Read the optional complete-corpus manifest without mixing it into Layer A/B/C."""
+    path = Path("data/evidence/atn_integration_manifest.json")
+    if not path.exists():
+        return {
+            "available": False,
+            "note": (
+                "The optional complete All the News 2.1 Hugging Face integration "
+                "has not been built in this checkout. Run src/atn_integration.py."
+            ),
+        }
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"available": False, "error": str(exc), "manifest": str(path)}
+    layers = manifest.get("layers", {})
+    return {
+        "available": True,
+        "manifest": str(path).replace("\\", "/"),
+        "dataset": manifest.get("dataset"),
+        "dataset_revision": manifest.get("dataset_revision"),
+        "complete_corpus": bool(manifest.get("complete_corpus")),
+        "raw_rows": int((layers.get("raw", {}) or {}).get("rows", 0) or 0),
+        "kept_rows": int(
+            (layers.get("processed", {}) or {}).get("all_the_news_rows", 0) or 0
+        ),
+        "interim_layer": (layers.get("interim", {}) or {}).get("path"),
+        "processed_layer": (layers.get("processed", {}) or {}).get("path"),
+        "storage_design": manifest.get("storage_design"),
+        "note": (
+            "This is a separate, optional production-scale corpus. It is not part "
+            "of the 500,000-record Layer A/B/C baseline and is excluded from Git "
+            "because the raw mirror is 5.30 GB."
+        ),
+    }
+
+
 def build_manifest(
     source_audits: dict[str, dict[str, Any]],
     frames: dict[str, pd.DataFrame],
@@ -713,6 +752,7 @@ def build_manifest(
         },
         "sources": source_audits,
         "all_the_news_discovery": all_the_news,
+        "all_the_news_2_1_integration": all_the_news_integration_summary(),
         "overlap": overlap,
         "deduplication": dedup_stats,
         "unified": cleaned_stats,
@@ -727,7 +767,9 @@ def build_manifest(
         },
         "limitations": [
             "Kaggle All the News 1.0/2.0 are not present in the repository; the "
-            "published ~204k/~2.69M volumes are reference figures, not local counts.",
+            "published ~204k/~2.69M volumes are reference figures, not local counts. "
+            "The separate complete All the News 2.1 Hugging Face mirror is optional, "
+            "excluded from the Layer A/B/C cap, and tracked in its own manifest.",
             "Reuters-21578 has no timestamps; its dates are deterministically derived "
             "and must be excluded from genuine temporal-trend claims.",
             "The synthetic 6,000-row benchmark is template-generated and is not "
@@ -857,8 +899,12 @@ def write_quality_report(
         "",
         "## All the News discovery",
         "",
-        f"- Available locally: **{manifest['all_the_news_discovery']['available']}**",
+        f"- Kaggle All the News available locally: **{manifest['all_the_news_discovery']['available']}**",
         f"- Note: {manifest['all_the_news_discovery']['note']}",
+        f"- Complete All the News 2.1 integration available: "
+        f"**{manifest.get('all_the_news_2_1_integration', {}).get('available', False)}**",
+        f"- Integration note: "
+        f"{manifest.get('all_the_news_2_1_integration', {}).get('note', '')}",
         "",
         "## Limitations",
         "",
@@ -983,6 +1029,7 @@ def build(
                 "unified": manifest["unified"],
                 "cap": cap_report,
                 "all_the_news_discovery": all_the_news,
+                "all_the_news_2_1_integration": manifest["all_the_news_2_1_integration"],
                 "performance": manifest["performance"],
                 "limitations": manifest["limitations"],
             },

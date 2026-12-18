@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:26:01+00:00",
+  "generated_at": "2026-12-10T16:44:44+00:00",
   "layers": {
     "layer_a_raw": {
       "description": "Unmodified original CSV source archives on disk with SHA-256 provenance.",
@@ -414,13 +414,34 @@
     ],
     "note": "No Kaggle All the News 1.0/2.0 file was found in the repository. Published reference volumes are not local record counts."
   },
+  "all_the_news_2_1_integration": {
+    "available": true,
+    "manifest": "data/evidence/atn_integration_manifest.json",
+    "dataset": "All the News 2.1",
+    "dataset_revision": "76fb9dd75fec97f5fe90175c1496996c86e79b19",
+    "complete_corpus": true,
+    "raw_rows": 2688878,
+    "kept_rows": 2550235,
+    "interim_layer": "data/interim/atn_audit",
+    "processed_layer": "data/processed/atn_corpus",
+    "storage_design": {
+      "principle": "One immutable text lake; text-lean metadata layers; sample text only for modelling.",
+      "raw_text_copies": 1,
+      "full_text_duplicated_in_interim_or_processed": false,
+      "interim_layer": "All-row dedup/quality audit (hashes, flags, lightweight dimensions).",
+      "processed_layer": "Deduplicated metadata index; article text/title/URL resolved from raw on demand.",
+      "analytical_layer": "Deterministic stratified sample with capped article text for VADER/NMF/classifier.",
+      "estimated_full_text_copies_avoided": 2
+    },
+    "note": "This is a separate, optional production-scale corpus. It is not part of the 500,000-record Layer A/B/C baseline and is excluded from Git because the raw mirror is 5.30 GB."
+  },
   "performance": {
-    "wall_seconds": 12.458,
-    "rows_per_second": 1369.2,
+    "wall_seconds": 8.938,
+    "rows_per_second": 1908.5,
     "measurement": "Single-process pandas run on the committed CSVs, including CSV read, normalization, deduplication, cap validation and Parquet write. Peak working set is measured externally and recorded in docs/DATASET_AUDIT.md; Spark is not used in Phase 1."
   },
   "limitations": [
-    "Kaggle All the News 1.0/2.0 are not present in the repository; the published ~204k/~2.69M volumes are reference figures, not local counts.",
+    "Kaggle All the News 1.0/2.0 are not present in the repository; the published ~204k/~2.69M volumes are reference figures, not local counts. The separate complete All the News 2.1 Hugging Face mirror is optional, excluded from the Layer A/B/C cap, and tracked in its own manifest.",
     "Reuters-21578 has no timestamps; its dates are deterministically derived and must be excluded from genuine temporal-trend claims.",
     "The synthetic 6,000-row benchmark is template-generated and is not evidence of real dataset growth; it is labelled is_synthetic=true.",
     "Live RSS has no ground truth; live labels are descriptive, not accuracy claims. Publication time and ingestion time are kept separate.",

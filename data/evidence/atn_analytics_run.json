@@ -1,0 +1,17 @@
+{
+  "runtime_seconds": 504.19,
+  "corpus_rows_eda": 2550235,
+  "sample_rows": 55872,
+  "sentiment_rows": 55872,
+  "topic_rows": 55872,
+  "model_test_accuracy": 0.8196,
+  "model_test_macro_f1": 0.8131,
+  "trending_sections": 9,
+  "files": {
+    "model_evidence": "data/evidence/atn_model_evidence.json",
+    "topics": "data/evidence/atn_topics_summary.json",
+    "sentiment": "data/evidence/atn_sentiment_summary.json",
+    "patterns": "data/evidence/atn_patterns.json",
+    "trending": "data/analytical/atn_trending_articles.json"
+  }
+}

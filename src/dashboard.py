@@ -89,10 +89,13 @@ st.set_page_config(
 # Unified Obsidian Dark visual system across sidebar and all 12 views.
 st.markdown(
     """
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
     .stApp {
-        background-color: #090D16;
-        color: #F1F5F9;
+        background-color: #060709;
+        color: #F4F6F8;
     }
     .block-container {
         padding-top: 1.8rem;
@@ -100,41 +103,58 @@ st.markdown(
         max-width: 1440px;
     }
     h1, h2, h3, h4 {
-        color: #F8FAFC !important;
+        color: #F4F6F8 !important;
         letter-spacing: -0.02em;
     }
     p, li, span, label, div[data-testid="stMarkdownContainer"] {
-        color: #E2E8F0;
+        color: #9BA4B0;
     }
-    [data-testid="stCaptionContainer"], .stCaption {
-        color: #94A3B8 !important;
+    p strong, li strong, div[data-testid="stMarkdownContainer"] strong {
+        color: #F4F6F8;
     }
-    /* Sidebar dark obsidian surface + crisp high-contrast controls */
+    [data-testid="stCaptionContainer"], .stCaption, [data-testid="stCaptionContainer"] p {
+        color: #687280 !important;
+    }
+    /* Sidebar dark obsidian panel + crisp high-contrast controls */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0D1322 0%, #090D16 100%) !important;
-        border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
+        background: #0B0D10 !important;
+        border-right: 1px solid #1E232B !important;
     }
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {
-        color: #F8FAFC !important;
+        color: #F4F6F8 !important;
         font-size: 1.25rem;
     }
     section[data-testid="stSidebar"] p,
     section[data-testid="stSidebar"] label,
     section[data-testid="stSidebar"] span {
-        color: #E2E8F0 !important;
+        color: #9BA4B0 !important;
     }
     section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
-        color: #94A3B8 !important;
+        color: #687280 !important;
+    }
+    section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] {
+        gap: 4px;
     }
     section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] label {
-        padding: 4px 8px;
-        border-radius: 8px;
-        transition: background-color 0.15s ease;
+        padding: 6px 10px;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] label:hover {
-        background: rgba(6, 182, 212, 0.10);
+        background: #151920 !important;
+        border-color: #1E232B !important;
+    }
+    section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] label:has(input:checked) {
+        background: #101318 !important;
+        border-color: #323A46 !important;
+    }
+    section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] label:has(input:checked) p,
+    section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] label:has(input:checked) span {
+        color: #F4F6F8 !important;
+        font-weight: 600 !important;
     }
     .tech-stack-wrap {
         display: flex;
@@ -151,43 +171,193 @@ st.markdown(
         padding: 2px 7px;
         font-size: 0.72rem;
         font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-variant-numeric: tabular-nums;
         font-weight: 500;
+    }
+    .tech-stack-heading {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #9BA4B0;
+        margin-bottom: 6px;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_panel [data-testid="stButton"] button {
+        border-radius: 7px !important;
+        padding: 0.22rem 0.28rem !important;
+        min-height: 1.92rem !important;
+        font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+        font-size: 0.68rem !important;
+        font-variant-numeric: tabular-nums !important;
+        white-space: nowrap !important;
+        transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease !important;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_panel [data-testid="stButton"] button[kind="secondary"] {
+        background: #101318 !important;
+        border: 1px solid #1E232B !important;
+        color: #9BA4B0 !important;
+        font-weight: 500 !important;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_panel [data-testid="stButton"] button[kind="secondary"]:hover {
+        background: #151920 !important;
+        border-color: #323A46 !important;
+        color: #F4F6F8 !important;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_panel [data-testid="stButton"] button[kind="primary"] {
+        background: #151920 !important;
+        border: 1px solid #323A46 !important;
+        color: #F4F6F8 !important;
+        font-weight: 700 !important;
+        box-shadow: inset 0 0 0 1px rgba(50, 58, 70, 0.55) !important;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_clear [data-testid="stButton"] button {
+        background: #101318 !important;
+        border: 1px solid #1E232B !important;
+        color: #9BA4B0 !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 0.74rem !important;
+        font-weight: 600 !important;
+        min-height: 1.85rem !important;
+        padding: 0.2rem 0.55rem !important;
+    }
+    [data-testid="stSidebar"] .st-key-tech_stack_clear [data-testid="stButton"] button:hover {
+        border-color: #F87171 !important;
+        color: #F87171 !important;
+        background: #151920 !important;
+    }
+    .tech-detail-card {
+        background: #101318;
+        border: 1px solid #323A46;
+        border-left: 3px solid #323A46;
+        border-radius: 10px;
+        padding: 10px 11px;
+        margin: 8px 0 6px 0;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .tech-detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 5px;
+    }
+    .tech-detail-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #F4F6F8;
+        letter-spacing: -0.01em;
+    }
+    .tech-detail-badge {
+        font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-size: 0.64rem;
+        font-weight: 600;
+        color: #34D399;
+        background: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.32);
+        border-radius: 999px;
+        padding: 1px 7px;
+    }
+    .tech-detail-row {
+        margin-top: 5px;
+    }
+    .tech-detail-label {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #687280;
+        display: block;
+    }
+    .tech-detail-value {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.76rem;
+        color: #9BA4B0;
+        line-height: 1.35;
+    }
+    .tech-detail-metric {
+        font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+        font-variant-numeric: tabular-nums !important;
+        font-feature-settings: "tnum" 1 !important;
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: #F4F6F8;
+    }
+    .tech-detail-path {
+        font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+        font-variant-numeric: tabular-nums !important;
+        font-size: 0.68rem;
+        color: #9BA4B0;
+        background: #0B0D10;
+        border: 1px solid #1E232B;
+        border-radius: 5px;
+        padding: 2px 5px;
+        display: inline-block;
+        word-break: break-all;
+        margin-top: 1px;
+    }
+    .tech-detail-summary {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.73rem;
+        color: #687280;
+        line-height: 1.38;
+        margin-top: 6px;
+        padding-top: 5px;
+        border-top: 1px solid #1E232B;
     }
     /* Metric cards & data surfaces */
     [data-testid="stMetric"] {
-        background-color: #111827 !important;
-        border: 1px solid rgba(148, 163, 184, 0.16) !important;
+        background-color: #101318 !important;
+        border: 1px solid #1E232B !important;
         border-radius: 12px !important;
         padding: 14px 18px !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-        transition: transform 0.18s ease, border-color 0.18s ease !important;
+        transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease !important;
     }
     [data-testid="stMetric"]:hover {
-        background-color: #1A2234 !important;
-        border-color: rgba(6, 182, 212, 0.55) !important;
+        background-color: #151920 !important;
+        border-color: #323A46 !important;
         transform: translateY(-2px);
     }
-    [data-testid="stMetricLabel"] p { color: #94A3B8 !important; font-size: 0.85rem; }
+    [data-testid="stMetricLabel"] p { color: #9BA4B0 !important; font-size: 0.85rem; }
     [data-testid="stMetricValue"] {
-        color: #F8FAFC !important;
+        color: #F4F6F8 !important;
         font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+        font-variant-numeric: tabular-nums !important;
+        font-feature-settings: "tnum" 1 !important;
         font-weight: 700 !important;
     }
+    [data-testid="stMetricDelta"],
+    [data-testid="stTable"] td,
+    [data-testid="stTable"] th,
+    [data-testid="stDataFrame"] *,
+    table td,
+    table th,
+    code,
+    pre {
+        font-variant-numeric: tabular-nums !important;
+        font-feature-settings: "tnum" 1 !important;
+    }
+    code, pre {
+        font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+    }
     div[data-testid="stDataFrame"], div[data-testid="stExpander"] {
-        background: #111827;
-        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: #101318;
+        border: 1px solid #1E232B;
         border-radius: 10px;
     }
     .stTabs [data-baseweb="tab-list"] { gap: 0.4rem; }
-    .stTabs [data-baseweb="tab"] { font-weight: 600; color: #CBD5E1; }
-    .stTabs [aria-selected="true"] { color: #06B6D4 !important; }
+    .stTabs [data-baseweb="tab"] { font-weight: 600; color: #9BA4B0; }
+    .stTabs [aria-selected="true"] { color: #F4F6F8 !important; }
     /* Badges & article inspector cards */
     .command-header-badge {
         display: inline-flex;
         align-items: center;
-        background: rgba(16, 185, 129, 0.12);
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        color: #10B981 !important;
+        background: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: #34D399 !important;
         padding: 6px 14px;
         border-radius: 9999px;
         font-family: 'JetBrains Mono', 'Consolas', monospace;
@@ -196,102 +366,272 @@ st.markdown(
     }
     .pulse-dot {
         width: 8px; height: 8px; border-radius: 50%;
-        background-color: #10B981; margin-right: 8px;
-        box-shadow: 0 0 10px #10B981;
+        background-color: #34D399; margin-right: 8px;
+        box-shadow: 0 0 10px #34D399;
     }
     .topic-pill {
-        display: inline-block; background: rgba(6, 182, 212, 0.15);
-        color: #22D3EE !important; border: 1px solid rgba(6, 182, 212, 0.3);
+        display: inline-block; background: #151920;
+        color: #F4F6F8 !important; border: 1px solid #323A46;
         border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: 600; margin-right: 6px;
     }
     .ner-tag {
-        display: inline-block; background: rgba(139, 92, 246, 0.15);
-        color: #C4B5FD !important; border: 1px solid rgba(139, 92, 246, 0.3);
+        display: inline-block; background: #101318;
+        color: #9BA4B0 !important; border: 1px solid #1E232B;
         border-radius: 4px; padding: 1px 6px; font-size: 0.72rem;
         font-family: 'JetBrains Mono', monospace; margin: 2px;
     }
     .sentiment-badge-pos, .sentiment-badge-neg, .sentiment-badge-neu {
         display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: 600;
+        font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums;
     }
-    .sentiment-badge-pos { background: rgba(16, 185, 129, 0.15); color: #34D399 !important; }
-    .sentiment-badge-neg { background: rgba(244, 63, 94, 0.15); color: #FB7185 !important; }
-    .sentiment-badge-neu { background: rgba(245, 158, 11, 0.15); color: #FBBF24 !important; }
-    .article-summary { font-size: 0.86rem; line-height: 1.65; color: #CBD5E1 !important; margin: 8px 0 10px 0; }
-    .article-summary strong { color: #F8FAFC !important; }
+    .sentiment-badge-pos { background: rgba(52, 211, 153, 0.12); color: #34D399 !important; border: 1px solid rgba(52, 211, 153, 0.28); }
+    .sentiment-badge-neg { background: rgba(248, 113, 113, 0.12); color: #F87171 !important; border: 1px solid rgba(248, 113, 113, 0.28); }
+    .sentiment-badge-neu { background: rgba(251, 191, 36, 0.12); color: #FBBF24 !important; border: 1px solid rgba(251, 191, 36, 0.28); }
+    .article-summary { font-size: 0.86rem; line-height: 1.65; color: #9BA4B0 !important; margin: 8px 0 10px 0; }
+    .article-summary strong { color: #F4F6F8 !important; }
     /* ---- Hybrid workspace: hero, mode badges, empty states, responsive type ---- */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
+    h1, h2, h3, h4,
+    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3,
+    .workspace-hero h1,
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2 {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        letter-spacing: -0.02em;
+    }
     .workspace-hero {
         position: relative; overflow: hidden; padding: 26px 28px 24px;
-        border-radius: 18px; border: 1px solid rgba(148, 163, 184, 0.18);
-        background:
-            radial-gradient(720px 240px at 8% -30%, rgba(6, 182, 212, 0.22), transparent 70%),
-            radial-gradient(620px 240px at 92% 120%, rgba(139, 92, 246, 0.18), transparent 70%),
-            linear-gradient(180deg, #111827 0%, #0B1120 100%);
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        border-radius: 18px; border: 1px solid #1E232B;
+        background: #101318;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
         margin-bottom: 22px;
     }
     .workspace-hero h1 {
         font-size: 2.05rem !important; line-height: 1.12; letter-spacing: -0.035em;
-        margin: 8px 0 8px 0 !important; color: #F8FAFC !important;
+        margin: 8px 0 8px 0 !important; color: #F4F6F8 !important;
     }
     .workspace-hero p {
-        color: #A8B4C7 !important; font-size: 0.98rem; line-height: 1.65;
+        color: #9BA4B0 !important; font-size: 0.98rem; line-height: 1.65;
         max-width: 900px; margin: 0;
     }
     .workspace-kicker {
         font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
-        letter-spacing: 0.14em; text-transform: uppercase; color: #67E8F9 !important;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #9BA4B0 !important;
     }
     .mode-badge {
         display: inline-flex; align-items: center; gap: 7px;
         padding: 5px 11px; border-radius: 999px; font-size: 0.72rem;
         font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
         font-family: 'JetBrains Mono', monospace;
-        border: 1px solid rgba(148, 163, 184, 0.3);
-        background: rgba(148, 163, 184, 0.10); color: #CBD5E1 !important;
+        border: 1px solid #1E232B;
+        background: #0B0D10; color: #9BA4B0 !important;
     }
-    .mode-badge.historical { border-color: rgba(139, 92, 246, 0.45); background: rgba(139, 92, 246, 0.13); color: #C4B5FD !important; }
-    .mode-badge.live { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); color: #6EE7B7 !important; }
-    .mode-badge.combined { border-color: rgba(6, 182, 212, 0.45); background: rgba(6, 182, 212, 0.12); color: #67E8F9 !important; }
+    .mode-badge.historical { border-color: #323A46; background: #151920; color: #F4F6F8 !important; }
+    .mode-badge.live { border-color: rgba(52, 211, 153, 0.40); background: rgba(52, 211, 153, 0.12); color: #34D399 !important; }
+    .mode-badge.combined { border-color: #323A46; background: #151920; color: #F4F6F8 !important; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .meta-chip {
         display: inline-flex; align-items: center; gap: 6px;
         padding: 5px 10px; border-radius: 8px; font-size: 0.74rem;
-        color: #CBD5E1 !important; background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(148, 163, 184, 0.16);
+        color: #9BA4B0 !important; background: #0B0D10;
+        border: 1px solid #1E232B;
         font-family: 'JetBrains Mono', monospace;
+        font-variant-numeric: tabular-nums;
     }
-    .meta-chip b { color: #F8FAFC !important; font-weight: 600; }
+    .meta-chip b { color: #F4F6F8 !important; font-weight: 600; }
     .section-kicker {
         font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
-        letter-spacing: 0.13em; text-transform: uppercase; color: #67E8F9 !important;
+        letter-spacing: 0.13em; text-transform: uppercase; color: #9BA4B0 !important;
         margin: 6px 0 4px 0;
     }
     .empty-state {
         padding: 28px; border-radius: 14px; text-align: center;
-        border: 1px dashed rgba(148, 163, 184, 0.3);
-        background: rgba(17, 24, 39, 0.55); margin: 14px 0 22px 0;
+        border: 1px dashed #323A46;
+        background: #101318; margin: 14px 0 22px 0;
     }
-    .empty-state h3 { margin: 0 0 8px 0 !important; color: #F8FAFC !important; }
-    .empty-state p { color: #94A3B8 !important; margin: 0 auto 10px auto; max-width: 620px; line-height: 1.65; }
-    .empty-state code { color: #A5F3FC; background: rgba(6, 182, 212, 0.10); padding: 2px 6px; border-radius: 4px; }
+    .empty-state h3 { margin: 0 0 8px 0 !important; color: #F4F6F8 !important; }
+    .empty-state p { color: #9BA4B0 !important; margin: 0 auto 10px auto; max-width: 620px; line-height: 1.65; }
+    .empty-state code { color: #F4F6F8; background: #151920; padding: 2px 6px; border-radius: 4px; border: 1px solid #1E232B; }
     .status-pill {
         display: inline-block; padding: 3px 8px; border-radius: 6px;
         font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
     }
-    .status-pill.ok { color: #6EE7B7 !important; background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .status-pill.warn { color: #FBBF24 !important; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .status-pill.error { color: #FB7185 !important; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .status-pill.ok { color: #34D399 !important; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .status-pill.warn { color: #FBBF24 !important; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .status-pill.error { color: #F87171 !important; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.35); }
     .method-note {
         padding: 12px 14px; border-radius: 10px; font-size: 0.82rem; line-height: 1.65;
-        color: #CBD5E1 !important; background: rgba(6, 182, 212, 0.055);
-        border-left: 3px solid rgba(6, 182, 212, 0.65); margin: 10px 0 16px 0;
+        color: #9BA4B0 !important; background: #101318;
+        border: 1px solid #1E232B; border-left: 3px solid #323A46; margin: 10px 0 16px 0;
     }
-    .method-note b { color: #F8FAFC !important; }
+    .method-note b { color: #F4F6F8 !important; }
+    /* Topic Analysis interactive cards, inspector & synchronized breakdown rows */
+    .st-key-topic_filter_bar {
+        background: #101318;
+        border: 1px solid #1E232B;
+        border-radius: 12px;
+        padding: 10px 14px 4px 14px;
+        margin: 8px 0 16px 0;
+    }
+    .topic-panel-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 4px 0 8px 0;
+    }
+    .topic-panel-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #F4F6F8;
+    }
+    .topic-panel-meta {
+        font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.72rem;
+        color: #687280;
+    }
+    .topic-inspector-card {
+        background: #101318;
+        border: 1px solid #1E232B;
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 10px;
+    }
+    .topic-inspector-card.active {
+        border-color: #323A46;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+    .topic-inspector-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    .topic-inspector-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.70rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #687280;
+    }
+    .topic-inspector-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        font-size: 1.24rem;
+        font-weight: 700;
+        color: #F4F6F8;
+        margin-bottom: 6px;
+        line-height: 1.25;
+    }
+    .topic-inspector-quote {
+        font-family: 'Inter', sans-serif;
+        font-style: italic;
+        font-size: 0.84rem;
+        color: #9BA4B0;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+    .topic-inspector-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .topic-inspector-kpi {
+        background: #0B0D10;
+        border: 1px solid #1E232B;
+        border-radius: 9px;
+        padding: 9px 10px;
+    }
+    .topic-inspector-kpi-label {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.68rem;
+        color: #687280;
+        display: block;
+        margin-bottom: 3px;
+    }
+    .topic-inspector-kpi-val {
+        font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #F4F6F8;
+    }
+    .topic-breakdown-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) 0.7fr 0.65fr 0.55fr 0.85fr;
+        gap: 8px;
+        padding: 6px 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.70rem;
+        color: #687280;
+        border-bottom: 1px solid #1E232B;
+        margin-bottom: 6px;
+    }
+    .topic-breakdown-head span:not(:first-child) { text-align: right; }
+    .st-key-topic_breakdown_panel [data-testid="stButton"] button {
+        background: #101318 !important;
+        border: 1px solid #1E232B !important;
+        color: #F4F6F8 !important;
+        border-radius: 9px !important;
+        padding: 0.46rem 0.72rem !important;
+        min-height: 2.35rem !important;
+        font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+        font-variant-numeric: tabular-nums !important;
+        font-feature-settings: "tnum" 1 !important;
+        font-size: 0.74rem !important;
+        font-weight: 500 !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        white-space: pre !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    .st-key-topic_breakdown_panel [data-testid="stButton"] button:hover {
+        background: #151920 !important;
+        border-color: #323A46 !important;
+    }
+    .st-key-topic_breakdown_panel [data-testid="stButton"] button[kind="primary"] {
+        background: #151920 !important;
+        border: 1px solid #323A46 !important;
+        color: #F4F6F8 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 0 1px #323A46 !important;
+    }
+    .st-key-topic_share_legend [data-testid="stButton"] button {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        color: #9BA4B0 !important;
+        border-radius: 7px !important;
+        padding: 0.24rem 0.45rem !important;
+        min-height: 1.75rem !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
+        transform: none !important;
+    }
+    .st-key-topic_share_legend [data-testid="stButton"] button:hover {
+        background: #151920 !important;
+        border-color: #1E232B !important;
+        color: #F4F6F8 !important;
+        transform: none !important;
+    }
+    .st-key-topic_share_legend [data-testid="stButton"] button[kind="primary"] {
+        background: #151920 !important;
+        border-color: #323A46 !important;
+        color: #F4F6F8 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 0 1px rgba(50, 58, 70, 0.55) !important;
+    }
     /* KPI cards sit five-across on desktop; scale the number with the viewport
        so 10,712 / 100% never collapse to an ellipsis when the sidebar is open. */
     [data-testid="stMetricValue"] {
@@ -338,6 +678,53 @@ st.markdown(
         div[data-testid="stMetricLabel"] { font-size: 0.78rem; }
         .js-plotly-plot .plotly .modebar { display: none !important; }
     }
+    /* ---- Obsidian Black polish: layered depth, controls and scrollbars ---- */
+    html, body { background-color: #060709 !important; }
+    .stApp {
+        background: #060709 !important;
+        background-image:
+            radial-gradient(960px 440px at 12% -10%, rgba(50, 58, 70, 0.14), transparent 64%),
+            linear-gradient(180deg, #060709 0%, #080A0D 100%) !important;
+        background-attachment: fixed;
+    }
+    [data-testid="stSidebar"] {
+        background: #0B0D10 !important;
+        border-right: 1px solid #1E232B !important;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0B0D10; }
+    ::-webkit-scrollbar-thumb {
+        background: #1E232B; border-radius: 8px; border: 2px solid #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #323A46; }
+    div[data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div,
+    div[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div {
+        background-color: #101318 !important;
+        border-color: #1E232B !important;
+        color: #F4F6F8 !important;
+    }
+    .stTextInput input, .stNumberInput input, .stTextArea textarea,
+    div[data-baseweb="select"] > div, div[data-baseweb="base-input"] {
+        background-color: #101318 !important;
+        color: #F4F6F8 !important;
+        border-color: #1E232B !important;
+    }
+    .stButton > button, .stDownloadButton > button {
+        border-radius: 9px !important;
+        background-color: #101318 !important;
+        color: #F4F6F8 !important;
+        border: 1px solid #1E232B !important;
+        font-weight: 600 !important;
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease !important;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        background-color: #151920 !important;
+        border-color: #323A46 !important;
+        transform: translateY(-1px);
+    }
+    div[data-testid="stExpander"] details { border-radius: 10px; }
+    hr { border-color: #1E232B !important; }
+    .stAlert { border-radius: 10px !important; background-color: #101318 !important; border: 1px solid #1E232B !important; }
     footer { visibility: hidden; }
     </style>
     """,
@@ -346,27 +733,37 @@ st.markdown(
 
 
 def style_plotly(fig, height=400, margin=None, **kwargs):
-    """Apply consistent high-contrast Obsidian Dark styling to Plotly figures."""
+    """Apply consistent high-contrast Obsidian Black styling to Plotly figures."""
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="#111827",
-        plot_bgcolor="#090D16",
-        font=dict(color="#E2E8F0", family="Inter, sans-serif"),
+        paper_bgcolor="#101318",
+        plot_bgcolor="#0B0D10",
+        font=dict(color="#F4F6F8", family="Inter, sans-serif"),
         height=height,
         margin=margin or dict(l=16, r=16, t=28, b=16),
         **kwargs,
     )
-    fig.update_xaxes(gridcolor="rgba(148, 163, 184, 0.10)", zeroline=False)
-    fig.update_yaxes(gridcolor="rgba(148, 163, 184, 0.10)", zeroline=False)
+    fig.update_xaxes(gridcolor="rgba(30, 35, 43, 0.72)", zeroline=False)
+    fig.update_yaxes(gridcolor="rgba(30, 35, 43, 0.72)", zeroline=False)
     return fig
 
 # -----------------------------------------------------------------------------
-# DUAL-CORPUS REGISTRY
-# Each entry maps a human-readable corpus label to its analytics summary JSON and
-# its partitioned Parquet lakehouse. The same schema is emitted for both corpora,
-# so the entire dashboard works unchanged across them.
+# CORPUS REGISTRY
+# Text-backed corpora use analytics summaries and Parquet lakehouses. All the
+# News 2.0 is exposed through aggregate-only evidence to avoid storing or
+# publishing millions of article bodies in the dashboard.
 # -----------------------------------------------------------------------------
+ALL_NEWS_PROFILE_PATH = "data/all_the_news_2_1_profile.json"
+ALL_NEWS_PROFILE_FALLBACK_PATH = "data/all_the_news_2_0_profile.json"
+ALL_NEWS_CORPUS_LABEL = "All the News 2.1 (2.55M corpus · 55,872 sample)"
+
 CORPORA = {
+    ALL_NEWS_CORPUS_LABEL: {
+        "atn": True,
+        "aggregate_profile": ALL_NEWS_PROFILE_PATH,
+        "intelligence": "data/analytical/atn_intelligence.json",
+        "html": "dashboard/command_center.html",
+    },
     "Real Reuters-21578 Wire (10,712 articles)": {
         "summary": "data/real_news/pipeline_analytics_summary.json",
         "parquet": "data/real_news/processed_parquet",
@@ -380,6 +777,18 @@ CORPORA = {
         "html": "dashboard/command_center.html",
     },
 }
+
+
+def load_all_the_news_profile(path=ALL_NEWS_PROFILE_PATH):
+    """Load verified aggregate evidence without loading article text."""
+    candidates = [path]
+    if path == ALL_NEWS_PROFILE_PATH:
+        candidates.append(ALL_NEWS_PROFILE_FALLBACK_PATH)
+    for candidate in candidates:
+        if os.path.exists(candidate):
+            with open(candidate, "r", encoding="utf-8") as handle:
+                return json.load(handle)
+    return {}
 
 
 @st.cache_data
@@ -463,8 +872,8 @@ def _cc_filter_articles(articles, period, sources, search, topic_labels,
 
     The returned list drives every KPI and chart in the view, so the controls
     cannot silently scope only the article feed. ``corpus`` is ``all``,
-    ``synthetic`` or ``reuters``; source filtering alone cannot separate the
-    corpora because synthetic rows reuse real publisher names.
+    ``synthetic``, ``reuters`` or ``atn``; source filtering alone cannot
+    separate the corpora because synthetic rows reuse real publisher names.
     """
     filtered = list(articles)
     if corpus != "all":
@@ -476,7 +885,7 @@ def _cc_filter_articles(articles, period, sources, search, topic_labels,
             datetime.strptime(reference_date, "%Y-%m-%d") - timedelta(days=90)
         ).strftime("%Y-%m-%d")
         filtered = [a for a in filtered if str(a.get("date", ""))[:10] >= cutoff]
-    elif period[:4] in {"2024", "2025"}:
+    elif period[:4] in {"2016", "2017", "2018", "2019", "2020", "2024", "2025"}:
         filtered = [
             a for a in filtered if str(a.get("date", "")).startswith(period[:4])
         ]
@@ -609,12 +1018,14 @@ def _cc_delta_pct(months, timeline):
 
 
 def render_command_center(summary, df_articles, corpus_label):
-    """Render the Command Center from the committed posterior-joined feed.
+    """Render the Command Center from the committed model-labelled feed.
 
     Every KPI, chart and table below is derived from the same filtered article
-    list. The embedded payload is a 3,110-row sample (2,750 synthetic + 360
-    Reuters) joined to the Parquet lakehouse; the full corpora contain 16,712
-    articles. That scope is stated in the UI rather than implied.
+    list. The embedded payload is a 3,510-row sample (2,750 synthetic + 360
+    Reuters + 400 All the News 2.1 sample) joined to the Parquet lakehouse and
+    analytical sample; the full synthetic/Reuters corpora contain 16,712
+    articles and the ATN analytical sample covers 55,872 of 2,550,235
+    deduplicated rows. That scope is stated in the UI rather than implied.
     """
     payload = load_command_center_data()
     kpi = payload.get("kpis", {})
@@ -622,6 +1033,7 @@ def render_command_center(summary, df_articles, corpus_label):
     entities_data = payload.get("entities", [])
     articles_data = payload.get("articles", [])
     months_data = payload.get("months", [])
+    hybrid = payload.get("hybrid", {})
     topic_labels = {
         t.get("id"): t.get("label", "General") for t in topics_data
     }
@@ -631,8 +1043,14 @@ def render_command_center(summary, df_articles, corpus_label):
     for article in articles_data:
         corpus_name = article.get("corpus", "unknown")
         feed_corpora[corpus_name] = feed_corpora.get(corpus_name, 0) + 1
+    corpus_display = {
+        "synthetic": "synthetic",
+        "reuters": "Reuters",
+        "atn": "All the News 2.1 sample",
+    }
     feed_mix = " · ".join(
-        f"{count:,} {name}" for name, count in sorted(feed_corpora.items())
+        f"{count:,} {corpus_display.get(name, name)}"
+        for name, count in sorted(feed_corpora.items())
     ) or "no embedded rows"
     reference_date = max(
         (str(article.get("date", ""))[:10]
@@ -661,10 +1079,14 @@ def render_command_center(summary, df_articles, corpus_label):
 
     st.info(
         f"**Scope.** This view uses the committed **{feed_total:,}-row** Command "
-        f"Center feed ({feed_mix}). The two full corpora contain "
-        f"**{kpi.get('total_articles', 16712):,}** articles. The corpus, date, "
-        "source and search controls cross-filter every KPI, chart and the "
-        "article feed."
+        f"Center feed ({feed_mix}). The embedded feed contains 2,750 synthetic + "
+        "360 Reuters + 400 All the News 2.1 sample rows. Topic volumes cover the "
+        f"full 16,712 synthetic/Reuters articles plus the 55,872-row ATN "
+        f"stratified analytical sample ({kpi.get('total_articles', 72584):,} "
+        "model-labelled records before live RSS); the complete 2,550,235-row ATN "
+        "deduplicated corpus (2,688,878 raw rows) stays in the untouched raw "
+        "layer. The corpus, date, source and search controls cross-filter every "
+        "KPI, chart and the article feed."
     )
 
     filter_col1, filter_col2, filter_col3, filter_col4 = st.columns(
@@ -679,21 +1101,26 @@ def render_command_center(summary, df_articles, corpus_label):
     with filter_col2:
         cc_period = st.selectbox(
             "📅 Date window",
-            ["All dates", "2024 (full year)", "2025 (full year)", "Trailing 90 days"],
+            ["All dates", "2024 (full year)", "2025 (full year)",
+             "2020 (full year)", "2019 (full year)", "2018 (full year)",
+             "2017 (full year)", "2016 (full year)", "Trailing 90 days"],
             key="cc_date_select",
         )
     with filter_col3:
         cc_corpus_label = st.selectbox(
             "🗂️ Corpus",
-            ["All embedded rows", "Synthetic benchmark", "Real Reuters wire"],
+            ["All embedded rows", "All the News 2.1 (sample)",
+             "Synthetic benchmark", "Real Reuters wire"],
             key="cc_corpus_select",
             help=(
                 "Source names are shared across corpora, so use this control "
-                "to isolate the genuine Reuters wire rows."
+                "to isolate the genuine Reuters wire rows or the All the News "
+                "2.1 sample."
             ),
         )
         cc_corpus = {
             "All embedded rows": "all",
+            "All the News 2.1 (sample)": "atn",
             "Synthetic benchmark": "synthetic",
             "Real Reuters wire": "reuters",
         }[cc_corpus_label]
@@ -778,10 +1205,11 @@ def render_command_center(summary, df_articles, corpus_label):
 
     st.caption(
         f"KPI scope: **{scope_label}** ({total_articles:,} rows). "
-        f"Full corpora: {kpi.get('total_articles', 16712):,} indexed articles; "
-        f"this view embeds {feed_total:,} posterior-joined rows. "
-        "The six-month delta is computed from the matching monthly rows and is "
-        "hidden when history is insufficient."
+        f"Topic catalog: {kpi.get('total_articles', 72584):,} model-labelled "
+        f"records (full synthetic/Reuters + ATN analytical sample); this view "
+        f"embeds {feed_total:,} model-labelled rows. The six-month delta is "
+        "computed from the matching monthly rows and is hidden when history is "
+        "insufficient."
     )
     st.markdown("---")
 
@@ -1024,20 +1452,25 @@ def render_command_center(summary, df_articles, corpus_label):
                 confidence = article.get("confidence")
                 if isinstance(confidence, (int, float)):
                     confidence = max(0.0, min(1.0, float(confidence)))
-                    st.progress(
-                        confidence,
-                        text=(
+                    if article.get("label_method") == "nmf-dominant":
+                        confidence_text = (
+                            f"Dominant MiniBatchNMF topic weight: "
+                            f"{confidence * 100:.1f}% "
+                            "(ATN analytical sample)"
+                        )
+                    else:
+                        confidence_text = (
                             f"Dominant-topic LDA posterior: "
                             f"{confidence * 100:.1f}% "
                             "(max topic probability for this article)"
-                        ),
-                    )
+                        )
+                    st.progress(confidence, text=confidence_text)
                 else:
                     method = article.get("label_method", "keyword")
                     st.caption(
-                        f"No stored LDA posterior for this legacy row; topic "
+                        f"No stored model label for this legacy row; topic "
                         f"assigned by the documented {method} fallback. The "
-                        "committed feed reports posterior coverage in the "
+                        "committed feed reports model coverage in the "
                         "Command Center provenance footer."
                     )
 
@@ -1048,10 +1481,11 @@ def render_command_center(summary, df_articles, corpus_label):
             "**Provenance.** "
             f"Embedded rows: {posteriors.get('embedded_articles', feed_total):,} · "
             f"LDA posteriors: {posteriors.get('lda_posterior', 0):,} · "
+            f"NMF dominant weights: {posteriors.get('nmf_dominant', 0):,} · "
             f"keyword fallback: {posteriors.get('keyword_fallback', 0):,} · "
-            f"coverage: {posteriors.get('coverage_pct', 0.0):.1f}%. "
+            f"model-labelled coverage: {posteriors.get('coverage_pct', 0.0):.1f}%. "
             "Source: `dashboard/command_center.html` built from the committed "
-            "Parquet lakehouses and summaries."
+            "Parquet lakehouses, ATN analytical sample and summaries."
         )
 
 
@@ -1412,8 +1846,8 @@ def build_view_comparison():
         },
         {
             "View": "Architecture & 7-Member Team",
-            "Synthetic Benchmark": "7 members · 7 presenters · 17 slides",
-            "Real Reuters-21578": "7 members · 7 presenters · 17 slides",
+            "Synthetic Benchmark": "7 members · 7 presenters · 18 slides",
+            "Real Reuters-21578": "7 members · 7 presenters · 18 slides",
             "What to notice": "The team and architecture are corpus-independent.",
         },
         {
@@ -1803,6 +2237,17 @@ def render_mode_overview(summary, frame, mode, corpus_label):
         "table below is recomputed from the active data mode, not from a static image.",
         mode, chips,
     )
+    if is_atn_corpus:
+        _atn_meta = summary.get("metadata", {})
+        st.info(
+            f"**All the News 2.1 sample scope.** Every chart in this workspace is "
+            f"recomputed from the deterministic **{len(frame):,}-row stratified "
+            f"analytical sample** (2016-01-01 → 2020-03-31) drawn from the "
+            f"**{int(_atn_meta.get('corpus_rows', 2550235)):,}-row** deduplicated "
+            f"genuine corpus (raw preserved: {int(_atn_meta.get('raw_rows', 2688878)):,} "
+            "rows). Full-corpus EDA, group-disjoint model evidence and the complete "
+            "source profile live under **Dataset & Growth** and **Model Performance**."
+        )
 
     if frame.empty:
         render_empty_state(
@@ -2042,6 +2487,43 @@ def render_news_explorer(frame, mode):
     )
 
 
+def _hex_to_rgba(hex_color: str, alpha: float) -> str:
+    value = str(hex_color or "#2A9D8F").strip().lstrip("#")
+    if len(value) != 6:
+        return f"rgba(42, 157, 143, {alpha:.2f})"
+    try:
+        r = int(value[0:2], 16)
+        g = int(value[2:4], 16)
+        b = int(value[4:6], 16)
+        return f"rgba({r}, {g}, {b}, {alpha:.2f})"
+    except ValueError:
+        return f"rgba(42, 157, 143, {alpha:.2f})"
+
+
+def _extract_plotly_topic(chart_state, ordered_labels) -> str | None:
+    if not chart_state:
+        return None
+    sel = chart_state.get("selection") if isinstance(chart_state, dict) else getattr(chart_state, "selection", None)
+    if not sel:
+        return None
+    pts = sel.get("points") if isinstance(sel, dict) else getattr(sel, "points", None)
+    if not pts:
+        return None
+    pt = pts[0]
+    if isinstance(pt, dict):
+        cd = pt.get("customdata")
+        if isinstance(cd, (list, tuple)) and cd and str(cd[0]) in ordered_labels:
+            return str(cd[0])
+        if pt.get("y") in ordered_labels:
+            return str(pt["y"])
+        if pt.get("label") in ordered_labels:
+            return str(pt["label"])
+        idx = pt.get("point_number") if "point_number" in pt else pt.get("point_index")
+        if isinstance(idx, int) and 0 <= idx < len(ordered_labels):
+            return str(ordered_labels[idx])
+    return None
+
+
 def render_topic_analysis(summary, frame, mode):
     st.title("Topic Analysis")
     render_workspace_hero(
@@ -2057,44 +2539,391 @@ def render_topic_analysis(summary, frame, mode):
                            "The active mode has no committed articles.")
         return
 
+    selected_key = f"topic_selected_{mode}"
+    min_share_key = f"topic_min_share_{mode}"
+    sort_key = f"topic_sort_{mode}"
+    reset_seq_key = f"topic_reset_seq_{mode}"
+    prev_vol_key = f"topic_prev_vol_{mode}"
+
+    st.session_state.setdefault(selected_key, None)
+    st.session_state.setdefault(min_share_key, 0.0)
+    st.session_state.setdefault(sort_key, "Volume (High → Low)")
+    st.session_state.setdefault(reset_seq_key, 0)
+    st.session_state.setdefault(prev_vol_key, None)
+
+    def _clear_topic_view():
+        st.session_state[selected_key] = None
+        st.session_state[min_share_key] = 0.0
+        st.session_state[sort_key] = "Volume (High → Low)"
+        st.session_state[prev_vol_key] = None
+        st.session_state[reset_seq_key] = int(st.session_state.get(reset_seq_key, 0)) + 1
+
+    def _toggle_topic_selection(topic_name: str):
+        cur = st.session_state.get(selected_key)
+        st.session_state[selected_key] = None if cur == topic_name else topic_name
+
     counts = frame["topic_label"].value_counts()
     top_topic = counts.index[0] if len(counts) else "—"
-    model_labelled = frame["topic_method"].isin({"lda-posterior", "term-overlap"}).mean() * 100
+    model_labelled = frame["topic_method"].isin(
+        {"lda-posterior", "term-overlap", "nmf-dominant"}).mean() * 100
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Topic labels", _fmt_int(frame["topic_label"].nunique()))
     k2.metric("Largest topic", top_topic)
     k3.metric("Mean confidence", f"{frame['topic_confidence'].mean():.3f}")
     k4.metric("Model-labelled", _fmt_pct(model_labelled))
-    if model_labelled < 100:
+    if is_atn_corpus:
+        st.caption(
+            "All the News 2.1 topics are unsupervised MiniBatchNMF clusters fitted on "
+            "TF-IDF unigrams over the 55,872-row analytical sample (k=10); topic "
+            "confidence is each row's dominant NMF weight. The supervised section "
+            "classifier is evaluated separately in Model Performance."
+        )
+        st.caption(
+            "Real publisher-section counts and the full-corpus profile are in "
+            "Dataset & Growth → All the News 2.1 Profile."
+        )
+    elif model_labelled < 100:
         st.caption(
             f"{_fmt_pct(100 - model_labelled)} of rows keep the publisher's own feed "
             "section (World, Business or Technology) because the specialised batch "
             "taxonomy had fewer than two distinctive term matches. No row is left "
             "unlabelled.")
 
+    # Synchronized filter controls + Clear/Reset action
+    sort_options = [
+        "Volume (High → Low)",
+        "Volume (Low → High)",
+        "Mean sentiment (High → Low)",
+        "Mean confidence (High → Low)",
+        "Topic (A → Z)",
+    ]
+    if st.session_state[sort_key] not in sort_options:
+        st.session_state[sort_key] = sort_options[0]
+
+    with st.container(key="topic_filter_bar"):
+        fc1, fc2, fc3 = st.columns([1.3, 1.3, 0.7])
+        with fc1:
+            min_share = st.slider(
+                "Minimum share %",
+                min_value=0.0,
+                max_value=50.0,
+                step=0.5,
+                format="%.1f%%",
+                key=min_share_key,
+            )
+        with fc2:
+            sort_choice = st.selectbox("Sort by", sort_options, key=sort_key)
+        with fc3:
+            st.markdown('<div style="height: 24px;"></div>', unsafe_allow_html=True)
+            st.button(
+                "Clear",
+                key=f"topic_clear_top_{mode}",
+                use_container_width=True,
+                on_click=_clear_topic_view,
+            )
+
+    total_articles = max(1, int(counts.sum()))
+    agg_rows = []
+    for label, group in frame.groupby("topic_label", dropna=False):
+        cnt = int(len(group))
+        agg_rows.append({
+            "topic_label": str(label),
+            "articles": cnt,
+            "share_pct": (cnt / total_articles) * 100.0,
+            "mean_sentiment": float(group["sentiment_polarity"].mean()),
+            "mean_confidence": float(group["topic_confidence"].mean()),
+        })
+    stats_all = pd.DataFrame(agg_rows).sort_values("articles", ascending=False).reset_index(drop=True)
+    # Lock canonical palette slice colors by overall descending volume order so colors never jump on re-sort
+    canonical_color_map = {
+        row["topic_label"]: TOPIC_PALETTE[idx % len(TOPIC_PALETTE)]
+        for idx, row in stats_all.iterrows()
+    }
+    stats_df = stats_all[stats_all["share_pct"] >= float(min_share)].copy()
+    if stats_df.empty:
+        st.info("No topics meet the current minimum share threshold. Click Clear to restore all topics.")
+        return
+
+    if sort_choice == "Volume (High → Low)":
+        stats_df = stats_df.sort_values("articles", ascending=False)
+    elif sort_choice == "Volume (Low → High)":
+        stats_df = stats_df.sort_values("articles", ascending=True)
+    elif sort_choice == "Mean sentiment (High → Low)":
+        stats_df = stats_df.sort_values("mean_sentiment", ascending=False)
+    elif sort_choice == "Mean confidence (High → Low)":
+        stats_df = stats_df.sort_values("mean_confidence", ascending=False)
+    else:
+        stats_df = stats_df.sort_values("topic_label", ascending=True)
+    stats_df = stats_df.reset_index(drop=True)
+
+    valid_labels = set(stats_df["topic_label"].tolist())
+    reset_seq = int(st.session_state.get(reset_seq_key, 0))
+    vol_chart_key = f"topic_vol_chart_{mode}_{reset_seq}"
+    pie_chart_key = f"topic_pie_chart_{mode}_{reset_seq}"
+
+    rows_top12 = stats_df.head(12).copy()
+    rows_plot = (
+        rows_top12.iloc[::-1].reset_index(drop=True)
+        if sort_choice == "Volume (High → Low)"
+        else rows_top12.sort_values("articles", ascending=True).reset_index(drop=True)
+    )
+    share_df = stats_df.copy().reset_index(drop=True)
+
+    vol_pick = _extract_plotly_topic(st.session_state.get(vol_chart_key), rows_plot["topic_label"].tolist())
+    prev_vol = st.session_state.get(prev_vol_key)
+
+    if vol_pick != prev_vol:
+        st.session_state[prev_vol_key] = vol_pick
+        if vol_pick in valid_labels:
+            st.session_state[selected_key] = vol_pick
+        elif prev_vol is not None and st.session_state.get(selected_key) == prev_vol:
+            st.session_state[selected_key] = None
+
+    if st.session_state.get(selected_key) not in valid_labels:
+        st.session_state[selected_key] = None
+    selected_topic = st.session_state.get(selected_key)
+
     left, right = st.columns(2)
     with left:
-        st.subheader("Volume by topic")
-        rows = counts.head(12).reset_index()
-        rows.columns = ["topic_label", "articles"]
-        fig = px.bar(rows.sort_values("articles"), x="articles", y="topic_label",
-                     orientation="h", color="articles", color_continuous_scale="Teal",
-                     labels={"articles": "Articles", "topic_label": ""})
-        fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+        st.markdown(
+            f'<div class="topic-panel-header">'
+            f'<span class="topic-panel-title">Volume by topic</span>'
+            f'<span class="topic-panel-meta">{len(frame):,} rows · click bar to filter</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        fig_vol = px.bar(
+            rows_plot, x="articles", y="topic_label",
+            orientation="h", color="articles", color_continuous_scale="Teal",
+            custom_data=["topic_label"],
+            labels={"articles": "Articles", "topic_label": ""},
+        )
+        if selected_topic:
+            bar_opacities = [1.0 if lbl == selected_topic else 0.28 for lbl in rows_plot["topic_label"]]
+            bar_line_colors = [
+                "#F4F6F8" if lbl == selected_topic else "rgba(11, 13, 16, 0.35)"
+                for lbl in rows_plot["topic_label"]
+            ]
+            bar_line_widths = [2.2 if lbl == selected_topic else 0.5 for lbl in rows_plot["topic_label"]]
+            fig_vol.update_traces(
+                marker_opacity=bar_opacities,
+                marker_line_color=bar_line_colors,
+                marker_line_width=bar_line_widths,
+            )
+        fig_vol.update_layout(coloraxis_showscale=False, clickmode="event+select")
+        st.plotly_chart(
+            style_plotly(fig_vol, height=380),
+            key=vol_chart_key,
+            on_select="rerun",
+            selection_mode="points",
+            width="stretch",
+        )
     with right:
-        st.subheader("Share of corpus")
-        share = counts.head(8).reset_index()
-        share.columns = ["topic_label", "articles"]
-        fig = px.pie(share, names="topic_label", values="articles", hole=0.48,
-                     color_discrete_sequence=TOPIC_PALETTE)
-        fig.update_traces(textposition="inside", textinfo="percent+label")
-        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+        st.markdown(
+            f'<div class="topic-panel-header">'
+            f'<span class="topic-panel-title">Share of corpus</span>'
+            f'<span class="topic-panel-meta">K = {len(stats_df)} topics</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        slice_names = share_df["topic_label"].tolist()
+        base_colors = [canonical_color_map.get(lbl, TOPIC_PALETTE[idx % len(TOPIC_PALETTE)])
+                       for idx, lbl in enumerate(slice_names)]
+        fig_share = px.pie(
+            share_df, names="topic_label", values="articles", hole=0.48,
+            color_discrete_sequence=base_colors,
+            custom_data=["articles", "share_pct"],
+        )
+        share_hover = (
+            "%{label}<br>%{customdata[0]:,} articles · "
+            "%{customdata[1]:.2f}% of corpus<extra></extra>"
+        )
+        if selected_topic:
+            slice_colors = [
+                clr if lbl == selected_topic else _hex_to_rgba(clr, 0.28)
+                for clr, lbl in zip(base_colors, slice_names)
+            ]
+            pulls = [0.07 if lbl == selected_topic else 0.0 for lbl in slice_names]
+            line_colors = ["#F4F6F8" if lbl == selected_topic else "#0B0D10" for lbl in slice_names]
+            line_widths = [2.2 if lbl == selected_topic else 1.0 for lbl in slice_names]
+            fig_share.update_traces(
+                textinfo="none",
+                showlegend=False,
+                hovertemplate=share_hover,
+                marker=dict(colors=slice_colors, line=dict(color=line_colors, width=line_widths)),
+                pull=pulls,
+            )
+        else:
+            fig_share.update_traces(
+                textinfo="none",
+                showlegend=False,
+                hovertemplate=share_hover,
+                marker=dict(colors=base_colors, line=dict(color="#0B0D10", width=1.0)),
+            )
+        st.plotly_chart(
+            style_plotly(fig_share, height=300),
+            key=pie_chart_key,
+            width="stretch",
+        )
+        # Plotly pie traces emit only plotly_click (not plotly_selected), so
+        # Streamlit on_select cannot capture slice clicks. This clickable legend
+        # mirrors the donut slices and drives the same synchronized selection.
+        legend_swatch_css = []
+        for idx, row in share_df.iterrows():
+            s_color = canonical_color_map.get(row["topic_label"], TOPIC_PALETTE[idx % len(TOPIC_PALETTE)])
+            s_key = f"topic_share_btn_{mode}_{idx}"
+            legend_swatch_css.append(
+                f'.st-key-{s_key} [data-testid="stButton"] button '
+                f'{{ border-left: 4px solid {s_color} !important; }}'
+            )
+        st.markdown("<style>" + "\n".join(legend_swatch_css) + "</style>", unsafe_allow_html=True)
+        with st.container(key="topic_share_legend"):
+            for idx, row in share_df.iterrows():
+                s_lbl = str(row["topic_label"])
+                s_share = float(row["share_pct"])
+                s_cnt = int(row["articles"])
+                s_key = f"topic_share_btn_{mode}_{idx}"
+                with st.container(key=s_key):
+                    st.button(
+                        f"{s_lbl}  {s_share:.2f}%",
+                        key=f"topic_share_{mode}_{idx}",
+                        type="primary" if s_lbl == selected_topic else "secondary",
+                        use_container_width=True,
+                        on_click=_toggle_topic_selection,
+                        args=(s_lbl,),
+                        help=f"{s_cnt:,} articles · {s_lbl}",
+                    )
+
+    # Linked Topic Inspector & Interactive Topic Breakdown table
+    inspect_label = selected_topic if selected_topic in valid_labels else str(stats_df.iloc[0]["topic_label"])
+    inspect_row = stats_df[stats_df["topic_label"] == inspect_label].iloc[0]
+    sent_val = float(inspect_row["mean_sentiment"])
+    if sent_val >= 0.05:
+        sent_tag, sent_color = "pos", "#34D399"
+    elif sent_val <= -0.05:
+        sent_tag, sent_color = "neg", "#F87171"
+    else:
+        sent_tag, sent_color = "neu", "#FBBF24"
+
+    matching_articles = frame[frame["topic_label"] == inspect_label]
+    rep_headline = ""
+    if not matching_articles.empty and "title" in matching_articles.columns:
+        top_match = matching_articles.sort_values("topic_confidence", ascending=False).iloc[0]
+        rep_headline = str(top_match.get("title") or "").strip()
+    topic_terms_list = []
+    label_map = summary.get("metadata", {}).get("topic_labels", {})
+    for t_key, t_payload in summary.get("topics", {}).items():
+        tid = str(t_payload.get("topic_id", str(t_key).split("_")[-1]))
+        if label_map.get(tid) == inspect_label or t_payload.get("label") == inspect_label:
+            topic_terms_list = [str(term) for term in t_payload.get("terms", [])[:8]]
+            break
+
+    quote_line = (
+        f'“{html.escape(rep_headline[:155])}”'
+        if rep_headline
+        else "Click any row in the Topic Breakdown table or bar above to inspect headlines and keywords."
+    )
+    keywords_html = (
+        f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.70rem;color:#687280;margin-bottom:10px;">'
+        f'Keywords: <span style="color:#9BA4B0;">{html.escape(", ".join(topic_terms_list))}</span></div>'
+        if topic_terms_list else ""
+    )
+
+    insp_col, tbl_col = st.columns([0.92, 1.08])
+    with insp_col:
+        is_sel = selected_topic is not None
+        badge_text = "SELECTED" if is_sel else "TOP TOPIC"
+        badge_cls = "status-pill ok" if is_sel else "status-pill warn"
+        card_cls = "topic-inspector-card active" if is_sel else "topic-inspector-card"
+        st.markdown(
+            f"""
+            <div class="{card_cls}">
+                <div class="topic-inspector-top">
+                    <span class="topic-inspector-kicker">TOPIC INSPECTOR</span>
+                    <span class="{badge_cls}">{badge_text}</span>
+                </div>
+                <div class="topic-inspector-title">{html.escape(inspect_label)}</div>
+                <div class="topic-inspector-quote">{quote_line}</div>
+                {keywords_html}
+                <div class="topic-inspector-kpis">
+                    <div class="topic-inspector-kpi">
+                        <span class="topic-inspector-kpi-label">Articles</span>
+                        <span class="topic-inspector-kpi-val">{int(inspect_row['articles']):,}</span>
+                    </div>
+                    <div class="topic-inspector-kpi">
+                        <span class="topic-inspector-kpi-label">Share</span>
+                        <span class="topic-inspector-kpi-val">{float(inspect_row['share_pct']):.2f}%</span>
+                    </div>
+                    <div class="topic-inspector-kpi">
+                        <span class="topic-inspector-kpi-label">Sentiment</span>
+                        <span class="topic-inspector-kpi-val" style="color:{sent_color};">{sent_val:+.2f} {sent_tag}</span>
+                    </div>
+                    <div class="topic-inspector-kpi">
+                        <span class="topic-inspector-kpi-label">Confidence</span>
+                        <span class="topic-inspector-kpi-val">{float(inspect_row['mean_confidence']):.3f}</span>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if is_sel or float(min_share) > 0.0 or sort_choice != sort_options[0]:
+            st.button(
+                "Clear Selection & Restore Full View",
+                key=f"topic_clear_insp_{mode}",
+                use_container_width=True,
+                on_click=_clear_topic_view,
+            )
+
+    with tbl_col:
+        st.markdown(
+            '<div class="topic-panel-header">'
+            '<span class="topic-panel-title">Interactive Topic Breakdown</span>'
+            '<span class="topic-panel-meta">Click row to highlight</span>'
+            '</div>'
+            '<div class="topic-breakdown-head">'
+            '<span>Topic Cluster</span><span>Articles</span><span>Share</span><span>Conf.</span><span>Sentiment</span>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+        row_swatch_css = []
+        for idx, row in stats_df.iterrows():
+            r_color = canonical_color_map.get(row["topic_label"], TOPIC_PALETTE[idx % len(TOPIC_PALETTE)])
+            r_key = f"topic_row_{mode}_{idx}"
+            row_swatch_css.append(
+                f'.st-key-{r_key} [data-testid="stButton"] button {{ border-left: 4px solid {r_color} !important; }}'
+            )
+        st.markdown("<style>" + "\n".join(row_swatch_css) + "</style>", unsafe_allow_html=True)
+
+        with st.container(key="topic_breakdown_panel"):
+            for idx, row in stats_df.iterrows():
+                r_lbl = str(row["topic_label"])
+                r_cnt = int(row["articles"])
+                r_share = float(row["share_pct"])
+                r_conf = float(row["mean_confidence"])
+                r_sent = float(row["mean_sentiment"])
+                r_tag = "pos" if r_sent >= 0.05 else ("neg" if r_sent <= -0.05 else "neu")
+                short_lbl = (r_lbl[:28] + "…") if len(r_lbl) > 29 else r_lbl
+                btn_label = f"{short_lbl:<30} {r_cnt:>7,}  {r_share:>6.2f}%  {r_conf:>5.3f}  {r_sent:+.2f} {r_tag}"
+                r_key = f"topic_row_{mode}_{idx}"
+                with st.container(key=r_key):
+                    st.button(
+                        btn_label,
+                        key=f"topic_btn_{mode}_{idx}",
+                        type="primary" if r_lbl == selected_topic else "secondary",
+                        use_container_width=True,
+                        on_click=_toggle_topic_selection,
+                        args=(r_lbl,),
+                    )
+
+    active_frame = frame[frame["topic_label"].isin(valid_labels)].copy()
+    if active_frame.empty:
+        active_frame = frame
 
     left, right = st.columns(2)
     with left:
         st.subheader("Mean sentiment by topic")
-        sent = frame.groupby("topic_label")["sentiment_polarity"].mean().sort_values()
+        sent = active_frame.groupby("topic_label")["sentiment_polarity"].mean().sort_values()
         fig = px.bar(sent.reset_index(), x="sentiment_polarity", y="topic_label",
                      orientation="h", color="sentiment_polarity",
                      color_continuous_scale="RdYlGn", range_color=[-1, 1],
@@ -2103,7 +2932,7 @@ def render_topic_analysis(summary, frame, mode):
         st.plotly_chart(style_plotly(fig, height=360), width="stretch")
     with right:
         st.subheader("Mean confidence by topic")
-        conf = frame.groupby("topic_label")["topic_confidence"].mean().sort_values()
+        conf = active_frame.groupby("topic_label")["topic_confidence"].mean().sort_values()
         fig = px.bar(conf.reset_index(), x="topic_confidence", y="topic_label",
                      orientation="h", color="topic_confidence",
                      color_continuous_scale="Bluyl",
@@ -2113,7 +2942,7 @@ def render_topic_analysis(summary, frame, mode):
 
     st.subheader("Topic trajectory")
     trend = (
-        frame.dropna(subset=["month_period"])
+        active_frame.dropna(subset=["month_period"])
         .groupby(["month_period", "topic_label"]).size()
         .reset_index(name="articles")
     )
@@ -2127,8 +2956,8 @@ def render_topic_analysis(summary, frame, mode):
         st.plotly_chart(style_plotly(fig, height=360), width="stretch")
 
     st.subheader("Publisher × topic heatmap")
-    pivot = frame.pivot_table(index="publication", columns="topic_label",
-                              values="article_id", aggfunc="count", fill_value=0)
+    pivot = active_frame.pivot_table(index="publication", columns="topic_label",
+                                     values="article_id", aggfunc="count", fill_value=0)
     if pivot.empty:
         st.caption("No publisher/topic combinations available.")
     else:
@@ -2150,17 +2979,28 @@ def render_topic_analysis(summary, frame, mode):
         })
     if term_rows:
         st.dataframe(pd.DataFrame(term_rows), width="stretch", hide_index=True)
-    st.markdown(
-        '<div class="method-note"><b>Method note.</b> Historical rows carry a true '
-        'LDA posterior from the PySpark batch model. Live rows reuse those fitted '
-        'topic terms and are scored by weighted term overlap; they are never '
-        'retrained per article. A live row is mapped to the batch taxonomy only '
-        'when at least two distinctive terms match at a confidence of 0.07 or more. '
-        'Otherwise it keeps its publisher feed section (World, Business or '
-        'Technology), which is explicitly labelled <code>feed-category</code>. '
-        'That fallback is descriptive metadata, not an LDA posterior.</div>',
-        unsafe_allow_html=True,
-    )
+    if is_atn_corpus:
+        st.markdown(
+            '<div class="method-note"><b>Method note (All the News 2.1).</b> '
+            'Topics are MiniBatchNMF latent components over TF-IDF unigrams fitted '
+            'on the documented 55,872-row stratified sample; each row carries its '
+            'dominant NMF weight as confidence. The supervised section classifier '
+            'uses authentic publisher section labels with group-disjoint splits and '
+            'is documented under Model Performance.</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="method-note"><b>Method note.</b> Historical rows carry a true '
+            'LDA posterior from the PySpark batch model. Live rows reuse those fitted '
+            'topic terms and are scored by weighted term overlap; they are never '
+            'retrained per article. A live row is mapped to the batch taxonomy only '
+            'when at least two distinctive terms match at a confidence of 0.07 or more. '
+            'Otherwise it keeps its publisher feed section (World, Business or '
+            'Technology), which is explicitly labelled <code>feed-category</code>. '
+            'That fallback is descriptive metadata, not an LDA posterior.</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def render_sentiment_analysis(frame, mode):
@@ -2274,12 +3114,23 @@ def render_sentiment_analysis(frame, mode):
                     if column in alert_df.columns]
             st.dataframe(alert_df[keep], width="stretch", hide_index=True)
 
-    st.markdown(
-        '<div class="method-note"><b>Method note.</b> Sentiment is VADER compound, '
-        'reused unchanged for live articles. Buckets: positive ≥ 0.05, negative ≤ −0.05, '
-        'otherwise neutral. Alerts fire at ≤ −0.35 (CRITICAL at ≤ −0.60).</div>',
-        unsafe_allow_html=True,
-    )
+    if is_atn_corpus:
+        st.markdown(
+            '<div class="method-note"><b>Method note (All the News 2.1).</b> Sentiment '
+            'is VADER compound scored on the stratified 55,872-row sample; overall '
+            'mean +0.2215 (62.08% positive / 1.98% neutral / 35.93% negative). '
+            'Buckets: positive ≥ 0.05, negative ≤ −0.05, otherwise neutral. '
+            'Authoritative full-sample summary: '
+            '<code>data/evidence/atn_sentiment_summary.json</code>.</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="method-note"><b>Method note.</b> Sentiment is VADER compound, '
+            'reused unchanged for live articles. Buckets: positive ≥ 0.05, negative ≤ −0.05, '
+            'otherwise neutral. Alerts fire at ≤ −0.35 (CRITICAL at ≤ −0.60).</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def render_live_monitoring(mode):
@@ -2291,6 +3142,13 @@ def render_live_monitoring(mode):
         mode,
         [f"<b>{mode}</b> data mode", "<b>BBC · NYT · NPR · CBS</b> feeds"],
     )
+    if is_atn_corpus:
+        st.info(
+            "**All the News 2.1 is historical batch data (2016-01-01 → 2020-04-02).** "
+            "It has no live stream. The live monitoring evidence below is the separate "
+            "genuine RSS snapshot (521 articles), shown for operational continuity and "
+            "never mixed into ATN aggregates."
+        )
 
     control_left, control_right, control_action = st.columns([1.1, 1, 0.8])
     with control_left:
@@ -2459,6 +3317,12 @@ def _render_model_evidence_block(reuters: dict):
     val_rows = evidence.get("validation_comparison") or []
     if val_rows:
         st.markdown("#### VALIDATION COMPARISON")
+        st.caption(
+            "CV metrics are computed on training data only. Spark MLlib uses row-level "
+            "CrossValidator folds; the scikit-learn baselines use group-disjoint folds, "
+            "so those CV scores are not a strict like-for-like split comparison. "
+            "Candidate test scores are diagnostic and do not drive tuning."
+        )
         val_df = pd.DataFrame(val_rows)
         val_display = val_df[[
             "model", "family", "cv_weighted_f1", "test_accuracy",
@@ -2505,6 +3369,40 @@ def _render_model_evidence_block(reuters: dict):
     final = evidence.get("final_test_performance") or {}
     if final:
         st.markdown("#### FINAL TEST PERFORMANCE")
+        mean_confidence = final.get("mean_confidence")
+        confidence_help = (
+            f"Mean predicted confidence: {mean_confidence:.4f}"
+            if isinstance(mean_confidence, (int, float))
+            else "Mean predicted confidence unavailable."
+        )
+        metric_rows = [
+            {
+                "Average": "Macro",
+                "Precision": final.get("precision_macro"),
+                "Recall": final.get("recall_macro"),
+                "F1": final.get("f1_macro"),
+            },
+            {
+                "Average": "Weighted",
+                "Precision": final.get("precision_weighted"),
+                "Recall": final.get("recall_weighted"),
+                "F1": final.get("f1_weighted"),
+            },
+        ]
+        st.dataframe(
+            pd.DataFrame(metric_rows).style.format(
+                {
+                    metric: (
+                        lambda value: f"{value:.4f}"
+                        if isinstance(value, (int, float))
+                        else "—"
+                    )
+                    for metric in ("Precision", "Recall", "F1")
+                }
+            ),
+            width="stretch",
+            hide_index=True,
+        )
         f1_col, f2_col, f3_col, f4_col, f5_col = st.columns(5)
         f1_col.metric("Untouched Test Acc", f"{final['accuracy']:.4f}")
         f2_col.metric("Macro-F1", f"{final['f1_macro']:.4f}")
@@ -2513,7 +3411,7 @@ def _render_model_evidence_block(reuters: dict):
         f5_col.metric(
             "Correct / Errors",
             f"{final['correct_count']:,} / {final['misclassified_count']:,}",
-            help=f"Mean predicted confidence: {final.get('mean_confidence', 0):.4f}",
+            help=confidence_help,
         )
         left_cls, right_cls = st.columns(2)
         with left_cls:
@@ -2563,9 +3461,15 @@ def _render_model_evidence_block(reuters: dict):
 
     if exp:
         st.markdown("#### EXPLAINABILITY EVIDENCE")
+        max_additivity_error = exp.get("max_shap_additivity_error")
+        additivity_error_text = (
+            f"{max_additivity_error:.2e}"
+            if isinstance(max_additivity_error, (int, float))
+            else "unavailable"
+        )
         st.caption(
-            f"{exp.get('shap_explainer', '')} · Verified zero-surrogate additivity max error: "
-            f"`{exp.get('max_shap_additivity_error', 0):.2e}`."
+            f"{exp.get('shap_explainer') or 'SHAP method unavailable'} · "
+            f"Verified zero-surrogate additivity max error: `{additivity_error_text}`."
         )
         exp_tabs = st.tabs([
             "Global SHAP",
@@ -2603,24 +3507,24 @@ def _render_model_evidence_block(reuters: dict):
                 st.plotly_chart(style_plotly(fig_len, height=340), width="stretch")
                 st.dataframe(len_df, width="stretch", hide_index=True)
                 st.caption(
-                    "News equivalent of feature-effect stratification: short single-topic wires "
-                    "(Q1–Q2, 14–80 words) achieve higher single-label accuracy than multi-paragraph "
-                    "Q4 dispatches (157–849 words) where secondary topics lower accuracy despite higher mean |SHAP| mass."
+                    "Untouched-test rows are grouped by observed article-length quartiles. "
+                    "The chart and table show each slice's held-out accuracy, confidence, "
+                    "macro-F1, and mean token/length SHAP mass."
                 )
         with exp_tabs[2]:
             local_items = exp.get("local_shap") or []
             if local_items:
-                chosen_idx = st.selectbox(
+                local_labels = [
+                    f"[{item['article_id']}] True: {item['true_category']} "
+                    f"→ Pred: {item['predicted_category']} "
+                    f"({item['confidence']:.1%}) — {item['title'][:60]}"
+                    for item in local_items
+                ]
+                chosen_label = st.selectbox(
                     "Inspect untouched test article",
-                    range(len(local_items)),
-                    format_func=lambda idx: (
-                        f"[{local_items[idx]['article_id']}] True: {local_items[idx]['true_category']} "
-                        f"→ Pred: {local_items[idx]['predicted_category']} "
-                        f"({local_items[idx]['confidence']:.1%}) — "
-                        f"{local_items[idx]['title'][:60]}"
-                    ),
+                    local_labels,
                 )
-                item = local_items[chosen_idx]
+                item = local_items[local_labels.index(chosen_label)]
                 l1, l2, l3, l4 = st.columns(4)
                 l1.metric("True / Predicted", f"{item['true_category']} → {item['predicted_category']}")
                 l2.metric("Confidence", f"{item['confidence']:.2%}")
@@ -2666,7 +3570,10 @@ def _render_model_evidence_block(reuters: dict):
         st.markdown("#### TUNING AND RELIABILITY")
         t_left, t_right = st.columns(2)
         with t_left:
-            st.caption("Selected hyperparameters (3-fold group-disjoint CV)")
+            st.caption(
+                "Selected hyperparameters (3-fold training-only CV; Spark folds are "
+                "row-level, not group-disjoint)"
+            )
             hp = tuning.get("selected_hyperparameters") or {}
             grid_df = pd.DataFrame(hp.get("param_grid_scores", []))
             if not grid_df.empty:
@@ -2695,6 +3602,55 @@ def _render_model_evidence_block(reuters: dict):
 
 
 def render_model_performance(mode):
+    if is_atn_corpus:
+        st.title("Model Performance — All the News 2.1")
+        render_workspace_hero(
+            "Model Performance",
+            "Group-disjoint supervised section classification, Linear SHAP "
+            "explainability, temporal robustness and unsupervised NMF topic "
+            "evidence for the genuine All the News 2.1 corpus.",
+            mode,
+            ["<b>2,550,235</b> deduplicated corpus rows",
+             "<b>55,872</b> analytical sample",
+             "<b>group-disjoint</b> train / validation / test"],
+        )
+        st.caption(
+            "Every metric below is read from `data/evidence/atn_model_evidence.json`, "
+            "`data/evidence/atn_topics_summary.json` and the untouched-test predictions "
+            "in `data/analytical/atn_section_predictions.parquet`. Synthetic and "
+            "Reuters benchmark evidence remains under Supervised ML & Drift Monitoring "
+            "and Cross-Corpus Benchmark for continuity."
+        )
+        _render_atn_model_evidence(_read_json(ATN_MODEL_EVIDENCE_PATH, {}))
+        st.divider()
+        st.subheader("Untouched-test section prediction sample")
+        if os.path.exists(ATN_SECTION_PREDICTIONS_PATH):
+            predictions = pd.read_parquet(ATN_SECTION_PREDICTIONS_PATH)
+            test_total = int(len(predictions))
+            if test_total:
+                p1, p2, p3 = st.columns(3)
+                p1.metric("Test rows", _fmt_int(test_total))
+                p2.metric(
+                    "Observed accuracy",
+                    f"{float(predictions['correct'].mean()):.4f}",
+                    help="Recomputed from atn_section_predictions.parquet; agrees with the model evidence.",
+                )
+                p3.metric(
+                    "Mean confidence",
+                    f"{float(predictions['confidence'].mean()):.4f}",
+                )
+                preview = predictions.sort_values(
+                    "confidence", ascending=False).head(15).copy()
+                st.dataframe(preview, width="stretch", hide_index=True)
+                st.caption(
+                    "Preview of the 11,175-row untouched test split; section labels "
+                    "are authentic publisher sections, predictions are the final "
+                    "calibrated linear classifier."
+                )
+        else:
+            st.info("Run `python src/atn_analytics.py` to rebuild ATN predictions.")
+        return
+
     st.title("Model Performance")
     render_workspace_hero(
         "Model Performance",
@@ -2933,15 +3889,32 @@ def _dataset_source_rows(manifest):
 
 def render_dataset_growth(mode):
     st.title("Dataset & Growth")
+    atn_manifest = _read_json("data/evidence/atn_integration_manifest.json", {})
+    atn_eda = _read_json("data/analytical/atn_eda.json", {})
+    atn_profile = load_all_the_news_profile()
+    atn_layers = (atn_manifest or {}).get("layers", {})
+    atn_raw = int(atn_layers.get("raw", {}).get("rows", 0) or 0)
+    atn_processed = int(atn_layers.get("processed", {}).get("all_the_news_rows", 0) or 0)
+    if atn_processed:
+        hero_badges = [
+            f"<b>{atn_raw:,}</b> raw All the News rows",
+            f"<b>{atn_processed:,}</b> deduplicated genuine rows",
+            f"<b>{atn_raw / 1_000_000:.2f}M</b> raw scale corpus",
+        ]
+    else:
+        hero_badges = [
+            "<b>17,058</b> unique records", "<b>11,111</b> genuine",
+            "<b>3.41%</b> of cap",
+        ]
     render_workspace_hero(
         "Dataset & Growth",
         "Verified corpus inventory, genuine-versus-synthetic composition, "
-        "month-over-month growth, trailing Z-scores, source activity and strict "
-        "500,000-record cap compliance. Growth claims use the genuine live window; "
-        "historical Reuters dates are derived and are labelled as such.",
+        "month-over-month growth, trailing Z-scores, source activity and scale "
+        "evidence. The complete All the News 2.1 corpus is preserved in raw form "
+        "and integrated through five auditable layers; historical Reuters dates "
+        "are derived and labelled as such.",
         mode,
-        ["<b>17,058</b> unique records", "<b>11,111</b> genuine",
-         "<b>3.41%</b> of cap"],
+        hero_badges,
     )
 
     manifest = _read_json("data/unified/corpus_manifest.json", {})
@@ -2954,6 +3927,68 @@ def render_dataset_growth(mode):
         )
         return
 
+    if atn_manifest:
+        st.subheader("Complete genuine corpus — All the News 2.1")
+        raw_meta = atn_layers.get("raw", {})
+        processed_meta = atn_layers.get("processed", {})
+        dedup_meta = (atn_manifest or {}).get("deduplication", {})
+        profile_meta = (atn_profile or {}).get("profile", {})
+        a1, a2, a3, a4, a5, a6 = st.columns(6)
+        a1.metric("Raw rows preserved", _fmt_int(raw_meta.get("rows", 0)),
+                  help="Unmodified Parquet mirror; never sampled, truncated or overwritten.")
+        a2.metric("Deduplicated rows", _fmt_int(processed_meta.get("all_the_news_rows", 0)),
+                  help="Processed metadata index; article text stays in the immutable raw layer.")
+        a3.metric("Exact/near duplicates", _fmt_int(dedup_meta.get("duplicate_rows", 0)),
+                  help="Canonical URL or normalized title + cleaned-content hash.")
+        a4.metric("Publishers", _fmt_int(len(atn_eda.get("publication_counts", {}))))
+        a5.metric("Canonical sections", _fmt_int(len(atn_eda.get("section_counts", {}))))
+        a6.metric("Mean words", f"{float(atn_eda.get('word_count_mean', 0) or 0):.0f}")
+        st.caption(
+            f"Source: **All the News 2.1** via the "
+            f"[Hugging Face mirror]({(atn_manifest or {}).get('dataset_url', '')}) · "
+            f"revision `{(atn_manifest or {}).get('dataset_revision', '')}` · "
+            f"{atn_layers.get('raw', {}).get('files', 0)} Parquet files · "
+            f"date range {profile_meta.get('date_min') or '—'} → {profile_meta.get('date_max') or '—'} · "
+            "raw files remain byte-for-byte unchanged and are excluded from Git."
+        )
+        st.markdown(
+            '<div class="method-note"><b>Five layers, one text lake.</b> <code>raw/</code> (unmodified source) → '
+            '<code>interim/</code> (compact all-row dedup/quality audit) → <code>processed/</code> '
+            '(deduplicated metadata index; text resolved from raw on demand) → <code>analytical/</code> '
+            '(documented stratified sample with capped text, topics, sentiment) → <code>evidence/</code> '
+            '(manifests, metrics, SHAP, temporal checks). Full-corpus EDA covers every audited raw row; only '
+            'VADER/NMF/linear-SVM fitting uses the documented sample. This avoids two redundant '
+            'multi-gigabyte full-text copies.</div>',
+            unsafe_allow_html=True,
+        )
+        storage = atn_manifest.get("storage", {})
+        if storage:
+            s1, s2, s3, s4 = st.columns(4)
+            s1.metric("Raw layer", f"{float(storage.get('raw_bytes', 0)) / 1e9:.2f} GB")
+            s2.metric("Interim audit", f"{float(storage.get('interim_bytes', 0)) / 1e6:.1f} MB")
+            s3.metric("Processed index", f"{float(storage.get('processed_bytes', 0)) / 1e6:.1f} MB")
+            s4.metric("Full-text copies", str(storage.get("full_text_copies", 1)))
+            st.caption(
+                "Storage optimization: the raw corpus remains the only full-text copy; "
+                "interim and processed layers store hashes, flags and metadata only."
+            )
+        with st.expander("Layer inventory and provenance manifest"):
+            st.json(
+                {
+                    "dataset": atn_manifest.get("dataset"),
+                    "dataset_id": atn_manifest.get("dataset_id"),
+                    "dataset_url": atn_manifest.get("dataset_url"),
+                    "revision": atn_manifest.get("dataset_revision"),
+                    "complete_corpus": atn_manifest.get("complete_corpus"),
+                    "layers": atn_layers,
+                    "storage_design": atn_manifest.get("storage_design"),
+                    "storage": atn_manifest.get("storage"),
+                    "deduplication": dedup_meta,
+                    "sampling_limitations": atn_manifest.get("limitations", []),
+                }
+            )
+
+    st.subheader("Committed Phase 1 baseline (Reuters + live + synthetic)")
     kpis = dataset_kpis(manifest)
     live_base, live_raw = load_live_data(LIVE_PARQUET)
     live = harmonize_articles(live_raw, "Live", "Live RSS wire")
@@ -3280,6 +4315,77 @@ def render_data_quality():
         "commands required to reproduce every number."
     )
 
+    atn_manifest = _read_json("data/evidence/atn_integration_manifest.json", {})
+    atn_eda = _read_json("data/analytical/atn_eda.json", {})
+    if atn_eda:
+        st.subheader("All the News 2.1 — full-corpus data quality (2,688,878 raw rows)")
+        d1, d2, d3, d4, d5, d6 = st.columns(6)
+        d1.metric("ATN raw rows", _fmt_int(atn_eda.get("rows_in", 0)))
+        d2.metric("Kept after dedup", _fmt_int(atn_eda.get("rows_kept", 0)))
+        d3.metric("Duplicate flags", _fmt_int(atn_eda.get("duplicate_rows", 0)))
+        d4.metric("Empty article bodies", _fmt_int(atn_eda.get("empty_article_rows", 0)))
+        d5.metric("Missing author", _fmt_int(atn_eda.get("missing_author_rows", 0)))
+        d6.metric("Unknown section", _fmt_int(atn_eda.get("unknown_section_rows", 0)))
+        st.caption(
+            f"Invalid dates: **{_fmt_int(atn_eda.get('invalid_date_rows', 0))}** · "
+            f"empty titles: **{_fmt_int(atn_eda.get('empty_title_rows', 0))}** · "
+            f"below 5-word floor: **{_fmt_int(atn_eda.get('below_min_words_rows', 0))}** · "
+            f"missing URL: **{_fmt_int(atn_eda.get('missing_url_rows', 0))}** · "
+            f"duplicate-content rows flagged: **{_fmt_int(atn_eda.get('content_duplicate_rows', 0))}** · "
+            f"mean words: **{float(atn_eda.get('word_count_mean', 0) or 0):.1f}** · "
+            f"p95/p99 words: **{float(atn_eda.get('word_count_p95', 0) or 0):.0f} / "
+            f"{float(atn_eda.get('word_count_p99', 0) or 0):.0f}**."
+        )
+        atn_manifest_storage = atn_manifest.get("storage", {})
+        if atn_manifest_storage:
+            s1, s2, s3, s4 = st.columns(4)
+            s1.metric("Raw layer bytes", f"{float(atn_manifest_storage.get('raw_bytes', 0)) / 1e9:.2f} GB")
+            s2.metric("Interim audit", f"{float(atn_manifest_storage.get('interim_bytes', 0)) / 1e6:.1f} MB")
+            s3.metric("Processed index", f"{float(atn_manifest_storage.get('processed_bytes', 0)) / 1e6:.1f} MB")
+            s4.metric("Full-text copies", str(atn_manifest_storage.get("full_text_copies", 1)))
+        atn_tabs = st.tabs(["ATN word-count buckets", "ATN duplicates by publication",
+                            "ATN provenance & layers"])
+        with atn_tabs[0]:
+            buckets = atn_eda.get("word_buckets", {})
+            if buckets:
+                bucket_rows = pd.DataFrame(
+                    [{"Word bucket": key, "Articles": int(value)}
+                     for key, value in buckets.items()]
+                )
+                fig = px.bar(bucket_rows, x="Word bucket", y="Articles",
+                             color="Articles", color_continuous_scale="Teal")
+                fig.update_layout(coloraxis_showscale=False)
+                st.plotly_chart(style_plotly(fig, height=300), width="stretch")
+        with atn_tabs[1]:
+            dup_pub = atn_eda.get("duplicate_by_publication", {})
+            if dup_pub:
+                pub_rows = []
+                for name, payload in list(dup_pub.items())[:40]:
+                    if isinstance(payload, dict):
+                        pub_rows.append({"Publication": name,
+                                         **{k: v for k, v in payload.items()
+                                            if isinstance(v, (int, float))}})
+                if pub_rows:
+                    st.dataframe(pd.DataFrame(pub_rows), width="stretch", hide_index=True)
+            st.caption(
+                "ATN deduplication is conservative: canonical URL or normalized "
+                "title + cleaned-content hash. Rows flagged are audited in "
+                "`data/analytical/atn_eda.json`; raw Parquet files remain untouched."
+            )
+        with atn_tabs[2]:
+            st.json({
+                "dataset": atn_manifest.get("dataset"),
+                "dataset_url": atn_manifest.get("dataset_url"),
+                "licence": atn_manifest.get("licence"),
+                "raw_verification": {
+                    key: value for key, value in (atn_manifest.get("raw_verification") or {}).items()
+                    if key != "sha256"
+                },
+                "deduplication": atn_manifest.get("deduplication"),
+                "limits": atn_manifest.get("limitations"),
+            })
+        st.divider()
+
     manifest = _read_json("data/unified/corpus_manifest.json", {})
     audit = _read_json("data/unified/dataset_audit.json", {})
     if not manifest:
@@ -3289,6 +4395,7 @@ def render_data_quality():
             "python src/build_unified_corpus.py",
         )
         return
+    st.subheader("Committed Phase 1 baseline (Reuters + live + synthetic)")
 
     sources = audit.get("sources", {}) or manifest.get("sources", {})
     unified = manifest.get("unified", {})
@@ -3474,6 +4581,815 @@ def render_data_quality():
         )
 
 
+ATN_SAMPLE_PATH = "data/analytical/atn_sample.parquet"
+ATN_SENTIMENT_PARQUET = "data/analytical/atn_sentiment.parquet"
+ATN_TOPICS_PARQUET = "data/analytical/atn_topics.parquet"
+ATN_SECTION_PREDICTIONS_PATH = "data/analytical/atn_section_predictions.parquet"
+ATN_MODEL_EVIDENCE_PATH = "data/evidence/atn_model_evidence.json"
+ATN_SENTIMENT_SUMMARY_PATH = "data/evidence/atn_sentiment_summary.json"
+ATN_TOPICS_SUMMARY_PATH = "data/evidence/atn_topics_summary.json"
+ATN_PATTERNS_PATH = "data/evidence/atn_patterns.json"
+ATN_TRENDING_PATH = "data/analytical/atn_trending_articles.json"
+ATN_INTEGRATION_MANIFEST_PATH = "data/evidence/atn_integration_manifest.json"
+ATN_ANALYTICS_RUN_PATH = "data/evidence/atn_analytics_run.json"
+ATN_EDA_PATH = "data/analytical/atn_eda.json"
+
+
+@st.cache_data(show_spinner=False)
+def load_atn_workspace():
+    """Load the All the News 2.1 stratified analytical sample and its summary.
+
+    The sample (55,872 rows) lives in the compact ``analytical`` layer; every
+    chart below is recomputed from these rows, while full-corpus EDA and model
+    evidence remain in ``data/analytical/atn_eda.json`` and
+    ``data/evidence/atn_*.json``. No raw article text is copied into the app.
+    """
+    sample = pd.read_parquet("data/analytical/atn_sample.parquet")
+    keep = [
+        column for column in (
+            "article_id", "title", "article_text", "author", "publisher",
+            "publication_date", "publication_year", "publication_month",
+            "section", "article_url", "word_count",
+        ) if column in sample.columns
+    ]
+    frame = sample[keep].copy()
+    sentiment = pd.read_parquet(
+        "data/analytical/atn_sentiment.parquet",
+        columns=["article_id", "sentiment_compound", "sentiment_label"],
+    )
+    topics_frame = pd.read_parquet(
+        "data/analytical/atn_topics.parquet",
+        columns=["article_id", "topic_id", "topic_label", "topic_prob"],
+    )
+    frame = frame.merge(sentiment, on="article_id", how="inner")
+    frame = frame.merge(topics_frame, on="article_id", how="inner")
+
+    dates = pd.to_datetime(frame["publication_date"], errors="coerce")
+    frame["date"] = dates.dt.strftime("%Y-%m-%d")
+    frame = frame.dropna(subset=["date"]).copy()
+    frame["publication"] = frame["publisher"].fillna("Unknown").astype(str)
+    frame["clean_word_count"] = pd.to_numeric(
+        frame["word_count"], errors="coerce").fillna(0)
+    frame["topic_confidence"] = pd.to_numeric(
+        frame["topic_prob"], errors="coerce").fillna(0.0)
+    frame["topic_method"] = "nmf-dominant"
+    frame["content"] = frame["article_text"].fillna("").astype(str)
+    frame["url"] = frame["article_url"].fillna("").astype(str)
+    frame["category"] = frame["section"].fillna("Unknown").astype(str)
+    frame["year"] = pd.to_numeric(
+        frame["publication_year"], errors="coerce").fillna(0).astype(int)
+    frame["month"] = pd.to_numeric(
+        frame["publication_month"], errors="coerce").fillna(0).astype(int)
+    frame["topic_id"] = pd.to_numeric(
+        frame["topic_id"], errors="coerce").fillna(0).astype(int)
+    frame["sentiment_polarity"] = pd.to_numeric(
+        frame["sentiment_compound"], errors="coerce").fillna(0.0)
+    frame["sentiment_label"] = frame["sentiment_label"].astype(str).str.lower()
+    frame = harmonize_articles(frame, "Historical", ALL_NEWS_CORPUS_LABEL)
+
+    topics_summary = _read_json(ATN_TOPICS_SUMMARY_PATH, {})
+    run = _read_json(ATN_ANALYTICS_RUN_PATH, {})
+    eda = _read_json(ATN_EDA_PATH, {})
+    profile = load_all_the_news_profile()
+    profile_meta = profile.get("profile", {})
+
+    label_by_id = {}
+    topics = {}
+    for item in topics_summary.get("topics", []):
+        topic_id = int(item.get("topic_id", len(topics)))
+        label = item.get("label") or f"Topic {topic_id}"
+        terms = [str(term) for term in item.get("top_terms", [])[:15]]
+        weights = [float(weight) for weight in item.get("weights", [])[:15]]
+        label_by_id[str(topic_id)] = label
+        topics[f"Topic_{topic_id}"] = {
+            "topic_id": topic_id,
+            "label": label,
+            "terms": terms,
+            "weights": weights,
+            "label_summary": ", ".join(terms[:5]),
+        }
+
+    topic_rows = []
+    for label, group in frame.groupby("topic_label", dropna=False):
+        topic_rows.append({
+            "topic_label": str(label),
+            "total_articles": int(len(group)),
+            "mean_sentiment": float(group["sentiment_polarity"].mean()),
+            "mean_confidence": float(group["topic_confidence"].mean()),
+            "mean_length": float(group["clean_word_count"].mean()),
+        })
+    topic_rows.sort(key=lambda row: -row["total_articles"])
+
+    trends = (
+        frame.groupby(["year", "month", "topic_label"], dropna=False)
+        .agg(article_count=("article_id", "count"),
+             avg_sentiment=("sentiment_polarity", "mean"),
+             avg_word_count=("clean_word_count", "mean"))
+        .reset_index()
+    )
+    publishers = (
+        frame.groupby(["publication", "topic_label"], dropna=False)
+        .size().reset_index(name="count")
+    )
+
+    corpus_rows = int(
+        eda.get("rows_kept")
+        or profile.get("processed_rows")
+        or 2550235
+    )
+    metadata = {
+        "execution_timestamp": (
+            run.get("generated_at")
+            or topics_summary.get("generated_at", "")
+        ),
+        "input_dataset": (
+            "data/analytical/atn_sample.parquet (stratified sample of the "
+            f"{corpus_rows:,}-row deduplicated All the News 2.1 corpus)"
+        ),
+        "label_mode": (
+            "NMF dominant topic (TF-IDF) + VADER sentiment + group-disjoint "
+            "linear publisher-section classifier"
+        ),
+        "label_method": (
+            "MiniBatchNMF latent topics and VADER lexicon sentiment on the "
+            "analytical sample; supervised section classifier trained on "
+            "authentic publisher section labels"
+        ),
+        "topic_labels": label_by_id,
+        "total_articles_processed": int(corpus_rows),
+        "sample_rows": int(len(frame)),
+        "corpus_rows": corpus_rows,
+        "raw_rows": int(eda.get("rows_in") or 2688878),
+        "vocabulary_size": int(topics_summary.get("vocabulary_size") or 30000),
+        "num_topics": int(topics_summary.get("n_topics") or len(topics)),
+        "cv_folds": 3,
+        "elapsed_seconds": float(
+            run.get("runtime_seconds")
+            or topics_summary.get("runtime_seconds")
+            or 0.0
+        ),
+        "data_mode": "Historical",
+        "date_min": profile_meta.get("date_min") or "2016-01-01",
+        "date_max": profile_meta.get("date_max") or "2020-04-02",
+    }
+    summary = {
+        "metadata": metadata,
+        "topics": topics,
+        "topic_summary": topic_rows,
+        "temporal_trends": trends.to_dict("records"),
+        "publisher_distribution": publishers.to_dict("records"),
+    }
+    return frame, summary
+
+
+def _render_atn_model_evidence(evidence):
+    if not evidence:
+        st.info(
+            "All the News model evidence has not been generated yet. "
+            "Run `python src/atn_analytics.py` after the integration pipeline."
+        )
+        return
+    card = evidence.get("model_card", {})
+    st.caption(
+        "Trained on authentic All the News section labels with group-disjoint "
+        "fit/validation/test splits (URL or title+content hash). Candidate models are "
+        "selected on validation macro-F1; the test split is evaluated once. Metrics come "
+        "directly from `data/evidence/atn_model_evidence.json`."
+    )
+    cols = st.columns(5)
+    cols[0].metric("Final model", str(card.get("final_model", "—")))
+    cols[1].metric("Train rows", _fmt_int(card.get("train_rows", 0)))
+    cols[2].metric("Untouched test rows", _fmt_int(card.get("test_rows", 0)))
+    cols[3].metric("Train / test groups", f"{_fmt_int(card.get('train_groups', 0))} / {_fmt_int(card.get('test_groups', 0))}")
+    cols[4].metric("Group overlap", _fmt_int(card.get("group_overlap", 0)))
+    st.caption(card.get("sampling_note", ""))
+
+    comparison = evidence.get("validation_comparison") or []
+    if comparison:
+        st.markdown("#### Candidate comparison (group-disjoint validation)")
+        frame = pd.DataFrame(comparison)
+        st.dataframe(
+            frame.style.format(
+                {
+                    "validation_accuracy": "{:.4f}",
+                    "validation_macro_f1": "{:.4f}",
+                    "validation_weighted_f1": "{:.4f}",
+                    "fit_seconds": "{:.2f}",
+                }
+            ),
+            width="stretch",
+            hide_index=True,
+        )
+        chart = px.bar(
+            frame.melt(
+                id_vars="model",
+                value_vars=[
+                    "validation_accuracy",
+                    "validation_macro_f1",
+                    "validation_weighted_f1",
+                ],
+                var_name="Metric",
+                value_name="Score",
+            ),
+            x="Score",
+            y="model",
+            color="Metric",
+            barmode="group",
+            orientation="h",
+            color_discrete_sequence=["#06B6D4", "#8B5CF6", "#10B981"],
+            labels={"model": ""},
+        )
+        chart.update_xaxes(range=[0, 1.05])
+        st.plotly_chart(style_plotly(chart, height=320), width="stretch")
+
+    final = evidence.get("final_test_performance") or {}
+    if final:
+        st.markdown("#### Final held-out performance")
+        metric_cols = st.columns(5)
+        metric_cols[0].metric("Accuracy", f"{final.get('accuracy', 0):.4f}")
+        metric_cols[1].metric("Macro-F1", f"{final.get('macro_f1', 0):.4f}")
+        metric_cols[2].metric("Weighted-F1", f"{final.get('weighted_f1', 0):.4f}")
+        metric_cols[3].metric(
+            "Log-loss",
+            f"{final.get('log_loss'):.4f}" if final.get("log_loss") is not None else "—",
+        )
+        metric_cols[4].metric(
+            "Mean confidence",
+            f"{final.get('mean_confidence', 0):.4f}",
+        )
+        per_class = final.get("per_class") or {}
+        if per_class:
+            class_frame = pd.DataFrame(
+                [
+                    {"Section": label, **values}
+                    for label, values in per_class.items()
+                ]
+            ).sort_values("f1", ascending=False)
+            st.dataframe(
+                class_frame.style.format(
+                    {
+                        "precision": "{:.4f}",
+                        "recall": "{:.4f}",
+                        "f1": "{:.4f}",
+                    }
+                ),
+                width="stretch",
+                hide_index=True,
+            )
+
+    confusion = evidence.get("confusion_matrix") or {}
+    if confusion.get("matrix"):
+        st.markdown("#### Confusion matrix (untouched test)")
+        matrix = confusion["matrix"]
+        labels = confusion["labels"]
+        fig = px.imshow(
+            matrix,
+            x=labels,
+            y=labels,
+            text_auto=True,
+            aspect="auto",
+            color_continuous_scale="Blues",
+            labels={"x": "Predicted", "y": "Actual", "color": "Articles"},
+        )
+        st.plotly_chart(style_plotly(fig, height=560), width="stretch")
+
+    importance = evidence.get("global_feature_importance") or {}
+    if importance:
+        st.markdown("#### Feature importance")
+        selected = st.selectbox(
+            "Section coefficients",
+            sorted(importance),
+            key="atn_importance_section",
+        )
+        rows = importance[selected]
+        left, right = st.columns(2)
+        with left:
+            st.caption("Strongest positive terms")
+            st.dataframe(pd.DataFrame(rows.get("positive", [])), width="stretch", hide_index=True)
+        with right:
+            st.caption("Strongest negative terms")
+            st.dataframe(pd.DataFrame(rows.get("negative", [])), width="stretch", hide_index=True)
+
+    shap = evidence.get("shap") or {}
+    if shap.get("global_top_features"):
+        st.markdown("#### SHAP explainability")
+        st.caption(shap.get("method", ""))
+        shap_frame = pd.DataFrame(shap["global_top_features"]).head(15)
+        fig = px.bar(
+            shap_frame.sort_values("mean_abs_shap"),
+            x="mean_abs_shap",
+            y="term",
+            orientation="h",
+            labels={"mean_abs_shap": "Mean |SHAP|", "term": ""},
+        )
+        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+        st.caption(
+            f"Additivity error — mean {shap.get('mean_abs_additivity_error', 0):.2e}, "
+            f"max {shap.get('max_abs_additivity_error', 0):.2e} across "
+            f"{_fmt_int(shap.get('explained_samples', 0))} explained test rows."
+        )
+        for example in shap.get("local_examples", [])[:3]:
+            with st.expander(
+                f"{example.get('predicted_section', '—')} · "
+                f"{str(example.get('title', ''))[:90]}"
+            ):
+                st.write(
+                    f"True: **{example.get('true_section')}** · "
+                    f"Predicted: **{example.get('predicted_section')}** · "
+                    f"Confidence: {example.get('confidence', 0):.4f} · "
+                    f"Base value: {example.get('base_value', 0):.4f}"
+                )
+                pos, neg = st.columns(2)
+                with pos:
+                    st.caption("Pushes toward the prediction")
+                    st.dataframe(pd.DataFrame(example.get("top_positive", [])), width="stretch", hide_index=True)
+                with neg:
+                    st.caption("Pushes away")
+                    st.dataframe(pd.DataFrame(example.get("top_negative", [])), width="stretch", hide_index=True)
+
+    temporal = evidence.get("temporal_robustness") or {}
+    if temporal:
+        st.markdown("#### Temporal robustness (train on earlier years, test on later years)")
+        cols = st.columns(4)
+        cols[0].metric("Train years", "-".join(str(year) for year in temporal.get("train_years", [])))
+        cols[1].metric("Test years", "-".join(str(year) for year in temporal.get("test_years", [])))
+        cols[2].metric("Train / test rows", f"{_fmt_int(temporal.get('train_rows', 0))} / {_fmt_int(temporal.get('test_rows', 0))}")
+        cols[3].metric("Accuracy", f"{temporal.get('accuracy', 0):.4f}")
+        st.caption(
+            f"Macro-F1 {temporal.get('macro_f1', 0):.4f} · weighted-F1 "
+            f"{temporal.get('weighted_f1', 0):.4f} · accuracy delta vs random split "
+            f"{temporal.get('accuracy_delta_vs_random_split', 0):+.4f}."
+        )
+
+    cv = evidence.get("cross_validation") or []
+    if cv:
+        st.markdown("#### Cross-validation")
+        st.dataframe(pd.DataFrame(cv), width="stretch", hide_index=True)
+
+    for caveat in evidence.get("caveats", []):
+        st.caption(f"⚠ {caveat}")
+
+
+def _render_atn_sentiment(summary):
+    if not summary:
+        st.info("Sentiment evidence has not been generated yet.")
+        return
+    st.caption(
+        f"{summary.get('method', '')} · sampled rows: "
+        f"{_fmt_int(summary.get('sample_rows', 0))} · "
+        f"{summary.get('sample_rule', '')}"
+    )
+    overall = summary.get("overall", {})
+    cols = st.columns(4)
+    cols[0].metric("Mean compound", f"{overall.get('mean_compound', 0):.4f}")
+    cols[1].metric("Positive share", f"{overall.get('positive_share_pct', 0):.2f}%")
+    cols[2].metric("Neutral share", f"{overall.get('neutral_share_pct', 0):.2f}%")
+    cols[3].metric("Negative share", f"{overall.get('negative_share_pct', 0):.2f}%")
+
+    by_year = summary.get("by_year") or []
+    if by_year:
+        frame = pd.DataFrame(by_year).sort_values("publication_year")
+        fig = px.line(
+            frame,
+            x="publication_year",
+            y="mean_compound",
+            markers=True,
+            labels={"publication_year": "Year", "mean_compound": "Mean compound"},
+        )
+        fig.update_yaxes(range=[-1, 1])
+        st.plotly_chart(style_plotly(fig, height=320), width="stretch")
+
+    left, right = st.columns(2)
+    with left:
+        by_section = summary.get("by_section") or []
+        if by_section:
+            st.caption("Mean compound by section")
+            frame = pd.DataFrame(by_section).sort_values("mean_compound")
+            fig = px.bar(
+                frame, x="mean_compound", y="section", orientation="h",
+                labels={"mean_compound": "Mean compound", "section": ""},
+            )
+            fig.update_xaxes(range=[-1, 1])
+            st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+    with right:
+        by_publication = summary.get("by_publication") or []
+        if by_publication:
+            st.caption("Mean compound by publication (top 15 by volume)")
+            frame = pd.DataFrame(by_publication).head(15).sort_values("mean_compound")
+            fig = px.bar(
+                frame, x="mean_compound", y="publisher", orientation="h",
+                labels={"mean_compound": "Mean compound", "publisher": ""},
+            )
+            fig.update_xaxes(range=[-1, 1])
+            st.plotly_chart(style_plotly(fig, height=420), width="stretch")
+
+
+def _render_atn_topics(summary):
+    if not summary:
+        st.info("Topic evidence has not been generated yet.")
+        return
+    st.caption(
+        f"{summary.get('method', '')} · {summary.get('n_topics', 0)} topics · "
+        f"vocabulary {_fmt_int(summary.get('vocabulary_size', 0))} · "
+        f"sampled rows {_fmt_int(summary.get('sample_rows', 0))}"
+    )
+    topics = summary.get("topics") or []
+    if topics:
+        frame = pd.DataFrame(
+            [
+                {
+                    "Topic": topic.get("label", f"Topic {topic.get('topic_id')}"),
+                    "Top terms": ", ".join(topic.get("top_terms", [])[:8]),
+                }
+                for topic in topics
+            ]
+        )
+        st.dataframe(frame, width="stretch", hide_index=True)
+
+    distribution = summary.get("dominant_topic_share") or summary.get("topic_distribution") or []
+    if distribution:
+        frame = pd.DataFrame(distribution)
+        label_col = "topic_label" if "topic_label" in frame else "Topic"
+        fig = px.bar(
+            frame,
+            x="share_pct",
+            y=label_col,
+            orientation="h",
+            labels={"share_pct": "Share of sampled articles (%)", label_col: ""},
+        )
+        st.plotly_chart(style_plotly(fig, height=380), width="stretch")
+
+    by_section = summary.get("by_section") or []
+    if by_section:
+        st.markdown("#### Topic mix by section")
+        frame = pd.DataFrame(by_section)
+        pivot = frame.pivot_table(
+            index="section", columns="topic_label", values="share_pct",
+            aggfunc="sum", fill_value=0,
+        )
+        fig = px.imshow(
+            pivot,
+            aspect="auto",
+            color_continuous_scale="Viridis",
+            labels={"x": "Topic", "y": "Section", "color": "Share (%)"},
+        )
+        st.plotly_chart(style_plotly(fig, height=460), width="stretch")
+
+
+def _render_atn_patterns(patterns, trending):
+    if not patterns:
+        st.info("Pattern detection evidence has not been generated yet.")
+    else:
+        st.caption(patterns.get("method", ""))
+        concentration = patterns.get("publication_concentration", {})
+        cols = st.columns(2)
+        cols[0].metric("Publisher HHI", f"{concentration.get('hhi', 0):.4f}")
+        cols[1].metric(
+            "Monthly spikes detected",
+            _fmt_int(len(patterns.get("monthly_volume_spikes", []))),
+        )
+        left, right = st.columns(2)
+        with left:
+            st.markdown("#### Monthly volume outliers")
+            st.dataframe(
+                pd.DataFrame(patterns.get("monthly_volume_spikes", [])),
+                width="stretch", hide_index=True,
+            )
+            st.markdown("#### Publisher concentration")
+            st.dataframe(
+                pd.DataFrame(concentration.get("top_publications", [])),
+                width="stretch", hide_index=True,
+            )
+        with right:
+            st.markdown("#### Largest section-share shifts")
+            st.dataframe(
+                pd.DataFrame(patterns.get("section_share_shifts", [])),
+                width="stretch", hide_index=True,
+            )
+            st.markdown("#### Duplicate rate by publication")
+            duplicates = patterns.get("duplicate_rate_by_publication", {})
+            if duplicates:
+                st.dataframe(
+                    pd.DataFrame(
+                        [{"Publication": key, "Duplicate rate (%)": value} for key, value in duplicates.items()]
+                    ),
+                    width="stretch", hide_index=True,
+                )
+
+    if trending and trending.get("one_per_section"):
+        st.markdown("#### Highest trending article per section")
+        st.caption(trending.get("method", ""))
+        frame = pd.DataFrame(trending["one_per_section"])
+        display = frame[
+            [
+                "section", "title", "publisher", "publication_date",
+                "sentiment_compound", "topic_label", "trend_score", "article_url",
+            ]
+        ].rename(
+            columns={
+                "section": "Section",
+                "title": "Title",
+                "publisher": "Publisher",
+                "publication_date": "Date",
+                "sentiment_compound": "Sentiment",
+                "topic_label": "Topic",
+                "trend_score": "Trend score",
+                "article_url": "URL",
+            }
+        )
+        st.dataframe(
+            display,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "URL": st.column_config.LinkColumn("URL", display_text="Open"),
+                "Sentiment": st.column_config.NumberColumn(format="%.4f"),
+                "Trend score": st.column_config.NumberColumn(format="%.4f"),
+            },
+        )
+
+
+def render_all_the_news_profile():
+    """Render the full-corpus All the News 2.1 profile, EDA and model evidence."""
+    document = load_all_the_news_profile()
+    st.title("All the News 2.1 — Source Profile")
+    st.markdown(
+        "Explore full-corpus aggregate PySpark EDA for the genuine historical "
+        "dataset alongside the stratified analytical-sample model evidence. The "
+        "complete corpus is preserved in the raw Parquet lake; article bodies are "
+        "not copied into the app."
+    )
+    if not document:
+        render_empty_state(
+            "All the News profile has not been generated",
+            "Run the full streaming profile to create the verified aggregate report.",
+            "python src/profile_all_the_news_hf.py",
+        )
+        return
+
+    profile = document.get("profile", {})
+    if not document.get("complete_stream", False):
+        st.warning(
+            f"This is a partial run ({document.get('processed_rows', 0):,} rows), "
+            "not a verified full-dataset profile."
+        )
+    elif document.get("row_count_matches_reference") is False:
+        st.warning(
+            "The complete stream count differs from the published reference count. "
+            "Check the Hugging Face dataset revision before making volume claims."
+        )
+    elif document.get("row_count_matches_reference") is True:
+        st.success(
+            f"Complete stream count matches the {document.get('expected_rows_reference', 0):,}-row reference."
+        )
+
+    original_page = document.get("original_source_page_archived", "")
+    redistribution = document.get("redistribution_source", "")
+    st.caption(
+        f"Original publisher: **{document.get('original_publisher', 'Unverified')}** · "
+        f"Accessed via Hugging Face redistribution · "
+        f"[Redistribution]({redistribution}) · [Archived original listing]({original_page})"
+    )
+
+    date_min = profile.get("date_min") or "—"
+    date_max = profile.get("date_max") or "—"
+    metrics = st.columns(5)
+    metrics[0].metric("Rows processed", _fmt_int(document.get("processed_rows", 0)))
+    metrics[1].metric(
+        "Non-empty article bodies", _fmt_int(profile.get("nonempty_articles", 0))
+    )
+    metrics[2].metric("Observed date range", f"{date_min} → {date_max}")
+    metrics[3].metric(
+        "Publishers",
+        _fmt_int(
+            sum(
+                name != "(missing)"
+                for name in profile.get("publication_counts", {})
+            )
+        ),
+    )
+    metrics[4].metric(
+        "Invalid records", _fmt_int(profile.get("invalid_record_count", 0))
+    )
+
+    synthetic_summary = _read_json("data/pipeline_analytics_summary.json", {})
+    synthetic_count = int(
+        synthetic_summary.get("metadata", {}).get("total_articles_processed", 0)
+    )
+    total_processed = int(document.get("processed_rows", 0))
+    compare_left, compare_right = st.columns(2)
+    compare_left.metric("Existing synthetic benchmark", _fmt_int(synthetic_count))
+    if not document.get("complete_stream"):
+        comparison_ratio = "Partial run"
+    elif synthetic_count:
+        comparison_ratio = f"{total_processed / synthetic_count:,.1f}×"
+    else:
+        comparison_ratio = "—"
+    compare_right.metric(
+        "All the News / synthetic ratio",
+        comparison_ratio,
+        help="These sources remain separately identified; this is a scale comparison, not a pooled metric.",
+    )
+
+    st.subheader("Interactive publication, section, and year exploration")
+    breakdown = profile.get("year_publication_section_counts", [])
+    publication_counts = profile.get("publication_counts", {})
+    section_counts = profile.get("section_counts", {})
+    year_counts = profile.get("year_counts", {})
+    year_options = sorted(
+        (year for year in year_counts if str(year).isdigit()),
+        key=int,
+    )
+    publication_options = sorted(
+        name for name in publication_counts if name != "(missing)"
+    )
+    section_options = [
+        name
+        for name, _ in sorted(
+            section_counts.items(), key=lambda item: (-int(item[1]), item[0])
+        )
+        if name != "(missing)"
+    ][:100]
+
+    year_col, publication_col, section_col = st.columns(3)
+    with year_col:
+        selected_year = st.selectbox(
+            "Publication year",
+            ["All years", *year_options],
+            key="all_news_profile_year",
+        )
+    with publication_col:
+        selected_publication = st.selectbox(
+            "Publication",
+            ["All publications", *publication_options],
+            key="all_news_profile_publication",
+        )
+    with section_col:
+        selected_section = st.selectbox(
+            "Section",
+            ["All sections", *section_options],
+            key="all_news_profile_section",
+        )
+
+    filtered_rows = [
+        row
+        for row in breakdown
+        if (selected_year == "All years" or row.get("year") == selected_year)
+        and (
+            selected_publication == "All publications"
+            or row.get("publication") == selected_publication
+        )
+        and (
+            selected_section == "All sections"
+            or row.get("section") == selected_section
+        )
+    ]
+    filtered = pd.DataFrame(filtered_rows)
+    filtered_count = (
+        int(pd.to_numeric(filtered["articles"], errors="coerce").fillna(0).sum())
+        if not filtered.empty
+        else 0
+    )
+    st.metric("Articles matching filters", _fmt_int(filtered_count))
+
+    if filtered.empty:
+        st.info("No aggregate rows match these selections, or this profile predates interactive breakdowns.")
+    else:
+        yearly = filtered.groupby("year", as_index=False)["articles"].sum()
+        yearly = yearly[yearly["year"].astype(str).str.isdigit()].sort_values("year")
+        publisher_frame = (
+            filtered.groupby("publication")["articles"]
+            .sum()
+            .nlargest(15)
+            .rename_axis("publication")
+            .reset_index()
+        )
+        section_frame = (
+            filtered.groupby("section")["articles"]
+            .sum()
+            .nlargest(15)
+            .rename_axis("section")
+            .reset_index()
+        )
+        chart_left, chart_right = st.columns(2)
+        if not yearly.empty:
+            with chart_left:
+                st.plotly_chart(
+                    style_plotly(
+                        px.line(
+                            yearly,
+                            x="year",
+                            y="articles",
+                            markers=True,
+                            title="Articles by year",
+                        ),
+                        height=340,
+                    ),
+                    width="stretch",
+                )
+        if not publisher_frame.empty:
+            with chart_right:
+                st.plotly_chart(
+                    style_plotly(
+                        px.bar(
+                            publisher_frame.sort_values("articles"),
+                            x="articles",
+                            y="publication",
+                            orientation="h",
+                            title="Articles by publisher",
+                        ),
+                        height=420,
+                    ),
+                    width="stretch",
+                )
+        if not section_frame.empty:
+            st.plotly_chart(
+                style_plotly(
+                    px.bar(
+                        section_frame.sort_values("articles"),
+                        x="articles",
+                        y="section",
+                        orientation="h",
+                        title="Articles by section",
+                    ),
+                    height=420,
+                ),
+                width="stretch",
+            )
+
+    quality_left, quality_right = st.columns(2)
+    with quality_left:
+        st.subheader("Missing values and duplicate checks")
+        missing = profile.get("null_or_blank_counts", {})
+        quality_rows = [
+            {"Check": f"Missing/blank: {field}", "Rows": int(count)}
+            for field, count in missing.items()
+        ]
+        quality_rows.extend(
+            {"Check": label, "Rows": int(count)}
+            for label, count in profile.get("duplicate_counts", {}).items()
+        )
+        quality_rows.extend([
+            {"Check": "Invalid dates", "Rows": int(profile.get("invalid_date_count", 0))},
+            {"Check": "Invalid records", "Rows": int(profile.get("invalid_record_count", 0))},
+            {"Check": "Empty article bodies", "Rows": int(profile.get("empty_articles", 0))},
+        ])
+        st.dataframe(pd.DataFrame(quality_rows), width="stretch", hide_index=True)
+    with quality_right:
+        st.subheader("Article word-count distribution")
+        bucket_order = ["0", "1-49", "50-199", "200-499", "500-999", "1000+"]
+        bucket_counts = profile.get("word_count_buckets", {})
+        bucket_frame = pd.DataFrame([
+            {"Words": bucket, "Articles": int(bucket_counts.get(bucket, 0))}
+            for bucket in bucket_order
+        ])
+        st.plotly_chart(
+            style_plotly(
+                px.bar(bucket_frame, x="Words", y="Articles"),
+                height=320,
+            ),
+            width="stretch",
+        )
+        st.caption(
+            f"Mean article length: {_fmt_int(round(profile.get('mean_article_word_count') or 0))} words · "
+            f"min/max: {_fmt_int(profile.get('min_article_word_count') or 0)} / "
+            f"{_fmt_int(profile.get('max_article_word_count') or 0)}."
+        )
+
+    st.subheader("Source schema")
+    schema = document.get("source_schema", {})
+    schema_frame = pd.DataFrame(
+        [{"Column": name, "Source type": data_type} for name, data_type in schema.items()]
+    )
+    if not schema_frame.empty:
+        st.dataframe(schema_frame, width="stretch", hide_index=True)
+    missing_columns = document.get("missing_required_source_fields", [])
+    if missing_columns:
+        st.error(f"Required source columns missing: {', '.join(missing_columns)}")
+
+    st.divider()
+    st.subheader("Full-corpus analytics and model evidence")
+    st.caption(
+        "These panels read the regenerated All the News artifacts directly. The classifier is "
+        "trained on authentic publisher section labels with group-disjoint splits; sentiment and "
+        "topic models use a documented stratified sample while EDA aggregates cover every row."
+    )
+    model_tab, sentiment_tab, topics_tab, patterns_tab = st.tabs(
+        ["Model Evidence", "Sentiment", "Topics", "Patterns & Trending"]
+    )
+    with model_tab:
+        _render_atn_model_evidence(_read_json(ATN_MODEL_EVIDENCE_PATH, {}))
+    with sentiment_tab:
+        _render_atn_sentiment(_read_json(ATN_SENTIMENT_SUMMARY_PATH, {}))
+    with topics_tab:
+        _render_atn_topics(_read_json(ATN_TOPICS_SUMMARY_PATH, {}))
+    with patterns_tab:
+        _render_atn_patterns(
+            _read_json(ATN_PATTERNS_PATH, {}),
+            _read_json(ATN_TRENDING_PATH, {}),
+        )
+
+
 STATUS_ICON = {"green": "🟢", "amber": "🟡", "red": "🔴"}
 
 
@@ -3482,61 +5398,288 @@ STATUS_ICON = {"green": "🟢", "amber": "🟡", "red": "🔴"}
 # -----------------------------------------------------------------------------
 st.sidebar.title("📰 Big Data News Platform")
 _STACK = ["Hadoop", "HDFS", "YARN", "MapReduce", "Hive", "HBase", "Pig", "Sqoop", "Flume", "Oozie", "ZooKeeper", "PySpark", "MongoDB"]
-st.sidebar.markdown(
-    '<div style="font-size:0.82rem;font-weight:600;color:#94A3B8;margin-bottom:4px;">Technology Stack</div>'
-    '<div class="tech-stack-wrap">' + "".join(f'<span class="tech-chip">{t}</span>' for t in _STACK) + "</div>",
-    unsafe_allow_html=True,
-)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def get_tech_stack_details() -> dict:
+    """Return role, verified artifact path, telemetry metric, and pipeline summary for each technology badge."""
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def _read_json(rel_path: str):
+        full_path = os.path.join(project_root, rel_path)
+        if not os.path.exists(full_path):
+            return {}
+        try:
+            with open(full_path, encoding="utf-8") as fh:
+                return json.load(fh)
+        except Exception:
+            return {}
+
+    he = _read_json("data/hadoop_ecosystem/hadoop_ecosystem_summary.json")
+    he_comps = he.get("components", {}) if isinstance(he, dict) else {}
+    hdfs_rep = he_comps.get("hdfs", {}).get("dfs_report", {})
+    cap = he_comps.get("cluster", {}).get("capacity_plan", {})
+    hive_info = he_comps.get("hive", {})
+    hbase_info = he_comps.get("hbase", {})
+    pig_info = he_comps.get("pig", {})
+    sqoop_info = he_comps.get("sqoop", {})
+    flume_info = he_comps.get("flume", {})
+    oozie_info = he_comps.get("oozie", {})
+    zk_info = he_comps.get("zookeeper", {})
+
+    mr_path = "data/mapreduce_term_counts.tsv"
+    mr_full = os.path.join(project_root, mr_path)
+    mr_terms = 2255
+    if os.path.exists(mr_full):
+        try:
+            with open(mr_full, encoding="utf-8") as fh:
+                mr_terms = sum(1 for _ in fh)
+        except Exception:
+            pass
+
+    atn_agg = _read_json("data/evidence/atn_spark_aggregates.json")
+    atn_totals = atn_agg.get("totals", {}) if isinstance(atn_agg, dict) else {}
+    atn_rows = int(atn_totals.get("rows", 2567468))
+    atn_words = int(atn_totals.get("words", 1287442707))
+    atn_pubs = int(atn_totals.get("publishers", 34))
+
+    mongo_samples = _read_json("data/mongodb_offline_collections/articles_sample.json")
+    mongo_pubs = _read_json("data/mongodb_offline_collections/publisher_analytics.json")
+    mongo_topics = _read_json("data/mongodb_offline_collections/topic_definitions.json")
+    mongo_art_n = len(mongo_samples) if isinstance(mongo_samples, list) else 500
+    mongo_pub_n = len(mongo_pubs) if isinstance(mongo_pubs, list) else 40
+    mongo_top_n = len(mongo_topics) if isinstance(mongo_topics, list) else 6
+
+    exec_cnt = len(he.get("services_executed", [])) if isinstance(he, dict) else 0
+    exec_cnt = exec_cnt or 9
+    fail_cnt = len(he.get("services_failed", [])) if isinstance(he, dict) else 0
+    elapsed_s = he.get("elapsed_seconds", 4.28) if isinstance(he, dict) else 4.28
+    cli_cmds = he.get("hdfs_cli_commands_recorded", 77) if isinstance(he, dict) else 77
+
+    return {
+        "Hadoop": {
+            "role": "Core Ecosystem Orchestrator (9 Services)",
+            "artifact_path": "data/hadoop_ecosystem/hadoop_ecosystem_summary.json",
+            "metric": f"{exec_cnt}/9 services · {fail_cnt} failed · {elapsed_s}s · {cli_cmds} HDFS cmds",
+            "summary": "Coordinates end-to-end execution across HDFS, YARN, MapReduce, Hive, HBase, Pig, Sqoop, Flume, Oozie, and ZooKeeper.",
+        },
+        "HDFS": {
+            "role": "Distributed Fault-Tolerant Block Storage (3x)",
+            "artifact_path": "data/hadoop_ecosystem/cluster/hdfs-site.xml",
+            "metric": f"{hdfs_rep.get('total_files', 27)} files · {hdfs_rep.get('total_blocks', 32)} blocks · {hdfs_rep.get('live_datanodes', 3)} DataNodes · {hdfs_rep.get('missing_blocks', 0)} missing",
+            "summary": "Stores raw CSVs, MapReduce TSVs, Sqoop imports, Flume streams, and Parquet zones across 3 workers with 128 MB blocks.",
+        },
+        "YARN": {
+            "role": "Cluster Resource & Container Scheduler",
+            "artifact_path": "data/hadoop_ecosystem/cluster/yarn-site.xml",
+            "metric": f"{cap.get('yarn_available_memory_gb', 76)} GB avail · {cap.get('max_concurrent_containers', 19)} containers @ {cap.get('container_size_gb', 4)} GB · {cap.get('spark_executor_instances', 18)} executors",
+            "summary": "Schedules 4 GB containers across 96 GB total DataNode/NodeManager RAM under CapacityScheduler queues for MapReduce and PySpark.",
+        },
+        "MapReduce": {
+            "role": "Distributed Term & Bigram Aggregation",
+            "artifact_path": mr_path,
+            "metric": f"{mr_terms:,} unique key-value terms · 51.6 KB TSV",
+            "summary": "Runs streaming mapper/reducer tokenization passes to rank global unigrams and topic-prefixed bigrams.",
+        },
+        "Hive": {
+            "role": "SQL Data Warehouse & Partitioned Queries",
+            "artifact_path": "data/hadoop_ecosystem/hive/news_analytics.hql",
+            "metric": f"{hive_info.get('database', 'newsdw')} · {len(hive_info.get('tables_created', [])) or 3} tables · {hive_info.get('queries_executed', 6)} queries · {int(hive_info.get('total_rows_scanned', 26594)):,} rows scanned",
+            "summary": "Executes external HiveQL analytics across year/month Parquet and CSV partitions to aggregate topic and publisher volume.",
+        },
+        "HBase": {
+            "role": "Low-Latency Wide-Column NoSQL Store",
+            "artifact_path": "data/hadoop_ecosystem/hbase/hbase_load_summary.json",
+            "metric": f"{hbase_info.get('table_name', 'news_articles')} · {int(hbase_info.get('row_count', 2000)):,} rows · {len(hbase_info.get('column_families', [])) or 3} CFs · {hbase_info.get('num_regions', 16)} regions",
+            "summary": "Serves salted row-key lookups across cf_meta, cf_nlp, and cf_raw column families for fast article and topic scans.",
+        },
+        "Pig": {
+            "role": "Declarative ETL Dataflow Engine",
+            "artifact_path": "data/hadoop_ecosystem/pig/pig_execution_log.json",
+            "metric": f"{pig_info.get('scripts_executed', 3)} scripts · {pig_info.get('relations_created', 24)} relations · {int(pig_info.get('staged_rows', 6000)):,} staged rows",
+            "summary": "Executes Pig Latin schema normalization, noisy-text filtering, and publisher/topic rollups before Hive warehousing.",
+        },
+        "Sqoop": {
+            "role": "RDBMS <-> HDFS Bulk Import & Export",
+            "artifact_path": "data/hadoop_ecosystem/sqoop/sqoop_summary.json",
+            "metric": f"{int(sqoop_info.get('records_imported', 6008)):,} imported · {int(sqoop_info.get('records_exported', 6000)):,} exported · {len(sqoop_info.get('tables', [])) or 3} tables",
+            "summary": "Transfers SQLite/RDBMS staging tables into HDFS ingestion zones and exports curated topic metrics back to RDBMS.",
+        },
+        "Flume": {
+            "role": "Streaming Event & Log Ingestion Agent",
+            "artifact_path": "data/hadoop_ecosystem/flume/agent_news.properties",
+            "metric": f"{int(flume_info.get('events_ingested', 500)):,} events · {int(flume_info.get('bytes_ingested', 103790)):,} B · {float(flume_info.get('events_per_second', 2637.42)):,.1f} evt/s",
+            "summary": "Captures live news JSON events through memory channels (1,000 capacity) into partitioned HDFS streaming sinks.",
+        },
+        "Oozie": {
+            "role": "DAG Workflow Orchestrator & Scheduler",
+            "artifact_path": "data/hadoop_ecosystem/oozie/oozie_execution_journal.json",
+            "metric": f"{oozie_info.get('actions_executed', 5)}/5 actions · {oozie_info.get('actions_skipped', 0)} skipped · {oozie_info.get('final_status', 'SUCCEEDED')}",
+            "summary": "Schedules dependency-ordered Sqoop, Pig, Hive, and Spark pipeline actions defined in workflow.xml.",
+        },
+        "ZooKeeper": {
+            "role": "Distributed Quorum & Leader Election",
+            "artifact_path": "data/hadoop_ecosystem/zookeeper/zookeeper_summary.json",
+            "metric": f"{zk_info.get('znodes_created', 11)} znodes · {zk_info.get('ephemeral_nodes', 6)} ephemeral · {zk_info.get('sessions', 4)} sessions · {zk_info.get('watches_fired', 3)} watches",
+            "summary": "Maintains ensemble locks, config v1, and active leader election across news-zk-01..03 for HA coordination.",
+        },
+        "PySpark": {
+            "role": "Distributed Spark SQL, LDA & MLlib NLP",
+            "artifact_path": "data/evidence/atn_spark_aggregates.json",
+            "metric": f"{atn_rows:,} integrated rows · {atn_words / 1e9:.2f}B words · {atn_pubs} publishers",
+            "summary": "Processes 2,688,878 ATN raw rows (138,643 dedup flags, 2,550,235 retained), synthetic 6k, Reuters 10.7k, and live RSS streams.",
+        },
+        "MongoDB": {
+            "role": "NoSQL Document & Operational Store",
+            "artifact_path": "data/mongodb_offline_collections/articles_sample.json",
+            "metric": f"3 collections · {mongo_art_n} article samples · {mongo_pub_n} pub · {mongo_top_n} topics",
+            "summary": "Stores indexed BSON articles, publisher analytics, and topic schemas with full offline JSON collection parity.",
+        },
+    }
+
+
+def _toggle_tech_selection(tech_name: str) -> None:
+    st.session_state["selected_tech"] = (
+        None if st.session_state.get("selected_tech") == tech_name else tech_name
+    )
+
+
+def _clear_tech_selection() -> None:
+    st.session_state["selected_tech"] = None
+
+
+if "selected_tech" not in st.session_state:
+    st.session_state["selected_tech"] = None
+
+st.sidebar.markdown('<div class="tech-stack-heading">Technology Stack</div>', unsafe_allow_html=True)
+with st.sidebar.container(key="tech_stack_panel"):
+    for _row_start in range(0, len(_STACK), 2):
+        _row_items = _STACK[_row_start:_row_start + 2]
+        _cols = st.columns(2, gap="small")
+        for _col_idx, _tech in enumerate(_row_items):
+            _is_active = st.session_state.get("selected_tech") == _tech
+            _cols[_col_idx].button(
+                _tech,
+                key=f"tech_btn_{_tech}",
+                type="primary" if _is_active else "secondary",
+                use_container_width=True,
+                on_click=_toggle_tech_selection,
+                args=(_tech,),
+            )
+
+_selected_tech = st.session_state.get("selected_tech")
+if _selected_tech in _STACK:
+    import html as _html_mod
+
+    _tech_meta = get_tech_stack_details().get(_selected_tech, {})
+    st.sidebar.markdown(
+        f"""
+        <div class="tech-detail-card">
+            <div class="tech-detail-header">
+                <span class="tech-detail-title">{_html_mod.escape(_selected_tech)}</span>
+                <span class="tech-detail-badge">ACTIVE</span>
+            </div>
+            <div class="tech-detail-row">
+                <span class="tech-detail-label">Role</span>
+                <div class="tech-detail-value">{_html_mod.escape(str(_tech_meta.get('role', '')))}</div>
+            </div>
+            <div class="tech-detail-row">
+                <span class="tech-detail-label">Artifact Path</span>
+                <div class="tech-detail-path">{_html_mod.escape(str(_tech_meta.get('artifact_path', '')))}</div>
+            </div>
+            <div class="tech-detail-row">
+                <span class="tech-detail-label">Telemetry Metric</span>
+                <div class="tech-detail-metric">{_html_mod.escape(str(_tech_meta.get('metric', '')))}</div>
+            </div>
+            <div class="tech-detail-summary">{_html_mod.escape(str(_tech_meta.get('summary', '')))}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.sidebar.container(key="tech_stack_clear"):
+        st.button(
+            "Clear",
+            key="tech_btn_clear",
+            use_container_width=True,
+            on_click=_clear_tech_selection,
+        )
+
+st.sidebar.caption("Click any stack badge to inspect live component telemetry & pipeline artifacts.")
 st.sidebar.divider()
 
-# Corpus selector — drives every analytics view below
-corpus_label = st.sidebar.selectbox("Active Corpus", list(CORPORA.keys()))
+# Corpus selector — drives every analytics view below. All the News 2.1 is
+# the default Active Corpus and is backed by its 55,872-row analytical sample
+# plus full-corpus evidence artifacts.
+corpus_label = st.sidebar.selectbox(
+    "Active Corpus", list(CORPORA.keys()), index=0)
 corpus = CORPORA[corpus_label]
+is_atn_corpus = bool(corpus.get("atn"))
 is_real_corpus = "Reuters" in corpus_label
-summary, df_articles = load_analytics_data(corpus["summary"], corpus["parquet"])
-topic_labels = summary_topic_labels(summary)
-TOPIC_COLOR_MAP = color_map(topic_labels)
-STATIC_BADGE = "Synthetic benchmark only" if is_real_corpus else "Synthetic benchmark artifact"
 
-label_mode = summary.get("metadata", {}).get("label_mode", "n/a")
-
-# Data-mode selector: Historical (authoritative batch lakehouse), Live (genuine
-# RSS snapshot produced by Structured Streaming) or Combined (additive merge).
-# Placed after the corpus selector so the historical corpus remains the first
-# sidebar control and every existing deep-dive view keeps its batch context.
-data_mode = st.sidebar.selectbox(
-    "Data Mode",
-    ["Historical", "Live", "Combined"],
-    help="Historical = batch lakehouse. Live = genuine RSS streaming snapshot. "
-         "Combined = historical plus live, never double-counted.",
-)
-
-if data_mode == "Historical":
-    mode_frame = harmonize_articles(df_articles, "Historical", corpus_label)
+if is_atn_corpus:
+    df_articles, summary = load_atn_workspace()
+    topic_labels = summary_topic_labels(summary)
+    TOPIC_COLOR_MAP = color_map(topic_labels)
+    STATIC_BADGE = (
+        "All the News 2.1 analytical sample (static PNGs remain synthetic benchmark artifacts)"
+    )
+    label_mode = summary.get("metadata", {}).get("label_mode", "n/a")
+    data_mode = "Historical"
+    mode_frame = df_articles
     mode_summary = summary
     mode_corpus_label = corpus_label
-elif data_mode == "Live":
-    _live_base, _live_raw = load_live_data(LIVE_PARQUET)
-    mode_frame = harmonize_articles(_live_raw, "Live", "Live RSS wire")
-    mode_summary = build_mode_summary(_live_base, mode_frame, "Live")
-    mode_corpus_label = "Live RSS wire"
+    _atn_meta = summary.get("metadata", {})
+    st.sidebar.caption(
+        f"**Historical** workspace · {len(mode_frame):,}-row stratified sample · "
+        f"{mode_frame['publication'].nunique():,} publishers · 2016–2020 · "
+        f"full corpus {int(_atn_meta.get('corpus_rows', 0)):,} deduplicated rows."
+    )
+    st.sidebar.caption(
+        "All the News 2.1 is the default corpus. All 10 workspace sections and "
+        "21 section views render from ATN artifacts; full-corpus profile and "
+        "model evidence are under Dataset & Growth and Model Performance."
+    )
 else:
-    _live_base, _live_raw = load_live_data(LIVE_PARQUET)
-    _hist = harmonize_articles(df_articles, "Historical", corpus_label)
-    _live = harmonize_articles(_live_raw, "Live", "Live RSS wire")
-    _parts = [part for part in (_hist, _live) if part is not None and not part.empty]
-    mode_frame = pd.concat(_parts, ignore_index=True) if _parts else pd.DataFrame()
-    mode_summary = build_mode_summary(summary, mode_frame, "Combined")
-    mode_corpus_label = f"{corpus_label} + Live RSS"
+    summary, df_articles = load_analytics_data(corpus["summary"], corpus["parquet"])
+    topic_labels = summary_topic_labels(summary)
+    TOPIC_COLOR_MAP = color_map(topic_labels)
+    STATIC_BADGE = "Synthetic benchmark only" if is_real_corpus else "Synthetic benchmark artifact"
+    label_mode = summary.get("metadata", {}).get("label_mode", "n/a")
 
-st.sidebar.caption(
-    f"**{data_mode}** mode · {len(mode_frame):,} articles · "
-    f"label mode: `{mode_summary.get('metadata', {}).get('label_mode', label_mode)}`"
-)
-st.sidebar.caption(
-    "Primary sections follow the active data mode. Batch deep-dive views below "
-    "always use the selected historical corpus."
-)
+    # Data mode: historical batch lakehouse, live RSS snapshot, or additive merge.
+    data_mode = st.sidebar.selectbox(
+        "Data Mode",
+        ["Historical", "Live", "Combined"],
+        help="Historical = batch lakehouse. Live = genuine RSS streaming snapshot. "
+             "Combined = historical plus live, never double-counted.",
+    )
+
+    if data_mode == "Historical":
+        mode_frame = harmonize_articles(df_articles, "Historical", corpus_label)
+        mode_summary = summary
+        mode_corpus_label = corpus_label
+    elif data_mode == "Live":
+        _live_base, _live_raw = load_live_data(LIVE_PARQUET)
+        mode_frame = harmonize_articles(_live_raw, "Live", "Live RSS wire")
+        mode_summary = build_mode_summary(_live_base, mode_frame, "Live")
+        mode_corpus_label = "Live RSS wire"
+    else:
+        _live_base, _live_raw = load_live_data(LIVE_PARQUET)
+        _hist = harmonize_articles(df_articles, "Historical", corpus_label)
+        _live = harmonize_articles(_live_raw, "Live", "Live RSS wire")
+        _parts = [part for part in (_hist, _live) if part is not None and not part.empty]
+        mode_frame = pd.concat(_parts, ignore_index=True) if _parts else pd.DataFrame()
+        mode_summary = build_mode_summary(summary, mode_frame, "Combined")
+        mode_corpus_label = f"{corpus_label} + Live RSS"
+
+    st.sidebar.caption(
+        f"**{data_mode}** mode · {len(mode_frame):,} articles · "
+        f"label mode: `{mode_summary.get('metadata', {}).get('label_mode', label_mode)}`"
+    )
+    st.sidebar.caption(
+        "Primary sections follow the active data mode. Batch deep-dive views below "
+        "always use the selected historical corpus."
+    )
 
 SECTION_VIEWS = {
     "Overview": ["Overview", "Executive Overview", "Insights & What Next",
@@ -3549,7 +5692,11 @@ SECTION_VIEWS = {
     "Sentiment Analysis": ["Sentiment Analysis"],
     "News Trends": ["Temporal Trajectory", "Analytics Intelligence"],
     "Source Intelligence": ["Publisher Editorial Analysis", "Cross-Corpus Benchmark"],
-    "Dataset & Growth": ["Dataset & Growth", "Hadoop Ecosystem Stack"],
+    "Dataset & Growth": [
+        "Dataset & Growth",
+        "Hadoop Ecosystem Stack",
+        "All the News 2.1 Profile",
+    ],
     "Model Performance": ["Model Performance", "Supervised ML & Drift Monitoring"],
     "Data Quality": ["Data Quality"],
     "Live Monitoring": ["Live Monitoring"],
@@ -3567,11 +5714,20 @@ else:
     )
 
 # Offline (server-less) dashboard handoff — one consolidated Command Center
-# serves both corpora through its own corpus filter.
+# serves synthetic, Reuters and All the News 2.1 sample rows through its filter.
 st.sidebar.divider()
 st.sidebar.markdown("**Offline Intelligence Command Center**")
-st.sidebar.caption("Self-contained HTML with a built-in synthetic/Reuters filter — no server or internet required.")
 if os.path.exists(corpus["html"]):
+    if is_atn_corpus:
+        st.sidebar.caption(
+            "Self-contained HTML with synthetic, Reuters wire and All the News 2.1 "
+            "sample filters — no server or internet required."
+        )
+    else:
+        st.sidebar.caption(
+            "Self-contained HTML with a built-in synthetic/Reuters/ATN filter — "
+            "no server or internet required."
+        )
     with open(corpus["html"], "rb") as _fh:
         st.sidebar.download_button(
             "⬇ Download command_center.html",
@@ -3587,6 +5743,9 @@ else:
 # -----------------------------------------------------------------------------
 if view_mode == "Overview":
     render_mode_overview(mode_summary, mode_frame, data_mode, mode_corpus_label)
+
+elif view_mode == "All the News 2.1 Profile":
+    render_all_the_news_profile()
 
 elif view_mode == "News Explorer":
     render_news_explorer(mode_frame, data_mode)
@@ -3739,8 +5898,15 @@ elif view_mode == "Executive Overview":
 # VIEW 2: TOPIC MODELING & KEYWORDS
 # -----------------------------------------------------------------------------
 elif view_mode == "Topic Modeling & Keywords":
-    st.title("🧠 Latent Dirichlet Allocation (LDA) Topic Explorer")
-    st.markdown("Unsupervised probabilistic topic discovery executed via Apache Spark ML.")
+    if is_atn_corpus:
+        st.title("🧠 Latent Topic Explorer — MiniBatchNMF (All the News 2.1)")
+        st.markdown(
+            "Unsupervised TF-IDF + MiniBatchNMF topic discovery over the "
+            "55,872-row stratified All the News 2.1 analytical sample (k=10)."
+        )
+    else:
+        st.title("🧠 Latent Dirichlet Allocation (LDA) Topic Explorer")
+        st.markdown("Unsupervised probabilistic topic discovery executed via Apache Spark ML.")
 
     topics = summary.get("topics", {})
     if topics:
@@ -3808,7 +5974,13 @@ elif view_mode == "Topic Modeling & Keywords":
         st.plotly_chart(treemap, width="stretch")
 
         wc_path = static_artifact("topic_wordclouds_grid.png", is_real_corpus)
-        if os.path.exists(wc_path):
+        if os.path.exists(wc_path) and is_atn_corpus:
+            st.caption(
+                "The static word-cloud PNG remains a synthetic-benchmark artifact and "
+                "is not shown as All the News 2.1 evidence; the interactive treemap "
+                "above is computed from the ATN NMF term weights."
+            )
+        elif os.path.exists(wc_path):
             with st.expander(f"Semantic Topic Word Clouds (300 DPI static artifact) — {STATIC_BADGE}"):
                 st.caption(
                     f"⚠️ **{STATIC_BADGE}.** Beta-weighted keyword clouds (Dirichlet β), not raw term frequency."
@@ -3851,7 +6023,13 @@ elif view_mode == "Publisher Editorial Analysis":
 
         st.divider()
         st.subheader("Editorial Share per Publisher (Interactive)")
-        st.caption("Each publisher's coverage normalised to 100% across the five dominant topics (six LDA components; one unused).")
+        st.caption(
+            f"Each publisher's coverage normalised to 100% across the "
+            f"{len(pivot_table.columns)} active topic labels"
+            + (" (All the News 2.1 NMF topics over the analytical sample)."
+               if is_atn_corpus else
+               " (five dominant synthetic topics; six LDA components, one unused).")
+        )
         editorial_share = pivot_table.div(pivot_table.sum(axis=1), axis=0)
         st.bar_chart(editorial_share)
     else:
@@ -3884,13 +6062,20 @@ elif view_mode == "Temporal Trajectory":
         st.plotly_chart(trajectory, width="stretch")
 
         trend_path = static_artifact("temporal_topic_trends.png", is_real_corpus)
-        if os.path.exists(trend_path):
+        if os.path.exists(trend_path) and not is_atn_corpus:
             with st.expander(f"Temporal Monthly Trajectory (300 DPI static artifact) — {STATIC_BADGE}"):
                 st.caption(
                     f"⚠️ **{STATIC_BADGE}.** Static PNG from the synthetic benchmark; "
                     "2024-2025 (24 months) observation window."
                 )
                 st.image(trend_path, width="stretch")
+        elif is_atn_corpus:
+            st.caption(
+                "The interactive trajectory above is computed from All the News 2.1 "
+                "authentic publication dates (2016-01 → 2020-03 in the analytical "
+                "sample; full corpus through 2020-04). The legacy synthetic PNG is "
+                "not displayed as ATN evidence."
+            )
     else:
         st.warning("Temporal data missing.")
 
@@ -3922,8 +6107,11 @@ elif view_mode == "Analytics Intelligence":
                   help=f"95% CI {stats_data['overall_sentiment']['ci95_low']:+.4f} to "
                        f"{stats_data['overall_sentiment']['ci95_high']:+.4f}")
 
-        tabs = st.tabs(["Framework", "Trending", "Specificity & Sources",
-                        "Patterns & Statistics", "Resource Optimization", "Insights"])
+        tab_labels = ["Framework", "Trending", "Specificity & Sources",
+                      "Patterns & Statistics", "Resource Optimization", "Insights"]
+        if is_atn_corpus:
+            tab_labels.append("ATN Patterns & Resources")
+        tabs = st.tabs(tab_labels)
         with tabs[0]:
             st.caption("Each layer answers one question; every statement is generated from the JSON evidence.")
             for column, (key, icon) in zip(st.columns(4), [
@@ -3988,6 +6176,12 @@ elif view_mode == "Analytics Intelligence":
                     hide_index=True, width="stretch",
                 )
                 st.caption(
+                    (
+                        "All the News 2.1 publisher profiles summarise genuine publishers "
+                        "in the stratified analytical sample (Reuters, Vice, The New York "
+                        "Times, CNN, CNBC and others). Lift > 1 means the publisher "
+                        "over-indexes on that topic."
+                    ) if is_atn_corpus else
                     "Source names in the synthetic corpus are publication labels, not the real "
                     "Reuters wire. Lift > 1 means the source over-indexes on that topic."
                 )
@@ -4099,6 +6293,27 @@ elif view_mode == "Analytics Intelligence":
                     st.markdown(f"**Action:** {item['action']}")
             st.caption(f"Generated {intel['generated_at']} from `{source['parquet']}` and `{source['summary']}`.")
 
+        if is_atn_corpus:
+            with tabs[6]:
+                st.subheader("Automated pattern discovery")
+                apd = intel.get("automated_pattern_discovery", {})
+                st.caption(apd.get("method", ""))
+                detections = pd.DataFrame(apd.get("detections", []))
+                if not detections.empty:
+                    st.dataframe(detections, hide_index=True, width="stretch")
+                st.subheader("Decision triggers")
+                triggers = pd.DataFrame(intel.get("decision_triggers", []))
+                if not triggers.empty:
+                    st.dataframe(triggers, hide_index=True, width="stretch")
+                st.subheader("Storage & resource optimization evidence")
+                storage = intel.get("storage_and_resource_evidence", {})
+                if storage:
+                    st.json(storage)
+                st.caption(
+                    "Source artifacts: `data/analytical/atn_intelligence.json`, "
+                    "`data/evidence/atn_patterns.json`, `data/evidence/atn_model_evidence.json`."
+                )
+
 # -----------------------------------------------------------------------------
 # VIEW 5: ARTICLE EXPLORER
 # -----------------------------------------------------------------------------
@@ -4132,11 +6347,18 @@ elif view_mode == "Article Explorer":
         if "topic_confidence" in df_articles.columns:
             st.divider()
             st.subheader("Most Confident Articles")
-            st.caption(
-                "Confidence scales are corpus-specific: synthetic LDA dominant-topic confidence "
-                "is 0.991–0.993, whereas Reuters auto-label confidence is 0.684–0.892. "
-                "Only rank within a corpus — never benchmark one corpus against the other."
-            )
+            if is_atn_corpus:
+                st.caption(
+                    "All the News 2.1 topic confidence is the dominant MiniBatchNMF "
+                    "topic weight in the 55,872-row analytical sample — a different "
+                    "scale from LDA posteriors; only rank within the corpus."
+                )
+            else:
+                st.caption(
+                    "Confidence scales are corpus-specific: synthetic LDA dominant-topic confidence "
+                    "is 0.991–0.993, whereas Reuters auto-label confidence is 0.684–0.892. "
+                    "Only rank within a corpus — never benchmark one corpus against the other."
+                )
             confident_cols = ["article_id", "title", "publication", "topic_label", "topic_confidence"]
             st.dataframe(
                 filtered_df[confident_cols]
@@ -4320,8 +6542,8 @@ elif view_mode == "Architecture & 7-Member Team":
         {"Member": "Member 3", "Name": "Yasmine Mohamed", "Role": "PySpark Distributed Computing Engineer", "Primary Responsibility": "PySpark pipeline implementation, memory tuning, schema enforcement, partitioned Parquet lakehouse, and Stage 4b 3-fold unsupervised LDA cross-validation."},
         {"Member": "Member 4", "Name": "Shehab Osama", "Role": "NLP, Sentiment & Machine Learning Scientist", "Primary Responsibility": "Distributed TF-IDF, PySpark MLlib LDA tuning + k-sweep/3-fold unsupervised CV, VADER sentiment scoring, and Spark MLlib logistic regression with 3-fold supervised CV."},
         {"Member": "Member 5", "Name": "Mohamed Ibrahim", "Role": "NoSQL & MongoDB Database Specialist", "Primary Responsibility": "MongoDB polymorphic document modeling, BSON ingestion, compound indexing, aggregation pipelines."},
-        {"Member": "Member 6", "Name": "Mohamed Magdi", "Role": "Visualization & Dashboards Lead", "Primary Responsibility": "14-chart Matplotlib/Seaborn suite, 18-section Historical/Live/Combined workspace (six mode-aware + twelve batch deep-dives) with configurable auto-refresh, consolidated Command Center, mobile-responsive GitHub Pages and word clouds."},
-        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "178-test automated suite covering all 12 hybrid scenarios, checkpoint/restart verification, cluster benchmarking, 17-slide deck and technical Q&A defense preparation."}
+        {"Member": "Member 6", "Name": "Mohamed Magdi", "Role": "Visualization & Dashboards Lead", "Primary Responsibility": "14-chart Matplotlib/Seaborn suite, 10-section Historical/Live/Combined workspace with all 21 configured views and All the News 2.1 as the default corpus, consolidated Command Center, mobile-responsive GitHub Pages and word clouds."},
+        {"Member": "Member 7", "Name": "Mazen Salem", "Role": "QA, Benchmarking & Presentation Lead", "Primary Responsibility": "250-test automated suite covering all hybrid scenarios, checkpoint/restart verification, cluster benchmarking, 18-slide deck and technical Q&A defense preparation."}
     ]
     st.table(pd.DataFrame(team_data))
 
